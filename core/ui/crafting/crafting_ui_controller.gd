@@ -37,6 +37,9 @@ var _craft_button: Button = null
 var _status: Label = null
 var _needs_inventory_refresh: bool = false
 var _motion: UI_MOTION = null
+var _search: LineEdit
+var _category: OptionButton
+var _station_poll: float = 0.0
 
 ## 初始化新场景节点、控制器和 GameplayPort 请求，并保持初始隐藏。
 func _ready() -> void:
@@ -73,6 +76,14 @@ func _ready() -> void:
 	if _craft_button == null:
 		push_error("CraftingUI 缺少必需的合成按钮：%s" % CRAFT_BUTTON_PATH)
 	_status = get_node_or_null("DetailSection/StatusLabel") as Label
+	if _status == null:
+		_status = Label.new()
+		_status.position = Vector2(-185, 310)
+		_status.size = Vector2(480, 54)
+		_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_status.add_theme_font_size_override("font_size", 18)
+		get_node("DetailSection").add_child(_status)
+	_setup_content_filters()
 	if _quantity != null:
 		# 新美术场景保留主题设置，合成次数约束由控制器统一初始化。
 		_quantity.min_value = 1
@@ -131,8 +142,17 @@ func Open(crafting: Node) -> void:
 	_ingredient_controller.bind(
 		get_node("DetailSection/Ingredient/ScrollContainer/IngredientList"), _inventory
 	)
+	_search.text = ""
+	_category.select(0)
+	_recipe_controller.set_filter("", "全部")
 	var recipes: Array = _recipe_controller.get_recipes()
 	_selected_recipe = recipes[0] if not recipes.is_empty() else null
+	var preferred: Variant = _crafting.get("PreferredStation")
+	for recipe: Resource in recipes:
+		if recipe.get("RequiredStation") == preferred and preferred != &"":
+			_select_recipe(recipe)
+			break
+	_crafting.set("PreferredStation", &"")
 	_refresh_details()
 	_needs_inventory_refresh = false
 	show()
@@ -166,6 +186,9 @@ func _refresh_details() -> void:
 	var max_quantity: int = 0
 	if _selected_recipe != null and _crafting != null and _crafting.has_method(MAX_CRAFTABLE_METHOD):
 		max_quantity = int(_crafting.call(MAX_CRAFTABLE_METHOD, _selected_recipe))
+		if _status != null and _crafting.has_method("GetRecipeBlockReason"):
+			var block: String = _crafting.call("GetRecipeBlockReason", _selected_recipe)
+			_status.text = block if not block.is_empty() else ("材料不足或背包空间不足" if max_quantity <= 0 else "可制作 · 每次 %d 行动值" % int(_selected_recipe.get("ActionCost")))
 	if _quantity != null:
 		_quantity.max_value = maxi(1, max_quantity)
 		_quantity.editable = max_quantity > 0
@@ -288,3 +311,36 @@ func _exit_tree() -> void:
 		_gameplay_port, &"CraftingNodeToggleRequested", Callable(self, "_handle_toggle")
 	)
 	_disconnect_signal(_gameplay_port, &"CraftingNodeOpenRequested", Callable(self, "_handle_open"))
+
+
+func _setup_content_filters() -> void:
+	var row := HBoxContainer.new()
+	row.position = Vector2(114, 95)
+	row.size = Vector2(527, 40)
+	row.add_theme_constant_override("separation", 10)
+	_search = LineEdit.new()
+	_search.placeholder_text = "搜索物品或配方名称"
+	_search.custom_minimum_size = Vector2(325, 40)
+	_search.add_theme_font_size_override("font_size", 20)
+	row.add_child(_search)
+	_category = OptionButton.new()
+	_category.custom_minimum_size = Vector2(185, 40)
+	_category.add_theme_font_size_override("font_size", 20)
+	for category: String in ["全部", "材料加工", "武器", "防具", "饰品", "工具", "补给", "建筑", "探索目标"]:
+		_category.add_item(category)
+	row.add_child(_category)
+	add_child(row)
+	_search.text_changed.connect(_on_content_filter_changed)
+	_category.item_selected.connect(func(_index: int) -> void: _on_content_filter_changed(_search.text))
+
+func _on_content_filter_changed(_text: String) -> void:
+	_recipe_controller.set_filter(_search.text, _category.get_item_text(_category.selected))
+
+func _process(delta: float) -> void:
+	if not is_visible_in_tree() or _crafting == null:
+		return
+	_station_poll += delta
+	if _station_poll >= 0.4:
+		_station_poll = 0.0
+		# 玩家可以在界面打开时走动，因此制作按钮必须持续复查设施距离。
+		_refresh_details()

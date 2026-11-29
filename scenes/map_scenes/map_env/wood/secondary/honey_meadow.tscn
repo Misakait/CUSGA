@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://buxuvkeuwlbpf"]
 
 [ext_resource type="Script" uid="uid://cf6crkad0yy76" path="res://scripts/map_scripts/map_env_base.gd" id="1_dgjws"]
-[ext_resource type="Resource" uid="uid://cirik7pf566el" path="res://resources/map/terrain/wood_terrain.tres" id="2_l2mh0"]
+[ext_resource type="Resource" path="res://resources/content/terrain/wood/honey_meadow.tres" id="2_l2mh0"]
 [ext_resource type="Script" uid="uid://dp5ycx38w6wa0" path="res://scripts/map_scripts/UIMapContainerController.gd" id="3_h1fwk"]
 [ext_resource type="Script" uid="uid://dtnnsarck6haa" path="res://scripts/map_scripts/UIBridgeWithBoundaryController.gd" id="4_dvb6u"]
 [ext_resource type="Texture2D" uid="uid://dcwiffofhyul0" path="res://res/UI/尘世原.png" id="5_8vx0b"]

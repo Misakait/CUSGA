@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/equip/LeatherHelmet.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 1
+MinValue = 40
+MaxValue = 40
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 3
+MinValue = 25
+MaxValue = 25
+
+[resource]
+script = ExtResource("script")
+ValidSlots = Array[int]([0])
+SetType = PackedStringArray("gold_warden")
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"gold", &"content_item"])
+BuyPrice = 400
+SellPrice = 200
+CardId = &"gold_helmet"
+CardName = "天工头盔"
+CardIcon = ExtResource("icon")
+Description = "物防 +40；法抗 +25\n天工守御套装：2/4 件激活效果，可混搭。"

@@ -1,0 +1,7471 @@
+{
+  "items": {
+    "branch": {
+      "id": "branch",
+      "name": "树枝",
+      "tier": 1,
+      "kind": "材料",
+      "path": "items/items/branch.tres",
+      "icon": "res/content/icons/branch.svg"
+    },
+    "stone": {
+      "id": "stone",
+      "name": "小石块",
+      "tier": 1,
+      "kind": "材料",
+      "path": "items/items/littlerock.tres",
+      "icon": "res/content/icons/stone.svg"
+    },
+    "berry": {
+      "id": "berry",
+      "name": "浆果",
+      "tier": 1,
+      "kind": "材料",
+      "path": "items/items/berry.tres",
+      "icon": "res/content/icons/berry.svg"
+    },
+    "leaf": {
+      "id": "leaf",
+      "name": "树叶",
+      "tier": 1,
+      "kind": "材料",
+      "path": "items/items/leaf.tres",
+      "icon": "res/content/icons/leaf.svg"
+    },
+    "leather": {
+      "id": "leather",
+      "name": "皮革",
+      "tier": 1,
+      "kind": "材料",
+      "path": "items/items/leather.tres",
+      "icon": "res/content/icons/leather.svg"
+    },
+    "fish": {
+      "id": "fish",
+      "name": "鱼",
+      "tier": 1,
+      "kind": "材料",
+      "path": "items/items/fish.tres",
+      "icon": "res/content/icons/fish.svg"
+    },
+    "wood_fiber": {
+      "id": "wood_fiber",
+      "name": "粗麻",
+      "tier": 1,
+      "kind": "材料",
+      "path": "resources/content/items/wood_fiber.tres",
+      "icon": "res/content/icons/wood_fiber.svg"
+    },
+    "wood_resin": {
+      "id": "wood_resin",
+      "name": "树脂",
+      "tier": 1,
+      "kind": "材料",
+      "path": "resources/content/items/wood_resin.tres",
+      "icon": "res/content/icons/wood_resin.svg"
+    },
+    "wood_herb": {
+      "id": "wood_herb",
+      "name": "灵草",
+      "tier": 1,
+      "kind": "材料",
+      "path": "resources/content/items/wood_herb.tres",
+      "icon": "res/content/icons/wood_herb.svg"
+    },
+    "wood_bamboo": {
+      "id": "wood_bamboo",
+      "name": "韧竹",
+      "tier": 1,
+      "kind": "材料",
+      "path": "resources/content/items/wood_bamboo.tres",
+      "icon": "res/content/icons/wood_bamboo.svg"
+    },
+    "wood_mushroom": {
+      "id": "wood_mushroom",
+      "name": "青伞菇",
+      "tier": 1,
+      "kind": "材料",
+      "path": "resources/content/items/wood_mushroom.tres",
+      "icon": "res/content/icons/wood_mushroom.svg"
+    },
+    "wood_honey": {
+      "id": "wood_honey",
+      "name": "野蜂蜜",
+      "tier": 1,
+      "kind": "材料",
+      "path": "resources/content/items/wood_honey.tres",
+      "icon": "res/content/icons/wood_honey.svg"
+    },
+    "wood_bark": {
+      "id": "wood_bark",
+      "name": "古树皮",
+      "tier": 1,
+      "kind": "材料",
+      "path": "resources/content/items/wood_bark.tres",
+      "icon": "res/content/icons/wood_bark.svg"
+    },
+    "wood_seed": {
+      "id": "wood_seed",
+      "name": "草籽",
+      "tier": 1,
+      "kind": "材料",
+      "path": "resources/content/items/wood_seed.tres",
+      "icon": "res/content/icons/wood_seed.svg"
+    },
+    "wood_essence": {
+      "id": "wood_essence",
+      "name": "青木遗珍",
+      "tier": 1,
+      "kind": "探索目标",
+      "path": "resources/content/items/wood_essence.tres",
+      "icon": "res/content/icons/wood_essence.svg",
+      "sell": 150,
+      "description": "可在归藏匣寄存带出，也可用于稀有装备和五行归途印。"
+    },
+    "earth_clay": {
+      "id": "earth_clay",
+      "name": "黏土",
+      "tier": 2,
+      "kind": "材料",
+      "path": "resources/content/items/earth_clay.tres",
+      "icon": "res/content/icons/earth_clay.svg"
+    },
+    "earth_flint": {
+      "id": "earth_flint",
+      "name": "燧石",
+      "tier": 2,
+      "kind": "材料",
+      "path": "resources/content/items/earth_flint.tres",
+      "icon": "res/content/icons/earth_flint.svg"
+    },
+    "earth_ore": {
+      "id": "earth_ore",
+      "name": "粗铁矿",
+      "tier": 2,
+      "kind": "材料",
+      "path": "resources/content/items/earth_ore.tres",
+      "icon": "res/content/icons/earth_ore.svg"
+    },
+    "earth_salt": {
+      "id": "earth_salt",
+      "name": "岩盐",
+      "tier": 2,
+      "kind": "材料",
+      "path": "resources/content/items/earth_salt.tres",
+      "icon": "res/content/icons/earth_salt.svg"
+    },
+    "earth_bone": {
+      "id": "earth_bone",
+      "name": "化石骨",
+      "tier": 2,
+      "kind": "材料",
+      "path": "resources/content/items/earth_bone.tres",
+      "icon": "res/content/icons/earth_bone.svg"
+    },
+    "earth_quartz": {
+      "id": "earth_quartz",
+      "name": "石英",
+      "tier": 2,
+      "kind": "材料",
+      "path": "resources/content/items/earth_quartz.tres",
+      "icon": "res/content/icons/earth_quartz.svg"
+    },
+    "earth_coal": {
+      "id": "earth_coal",
+      "name": "煤块",
+      "tier": 2,
+      "kind": "材料",
+      "path": "resources/content/items/earth_coal.tres",
+      "icon": "res/content/icons/earth_coal.svg"
+    },
+    "earth_ochre": {
+      "id": "earth_ochre",
+      "name": "赭石",
+      "tier": 2,
+      "kind": "材料",
+      "path": "resources/content/items/earth_ochre.tres",
+      "icon": "res/content/icons/earth_ochre.svg"
+    },
+    "earth_essence": {
+      "id": "earth_essence",
+      "name": "地脉遗珍",
+      "tier": 2,
+      "kind": "探索目标",
+      "path": "resources/content/items/earth_essence.tres",
+      "icon": "res/content/icons/earth_essence.svg",
+      "sell": 300,
+      "description": "可在归藏匣寄存带出，也可用于稀有装备和五行归途印。"
+    },
+    "water_coral": {
+      "id": "water_coral",
+      "name": "珊瑚",
+      "tier": 3,
+      "kind": "材料",
+      "path": "resources/content/items/water_coral.tres",
+      "icon": "res/content/icons/water_coral.svg"
+    },
+    "water_pearl": {
+      "id": "water_pearl",
+      "name": "珍珠",
+      "tier": 3,
+      "kind": "材料",
+      "path": "resources/content/items/water_pearl.tres",
+      "icon": "res/content/icons/water_pearl.svg"
+    },
+    "water_silk": {
+      "id": "water_silk",
+      "name": "鲛绡",
+      "tier": 3,
+      "kind": "材料",
+      "path": "resources/content/items/water_silk.tres",
+      "icon": "res/content/icons/water_silk.svg"
+    },
+    "water_glue": {
+      "id": "water_glue",
+      "name": "蚌胶",
+      "tier": 3,
+      "kind": "材料",
+      "path": "resources/content/items/water_glue.tres",
+      "icon": "res/content/icons/water_glue.svg"
+    },
+    "water_kelp": {
+      "id": "water_kelp",
+      "name": "海带",
+      "tier": 3,
+      "kind": "材料",
+      "path": "resources/content/items/water_kelp.tres",
+      "icon": "res/content/icons/water_kelp.svg"
+    },
+    "water_icejade": {
+      "id": "water_icejade",
+      "name": "寒玉",
+      "tier": 3,
+      "kind": "材料",
+      "path": "resources/content/items/water_icejade.tres",
+      "icon": "res/content/icons/water_icejade.svg"
+    },
+    "water_driftwood": {
+      "id": "water_driftwood",
+      "name": "沉木",
+      "tier": 3,
+      "kind": "材料",
+      "path": "resources/content/items/water_driftwood.tres",
+      "icon": "res/content/icons/water_driftwood.svg"
+    },
+    "water_silverfish": {
+      "id": "water_silverfish",
+      "name": "银鳞鱼",
+      "tier": 3,
+      "kind": "材料",
+      "path": "resources/content/items/water_silverfish.tres",
+      "icon": "res/content/icons/water_silverfish.svg"
+    },
+    "water_essence": {
+      "id": "water_essence",
+      "name": "沧海遗珍",
+      "tier": 3,
+      "kind": "探索目标",
+      "path": "resources/content/items/water_essence.tres",
+      "icon": "res/content/icons/water_essence.svg",
+      "sell": 450,
+      "description": "可在归藏匣寄存带出，也可用于稀有装备和五行归途印。"
+    },
+    "fire_obsidian": {
+      "id": "fire_obsidian",
+      "name": "黑曜石",
+      "tier": 4,
+      "kind": "材料",
+      "path": "resources/content/items/fire_obsidian.tres",
+      "icon": "res/content/icons/fire_obsidian.svg"
+    },
+    "fire_ember": {
+      "id": "fire_ember",
+      "name": "余烬",
+      "tier": 4,
+      "kind": "材料",
+      "path": "resources/content/items/fire_ember.tres",
+      "icon": "res/content/icons/fire_ember.svg"
+    },
+    "fire_sulfur": {
+      "id": "fire_sulfur",
+      "name": "硫磺",
+      "tier": 4,
+      "kind": "材料",
+      "path": "resources/content/items/fire_sulfur.tres",
+      "icon": "res/content/icons/fire_sulfur.svg"
+    },
+    "fire_flower": {
+      "id": "fire_flower",
+      "name": "焰花",
+      "tier": 4,
+      "kind": "材料",
+      "path": "resources/content/items/fire_flower.tres",
+      "icon": "res/content/icons/fire_flower.svg"
+    },
+    "fire_crystal": {
+      "id": "fire_crystal",
+      "name": "炽晶",
+      "tier": 4,
+      "kind": "材料",
+      "path": "resources/content/items/fire_crystal.tres",
+      "icon": "res/content/icons/fire_crystal.svg"
+    },
+    "fire_ash": {
+      "id": "fire_ash",
+      "name": "火山灰",
+      "tier": 4,
+      "kind": "材料",
+      "path": "resources/content/items/fire_ash.tres",
+      "icon": "res/content/icons/fire_ash.svg"
+    },
+    "fire_ore": {
+      "id": "fire_ore",
+      "name": "赤铁矿",
+      "tier": 4,
+      "kind": "材料",
+      "path": "resources/content/items/fire_ore.tres",
+      "icon": "res/content/icons/fire_ore.svg"
+    },
+    "fire_scale": {
+      "id": "fire_scale",
+      "name": "熔甲片",
+      "tier": 4,
+      "kind": "材料",
+      "path": "resources/content/items/fire_scale.tres",
+      "icon": "res/content/icons/fire_scale.svg"
+    },
+    "fire_essence": {
+      "id": "fire_essence",
+      "name": "赤焰遗珍",
+      "tier": 4,
+      "kind": "探索目标",
+      "path": "resources/content/items/fire_essence.tres",
+      "icon": "res/content/icons/fire_essence.svg",
+      "sell": 600,
+      "description": "可在归藏匣寄存带出，也可用于稀有装备和五行归途印。"
+    },
+    "gold_iron": {
+      "id": "gold_iron",
+      "name": "精铁矿",
+      "tier": 5,
+      "kind": "材料",
+      "path": "resources/content/items/gold_iron.tres",
+      "icon": "res/content/icons/gold_iron.svg"
+    },
+    "gold_copper": {
+      "id": "gold_copper",
+      "name": "赤铜矿",
+      "tier": 5,
+      "kind": "材料",
+      "path": "resources/content/items/gold_copper.tres",
+      "icon": "res/content/icons/gold_copper.svg"
+    },
+    "gold_sand": {
+      "id": "gold_sand",
+      "name": "金砂",
+      "tier": 5,
+      "kind": "材料",
+      "path": "resources/content/items/gold_sand.tres",
+      "icon": "res/content/icons/gold_sand.svg"
+    },
+    "gold_magnet": {
+      "id": "gold_magnet",
+      "name": "磁石",
+      "tier": 5,
+      "kind": "材料",
+      "path": "resources/content/items/gold_magnet.tres",
+      "icon": "res/content/icons/gold_magnet.svg"
+    },
+    "gold_gear": {
+      "id": "gold_gear",
+      "name": "旧齿轮",
+      "tier": 5,
+      "kind": "材料",
+      "path": "resources/content/items/gold_gear.tres",
+      "icon": "res/content/icons/gold_gear.svg"
+    },
+    "gold_silver": {
+      "id": "gold_silver",
+      "name": "银矿",
+      "tier": 5,
+      "kind": "材料",
+      "path": "resources/content/items/gold_silver.tres",
+      "icon": "res/content/icons/gold_silver.svg"
+    },
+    "gold_wire": {
+      "id": "gold_wire",
+      "name": "精金丝",
+      "tier": 5,
+      "kind": "材料",
+      "path": "resources/content/items/gold_wire.tres",
+      "icon": "res/content/icons/gold_wire.svg"
+    },
+    "gold_core": {
+      "id": "gold_core",
+      "name": "晶核碎片",
+      "tier": 5,
+      "kind": "材料",
+      "path": "resources/content/items/gold_core.tres",
+      "icon": "res/content/icons/gold_core.svg"
+    },
+    "gold_essence": {
+      "id": "gold_essence",
+      "name": "精金遗珍",
+      "tier": 5,
+      "kind": "探索目标",
+      "path": "resources/content/items/gold_essence.tres",
+      "icon": "res/content/icons/gold_essence.svg",
+      "sell": 750,
+      "description": "可在归藏匣寄存带出，也可用于稀有装备和五行归途印。"
+    },
+    "rope": {
+      "id": "rope",
+      "name": "麻绳",
+      "tier": 1,
+      "kind": "材料",
+      "path": "resources/content/items/rope.tres",
+      "icon": "res/content/icons/rope.svg"
+    },
+    "wood_board": {
+      "id": "wood_board",
+      "name": "韧木板",
+      "tier": 1,
+      "kind": "材料",
+      "path": "resources/content/items/wood_board.tres",
+      "icon": "res/content/icons/wood_board.svg"
+    },
+    "wood_thread": {
+      "id": "wood_thread",
+      "name": "树皮纤维",
+      "tier": 1,
+      "kind": "材料",
+      "path": "resources/content/items/wood_thread.tres",
+      "icon": "res/content/icons/wood_thread.svg"
+    },
+    "earth_brick": {
+      "id": "earth_brick",
+      "name": "陶砖",
+      "tier": 2,
+      "kind": "材料",
+      "path": "resources/content/items/earth_brick.tres",
+      "icon": "res/content/icons/earth_brick.svg"
+    },
+    "earth_ingot": {
+      "id": "earth_ingot",
+      "name": "生铁锭",
+      "tier": 2,
+      "kind": "材料",
+      "path": "resources/content/items/earth_ingot.tres",
+      "icon": "res/content/icons/earth_ingot.svg"
+    },
+    "earth_plate": {
+      "id": "earth_plate",
+      "name": "岩骨甲片",
+      "tier": 2,
+      "kind": "材料",
+      "path": "resources/content/items/earth_plate.tres",
+      "icon": "res/content/icons/earth_plate.svg"
+    },
+    "water_cloth": {
+      "id": "water_cloth",
+      "name": "鲛绡布",
+      "tier": 3,
+      "kind": "材料",
+      "path": "resources/content/items/water_cloth.tres",
+      "icon": "res/content/icons/water_cloth.svg"
+    },
+    "water_jade": {
+      "id": "water_jade",
+      "name": "寒玉髓",
+      "tier": 3,
+      "kind": "材料",
+      "path": "resources/content/items/water_jade.tres",
+      "icon": "res/content/icons/water_jade.svg"
+    },
+    "water_board": {
+      "id": "water_board",
+      "name": "沉木板",
+      "tier": 3,
+      "kind": "材料",
+      "path": "resources/content/items/water_board.tres",
+      "icon": "res/content/icons/water_board.svg"
+    },
+    "fire_steel": {
+      "id": "fire_steel",
+      "name": "淬火钢",
+      "tier": 4,
+      "kind": "材料",
+      "path": "resources/content/items/fire_steel.tres",
+      "icon": "res/content/icons/fire_steel.svg"
+    },
+    "fire_glass": {
+      "id": "fire_glass",
+      "name": "火琉璃",
+      "tier": 4,
+      "kind": "材料",
+      "path": "resources/content/items/fire_glass.tres",
+      "icon": "res/content/icons/fire_glass.svg"
+    },
+    "fire_lining": {
+      "id": "fire_lining",
+      "name": "耐热甲衬",
+      "tier": 4,
+      "kind": "材料",
+      "path": "resources/content/items/fire_lining.tres",
+      "icon": "res/content/icons/fire_lining.svg"
+    },
+    "gold_alloy": {
+      "id": "gold_alloy",
+      "name": "精金合金",
+      "tier": 5,
+      "kind": "材料",
+      "path": "resources/content/items/gold_alloy.tres",
+      "icon": "res/content/icons/gold_alloy.svg"
+    },
+    "gold_filament": {
+      "id": "gold_filament",
+      "name": "灵磁金丝",
+      "tier": 5,
+      "kind": "材料",
+      "path": "resources/content/items/gold_filament.tres",
+      "icon": "res/content/icons/gold_filament.svg"
+    },
+    "gold_crystal": {
+      "id": "gold_crystal",
+      "name": "聚能晶核",
+      "tier": 5,
+      "kind": "材料",
+      "path": "resources/content/items/gold_crystal.tres",
+      "icon": "res/content/icons/gold_crystal.svg"
+    },
+    "workbench": {
+      "id": "workbench",
+      "name": "工作台",
+      "tier": 1,
+      "kind": "建筑",
+      "path": "resources/content/items/workbench.tres",
+      "icon": "res/content/icons/workbench.svg",
+      "action": "station",
+      "description": "放置后靠近按 F 打开工作台。对应配方需要在设施交互范围内制作。"
+    },
+    "kiln": {
+      "id": "kiln",
+      "name": "陶窑",
+      "tier": 2,
+      "kind": "建筑",
+      "path": "resources/content/items/kiln.tres",
+      "icon": "res/content/icons/kiln.svg",
+      "action": "station",
+      "description": "放置后靠近按 F 打开陶窑。对应配方需要在设施交互范围内制作。"
+    },
+    "alchemy": {
+      "id": "alchemy",
+      "name": "炼药台",
+      "tier": 2,
+      "kind": "建筑",
+      "path": "resources/content/items/alchemy.tres",
+      "icon": "res/content/icons/alchemy.svg",
+      "action": "station",
+      "description": "放置后靠近按 F 打开炼药台。对应配方需要在设施交互范围内制作。"
+    },
+    "loom": {
+      "id": "loom",
+      "name": "织造台",
+      "tier": 3,
+      "kind": "建筑",
+      "path": "resources/content/items/loom.tres",
+      "icon": "res/content/icons/loom.svg",
+      "action": "station",
+      "description": "放置后靠近按 F 打开织造台。对应配方需要在设施交互范围内制作。"
+    },
+    "forge": {
+      "id": "forge",
+      "name": "锻造炉",
+      "tier": 4,
+      "kind": "建筑",
+      "path": "resources/content/items/forge.tres",
+      "icon": "res/content/icons/forge.svg",
+      "action": "station",
+      "description": "放置后靠近按 F 打开锻造炉。对应配方需要在设施交互范围内制作。"
+    },
+    "master_forge": {
+      "id": "master_forge",
+      "name": "精工台",
+      "tier": 5,
+      "kind": "建筑",
+      "path": "resources/content/items/master_forge.tres",
+      "icon": "res/content/icons/master_forge.svg",
+      "action": "station",
+      "description": "放置后靠近按 F 打开精工台。对应配方需要在设施交互范围内制作。"
+    },
+    "shelter": {
+      "id": "shelter",
+      "name": "药草营帐",
+      "tier": 1,
+      "kind": "建筑",
+      "path": "resources/content/items/shelter.tres",
+      "icon": "res/content/icons/shelter.svg",
+      "action": "rest",
+      "description": "每次休息消耗 40 行动值，最多恢复 400 生命。"
+    },
+    "harvest_vault": {
+      "id": "harvest_vault",
+      "name": "归藏匣",
+      "tier": 2,
+      "kind": "建筑",
+      "path": "resources/content/items/harvest_vault.tres",
+      "icon": "res/content/icons/harvest_vault.svg",
+      "action": "vault",
+      "description": "靠近按 F，将背包中可容纳的五行遗珍整组寄存。寄存后本局不可撤回，本局结束后进入局外仓库。"
+    },
+    "return_altar": {
+      "id": "return_altar",
+      "name": "归途祭坛",
+      "tier": 5,
+      "kind": "建筑",
+      "path": "resources/content/items/return_altar.tres",
+      "icon": "res/content/icons/return_altar.svg",
+      "action": "ending",
+      "description": "持有五行归途印，靠近按 F 完成本局通关并结算。"
+    },
+    "campfire": {
+      "id": "campfire",
+      "name": "篝火",
+      "tier": 1,
+      "kind": "建筑",
+      "path": "items/environment/campfire.tres",
+      "icon": "res/environment/campfire.png",
+      "action": "existing"
+    },
+    "wood_helmet": {
+      "id": "wood_helmet",
+      "name": "青藤头盔",
+      "tier": 1,
+      "kind": "防具",
+      "path": "resources/content/items/wood_helmet.tres",
+      "icon": "res/equip/LeatherHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "1": 8,
+        "3": 5
+      },
+      "set": "wood_warden"
+    },
+    "wood_scholar_helmet": {
+      "id": "wood_scholar_helmet",
+      "name": "青藤灵术头盔",
+      "tier": 1,
+      "kind": "防具",
+      "path": "resources/content/items/wood_scholar_helmet.tres",
+      "icon": "res/equip/LeatherHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "2": 9,
+        "3": 8,
+        "1": 3
+      },
+      "set": "wood_scholar"
+    },
+    "wood_chest": {
+      "id": "wood_chest",
+      "name": "青藤胸甲",
+      "tier": 1,
+      "kind": "防具",
+      "path": "resources/content/items/wood_chest.tres",
+      "icon": "res/equip/LeatherBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "1": 8,
+        "3": 5,
+        "5": 100
+      },
+      "set": "wood_warden"
+    },
+    "wood_scholar_chest": {
+      "id": "wood_scholar_chest",
+      "name": "青藤灵术胸甲",
+      "tier": 1,
+      "kind": "防具",
+      "path": "resources/content/items/wood_scholar_chest.tres",
+      "icon": "res/equip/LeatherBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "2": 9,
+        "3": 8,
+        "1": 3,
+        "6": 8
+      },
+      "set": "wood_scholar"
+    },
+    "wood_legs": {
+      "id": "wood_legs",
+      "name": "青藤护腿",
+      "tier": 1,
+      "kind": "防具",
+      "path": "resources/content/items/wood_legs.tres",
+      "icon": "res/equip/LeatherLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "1": 8,
+        "3": 5
+      },
+      "set": "wood_warden"
+    },
+    "wood_scholar_legs": {
+      "id": "wood_scholar_legs",
+      "name": "青藤灵术护腿",
+      "tier": 1,
+      "kind": "防具",
+      "path": "resources/content/items/wood_scholar_legs.tres",
+      "icon": "res/equip/LeatherLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "2": 9,
+        "3": 8,
+        "1": 3
+      },
+      "set": "wood_scholar"
+    },
+    "wood_boots": {
+      "id": "wood_boots",
+      "name": "青藤靴子",
+      "tier": 1,
+      "kind": "防具",
+      "path": "resources/content/items/wood_boots.tres",
+      "icon": "res/equip/LeatherShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "1": 8,
+        "3": 5,
+        "4": 3
+      },
+      "set": "wood_warden"
+    },
+    "wood_scholar_boots": {
+      "id": "wood_scholar_boots",
+      "name": "青藤灵术靴子",
+      "tier": 1,
+      "kind": "防具",
+      "path": "resources/content/items/wood_scholar_boots.tres",
+      "icon": "res/equip/LeatherShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "2": 9,
+        "3": 8,
+        "1": 3
+      },
+      "set": "wood_scholar"
+    },
+    "wood_gloves": {
+      "id": "wood_gloves",
+      "name": "青藤护手",
+      "tier": 1,
+      "kind": "防具",
+      "path": "resources/content/items/wood_gloves.tres",
+      "icon": "res/equip/LeatherHandguard_left.png",
+      "slots": [
+        8,
+        9
+      ],
+      "stats": {
+        "1": 8,
+        "3": 5
+      },
+      "set": "wood_warden"
+    },
+    "wood_scholar_gloves": {
+      "id": "wood_scholar_gloves",
+      "name": "青藤灵术护手",
+      "tier": 1,
+      "kind": "防具",
+      "path": "resources/content/items/wood_scholar_gloves.tres",
+      "icon": "res/equip/LeatherHandguard_left.png",
+      "slots": [
+        8,
+        9
+      ],
+      "stats": {
+        "2": 9,
+        "3": 8,
+        "1": 3
+      },
+      "set": "wood_scholar"
+    },
+    "wood_pendant": {
+      "id": "wood_pendant",
+      "name": "青藤吊坠",
+      "tier": 1,
+      "kind": "饰品",
+      "path": "resources/content/items/wood_pendant.tres",
+      "icon": "res/equip/IronNecklace.png",
+      "slots": [
+        11
+      ],
+      "stats": {
+        "2": 12,
+        "6": 6
+      }
+    },
+    "wood_ring": {
+      "id": "wood_ring",
+      "name": "青藤戒指",
+      "tier": 1,
+      "kind": "饰品",
+      "path": "resources/content/items/wood_ring.tres",
+      "icon": "res/equip/IronRing.png",
+      "slots": [
+        12,
+        13
+      ],
+      "stats": {
+        "0": 10,
+        "2": 6
+      }
+    },
+    "wood_belt": {
+      "id": "wood_belt",
+      "name": "青藤腰带",
+      "tier": 1,
+      "kind": "饰品",
+      "path": "resources/content/items/wood_belt.tres",
+      "icon": "res/equip/LeatherBelt.png",
+      "slots": [
+        14
+      ],
+      "stats": {
+        "5": 100,
+        "1": 5
+      }
+    },
+    "wood_blade": {
+      "id": "wood_blade",
+      "name": "青藤战刃",
+      "tier": 1,
+      "kind": "武器",
+      "path": "resources/content/items/wood_blade.tres",
+      "icon": "res/tool/StoneSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 35,
+        "7": 3
+      }
+    },
+    "wood_staff": {
+      "id": "wood_staff",
+      "name": "青藤灵杖",
+      "tier": 1,
+      "kind": "武器",
+      "path": "resources/content/items/wood_staff.tres",
+      "icon": "res/tool/Truncheon.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "2": 35,
+        "6": 5
+      }
+    },
+    "wood_relic_weapon": {
+      "id": "wood_relic_weapon",
+      "name": "青藤遗珍之刃",
+      "tier": 1,
+      "kind": "武器",
+      "path": "resources/content/items/wood_relic_weapon.tres",
+      "icon": "res/tool/GoldenSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 48,
+        "2": 15,
+        "7": 5
+      },
+      "rare": true
+    },
+    "wood_axe": {
+      "id": "wood_axe",
+      "name": "青藤斧",
+      "tier": 1,
+      "kind": "工具",
+      "path": "resources/content/items/wood_axe.tres",
+      "icon": "res/tool/StoneAx.png",
+      "slots": [
+        5
+      ],
+      "stats": {},
+      "target": "wood",
+      "reduction": 8,
+      "yield_bonus": 0
+    },
+    "wood_pickaxe": {
+      "id": "wood_pickaxe",
+      "name": "青藤镐",
+      "tier": 1,
+      "kind": "工具",
+      "path": "resources/content/items/wood_pickaxe.tres",
+      "icon": "res/tool/StonePickaxe.png",
+      "slots": [
+        6
+      ],
+      "stats": {},
+      "target": "stone",
+      "reduction": 8,
+      "yield_bonus": 0
+    },
+    "wood_rod": {
+      "id": "wood_rod",
+      "name": "青藤鱼竿",
+      "tier": 1,
+      "kind": "工具",
+      "path": "resources/content/items/wood_rod.tres",
+      "icon": "res/tool/FishingRod.png",
+      "slots": [
+        7
+      ],
+      "stats": {},
+      "target": "fishing",
+      "reduction": 8,
+      "yield_bonus": 0
+    },
+    "earth_helmet": {
+      "id": "earth_helmet",
+      "name": "岩骨头盔",
+      "tier": 2,
+      "kind": "防具",
+      "path": "resources/content/items/earth_helmet.tres",
+      "icon": "res/equip/LeatherHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "1": 16,
+        "3": 10
+      },
+      "set": "earth_warden"
+    },
+    "earth_scholar_helmet": {
+      "id": "earth_scholar_helmet",
+      "name": "岩骨灵术头盔",
+      "tier": 2,
+      "kind": "防具",
+      "path": "resources/content/items/earth_scholar_helmet.tres",
+      "icon": "res/equip/LeatherHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "2": 18,
+        "3": 16,
+        "1": 6
+      },
+      "set": "earth_scholar"
+    },
+    "earth_chest": {
+      "id": "earth_chest",
+      "name": "岩骨胸甲",
+      "tier": 2,
+      "kind": "防具",
+      "path": "resources/content/items/earth_chest.tres",
+      "icon": "res/equip/LeatherBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "1": 16,
+        "3": 10,
+        "5": 200
+      },
+      "set": "earth_warden"
+    },
+    "earth_scholar_chest": {
+      "id": "earth_scholar_chest",
+      "name": "岩骨灵术胸甲",
+      "tier": 2,
+      "kind": "防具",
+      "path": "resources/content/items/earth_scholar_chest.tres",
+      "icon": "res/equip/LeatherBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "2": 18,
+        "3": 16,
+        "1": 6,
+        "6": 16
+      },
+      "set": "earth_scholar"
+    },
+    "earth_legs": {
+      "id": "earth_legs",
+      "name": "岩骨护腿",
+      "tier": 2,
+      "kind": "防具",
+      "path": "resources/content/items/earth_legs.tres",
+      "icon": "res/equip/LeatherLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "1": 16,
+        "3": 10
+      },
+      "set": "earth_warden"
+    },
+    "earth_scholar_legs": {
+      "id": "earth_scholar_legs",
+      "name": "岩骨灵术护腿",
+      "tier": 2,
+      "kind": "防具",
+      "path": "resources/content/items/earth_scholar_legs.tres",
+      "icon": "res/equip/LeatherLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "2": 18,
+        "3": 16,
+        "1": 6
+      },
+      "set": "earth_scholar"
+    },
+    "earth_boots": {
+      "id": "earth_boots",
+      "name": "岩骨靴子",
+      "tier": 2,
+      "kind": "防具",
+      "path": "resources/content/items/earth_boots.tres",
+      "icon": "res/equip/LeatherShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "1": 16,
+        "3": 10,
+        "4": 6
+      },
+      "set": "earth_warden"
+    },
+    "earth_scholar_boots": {
+      "id": "earth_scholar_boots",
+      "name": "岩骨灵术靴子",
+      "tier": 2,
+      "kind": "防具",
+      "path": "resources/content/items/earth_scholar_boots.tres",
+      "icon": "res/equip/LeatherShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "2": 18,
+        "3": 16,
+        "1": 6
+      },
+      "set": "earth_scholar"
+    },
+    "earth_gloves": {
+      "id": "earth_gloves",
+      "name": "岩骨护手",
+      "tier": 2,
+      "kind": "防具",
+      "path": "resources/content/items/earth_gloves.tres",
+      "icon": "res/equip/LeatherHandguard_left.png",
+      "slots": [
+        8,
+        9
+      ],
+      "stats": {
+        "1": 16,
+        "3": 10
+      },
+      "set": "earth_warden"
+    },
+    "earth_scholar_gloves": {
+      "id": "earth_scholar_gloves",
+      "name": "岩骨灵术护手",
+      "tier": 2,
+      "kind": "防具",
+      "path": "resources/content/items/earth_scholar_gloves.tres",
+      "icon": "res/equip/LeatherHandguard_left.png",
+      "slots": [
+        8,
+        9
+      ],
+      "stats": {
+        "2": 18,
+        "3": 16,
+        "1": 6
+      },
+      "set": "earth_scholar"
+    },
+    "earth_pendant": {
+      "id": "earth_pendant",
+      "name": "岩骨吊坠",
+      "tier": 2,
+      "kind": "饰品",
+      "path": "resources/content/items/earth_pendant.tres",
+      "icon": "res/equip/IronNecklace.png",
+      "slots": [
+        11
+      ],
+      "stats": {
+        "2": 24,
+        "6": 12
+      }
+    },
+    "earth_ring": {
+      "id": "earth_ring",
+      "name": "岩骨戒指",
+      "tier": 2,
+      "kind": "饰品",
+      "path": "resources/content/items/earth_ring.tres",
+      "icon": "res/equip/IronRing.png",
+      "slots": [
+        12,
+        13
+      ],
+      "stats": {
+        "0": 20,
+        "2": 12
+      }
+    },
+    "earth_belt": {
+      "id": "earth_belt",
+      "name": "岩骨腰带",
+      "tier": 2,
+      "kind": "饰品",
+      "path": "resources/content/items/earth_belt.tres",
+      "icon": "res/equip/LeatherBelt.png",
+      "slots": [
+        14
+      ],
+      "stats": {
+        "5": 200,
+        "1": 10
+      }
+    },
+    "earth_blade": {
+      "id": "earth_blade",
+      "name": "岩骨战刃",
+      "tier": 2,
+      "kind": "武器",
+      "path": "resources/content/items/earth_blade.tres",
+      "icon": "res/tool/StoneSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 70,
+        "7": 6
+      }
+    },
+    "earth_staff": {
+      "id": "earth_staff",
+      "name": "岩骨灵杖",
+      "tier": 2,
+      "kind": "武器",
+      "path": "resources/content/items/earth_staff.tres",
+      "icon": "res/tool/Truncheon.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "2": 70,
+        "6": 10
+      }
+    },
+    "earth_relic_weapon": {
+      "id": "earth_relic_weapon",
+      "name": "岩骨遗珍之刃",
+      "tier": 2,
+      "kind": "武器",
+      "path": "resources/content/items/earth_relic_weapon.tres",
+      "icon": "res/tool/GoldenSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 96,
+        "2": 30,
+        "7": 10
+      },
+      "rare": true
+    },
+    "earth_axe": {
+      "id": "earth_axe",
+      "name": "岩骨斧",
+      "tier": 2,
+      "kind": "工具",
+      "path": "resources/content/items/earth_axe.tres",
+      "icon": "res/tool/StoneAx.png",
+      "slots": [
+        5
+      ],
+      "stats": {},
+      "target": "wood",
+      "reduction": 12,
+      "yield_bonus": 0
+    },
+    "earth_pickaxe": {
+      "id": "earth_pickaxe",
+      "name": "岩骨镐",
+      "tier": 2,
+      "kind": "工具",
+      "path": "resources/content/items/earth_pickaxe.tres",
+      "icon": "res/tool/StonePickaxe.png",
+      "slots": [
+        6
+      ],
+      "stats": {},
+      "target": "stone",
+      "reduction": 12,
+      "yield_bonus": 0
+    },
+    "earth_rod": {
+      "id": "earth_rod",
+      "name": "岩骨鱼竿",
+      "tier": 2,
+      "kind": "工具",
+      "path": "resources/content/items/earth_rod.tres",
+      "icon": "res/tool/FishingRod.png",
+      "slots": [
+        7
+      ],
+      "stats": {},
+      "target": "fishing",
+      "reduction": 12,
+      "yield_bonus": 0
+    },
+    "water_helmet": {
+      "id": "water_helmet",
+      "name": "沧澜头盔",
+      "tier": 3,
+      "kind": "防具",
+      "path": "resources/content/items/water_helmet.tres",
+      "icon": "res/equip/LeatherHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "1": 24,
+        "3": 15
+      },
+      "set": "water_warden"
+    },
+    "water_scholar_helmet": {
+      "id": "water_scholar_helmet",
+      "name": "沧澜灵术头盔",
+      "tier": 3,
+      "kind": "防具",
+      "path": "resources/content/items/water_scholar_helmet.tres",
+      "icon": "res/equip/LeatherHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "2": 27,
+        "3": 24,
+        "1": 9
+      },
+      "set": "water_scholar"
+    },
+    "water_chest": {
+      "id": "water_chest",
+      "name": "沧澜胸甲",
+      "tier": 3,
+      "kind": "防具",
+      "path": "resources/content/items/water_chest.tres",
+      "icon": "res/equip/LeatherBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "1": 24,
+        "3": 15,
+        "5": 300
+      },
+      "set": "water_warden"
+    },
+    "water_scholar_chest": {
+      "id": "water_scholar_chest",
+      "name": "沧澜灵术胸甲",
+      "tier": 3,
+      "kind": "防具",
+      "path": "resources/content/items/water_scholar_chest.tres",
+      "icon": "res/equip/LeatherBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "2": 27,
+        "3": 24,
+        "1": 9,
+        "6": 24
+      },
+      "set": "water_scholar"
+    },
+    "water_legs": {
+      "id": "water_legs",
+      "name": "沧澜护腿",
+      "tier": 3,
+      "kind": "防具",
+      "path": "resources/content/items/water_legs.tres",
+      "icon": "res/equip/LeatherLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "1": 24,
+        "3": 15
+      },
+      "set": "water_warden"
+    },
+    "water_scholar_legs": {
+      "id": "water_scholar_legs",
+      "name": "沧澜灵术护腿",
+      "tier": 3,
+      "kind": "防具",
+      "path": "resources/content/items/water_scholar_legs.tres",
+      "icon": "res/equip/LeatherLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "2": 27,
+        "3": 24,
+        "1": 9
+      },
+      "set": "water_scholar"
+    },
+    "water_boots": {
+      "id": "water_boots",
+      "name": "沧澜靴子",
+      "tier": 3,
+      "kind": "防具",
+      "path": "resources/content/items/water_boots.tres",
+      "icon": "res/equip/LeatherShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "1": 24,
+        "3": 15,
+        "4": 9
+      },
+      "set": "water_warden"
+    },
+    "water_scholar_boots": {
+      "id": "water_scholar_boots",
+      "name": "沧澜灵术靴子",
+      "tier": 3,
+      "kind": "防具",
+      "path": "resources/content/items/water_scholar_boots.tres",
+      "icon": "res/equip/LeatherShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "2": 27,
+        "3": 24,
+        "1": 9
+      },
+      "set": "water_scholar"
+    },
+    "water_gloves": {
+      "id": "water_gloves",
+      "name": "沧澜护手",
+      "tier": 3,
+      "kind": "防具",
+      "path": "resources/content/items/water_gloves.tres",
+      "icon": "res/equip/LeatherHandguard_left.png",
+      "slots": [
+        8,
+        9
+      ],
+      "stats": {
+        "1": 24,
+        "3": 15
+      },
+      "set": "water_warden"
+    },
+    "water_scholar_gloves": {
+      "id": "water_scholar_gloves",
+      "name": "沧澜灵术护手",
+      "tier": 3,
+      "kind": "防具",
+      "path": "resources/content/items/water_scholar_gloves.tres",
+      "icon": "res/equip/LeatherHandguard_left.png",
+      "slots": [
+        8,
+        9
+      ],
+      "stats": {
+        "2": 27,
+        "3": 24,
+        "1": 9
+      },
+      "set": "water_scholar"
+    },
+    "water_pendant": {
+      "id": "water_pendant",
+      "name": "沧澜吊坠",
+      "tier": 3,
+      "kind": "饰品",
+      "path": "resources/content/items/water_pendant.tres",
+      "icon": "res/equip/IronNecklace.png",
+      "slots": [
+        11
+      ],
+      "stats": {
+        "2": 36,
+        "6": 18
+      }
+    },
+    "water_ring": {
+      "id": "water_ring",
+      "name": "沧澜戒指",
+      "tier": 3,
+      "kind": "饰品",
+      "path": "resources/content/items/water_ring.tres",
+      "icon": "res/equip/IronRing.png",
+      "slots": [
+        12,
+        13
+      ],
+      "stats": {
+        "0": 30,
+        "2": 18
+      }
+    },
+    "water_belt": {
+      "id": "water_belt",
+      "name": "沧澜腰带",
+      "tier": 3,
+      "kind": "饰品",
+      "path": "resources/content/items/water_belt.tres",
+      "icon": "res/equip/LeatherBelt.png",
+      "slots": [
+        14
+      ],
+      "stats": {
+        "5": 300,
+        "1": 15
+      }
+    },
+    "water_blade": {
+      "id": "water_blade",
+      "name": "沧澜战刃",
+      "tier": 3,
+      "kind": "武器",
+      "path": "resources/content/items/water_blade.tres",
+      "icon": "res/tool/StoneSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 105,
+        "7": 9
+      }
+    },
+    "water_staff": {
+      "id": "water_staff",
+      "name": "沧澜灵杖",
+      "tier": 3,
+      "kind": "武器",
+      "path": "resources/content/items/water_staff.tres",
+      "icon": "res/tool/Truncheon.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "2": 105,
+        "6": 15
+      }
+    },
+    "water_relic_weapon": {
+      "id": "water_relic_weapon",
+      "name": "沧澜遗珍之刃",
+      "tier": 3,
+      "kind": "武器",
+      "path": "resources/content/items/water_relic_weapon.tres",
+      "icon": "res/tool/GoldenSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 144,
+        "2": 45,
+        "7": 15
+      },
+      "rare": true
+    },
+    "water_axe": {
+      "id": "water_axe",
+      "name": "沧澜斧",
+      "tier": 3,
+      "kind": "工具",
+      "path": "resources/content/items/water_axe.tres",
+      "icon": "res/tool/StoneAx.png",
+      "slots": [
+        5
+      ],
+      "stats": {},
+      "target": "wood",
+      "reduction": 16,
+      "yield_bonus": 1
+    },
+    "water_pickaxe": {
+      "id": "water_pickaxe",
+      "name": "沧澜镐",
+      "tier": 3,
+      "kind": "工具",
+      "path": "resources/content/items/water_pickaxe.tres",
+      "icon": "res/tool/StonePickaxe.png",
+      "slots": [
+        6
+      ],
+      "stats": {},
+      "target": "stone",
+      "reduction": 16,
+      "yield_bonus": 1
+    },
+    "water_rod": {
+      "id": "water_rod",
+      "name": "沧澜鱼竿",
+      "tier": 3,
+      "kind": "工具",
+      "path": "resources/content/items/water_rod.tres",
+      "icon": "res/tool/FishingRod.png",
+      "slots": [
+        7
+      ],
+      "stats": {},
+      "target": "fishing",
+      "reduction": 16,
+      "yield_bonus": 1
+    },
+    "fire_helmet": {
+      "id": "fire_helmet",
+      "name": "赤曜头盔",
+      "tier": 4,
+      "kind": "防具",
+      "path": "resources/content/items/fire_helmet.tres",
+      "icon": "res/equip/LeatherHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "1": 32,
+        "3": 20
+      },
+      "set": "fire_warden"
+    },
+    "fire_scholar_helmet": {
+      "id": "fire_scholar_helmet",
+      "name": "赤曜灵术头盔",
+      "tier": 4,
+      "kind": "防具",
+      "path": "resources/content/items/fire_scholar_helmet.tres",
+      "icon": "res/equip/LeatherHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "2": 36,
+        "3": 32,
+        "1": 12
+      },
+      "set": "fire_scholar"
+    },
+    "fire_chest": {
+      "id": "fire_chest",
+      "name": "赤曜胸甲",
+      "tier": 4,
+      "kind": "防具",
+      "path": "resources/content/items/fire_chest.tres",
+      "icon": "res/equip/LeatherBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "1": 32,
+        "3": 20,
+        "5": 400
+      },
+      "set": "fire_warden"
+    },
+    "fire_scholar_chest": {
+      "id": "fire_scholar_chest",
+      "name": "赤曜灵术胸甲",
+      "tier": 4,
+      "kind": "防具",
+      "path": "resources/content/items/fire_scholar_chest.tres",
+      "icon": "res/equip/LeatherBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "2": 36,
+        "3": 32,
+        "1": 12,
+        "6": 32
+      },
+      "set": "fire_scholar"
+    },
+    "fire_legs": {
+      "id": "fire_legs",
+      "name": "赤曜护腿",
+      "tier": 4,
+      "kind": "防具",
+      "path": "resources/content/items/fire_legs.tres",
+      "icon": "res/equip/LeatherLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "1": 32,
+        "3": 20
+      },
+      "set": "fire_warden"
+    },
+    "fire_scholar_legs": {
+      "id": "fire_scholar_legs",
+      "name": "赤曜灵术护腿",
+      "tier": 4,
+      "kind": "防具",
+      "path": "resources/content/items/fire_scholar_legs.tres",
+      "icon": "res/equip/LeatherLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "2": 36,
+        "3": 32,
+        "1": 12
+      },
+      "set": "fire_scholar"
+    },
+    "fire_boots": {
+      "id": "fire_boots",
+      "name": "赤曜靴子",
+      "tier": 4,
+      "kind": "防具",
+      "path": "resources/content/items/fire_boots.tres",
+      "icon": "res/equip/LeatherShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "1": 32,
+        "3": 20,
+        "4": 12
+      },
+      "set": "fire_warden"
+    },
+    "fire_scholar_boots": {
+      "id": "fire_scholar_boots",
+      "name": "赤曜灵术靴子",
+      "tier": 4,
+      "kind": "防具",
+      "path": "resources/content/items/fire_scholar_boots.tres",
+      "icon": "res/equip/LeatherShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "2": 36,
+        "3": 32,
+        "1": 12
+      },
+      "set": "fire_scholar"
+    },
+    "fire_gloves": {
+      "id": "fire_gloves",
+      "name": "赤曜护手",
+      "tier": 4,
+      "kind": "防具",
+      "path": "resources/content/items/fire_gloves.tres",
+      "icon": "res/equip/LeatherHandguard_left.png",
+      "slots": [
+        8,
+        9
+      ],
+      "stats": {
+        "1": 32,
+        "3": 20
+      },
+      "set": "fire_warden"
+    },
+    "fire_scholar_gloves": {
+      "id": "fire_scholar_gloves",
+      "name": "赤曜灵术护手",
+      "tier": 4,
+      "kind": "防具",
+      "path": "resources/content/items/fire_scholar_gloves.tres",
+      "icon": "res/equip/LeatherHandguard_left.png",
+      "slots": [
+        8,
+        9
+      ],
+      "stats": {
+        "2": 36,
+        "3": 32,
+        "1": 12
+      },
+      "set": "fire_scholar"
+    },
+    "fire_pendant": {
+      "id": "fire_pendant",
+      "name": "赤曜吊坠",
+      "tier": 4,
+      "kind": "饰品",
+      "path": "resources/content/items/fire_pendant.tres",
+      "icon": "res/equip/IronNecklace.png",
+      "slots": [
+        11
+      ],
+      "stats": {
+        "2": 48,
+        "6": 24
+      }
+    },
+    "fire_ring": {
+      "id": "fire_ring",
+      "name": "赤曜戒指",
+      "tier": 4,
+      "kind": "饰品",
+      "path": "resources/content/items/fire_ring.tres",
+      "icon": "res/equip/IronRing.png",
+      "slots": [
+        12,
+        13
+      ],
+      "stats": {
+        "0": 40,
+        "2": 24
+      }
+    },
+    "fire_belt": {
+      "id": "fire_belt",
+      "name": "赤曜腰带",
+      "tier": 4,
+      "kind": "饰品",
+      "path": "resources/content/items/fire_belt.tres",
+      "icon": "res/equip/LeatherBelt.png",
+      "slots": [
+        14
+      ],
+      "stats": {
+        "5": 400,
+        "1": 20
+      }
+    },
+    "fire_blade": {
+      "id": "fire_blade",
+      "name": "赤曜战刃",
+      "tier": 4,
+      "kind": "武器",
+      "path": "resources/content/items/fire_blade.tres",
+      "icon": "res/tool/StoneSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 140,
+        "7": 12
+      }
+    },
+    "fire_staff": {
+      "id": "fire_staff",
+      "name": "赤曜灵杖",
+      "tier": 4,
+      "kind": "武器",
+      "path": "resources/content/items/fire_staff.tres",
+      "icon": "res/tool/Truncheon.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "2": 140,
+        "6": 20
+      }
+    },
+    "fire_relic_weapon": {
+      "id": "fire_relic_weapon",
+      "name": "赤曜遗珍之刃",
+      "tier": 4,
+      "kind": "武器",
+      "path": "resources/content/items/fire_relic_weapon.tres",
+      "icon": "res/tool/GoldenSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 192,
+        "2": 60,
+        "7": 20
+      },
+      "rare": true
+    },
+    "fire_axe": {
+      "id": "fire_axe",
+      "name": "赤曜斧",
+      "tier": 4,
+      "kind": "工具",
+      "path": "resources/content/items/fire_axe.tres",
+      "icon": "res/tool/StoneAx.png",
+      "slots": [
+        5
+      ],
+      "stats": {},
+      "target": "wood",
+      "reduction": 20,
+      "yield_bonus": 1
+    },
+    "fire_pickaxe": {
+      "id": "fire_pickaxe",
+      "name": "赤曜镐",
+      "tier": 4,
+      "kind": "工具",
+      "path": "resources/content/items/fire_pickaxe.tres",
+      "icon": "res/tool/StonePickaxe.png",
+      "slots": [
+        6
+      ],
+      "stats": {},
+      "target": "stone",
+      "reduction": 20,
+      "yield_bonus": 1
+    },
+    "fire_rod": {
+      "id": "fire_rod",
+      "name": "赤曜鱼竿",
+      "tier": 4,
+      "kind": "工具",
+      "path": "resources/content/items/fire_rod.tres",
+      "icon": "res/tool/FishingRod.png",
+      "slots": [
+        7
+      ],
+      "stats": {},
+      "target": "fishing",
+      "reduction": 20,
+      "yield_bonus": 1
+    },
+    "gold_helmet": {
+      "id": "gold_helmet",
+      "name": "天工头盔",
+      "tier": 5,
+      "kind": "防具",
+      "path": "resources/content/items/gold_helmet.tres",
+      "icon": "res/equip/LeatherHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "1": 40,
+        "3": 25
+      },
+      "set": "gold_warden"
+    },
+    "gold_scholar_helmet": {
+      "id": "gold_scholar_helmet",
+      "name": "天工灵术头盔",
+      "tier": 5,
+      "kind": "防具",
+      "path": "resources/content/items/gold_scholar_helmet.tres",
+      "icon": "res/equip/LeatherHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "2": 45,
+        "3": 40,
+        "1": 15
+      },
+      "set": "gold_scholar"
+    },
+    "gold_chest": {
+      "id": "gold_chest",
+      "name": "天工胸甲",
+      "tier": 5,
+      "kind": "防具",
+      "path": "resources/content/items/gold_chest.tres",
+      "icon": "res/equip/LeatherBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "1": 40,
+        "3": 25,
+        "5": 500
+      },
+      "set": "gold_warden"
+    },
+    "gold_scholar_chest": {
+      "id": "gold_scholar_chest",
+      "name": "天工灵术胸甲",
+      "tier": 5,
+      "kind": "防具",
+      "path": "resources/content/items/gold_scholar_chest.tres",
+      "icon": "res/equip/LeatherBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "2": 45,
+        "3": 40,
+        "1": 15,
+        "6": 40
+      },
+      "set": "gold_scholar"
+    },
+    "gold_legs": {
+      "id": "gold_legs",
+      "name": "天工护腿",
+      "tier": 5,
+      "kind": "防具",
+      "path": "resources/content/items/gold_legs.tres",
+      "icon": "res/equip/LeatherLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "1": 40,
+        "3": 25
+      },
+      "set": "gold_warden"
+    },
+    "gold_scholar_legs": {
+      "id": "gold_scholar_legs",
+      "name": "天工灵术护腿",
+      "tier": 5,
+      "kind": "防具",
+      "path": "resources/content/items/gold_scholar_legs.tres",
+      "icon": "res/equip/LeatherLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "2": 45,
+        "3": 40,
+        "1": 15
+      },
+      "set": "gold_scholar"
+    },
+    "gold_boots": {
+      "id": "gold_boots",
+      "name": "天工靴子",
+      "tier": 5,
+      "kind": "防具",
+      "path": "resources/content/items/gold_boots.tres",
+      "icon": "res/equip/LeatherShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "1": 40,
+        "3": 25,
+        "4": 15
+      },
+      "set": "gold_warden"
+    },
+    "gold_scholar_boots": {
+      "id": "gold_scholar_boots",
+      "name": "天工灵术靴子",
+      "tier": 5,
+      "kind": "防具",
+      "path": "resources/content/items/gold_scholar_boots.tres",
+      "icon": "res/equip/LeatherShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "2": 45,
+        "3": 40,
+        "1": 15
+      },
+      "set": "gold_scholar"
+    },
+    "gold_gloves": {
+      "id": "gold_gloves",
+      "name": "天工护手",
+      "tier": 5,
+      "kind": "防具",
+      "path": "resources/content/items/gold_gloves.tres",
+      "icon": "res/equip/LeatherHandguard_left.png",
+      "slots": [
+        8,
+        9
+      ],
+      "stats": {
+        "1": 40,
+        "3": 25
+      },
+      "set": "gold_warden"
+    },
+    "gold_scholar_gloves": {
+      "id": "gold_scholar_gloves",
+      "name": "天工灵术护手",
+      "tier": 5,
+      "kind": "防具",
+      "path": "resources/content/items/gold_scholar_gloves.tres",
+      "icon": "res/equip/LeatherHandguard_left.png",
+      "slots": [
+        8,
+        9
+      ],
+      "stats": {
+        "2": 45,
+        "3": 40,
+        "1": 15
+      },
+      "set": "gold_scholar"
+    },
+    "gold_pendant": {
+      "id": "gold_pendant",
+      "name": "天工吊坠",
+      "tier": 5,
+      "kind": "饰品",
+      "path": "resources/content/items/gold_pendant.tres",
+      "icon": "res/equip/IronNecklace.png",
+      "slots": [
+        11
+      ],
+      "stats": {
+        "2": 60,
+        "6": 30
+      }
+    },
+    "gold_ring": {
+      "id": "gold_ring",
+      "name": "天工戒指",
+      "tier": 5,
+      "kind": "饰品",
+      "path": "resources/content/items/gold_ring.tres",
+      "icon": "res/equip/IronRing.png",
+      "slots": [
+        12,
+        13
+      ],
+      "stats": {
+        "0": 50,
+        "2": 30
+      }
+    },
+    "gold_belt": {
+      "id": "gold_belt",
+      "name": "天工腰带",
+      "tier": 5,
+      "kind": "饰品",
+      "path": "resources/content/items/gold_belt.tres",
+      "icon": "res/equip/LeatherBelt.png",
+      "slots": [
+        14
+      ],
+      "stats": {
+        "5": 500,
+        "1": 25
+      }
+    },
+    "gold_blade": {
+      "id": "gold_blade",
+      "name": "天工战刃",
+      "tier": 5,
+      "kind": "武器",
+      "path": "resources/content/items/gold_blade.tres",
+      "icon": "res/tool/StoneSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 175,
+        "7": 15
+      }
+    },
+    "gold_staff": {
+      "id": "gold_staff",
+      "name": "天工灵杖",
+      "tier": 5,
+      "kind": "武器",
+      "path": "resources/content/items/gold_staff.tres",
+      "icon": "res/tool/Truncheon.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "2": 175,
+        "6": 25
+      }
+    },
+    "gold_relic_weapon": {
+      "id": "gold_relic_weapon",
+      "name": "天工遗珍之刃",
+      "tier": 5,
+      "kind": "武器",
+      "path": "resources/content/items/gold_relic_weapon.tres",
+      "icon": "res/tool/GoldenSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 240,
+        "2": 75,
+        "7": 25
+      },
+      "rare": true
+    },
+    "gold_axe": {
+      "id": "gold_axe",
+      "name": "天工斧",
+      "tier": 5,
+      "kind": "工具",
+      "path": "resources/content/items/gold_axe.tres",
+      "icon": "res/tool/StoneAx.png",
+      "slots": [
+        5
+      ],
+      "stats": {},
+      "target": "wood",
+      "reduction": 24,
+      "yield_bonus": 2
+    },
+    "gold_pickaxe": {
+      "id": "gold_pickaxe",
+      "name": "天工镐",
+      "tier": 5,
+      "kind": "工具",
+      "path": "resources/content/items/gold_pickaxe.tres",
+      "icon": "res/tool/StonePickaxe.png",
+      "slots": [
+        6
+      ],
+      "stats": {},
+      "target": "stone",
+      "reduction": 24,
+      "yield_bonus": 2
+    },
+    "gold_rod": {
+      "id": "gold_rod",
+      "name": "天工鱼竿",
+      "tier": 5,
+      "kind": "工具",
+      "path": "resources/content/items/gold_rod.tres",
+      "icon": "res/tool/FishingRod.png",
+      "slots": [
+        7
+      ],
+      "stats": {},
+      "target": "fishing",
+      "reduction": 24,
+      "yield_bonus": 2
+    },
+    "berry_ration": {
+      "id": "berry_ration",
+      "name": "浆果干粮",
+      "tier": 1,
+      "kind": "补给",
+      "path": "resources/content/items/berry_ration.tres",
+      "icon": "res/content/icons/berry_ration.svg",
+      "heal": 100,
+      "energy": 0,
+      "satiety": 25
+    },
+    "herb_bandage": {
+      "id": "herb_bandage",
+      "name": "草药绷带",
+      "tier": 1,
+      "kind": "补给",
+      "path": "resources/content/items/herb_bandage.tres",
+      "icon": "res/content/icons/herb_bandage.svg",
+      "heal": 220,
+      "energy": 0,
+      "satiety": 0
+    },
+    "mushroom_soup": {
+      "id": "mushroom_soup",
+      "name": "青菇汤",
+      "tier": 1,
+      "kind": "补给",
+      "path": "resources/content/items/mushroom_soup.tres",
+      "icon": "res/content/icons/mushroom_soup.svg",
+      "heal": 150,
+      "energy": 20,
+      "satiety": 30
+    },
+    "honey_tea": {
+      "id": "honey_tea",
+      "name": "蜂蜜草茶",
+      "tier": 1,
+      "kind": "补给",
+      "path": "resources/content/items/honey_tea.tres",
+      "icon": "res/content/icons/honey_tea.svg",
+      "heal": 0,
+      "energy": 35,
+      "satiety": 10
+    },
+    "earth_ration": {
+      "id": "earth_ration",
+      "name": "岩盐干粮",
+      "tier": 2,
+      "kind": "补给",
+      "path": "resources/content/items/earth_ration.tres",
+      "icon": "res/content/icons/earth_ration.svg",
+      "heal": 220,
+      "energy": 0,
+      "satiety": 40
+    },
+    "earth_tonic": {
+      "id": "earth_tonic",
+      "name": "岩骨药膏",
+      "tier": 2,
+      "kind": "补给",
+      "path": "resources/content/items/earth_tonic.tres",
+      "icon": "res/content/icons/earth_tonic.svg",
+      "heal": 400,
+      "energy": 0,
+      "satiety": 0
+    },
+    "earth_elixir": {
+      "id": "earth_elixir",
+      "name": "石英清露",
+      "tier": 2,
+      "kind": "补给",
+      "path": "resources/content/items/earth_elixir.tres",
+      "icon": "res/content/icons/earth_elixir.svg",
+      "heal": 0,
+      "energy": 55,
+      "satiety": 0
+    },
+    "earth_stew": {
+      "id": "earth_stew",
+      "name": "矿工炖汤",
+      "tier": 2,
+      "kind": "补给",
+      "path": "resources/content/items/earth_stew.tres",
+      "icon": "res/content/icons/earth_stew.svg",
+      "heal": 300,
+      "energy": 25,
+      "satiety": 35
+    },
+    "water_meal": {
+      "id": "water_meal",
+      "name": "银鳞鱼宴",
+      "tier": 3,
+      "kind": "补给",
+      "path": "resources/content/items/water_meal.tres",
+      "icon": "res/content/icons/water_meal.svg",
+      "heal": 450,
+      "energy": 25,
+      "satiety": 50
+    },
+    "water_potion": {
+      "id": "water_potion",
+      "name": "寒玉药剂",
+      "tier": 3,
+      "kind": "补给",
+      "path": "resources/content/items/water_potion.tres",
+      "icon": "res/content/icons/water_potion.svg",
+      "heal": 650,
+      "energy": 0,
+      "satiety": 0
+    },
+    "water_tonic": {
+      "id": "water_tonic",
+      "name": "珠光清露",
+      "tier": 3,
+      "kind": "补给",
+      "path": "resources/content/items/water_tonic.tres",
+      "icon": "res/content/icons/water_tonic.svg",
+      "heal": 100,
+      "energy": 75,
+      "satiety": 0
+    },
+    "water_wrap": {
+      "id": "water_wrap",
+      "name": "鲛绡绷带",
+      "tier": 3,
+      "kind": "补给",
+      "path": "resources/content/items/water_wrap.tres",
+      "icon": "res/content/icons/water_wrap.svg",
+      "heal": 550,
+      "energy": 0,
+      "satiety": 0
+    },
+    "fire_meal": {
+      "id": "fire_meal",
+      "name": "焰花烤鱼",
+      "tier": 4,
+      "kind": "补给",
+      "path": "resources/content/items/fire_meal.tres",
+      "icon": "res/content/icons/fire_meal.svg",
+      "heal": 650,
+      "energy": 35,
+      "satiety": 60
+    },
+    "fire_potion": {
+      "id": "fire_potion",
+      "name": "赤焰愈伤膏",
+      "tier": 4,
+      "kind": "补给",
+      "path": "resources/content/items/fire_potion.tres",
+      "icon": "res/content/icons/fire_potion.svg",
+      "heal": 900,
+      "energy": 0,
+      "satiety": 0
+    },
+    "fire_tonic": {
+      "id": "fire_tonic",
+      "name": "炽晶灵液",
+      "tier": 4,
+      "kind": "补给",
+      "path": "resources/content/items/fire_tonic.tres",
+      "icon": "res/content/icons/fire_tonic.svg",
+      "heal": 200,
+      "energy": 100,
+      "satiety": 0
+    },
+    "fire_broth": {
+      "id": "fire_broth",
+      "name": "暖玉浓汤",
+      "tier": 4,
+      "kind": "补给",
+      "path": "resources/content/items/fire_broth.tres",
+      "icon": "res/content/icons/fire_broth.svg",
+      "heal": 500,
+      "energy": 50,
+      "satiety": 55
+    },
+    "gold_meal": {
+      "id": "gold_meal",
+      "name": "天工行军粮",
+      "tier": 5,
+      "kind": "补给",
+      "path": "resources/content/items/gold_meal.tres",
+      "icon": "res/content/icons/gold_meal.svg",
+      "heal": 850,
+      "energy": 50,
+      "satiety": 80
+    },
+    "gold_potion": {
+      "id": "gold_potion",
+      "name": "聚能复苏剂",
+      "tier": 5,
+      "kind": "补给",
+      "path": "resources/content/items/gold_potion.tres",
+      "icon": "res/content/icons/gold_potion.svg",
+      "heal": 1300,
+      "energy": 60,
+      "satiety": 0
+    },
+    "gold_tonic": {
+      "id": "gold_tonic",
+      "name": "精金凝神露",
+      "tier": 5,
+      "kind": "补给",
+      "path": "resources/content/items/gold_tonic.tres",
+      "icon": "res/content/icons/gold_tonic.svg",
+      "heal": 350,
+      "energy": 130,
+      "satiety": 0
+    },
+    "gold_stew": {
+      "id": "gold_stew",
+      "name": "五域珍馐",
+      "tier": 5,
+      "kind": "补给",
+      "path": "resources/content/items/gold_stew.tres",
+      "icon": "res/content/icons/gold_stew.svg",
+      "heal": 1000,
+      "energy": 80,
+      "satiety": 100
+    },
+    "leaf_bandage": {
+      "id": "leaf_bandage",
+      "name": "树叶绷带",
+      "tier": 1,
+      "kind": "补给",
+      "path": "resources/content/items/leaf_bandage.tres",
+      "icon": "res/content/icons/leaf_bandage.svg",
+      "heal": 100,
+      "energy": 0,
+      "satiety": 0
+    },
+    "grilled_fish": {
+      "id": "grilled_fish",
+      "name": "盐烤鲜鱼",
+      "tier": 2,
+      "kind": "补给",
+      "path": "resources/content/items/grilled_fish.tres",
+      "icon": "res/content/icons/grilled_fish.svg",
+      "heal": 280,
+      "energy": 15,
+      "satiety": 40
+    },
+    "wood_satchel": {
+      "id": "wood_satchel",
+      "name": "青藤行囊",
+      "tier": 1,
+      "kind": "补给",
+      "path": "resources/content/items/wood_satchel.tres",
+      "icon": "res/content/icons/wood_satchel.svg",
+      "heal": 0,
+      "energy": 0,
+      "satiety": 0,
+      "capacity": 32
+    },
+    "earth_satchel": {
+      "id": "earth_satchel",
+      "name": "岩骨行囊",
+      "tier": 2,
+      "kind": "补给",
+      "path": "resources/content/items/earth_satchel.tres",
+      "icon": "res/content/icons/earth_satchel.svg",
+      "heal": 0,
+      "energy": 0,
+      "satiety": 0,
+      "capacity": 40
+    },
+    "water_satchel": {
+      "id": "water_satchel",
+      "name": "沧澜行囊",
+      "tier": 3,
+      "kind": "补给",
+      "path": "resources/content/items/water_satchel.tres",
+      "icon": "res/content/icons/water_satchel.svg",
+      "heal": 0,
+      "energy": 0,
+      "satiety": 0,
+      "capacity": 48
+    },
+    "fire_satchel": {
+      "id": "fire_satchel",
+      "name": "赤曜行囊",
+      "tier": 4,
+      "kind": "补给",
+      "path": "resources/content/items/fire_satchel.tres",
+      "icon": "res/content/icons/fire_satchel.svg",
+      "heal": 0,
+      "energy": 0,
+      "satiety": 0,
+      "capacity": 56
+    },
+    "gold_satchel": {
+      "id": "gold_satchel",
+      "name": "天工行囊",
+      "tier": 5,
+      "kind": "补给",
+      "path": "resources/content/items/gold_satchel.tres",
+      "icon": "res/content/icons/gold_satchel.svg",
+      "heal": 0,
+      "energy": 0,
+      "satiety": 0,
+      "capacity": 64
+    },
+    "five_seal": {
+      "id": "five_seal",
+      "name": "五行归途印",
+      "tier": 5,
+      "kind": "探索目标",
+      "path": "resources/content/items/five_seal.tres",
+      "icon": "res/content/icons/five_seal.svg",
+      "description": "集齐五域遗珍制成。持有此印，在归途祭坛按 F 完成本局。"
+    },
+    "GlodenHelmet": {
+      "id": "GlodenHelmet",
+      "name": "金头盔",
+      "tier": 5,
+      "kind": "防具",
+      "path": "items/equip/GlodenHelmet.tres",
+      "icon": "res/equip/GlodenHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "1": 30,
+        "3": 20
+      }
+    },
+    "GoldenBelt": {
+      "id": "GoldenBelt",
+      "name": "金腰带",
+      "tier": 5,
+      "kind": "饰品",
+      "path": "items/equip/GoldenBelt.tres",
+      "icon": "res/equip/GoldenBelt.png",
+      "slots": [
+        14
+      ],
+      "stats": {
+        "5": 400,
+        "1": 20
+      }
+    },
+    "GoldenBreastplate": {
+      "id": "GoldenBreastplate",
+      "name": "金胸甲",
+      "tier": 5,
+      "kind": "防具",
+      "path": "items/equip/GoldenBreastplate.tres",
+      "icon": "res/equip/GoldenBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "1": 30,
+        "3": 20,
+        "5": 450
+      }
+    },
+    "GoldenHandguard_left": {
+      "id": "GoldenHandguard_left",
+      "name": "金护手左",
+      "tier": 5,
+      "kind": "防具",
+      "path": "items/equip/GoldenHandguard_left.tres",
+      "icon": "res/equip/GoldenHandguard_left.png",
+      "slots": [
+        8
+      ],
+      "stats": {
+        "1": 30,
+        "3": 20
+      }
+    },
+    "GoldenHandguard_right": {
+      "id": "GoldenHandguard_right",
+      "name": "金护手右",
+      "tier": 5,
+      "kind": "防具",
+      "path": "items/equip/GoldenHandguard_right.tres",
+      "icon": "res/equip/GoldenHandguard_right.png",
+      "slots": [
+        9
+      ],
+      "stats": {
+        "1": 30,
+        "3": 20
+      }
+    },
+    "GoldenLegguard_left": {
+      "id": "GoldenLegguard_left",
+      "name": "金护腿左",
+      "tier": 5,
+      "kind": "防具",
+      "path": "items/equip/GoldenLegguard_left.tres",
+      "icon": "res/equip/GoldenLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "1": 30,
+        "3": 20
+      }
+    },
+    "GoldenLegguard_right": {
+      "id": "GoldenLegguard_right",
+      "name": "金护腿右",
+      "tier": 5,
+      "kind": "防具",
+      "path": "items/equip/GoldenLegguard_right.tres",
+      "icon": "res/equip/GoldenLegguard_right.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "1": 30,
+        "3": 20
+      }
+    },
+    "GoldenNecklace": {
+      "id": "GoldenNecklace",
+      "name": "金项链",
+      "tier": 5,
+      "kind": "饰品",
+      "path": "items/equip/GoldenNecklace.tres",
+      "icon": "res/equip/GoldenNecklace.png",
+      "slots": [
+        11
+      ],
+      "stats": {
+        "2": 50,
+        "6": 25
+      }
+    },
+    "GoldenRing": {
+      "id": "GoldenRing",
+      "name": "金戒指",
+      "tier": 5,
+      "kind": "饰品",
+      "path": "items/equip/GoldenRing.tres",
+      "icon": "res/equip/GoldenRing.png",
+      "slots": [
+        12,
+        13
+      ],
+      "stats": {
+        "0": 45,
+        "2": 25
+      }
+    },
+    "GoldenShoes_left": {
+      "id": "GoldenShoes_left",
+      "name": "黄金鞋子左",
+      "tier": 5,
+      "kind": "防具",
+      "path": "items/equip/GoldenShoes_left.tres",
+      "icon": "res/equip/GoldenShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "1": 30,
+        "3": 20
+      }
+    },
+    "GoldenShoes_right": {
+      "id": "GoldenShoes_right",
+      "name": "黄金鞋子右",
+      "tier": 5,
+      "kind": "防具",
+      "path": "items/equip/GoldenShoes_right.tres",
+      "icon": "res/equip/GoldenShoes_right.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "1": 30,
+        "3": 20
+      }
+    },
+    "IronBelt": {
+      "id": "IronBelt",
+      "name": "铁腰带",
+      "tier": 3,
+      "kind": "饰品",
+      "path": "items/equip/IronBelt.tres",
+      "icon": "res/equip/IronBelt.png",
+      "slots": [
+        14
+      ],
+      "stats": {
+        "5": 240,
+        "1": 12
+      }
+    },
+    "IronBreastplate": {
+      "id": "IronBreastplate",
+      "name": "铁胸甲",
+      "tier": 3,
+      "kind": "防具",
+      "path": "items/equip/IronBreastplate.tres",
+      "icon": "res/equip/IronBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "1": 18,
+        "3": 12,
+        "5": 270
+      }
+    },
+    "IronHandguard_left": {
+      "id": "IronHandguard_left",
+      "name": "铁护手左",
+      "tier": 3,
+      "kind": "防具",
+      "path": "items/equip/IronHandguard_left.tres",
+      "icon": "res/equip/IronHandguard_left.png",
+      "slots": [
+        8
+      ],
+      "stats": {
+        "1": 18,
+        "3": 12
+      }
+    },
+    "IronHandguard_right": {
+      "id": "IronHandguard_right",
+      "name": "铁护手右",
+      "tier": 3,
+      "kind": "防具",
+      "path": "items/equip/IronHandguard_right.tres",
+      "icon": "res/equip/IronHandguard_right.png",
+      "slots": [
+        9
+      ],
+      "stats": {
+        "1": 18,
+        "3": 12
+      }
+    },
+    "IronHelmet": {
+      "id": "IronHelmet",
+      "name": "铁头盔",
+      "tier": 3,
+      "kind": "防具",
+      "path": "items/equip/IronHelmet.tres",
+      "icon": "res/equip/IronHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "1": 18,
+        "3": 12
+      }
+    },
+    "IronLegguard_left": {
+      "id": "IronLegguard_left",
+      "name": "铁护腿左",
+      "tier": 3,
+      "kind": "防具",
+      "path": "items/equip/IronLegguard_left.tres",
+      "icon": "res/equip/IronLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "1": 18,
+        "3": 12
+      }
+    },
+    "IronLegguard_right": {
+      "id": "IronLegguard_right",
+      "name": "铁护腿右",
+      "tier": 3,
+      "kind": "防具",
+      "path": "items/equip/IronLegguard_right.tres",
+      "icon": "res/equip/IronLegguard_right.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "1": 18,
+        "3": 12
+      }
+    },
+    "IronNecklace": {
+      "id": "IronNecklace",
+      "name": "铁项链",
+      "tier": 3,
+      "kind": "饰品",
+      "path": "items/equip/IronNecklace.tres",
+      "icon": "res/equip/IronNecklace.png",
+      "slots": [
+        11
+      ],
+      "stats": {
+        "2": 30,
+        "6": 15
+      }
+    },
+    "IronRing": {
+      "id": "IronRing",
+      "name": "铁戒指",
+      "tier": 3,
+      "kind": "饰品",
+      "path": "items/equip/IronRing.tres",
+      "icon": "res/equip/IronRing.png",
+      "slots": [
+        12,
+        13
+      ],
+      "stats": {
+        "0": 27,
+        "2": 15
+      }
+    },
+    "IronShoes_left": {
+      "id": "IronShoes_left",
+      "name": "铁鞋左",
+      "tier": 3,
+      "kind": "防具",
+      "path": "items/equip/IronShoes_left.tres",
+      "icon": "res/equip/IronShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "1": 18,
+        "3": 12
+      }
+    },
+    "IronShoes_right": {
+      "id": "IronShoes_right",
+      "name": "铁鞋右",
+      "tier": 3,
+      "kind": "防具",
+      "path": "items/equip/IronShoes_right.tres",
+      "icon": "res/equip/IronShoes_right.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "1": 18,
+        "3": 12
+      }
+    },
+    "LeatherBelt": {
+      "id": "LeatherBelt",
+      "name": "皮革腰带",
+      "tier": 1,
+      "kind": "饰品",
+      "path": "items/equip/LeatherBelt.tres",
+      "icon": "res/equip/LeatherBelt.png",
+      "slots": [
+        14
+      ],
+      "stats": {
+        "5": 80,
+        "1": 4
+      },
+      "legacy_leather": true
+    },
+    "LeatherBreastplate": {
+      "id": "LeatherBreastplate",
+      "name": "皮革胸甲",
+      "tier": 1,
+      "kind": "防具",
+      "path": "items/equip/LeatherBreastplate.tres",
+      "icon": "res/equip/LeatherBreastplate.png",
+      "slots": [
+        1
+      ],
+      "stats": {
+        "1": 6,
+        "3": 4,
+        "5": 90
+      },
+      "legacy_leather": true
+    },
+    "LeatherHandguard_left": {
+      "id": "LeatherHandguard_left",
+      "name": "皮革护手左",
+      "tier": 1,
+      "kind": "防具",
+      "path": "items/equip/LeatherHandguard_left.tres",
+      "icon": "res/equip/LeatherHandguard_left.png",
+      "slots": [
+        8
+      ],
+      "stats": {
+        "1": 6,
+        "3": 4
+      },
+      "legacy_leather": true
+    },
+    "LeatherHandguard_right": {
+      "id": "LeatherHandguard_right",
+      "name": "皮革护手右",
+      "tier": 1,
+      "kind": "防具",
+      "path": "items/equip/LeatherHandguard_right.tres",
+      "icon": "res/equip/LeatherHandguard_right.png",
+      "slots": [
+        9
+      ],
+      "stats": {
+        "1": 6,
+        "3": 4
+      },
+      "legacy_leather": true
+    },
+    "LeatherHelmet": {
+      "id": "LeatherHelmet",
+      "name": "皮革头盔",
+      "tier": 1,
+      "kind": "防具",
+      "path": "items/equip/LeatherHelmet.tres",
+      "icon": "res/equip/LeatherHelmet.png",
+      "slots": [
+        0
+      ],
+      "stats": {
+        "1": 6,
+        "3": 4
+      },
+      "legacy_leather": true
+    },
+    "LeatherLegguard_left": {
+      "id": "LeatherLegguard_left",
+      "name": "皮革护腿左",
+      "tier": 1,
+      "kind": "防具",
+      "path": "items/equip/LeatherLegguard_left.tres",
+      "icon": "res/equip/LeatherLegguard_left.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "1": 6,
+        "3": 4
+      },
+      "legacy_leather": true
+    },
+    "LeatherLegguard_right": {
+      "id": "LeatherLegguard_right",
+      "name": "皮革护腿右",
+      "tier": 1,
+      "kind": "防具",
+      "path": "items/equip/LeatherLegguard_right.tres",
+      "icon": "res/equip/LeatherLegguard_right.png",
+      "slots": [
+        2
+      ],
+      "stats": {
+        "1": 6,
+        "3": 4
+      },
+      "legacy_leather": true
+    },
+    "LeatherShoes_left": {
+      "id": "LeatherShoes_left",
+      "name": "皮革鞋子左",
+      "tier": 1,
+      "kind": "防具",
+      "path": "items/equip/LeatherShoes_left.tres",
+      "icon": "res/equip/LeatherShoes_left.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "1": 6,
+        "3": 4
+      },
+      "legacy_leather": true
+    },
+    "LeatherShoes_right": {
+      "id": "LeatherShoes_right",
+      "name": "皮革鞋子右",
+      "tier": 1,
+      "kind": "防具",
+      "path": "items/equip/LeatherShoes_right.tres",
+      "icon": "res/equip/LeatherShoes_right.png",
+      "slots": [
+        3
+      ],
+      "stats": {
+        "1": 6,
+        "3": 4
+      },
+      "legacy_leather": true
+    },
+    "Ax": {
+      "id": "Ax",
+      "name": "斧头",
+      "tier": 1,
+      "kind": "工具",
+      "path": "items/tool/Ax.tres",
+      "icon": "res/tool/Ax.png",
+      "slots": [
+        5
+      ],
+      "stats": {},
+      "target": "wood",
+      "reduction": 17,
+      "yield_bonus": 0
+    },
+    "FishingRod": {
+      "id": "FishingRod",
+      "name": "钓鱼竿",
+      "tier": 1,
+      "kind": "工具",
+      "path": "items/tool/FishingRod.tres",
+      "icon": "res/tool/FishingRod.png",
+      "slots": [
+        7
+      ],
+      "stats": {},
+      "target": "fishing",
+      "reduction": 8,
+      "yield_bonus": 0
+    },
+    "GoldenAx": {
+      "id": "GoldenAx",
+      "name": "金斧",
+      "tier": 5,
+      "kind": "工具",
+      "path": "items/tool/GoldenAx.tres",
+      "icon": "res/tool/GoldenAx.png",
+      "slots": [
+        5
+      ],
+      "stats": {},
+      "target": "wood",
+      "reduction": 24,
+      "yield_bonus": 2
+    },
+    "GoldenPickaxe": {
+      "id": "GoldenPickaxe",
+      "name": "金镐",
+      "tier": 5,
+      "kind": "工具",
+      "path": "items/tool/GoldenPickaxe.tres",
+      "icon": "res/tool/GoldenPickaxe.png",
+      "slots": [
+        6
+      ],
+      "stats": {},
+      "target": "stone",
+      "reduction": 24,
+      "yield_bonus": 2
+    },
+    "GoldenSword": {
+      "id": "GoldenSword",
+      "name": "金剑",
+      "tier": 5,
+      "kind": "武器",
+      "path": "items/tool/GoldenSword.tres",
+      "icon": "res/tool/GoldenSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 150
+      }
+    },
+    "IronAx": {
+      "id": "IronAx",
+      "name": "铁斧",
+      "tier": 3,
+      "kind": "工具",
+      "path": "items/tool/IronAx.tres",
+      "icon": "res/tool/IronAx.png",
+      "slots": [
+        5
+      ],
+      "stats": {},
+      "target": "wood",
+      "reduction": 16,
+      "yield_bonus": 1
+    },
+    "IronHammer": {
+      "id": "IronHammer",
+      "name": "铁锤",
+      "tier": 3,
+      "kind": "武器",
+      "path": "items/tool/IronHammer.tres",
+      "icon": "res/tool/IronHammer.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 90
+      }
+    },
+    "IronPickaxe": {
+      "id": "IronPickaxe",
+      "name": "铁镐",
+      "tier": 3,
+      "kind": "工具",
+      "path": "items/tool/IronPickaxe.tres",
+      "icon": "res/tool/IronPickaxe.png",
+      "slots": [
+        6
+      ],
+      "stats": {},
+      "target": "stone",
+      "reduction": 16,
+      "yield_bonus": 1
+    },
+    "IronSword": {
+      "id": "IronSword",
+      "name": "铁剑",
+      "tier": 3,
+      "kind": "武器",
+      "path": "items/tool/IronSword.tres",
+      "icon": "res/tool/IronSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 90
+      }
+    },
+    "Pickaxe": {
+      "id": "Pickaxe",
+      "name": "镐子",
+      "tier": 1,
+      "kind": "工具",
+      "path": "items/tool/Pickaxe.tres",
+      "icon": "res/tool/Pickaxe.png",
+      "slots": [
+        6
+      ],
+      "stats": {},
+      "target": "stone",
+      "reduction": 10,
+      "yield_bonus": 0
+    },
+    "Shovel": {
+      "id": "Shovel",
+      "name": "铲子",
+      "tier": 1,
+      "kind": "武器",
+      "path": "items/tool/Shovel.tres",
+      "icon": "res/tool/Shovel.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 30
+      }
+    },
+    "StoneAx": {
+      "id": "StoneAx",
+      "name": "石斧",
+      "tier": 1,
+      "kind": "工具",
+      "path": "items/tool/StoneAx.tres",
+      "icon": "res/tool/StoneAx.png",
+      "slots": [
+        5
+      ],
+      "stats": {},
+      "target": "wood",
+      "reduction": 8,
+      "yield_bonus": 0
+    },
+    "StoneHammer": {
+      "id": "StoneHammer",
+      "name": "石锤",
+      "tier": 1,
+      "kind": "武器",
+      "path": "items/tool/StoneHammer.tres",
+      "icon": "res/tool/StoneHammer.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 30
+      }
+    },
+    "StonePickaxe": {
+      "id": "StonePickaxe",
+      "name": "石镐",
+      "tier": 1,
+      "kind": "工具",
+      "path": "items/tool/StonePickaxe.tres",
+      "icon": "res/tool/StonePickaxe.png",
+      "slots": [
+        6
+      ],
+      "stats": {},
+      "target": "stone",
+      "reduction": 8,
+      "yield_bonus": 0
+    },
+    "StoneSword": {
+      "id": "StoneSword",
+      "name": "石剑",
+      "tier": 1,
+      "kind": "武器",
+      "path": "items/tool/StoneSword.tres",
+      "icon": "res/tool/StoneSword.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 30
+      }
+    },
+    "Truncheon": {
+      "id": "Truncheon",
+      "name": "长棍子",
+      "tier": 1,
+      "kind": "武器",
+      "path": "items/tool/Truncheon.tres",
+      "icon": "res/tool/Truncheon.png",
+      "slots": [
+        4
+      ],
+      "stats": {
+        "0": 30
+      }
+    }
+  },
+  "recipes": [
+    {
+      "id": "rope",
+      "output": "rope",
+      "inputs": {
+        "wood_fiber": 3
+      },
+      "station": "",
+      "amount": 2,
+      "cost": 4,
+      "category": "材料加工",
+      "path": "resources/content/recipes/rope.tres"
+    },
+    {
+      "id": "wood_board",
+      "output": "wood_board",
+      "inputs": {
+        "branch": 3,
+        "wood_resin": 1
+      },
+      "station": "workbench",
+      "amount": 2,
+      "cost": 4,
+      "category": "材料加工",
+      "path": "resources/content/recipes/wood_board.tres"
+    },
+    {
+      "id": "wood_thread",
+      "output": "wood_thread",
+      "inputs": {
+        "wood_bark": 2,
+        "wood_fiber": 1
+      },
+      "station": "workbench",
+      "amount": 2,
+      "cost": 4,
+      "category": "材料加工",
+      "path": "resources/content/recipes/wood_thread.tres"
+    },
+    {
+      "id": "earth_brick",
+      "output": "earth_brick",
+      "inputs": {
+        "earth_clay": 3,
+        "branch": 1
+      },
+      "station": "kiln",
+      "amount": 2,
+      "cost": 6,
+      "category": "材料加工",
+      "path": "resources/content/recipes/earth_brick.tres"
+    },
+    {
+      "id": "earth_ingot",
+      "output": "earth_ingot",
+      "inputs": {
+        "earth_ore": 3,
+        "earth_coal": 1
+      },
+      "station": "kiln",
+      "amount": 1,
+      "cost": 6,
+      "category": "材料加工",
+      "path": "resources/content/recipes/earth_ingot.tres"
+    },
+    {
+      "id": "earth_plate",
+      "output": "earth_plate",
+      "inputs": {
+        "earth_bone": 2,
+        "earth_flint": 2,
+        "earth_ochre": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 2,
+      "cost": 6,
+      "category": "材料加工",
+      "path": "resources/content/recipes/earth_plate.tres"
+    },
+    {
+      "id": "water_cloth",
+      "output": "water_cloth",
+      "inputs": {
+        "water_silk": 2,
+        "water_glue": 1
+      },
+      "station": "loom",
+      "amount": 2,
+      "cost": 8,
+      "category": "材料加工",
+      "path": "resources/content/recipes/water_cloth.tres"
+    },
+    {
+      "id": "water_jade",
+      "output": "water_jade",
+      "inputs": {
+        "water_icejade": 2,
+        "earth_quartz": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "材料加工",
+      "path": "resources/content/recipes/water_jade.tres"
+    },
+    {
+      "id": "water_board",
+      "output": "water_board",
+      "inputs": {
+        "water_driftwood": 3,
+        "water_glue": 1
+      },
+      "station": "workbench",
+      "amount": 2,
+      "cost": 8,
+      "category": "材料加工",
+      "path": "resources/content/recipes/water_board.tres"
+    },
+    {
+      "id": "fire_steel",
+      "output": "fire_steel",
+      "inputs": {
+        "fire_ore": 3,
+        "earth_ingot": 1,
+        "fire_ember": 1,
+        "fire_sulfur": 1
+      },
+      "station": "forge",
+      "amount": 2,
+      "cost": 10,
+      "category": "材料加工",
+      "path": "resources/content/recipes/fire_steel.tres"
+    },
+    {
+      "id": "fire_glass",
+      "output": "fire_glass",
+      "inputs": {
+        "fire_crystal": 2,
+        "earth_quartz": 1
+      },
+      "station": "forge",
+      "amount": 2,
+      "cost": 10,
+      "category": "材料加工",
+      "path": "resources/content/recipes/fire_glass.tres"
+    },
+    {
+      "id": "fire_lining",
+      "output": "fire_lining",
+      "inputs": {
+        "fire_scale": 2,
+        "water_cloth": 1
+      },
+      "station": "loom",
+      "amount": 2,
+      "cost": 10,
+      "category": "材料加工",
+      "path": "resources/content/recipes/fire_lining.tres"
+    },
+    {
+      "id": "gold_alloy",
+      "output": "gold_alloy",
+      "inputs": {
+        "gold_iron": 2,
+        "gold_copper": 2,
+        "fire_steel": 1
+      },
+      "station": "forge",
+      "amount": 2,
+      "cost": 12,
+      "category": "材料加工",
+      "path": "resources/content/recipes/gold_alloy.tres"
+    },
+    {
+      "id": "gold_filament",
+      "output": "gold_filament",
+      "inputs": {
+        "gold_wire": 2,
+        "gold_magnet": 1
+      },
+      "station": "master_forge",
+      "amount": 2,
+      "cost": 12,
+      "category": "材料加工",
+      "path": "resources/content/recipes/gold_filament.tres"
+    },
+    {
+      "id": "gold_crystal",
+      "output": "gold_crystal",
+      "inputs": {
+        "gold_core": 3,
+        "water_jade": 1,
+        "fire_glass": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "材料加工",
+      "path": "resources/content/recipes/gold_crystal.tres"
+    },
+    {
+      "id": "wood_essence",
+      "output": "wood_essence",
+      "inputs": {
+        "wood_resin": 4,
+        "wood_bamboo": 4,
+        "wood_honey": 4
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 12,
+      "category": "探索目标",
+      "path": "resources/content/recipes/wood_essence.tres"
+    },
+    {
+      "id": "earth_essence",
+      "output": "earth_essence",
+      "inputs": {
+        "earth_flint": 4,
+        "earth_salt": 4,
+        "earth_quartz": 4
+      },
+      "station": "kiln",
+      "amount": 1,
+      "cost": 12,
+      "category": "探索目标",
+      "path": "resources/content/recipes/earth_essence.tres"
+    },
+    {
+      "id": "water_essence",
+      "output": "water_essence",
+      "inputs": {
+        "water_pearl": 4,
+        "water_glue": 4,
+        "water_icejade": 4
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 12,
+      "category": "探索目标",
+      "path": "resources/content/recipes/water_essence.tres"
+    },
+    {
+      "id": "fire_essence",
+      "output": "fire_essence",
+      "inputs": {
+        "fire_ember": 4,
+        "fire_flower": 4,
+        "fire_ash": 4
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "探索目标",
+      "path": "resources/content/recipes/fire_essence.tres"
+    },
+    {
+      "id": "gold_essence",
+      "output": "gold_essence",
+      "inputs": {
+        "gold_copper": 4,
+        "gold_magnet": 4,
+        "gold_silver": 4
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "探索目标",
+      "path": "resources/content/recipes/gold_essence.tres"
+    },
+    {
+      "id": "workbench",
+      "output": "workbench",
+      "inputs": {
+        "branch": 6,
+        "stone": 4,
+        "wood_fiber": 3
+      },
+      "station": "",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/workbench.tres"
+    },
+    {
+      "id": "kiln",
+      "output": "kiln",
+      "inputs": {
+        "earth_clay": 6,
+        "stone": 8,
+        "rope": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/kiln.tres"
+    },
+    {
+      "id": "alchemy",
+      "output": "alchemy",
+      "inputs": {
+        "earth_brick": 4,
+        "wood_herb": 5,
+        "wood_resin": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/alchemy.tres"
+    },
+    {
+      "id": "loom",
+      "output": "loom",
+      "inputs": {
+        "water_coral": 4,
+        "water_silk": 4,
+        "wood_board": 4
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/loom.tres"
+    },
+    {
+      "id": "forge",
+      "output": "forge",
+      "inputs": {
+        "fire_obsidian": 6,
+        "fire_ember": 4,
+        "earth_brick": 6
+      },
+      "station": "kiln",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/forge.tres"
+    },
+    {
+      "id": "master_forge",
+      "output": "master_forge",
+      "inputs": {
+        "gold_alloy": 4,
+        "gold_gear": 4,
+        "fire_glass": 3,
+        "water_board": 2
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/master_forge.tres"
+    },
+    {
+      "id": "shelter",
+      "output": "shelter",
+      "inputs": {
+        "wood_board": 4,
+        "rope": 3,
+        "wood_herb": 4
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/shelter.tres"
+    },
+    {
+      "id": "harvest_vault",
+      "output": "harvest_vault",
+      "inputs": {
+        "wood_board": 4,
+        "earth_brick": 3,
+        "rope": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/harvest_vault.tres"
+    },
+    {
+      "id": "return_altar",
+      "output": "return_altar",
+      "inputs": {
+        "gold_alloy": 4,
+        "gold_crystal": 2,
+        "fire_glass": 4
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/return_altar.tres"
+    },
+    {
+      "id": "campfire",
+      "output": "campfire",
+      "inputs": {
+        "branch": 1
+      },
+      "station": "",
+      "amount": 1,
+      "cost": 0,
+      "category": "建筑",
+      "path": "resources/recipe/res/campfire_recipe.tres"
+    },
+    {
+      "id": "wood_helmet",
+      "output": "wood_helmet",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/wood_helmet.tres"
+    },
+    {
+      "id": "wood_scholar_helmet",
+      "output": "wood_scholar_helmet",
+      "inputs": {
+        "wood_thread": 2,
+        "wood_board": 1,
+        "wood_herb": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/wood_scholar_helmet.tres"
+    },
+    {
+      "id": "wood_chest",
+      "output": "wood_chest",
+      "inputs": {
+        "wood_board": 3,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/wood_chest.tres"
+    },
+    {
+      "id": "wood_scholar_chest",
+      "output": "wood_scholar_chest",
+      "inputs": {
+        "wood_thread": 2,
+        "wood_board": 1,
+        "wood_herb": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/wood_scholar_chest.tres"
+    },
+    {
+      "id": "wood_legs",
+      "output": "wood_legs",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/wood_legs.tres"
+    },
+    {
+      "id": "wood_scholar_legs",
+      "output": "wood_scholar_legs",
+      "inputs": {
+        "wood_thread": 2,
+        "wood_board": 1,
+        "wood_herb": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/wood_scholar_legs.tres"
+    },
+    {
+      "id": "wood_boots",
+      "output": "wood_boots",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/wood_boots.tres"
+    },
+    {
+      "id": "wood_scholar_boots",
+      "output": "wood_scholar_boots",
+      "inputs": {
+        "wood_thread": 2,
+        "wood_board": 1,
+        "wood_herb": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/wood_scholar_boots.tres"
+    },
+    {
+      "id": "wood_gloves",
+      "output": "wood_gloves",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/wood_gloves.tres"
+    },
+    {
+      "id": "wood_scholar_gloves",
+      "output": "wood_scholar_gloves",
+      "inputs": {
+        "wood_thread": 2,
+        "wood_board": 1,
+        "wood_herb": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/wood_scholar_gloves.tres"
+    },
+    {
+      "id": "wood_pendant",
+      "output": "wood_pendant",
+      "inputs": {
+        "wood_thread": 2,
+        "wood_board": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "饰品",
+      "path": "resources/content/recipes/wood_pendant.tres"
+    },
+    {
+      "id": "wood_ring",
+      "output": "wood_ring",
+      "inputs": {
+        "wood_thread": 2,
+        "wood_board": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "饰品",
+      "path": "resources/content/recipes/wood_ring.tres"
+    },
+    {
+      "id": "wood_belt",
+      "output": "wood_belt",
+      "inputs": {
+        "wood_thread": 2,
+        "wood_board": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "饰品",
+      "path": "resources/content/recipes/wood_belt.tres"
+    },
+    {
+      "id": "wood_blade",
+      "output": "wood_blade",
+      "inputs": {
+        "wood_board": 3,
+        "wood_thread": 2,
+        "branch": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "武器",
+      "path": "resources/content/recipes/wood_blade.tres"
+    },
+    {
+      "id": "wood_staff",
+      "output": "wood_staff",
+      "inputs": {
+        "wood_board": 3,
+        "wood_thread": 2,
+        "branch": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "武器",
+      "path": "resources/content/recipes/wood_staff.tres"
+    },
+    {
+      "id": "wood_relic_weapon",
+      "output": "wood_relic_weapon",
+      "inputs": {
+        "wood_essence": 2,
+        "wood_board": 4,
+        "wood_thread": 3
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "武器",
+      "path": "resources/content/recipes/wood_relic_weapon.tres"
+    },
+    {
+      "id": "wood_axe",
+      "output": "wood_axe",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "工具",
+      "path": "resources/content/recipes/wood_axe.tres"
+    },
+    {
+      "id": "wood_pickaxe",
+      "output": "wood_pickaxe",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "工具",
+      "path": "resources/content/recipes/wood_pickaxe.tres"
+    },
+    {
+      "id": "wood_rod",
+      "output": "wood_rod",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "工具",
+      "path": "resources/content/recipes/wood_rod.tres"
+    },
+    {
+      "id": "earth_helmet",
+      "output": "earth_helmet",
+      "inputs": {
+        "earth_plate": 2,
+        "earth_ingot": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "防具",
+      "path": "resources/content/recipes/earth_helmet.tres"
+    },
+    {
+      "id": "earth_scholar_helmet",
+      "output": "earth_scholar_helmet",
+      "inputs": {
+        "earth_ingot": 2,
+        "earth_plate": 1,
+        "wood_herb": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "防具",
+      "path": "resources/content/recipes/earth_scholar_helmet.tres"
+    },
+    {
+      "id": "earth_chest",
+      "output": "earth_chest",
+      "inputs": {
+        "earth_plate": 3,
+        "earth_ingot": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "防具",
+      "path": "resources/content/recipes/earth_chest.tres"
+    },
+    {
+      "id": "earth_scholar_chest",
+      "output": "earth_scholar_chest",
+      "inputs": {
+        "earth_ingot": 2,
+        "earth_plate": 1,
+        "wood_herb": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "防具",
+      "path": "resources/content/recipes/earth_scholar_chest.tres"
+    },
+    {
+      "id": "earth_legs",
+      "output": "earth_legs",
+      "inputs": {
+        "earth_plate": 2,
+        "earth_ingot": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "防具",
+      "path": "resources/content/recipes/earth_legs.tres"
+    },
+    {
+      "id": "earth_scholar_legs",
+      "output": "earth_scholar_legs",
+      "inputs": {
+        "earth_ingot": 2,
+        "earth_plate": 1,
+        "wood_herb": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "防具",
+      "path": "resources/content/recipes/earth_scholar_legs.tres"
+    },
+    {
+      "id": "earth_boots",
+      "output": "earth_boots",
+      "inputs": {
+        "earth_plate": 2,
+        "earth_ingot": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "防具",
+      "path": "resources/content/recipes/earth_boots.tres"
+    },
+    {
+      "id": "earth_scholar_boots",
+      "output": "earth_scholar_boots",
+      "inputs": {
+        "earth_ingot": 2,
+        "earth_plate": 1,
+        "wood_herb": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "防具",
+      "path": "resources/content/recipes/earth_scholar_boots.tres"
+    },
+    {
+      "id": "earth_gloves",
+      "output": "earth_gloves",
+      "inputs": {
+        "earth_plate": 2,
+        "earth_ingot": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "防具",
+      "path": "resources/content/recipes/earth_gloves.tres"
+    },
+    {
+      "id": "earth_scholar_gloves",
+      "output": "earth_scholar_gloves",
+      "inputs": {
+        "earth_ingot": 2,
+        "earth_plate": 1,
+        "wood_herb": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "防具",
+      "path": "resources/content/recipes/earth_scholar_gloves.tres"
+    },
+    {
+      "id": "earth_pendant",
+      "output": "earth_pendant",
+      "inputs": {
+        "earth_ingot": 2,
+        "earth_plate": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "饰品",
+      "path": "resources/content/recipes/earth_pendant.tres"
+    },
+    {
+      "id": "earth_ring",
+      "output": "earth_ring",
+      "inputs": {
+        "earth_ingot": 2,
+        "earth_plate": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "饰品",
+      "path": "resources/content/recipes/earth_ring.tres"
+    },
+    {
+      "id": "earth_belt",
+      "output": "earth_belt",
+      "inputs": {
+        "earth_ingot": 2,
+        "earth_plate": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "饰品",
+      "path": "resources/content/recipes/earth_belt.tres"
+    },
+    {
+      "id": "earth_blade",
+      "output": "earth_blade",
+      "inputs": {
+        "earth_plate": 3,
+        "earth_ingot": 2,
+        "branch": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "武器",
+      "path": "resources/content/recipes/earth_blade.tres"
+    },
+    {
+      "id": "earth_staff",
+      "output": "earth_staff",
+      "inputs": {
+        "earth_plate": 3,
+        "earth_ingot": 2,
+        "branch": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "武器",
+      "path": "resources/content/recipes/earth_staff.tres"
+    },
+    {
+      "id": "earth_relic_weapon",
+      "output": "earth_relic_weapon",
+      "inputs": {
+        "earth_essence": 2,
+        "earth_plate": 4,
+        "earth_ingot": 3
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "武器",
+      "path": "resources/content/recipes/earth_relic_weapon.tres"
+    },
+    {
+      "id": "earth_axe",
+      "output": "earth_axe",
+      "inputs": {
+        "earth_plate": 2,
+        "earth_ingot": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "工具",
+      "path": "resources/content/recipes/earth_axe.tres"
+    },
+    {
+      "id": "earth_pickaxe",
+      "output": "earth_pickaxe",
+      "inputs": {
+        "earth_plate": 2,
+        "earth_ingot": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "工具",
+      "path": "resources/content/recipes/earth_pickaxe.tres"
+    },
+    {
+      "id": "earth_rod",
+      "output": "earth_rod",
+      "inputs": {
+        "earth_plate": 2,
+        "earth_ingot": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 6,
+      "category": "工具",
+      "path": "resources/content/recipes/earth_rod.tres"
+    },
+    {
+      "id": "water_helmet",
+      "output": "water_helmet",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/water_helmet.tres"
+    },
+    {
+      "id": "water_scholar_helmet",
+      "output": "water_scholar_helmet",
+      "inputs": {
+        "water_jade": 2,
+        "water_cloth": 1,
+        "wood_herb": 2
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/water_scholar_helmet.tres"
+    },
+    {
+      "id": "water_chest",
+      "output": "water_chest",
+      "inputs": {
+        "water_cloth": 3,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/water_chest.tres"
+    },
+    {
+      "id": "water_scholar_chest",
+      "output": "water_scholar_chest",
+      "inputs": {
+        "water_jade": 2,
+        "water_cloth": 1,
+        "wood_herb": 2
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/water_scholar_chest.tres"
+    },
+    {
+      "id": "water_legs",
+      "output": "water_legs",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/water_legs.tres"
+    },
+    {
+      "id": "water_scholar_legs",
+      "output": "water_scholar_legs",
+      "inputs": {
+        "water_jade": 2,
+        "water_cloth": 1,
+        "wood_herb": 2
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/water_scholar_legs.tres"
+    },
+    {
+      "id": "water_boots",
+      "output": "water_boots",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/water_boots.tres"
+    },
+    {
+      "id": "water_scholar_boots",
+      "output": "water_scholar_boots",
+      "inputs": {
+        "water_jade": 2,
+        "water_cloth": 1,
+        "wood_herb": 2
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/water_scholar_boots.tres"
+    },
+    {
+      "id": "water_gloves",
+      "output": "water_gloves",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/water_gloves.tres"
+    },
+    {
+      "id": "water_scholar_gloves",
+      "output": "water_scholar_gloves",
+      "inputs": {
+        "water_jade": 2,
+        "water_cloth": 1,
+        "wood_herb": 2
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/water_scholar_gloves.tres"
+    },
+    {
+      "id": "water_pendant",
+      "output": "water_pendant",
+      "inputs": {
+        "water_jade": 2,
+        "water_cloth": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "饰品",
+      "path": "resources/content/recipes/water_pendant.tres"
+    },
+    {
+      "id": "water_ring",
+      "output": "water_ring",
+      "inputs": {
+        "water_jade": 2,
+        "water_cloth": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "饰品",
+      "path": "resources/content/recipes/water_ring.tres"
+    },
+    {
+      "id": "water_belt",
+      "output": "water_belt",
+      "inputs": {
+        "water_jade": 2,
+        "water_cloth": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "饰品",
+      "path": "resources/content/recipes/water_belt.tres"
+    },
+    {
+      "id": "water_blade",
+      "output": "water_blade",
+      "inputs": {
+        "water_cloth": 3,
+        "water_jade": 2,
+        "branch": 2
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "武器",
+      "path": "resources/content/recipes/water_blade.tres"
+    },
+    {
+      "id": "water_staff",
+      "output": "water_staff",
+      "inputs": {
+        "water_cloth": 3,
+        "water_jade": 2,
+        "branch": 2
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "武器",
+      "path": "resources/content/recipes/water_staff.tres"
+    },
+    {
+      "id": "water_relic_weapon",
+      "output": "water_relic_weapon",
+      "inputs": {
+        "water_essence": 2,
+        "water_cloth": 4,
+        "water_jade": 3
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "武器",
+      "path": "resources/content/recipes/water_relic_weapon.tres"
+    },
+    {
+      "id": "water_axe",
+      "output": "water_axe",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "工具",
+      "path": "resources/content/recipes/water_axe.tres"
+    },
+    {
+      "id": "water_pickaxe",
+      "output": "water_pickaxe",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "工具",
+      "path": "resources/content/recipes/water_pickaxe.tres"
+    },
+    {
+      "id": "water_rod",
+      "output": "water_rod",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "工具",
+      "path": "resources/content/recipes/water_rod.tres"
+    },
+    {
+      "id": "fire_helmet",
+      "output": "fire_helmet",
+      "inputs": {
+        "fire_steel": 2,
+        "fire_lining": 1,
+        "rope": 1
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "防具",
+      "path": "resources/content/recipes/fire_helmet.tres"
+    },
+    {
+      "id": "fire_scholar_helmet",
+      "output": "fire_scholar_helmet",
+      "inputs": {
+        "fire_lining": 2,
+        "fire_steel": 1,
+        "wood_herb": 2
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "防具",
+      "path": "resources/content/recipes/fire_scholar_helmet.tres"
+    },
+    {
+      "id": "fire_chest",
+      "output": "fire_chest",
+      "inputs": {
+        "fire_steel": 3,
+        "fire_lining": 1,
+        "rope": 1
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "防具",
+      "path": "resources/content/recipes/fire_chest.tres"
+    },
+    {
+      "id": "fire_scholar_chest",
+      "output": "fire_scholar_chest",
+      "inputs": {
+        "fire_lining": 2,
+        "fire_steel": 1,
+        "wood_herb": 2
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "防具",
+      "path": "resources/content/recipes/fire_scholar_chest.tres"
+    },
+    {
+      "id": "fire_legs",
+      "output": "fire_legs",
+      "inputs": {
+        "fire_steel": 2,
+        "fire_lining": 1,
+        "rope": 1
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "防具",
+      "path": "resources/content/recipes/fire_legs.tres"
+    },
+    {
+      "id": "fire_scholar_legs",
+      "output": "fire_scholar_legs",
+      "inputs": {
+        "fire_lining": 2,
+        "fire_steel": 1,
+        "wood_herb": 2
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "防具",
+      "path": "resources/content/recipes/fire_scholar_legs.tres"
+    },
+    {
+      "id": "fire_boots",
+      "output": "fire_boots",
+      "inputs": {
+        "fire_steel": 2,
+        "fire_lining": 1,
+        "rope": 1
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "防具",
+      "path": "resources/content/recipes/fire_boots.tres"
+    },
+    {
+      "id": "fire_scholar_boots",
+      "output": "fire_scholar_boots",
+      "inputs": {
+        "fire_lining": 2,
+        "fire_steel": 1,
+        "wood_herb": 2
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "防具",
+      "path": "resources/content/recipes/fire_scholar_boots.tres"
+    },
+    {
+      "id": "fire_gloves",
+      "output": "fire_gloves",
+      "inputs": {
+        "fire_steel": 2,
+        "fire_lining": 1,
+        "rope": 1
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "防具",
+      "path": "resources/content/recipes/fire_gloves.tres"
+    },
+    {
+      "id": "fire_scholar_gloves",
+      "output": "fire_scholar_gloves",
+      "inputs": {
+        "fire_lining": 2,
+        "fire_steel": 1,
+        "wood_herb": 2
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "防具",
+      "path": "resources/content/recipes/fire_scholar_gloves.tres"
+    },
+    {
+      "id": "fire_pendant",
+      "output": "fire_pendant",
+      "inputs": {
+        "fire_lining": 2,
+        "fire_steel": 1,
+        "rope": 1
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "饰品",
+      "path": "resources/content/recipes/fire_pendant.tres"
+    },
+    {
+      "id": "fire_ring",
+      "output": "fire_ring",
+      "inputs": {
+        "fire_lining": 2,
+        "fire_steel": 1,
+        "rope": 1
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "饰品",
+      "path": "resources/content/recipes/fire_ring.tres"
+    },
+    {
+      "id": "fire_belt",
+      "output": "fire_belt",
+      "inputs": {
+        "fire_lining": 2,
+        "fire_steel": 1,
+        "rope": 1
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "饰品",
+      "path": "resources/content/recipes/fire_belt.tres"
+    },
+    {
+      "id": "fire_blade",
+      "output": "fire_blade",
+      "inputs": {
+        "fire_steel": 3,
+        "fire_lining": 2,
+        "branch": 2
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "武器",
+      "path": "resources/content/recipes/fire_blade.tres"
+    },
+    {
+      "id": "fire_staff",
+      "output": "fire_staff",
+      "inputs": {
+        "fire_steel": 3,
+        "fire_lining": 2,
+        "branch": 2
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "武器",
+      "path": "resources/content/recipes/fire_staff.tres"
+    },
+    {
+      "id": "fire_relic_weapon",
+      "output": "fire_relic_weapon",
+      "inputs": {
+        "fire_essence": 2,
+        "fire_steel": 4,
+        "fire_lining": 3
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "武器",
+      "path": "resources/content/recipes/fire_relic_weapon.tres"
+    },
+    {
+      "id": "fire_axe",
+      "output": "fire_axe",
+      "inputs": {
+        "fire_steel": 2,
+        "fire_lining": 1,
+        "rope": 1
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "工具",
+      "path": "resources/content/recipes/fire_axe.tres"
+    },
+    {
+      "id": "fire_pickaxe",
+      "output": "fire_pickaxe",
+      "inputs": {
+        "fire_steel": 2,
+        "fire_lining": 1,
+        "rope": 1
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "工具",
+      "path": "resources/content/recipes/fire_pickaxe.tres"
+    },
+    {
+      "id": "fire_rod",
+      "output": "fire_rod",
+      "inputs": {
+        "fire_steel": 2,
+        "fire_lining": 1,
+        "rope": 1
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 10,
+      "category": "工具",
+      "path": "resources/content/recipes/fire_rod.tres"
+    },
+    {
+      "id": "gold_helmet",
+      "output": "gold_helmet",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/gold_helmet.tres"
+    },
+    {
+      "id": "gold_scholar_helmet",
+      "output": "gold_scholar_helmet",
+      "inputs": {
+        "gold_filament": 2,
+        "gold_alloy": 1,
+        "wood_herb": 2
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/gold_scholar_helmet.tres"
+    },
+    {
+      "id": "gold_chest",
+      "output": "gold_chest",
+      "inputs": {
+        "gold_alloy": 3,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/gold_chest.tres"
+    },
+    {
+      "id": "gold_scholar_chest",
+      "output": "gold_scholar_chest",
+      "inputs": {
+        "gold_filament": 2,
+        "gold_alloy": 1,
+        "wood_herb": 2
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/gold_scholar_chest.tres"
+    },
+    {
+      "id": "gold_legs",
+      "output": "gold_legs",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/gold_legs.tres"
+    },
+    {
+      "id": "gold_scholar_legs",
+      "output": "gold_scholar_legs",
+      "inputs": {
+        "gold_filament": 2,
+        "gold_alloy": 1,
+        "wood_herb": 2
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/gold_scholar_legs.tres"
+    },
+    {
+      "id": "gold_boots",
+      "output": "gold_boots",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/gold_boots.tres"
+    },
+    {
+      "id": "gold_scholar_boots",
+      "output": "gold_scholar_boots",
+      "inputs": {
+        "gold_filament": 2,
+        "gold_alloy": 1,
+        "wood_herb": 2
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/gold_scholar_boots.tres"
+    },
+    {
+      "id": "gold_gloves",
+      "output": "gold_gloves",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/gold_gloves.tres"
+    },
+    {
+      "id": "gold_scholar_gloves",
+      "output": "gold_scholar_gloves",
+      "inputs": {
+        "gold_filament": 2,
+        "gold_alloy": 1,
+        "wood_herb": 2
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/gold_scholar_gloves.tres"
+    },
+    {
+      "id": "gold_pendant",
+      "output": "gold_pendant",
+      "inputs": {
+        "gold_filament": 2,
+        "gold_alloy": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "饰品",
+      "path": "resources/content/recipes/gold_pendant.tres"
+    },
+    {
+      "id": "gold_ring",
+      "output": "gold_ring",
+      "inputs": {
+        "gold_filament": 2,
+        "gold_alloy": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "饰品",
+      "path": "resources/content/recipes/gold_ring.tres"
+    },
+    {
+      "id": "gold_belt",
+      "output": "gold_belt",
+      "inputs": {
+        "gold_filament": 2,
+        "gold_alloy": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "饰品",
+      "path": "resources/content/recipes/gold_belt.tres"
+    },
+    {
+      "id": "gold_blade",
+      "output": "gold_blade",
+      "inputs": {
+        "gold_alloy": 3,
+        "gold_filament": 2,
+        "branch": 2
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "武器",
+      "path": "resources/content/recipes/gold_blade.tres"
+    },
+    {
+      "id": "gold_staff",
+      "output": "gold_staff",
+      "inputs": {
+        "gold_alloy": 3,
+        "gold_filament": 2,
+        "branch": 2
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "武器",
+      "path": "resources/content/recipes/gold_staff.tres"
+    },
+    {
+      "id": "gold_relic_weapon",
+      "output": "gold_relic_weapon",
+      "inputs": {
+        "gold_essence": 2,
+        "gold_alloy": 4,
+        "gold_filament": 3
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "武器",
+      "path": "resources/content/recipes/gold_relic_weapon.tres"
+    },
+    {
+      "id": "gold_axe",
+      "output": "gold_axe",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "工具",
+      "path": "resources/content/recipes/gold_axe.tres"
+    },
+    {
+      "id": "gold_pickaxe",
+      "output": "gold_pickaxe",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "工具",
+      "path": "resources/content/recipes/gold_pickaxe.tres"
+    },
+    {
+      "id": "gold_rod",
+      "output": "gold_rod",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "工具",
+      "path": "resources/content/recipes/gold_rod.tres"
+    },
+    {
+      "id": "berry_ration",
+      "output": "berry_ration",
+      "inputs": {
+        "berry": 3,
+        "wood_seed": 1
+      },
+      "station": "",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/berry_ration.tres"
+    },
+    {
+      "id": "herb_bandage",
+      "output": "herb_bandage",
+      "inputs": {
+        "wood_herb": 2,
+        "wood_fiber": 1
+      },
+      "station": "",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/herb_bandage.tres"
+    },
+    {
+      "id": "mushroom_soup",
+      "output": "mushroom_soup",
+      "inputs": {
+        "wood_mushroom": 2,
+        "wood_honey": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/mushroom_soup.tres"
+    },
+    {
+      "id": "honey_tea",
+      "output": "honey_tea",
+      "inputs": {
+        "wood_honey": 1,
+        "wood_herb": 2
+      },
+      "station": "",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/honey_tea.tres"
+    },
+    {
+      "id": "earth_ration",
+      "output": "earth_ration",
+      "inputs": {
+        "earth_salt": 1,
+        "wood_seed": 3,
+        "berry": 2
+      },
+      "station": "kiln",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/earth_ration.tres"
+    },
+    {
+      "id": "earth_tonic",
+      "output": "earth_tonic",
+      "inputs": {
+        "earth_bone": 1,
+        "wood_herb": 3,
+        "wood_resin": 1
+      },
+      "station": "alchemy",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/earth_tonic.tres"
+    },
+    {
+      "id": "earth_elixir",
+      "output": "earth_elixir",
+      "inputs": {
+        "earth_quartz": 1,
+        "wood_honey": 1,
+        "wood_herb": 2
+      },
+      "station": "alchemy",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/earth_elixir.tres"
+    },
+    {
+      "id": "earth_stew",
+      "output": "earth_stew",
+      "inputs": {
+        "wood_mushroom": 3,
+        "earth_salt": 1,
+        "wood_herb": 1
+      },
+      "station": "kiln",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/earth_stew.tres"
+    },
+    {
+      "id": "water_meal",
+      "output": "water_meal",
+      "inputs": {
+        "water_silverfish": 2,
+        "water_kelp": 2,
+        "earth_salt": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/water_meal.tres"
+    },
+    {
+      "id": "water_potion",
+      "output": "water_potion",
+      "inputs": {
+        "water_icejade": 1,
+        "wood_herb": 3,
+        "water_glue": 1
+      },
+      "station": "alchemy",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/water_potion.tres"
+    },
+    {
+      "id": "water_tonic",
+      "output": "water_tonic",
+      "inputs": {
+        "water_pearl": 1,
+        "water_kelp": 2,
+        "wood_honey": 1
+      },
+      "station": "alchemy",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/water_tonic.tres"
+    },
+    {
+      "id": "water_wrap",
+      "output": "water_wrap",
+      "inputs": {
+        "water_cloth": 1,
+        "wood_herb": 2
+      },
+      "station": "alchemy",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/water_wrap.tres"
+    },
+    {
+      "id": "fire_meal",
+      "output": "fire_meal",
+      "inputs": {
+        "water_silverfish": 2,
+        "fire_flower": 2,
+        "earth_salt": 1
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/fire_meal.tres"
+    },
+    {
+      "id": "fire_potion",
+      "output": "fire_potion",
+      "inputs": {
+        "fire_ash": 2,
+        "wood_herb": 3,
+        "water_glue": 1
+      },
+      "station": "alchemy",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/fire_potion.tres"
+    },
+    {
+      "id": "fire_tonic",
+      "output": "fire_tonic",
+      "inputs": {
+        "fire_crystal": 1,
+        "fire_flower": 2,
+        "water_pearl": 1
+      },
+      "station": "alchemy",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/fire_tonic.tres"
+    },
+    {
+      "id": "fire_broth",
+      "output": "fire_broth",
+      "inputs": {
+        "fire_flower": 2,
+        "water_kelp": 2,
+        "wood_mushroom": 2
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/fire_broth.tres"
+    },
+    {
+      "id": "gold_meal",
+      "output": "gold_meal",
+      "inputs": {
+        "gold_sand": 1,
+        "wood_honey": 2,
+        "earth_ration": 2
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/gold_meal.tres"
+    },
+    {
+      "id": "gold_potion",
+      "output": "gold_potion",
+      "inputs": {
+        "gold_crystal": 1,
+        "fire_potion": 1,
+        "water_pearl": 2
+      },
+      "station": "alchemy",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/gold_potion.tres"
+    },
+    {
+      "id": "gold_tonic",
+      "output": "gold_tonic",
+      "inputs": {
+        "gold_silver": 1,
+        "water_tonic": 1,
+        "wood_herb": 3
+      },
+      "station": "alchemy",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/gold_tonic.tres"
+    },
+    {
+      "id": "gold_stew",
+      "output": "gold_stew",
+      "inputs": {
+        "water_meal": 1,
+        "fire_flower": 2,
+        "wood_honey": 2,
+        "earth_salt": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/gold_stew.tres"
+    },
+    {
+      "id": "leaf_bandage",
+      "output": "leaf_bandage",
+      "inputs": {
+        "leaf": 3,
+        "wood_fiber": 1
+      },
+      "station": "",
+      "amount": 1,
+      "cost": 2,
+      "category": "补给",
+      "path": "resources/content/recipes/leaf_bandage.tres"
+    },
+    {
+      "id": "grilled_fish",
+      "output": "grilled_fish",
+      "inputs": {
+        "fish": 2,
+        "earth_salt": 1
+      },
+      "station": "kiln",
+      "amount": 1,
+      "cost": 4,
+      "category": "补给",
+      "path": "resources/content/recipes/grilled_fish.tres"
+    },
+    {
+      "id": "wood_satchel",
+      "output": "wood_satchel",
+      "inputs": {
+        "wood_board": 4,
+        "wood_thread": 2,
+        "rope": 3
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 8,
+      "category": "补给",
+      "path": "resources/content/recipes/wood_satchel.tres"
+    },
+    {
+      "id": "earth_satchel",
+      "output": "earth_satchel",
+      "inputs": {
+        "earth_plate": 4,
+        "earth_ingot": 2,
+        "rope": 3
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 8,
+      "category": "补给",
+      "path": "resources/content/recipes/earth_satchel.tres"
+    },
+    {
+      "id": "water_satchel",
+      "output": "water_satchel",
+      "inputs": {
+        "water_cloth": 4,
+        "water_jade": 2,
+        "rope": 3
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "补给",
+      "path": "resources/content/recipes/water_satchel.tres"
+    },
+    {
+      "id": "fire_satchel",
+      "output": "fire_satchel",
+      "inputs": {
+        "fire_steel": 4,
+        "fire_lining": 2,
+        "rope": 3
+      },
+      "station": "forge",
+      "amount": 1,
+      "cost": 8,
+      "category": "补给",
+      "path": "resources/content/recipes/fire_satchel.tres"
+    },
+    {
+      "id": "gold_satchel",
+      "output": "gold_satchel",
+      "inputs": {
+        "gold_alloy": 4,
+        "gold_filament": 2,
+        "rope": 3
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 8,
+      "category": "补给",
+      "path": "resources/content/recipes/gold_satchel.tres"
+    },
+    {
+      "id": "five_seal",
+      "output": "five_seal",
+      "inputs": {
+        "wood_essence": 1,
+        "earth_essence": 1,
+        "water_essence": 1,
+        "fire_essence": 1,
+        "gold_essence": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 20,
+      "category": "探索目标",
+      "path": "resources/content/recipes/five_seal.tres"
+    },
+    {
+      "id": "GlodenHelmet",
+      "output": "GlodenHelmet",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/GlodenHelmet.tres"
+    },
+    {
+      "id": "GoldenBelt",
+      "output": "GoldenBelt",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "饰品",
+      "path": "resources/content/recipes/GoldenBelt.tres"
+    },
+    {
+      "id": "GoldenBreastplate",
+      "output": "GoldenBreastplate",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/GoldenBreastplate.tres"
+    },
+    {
+      "id": "GoldenHandguard_left",
+      "output": "GoldenHandguard_left",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/GoldenHandguard_left.tres"
+    },
+    {
+      "id": "GoldenHandguard_right",
+      "output": "GoldenHandguard_right",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/GoldenHandguard_right.tres"
+    },
+    {
+      "id": "GoldenLegguard_left",
+      "output": "GoldenLegguard_left",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/GoldenLegguard_left.tres"
+    },
+    {
+      "id": "GoldenLegguard_right",
+      "output": "GoldenLegguard_right",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/GoldenLegguard_right.tres"
+    },
+    {
+      "id": "GoldenNecklace",
+      "output": "GoldenNecklace",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "饰品",
+      "path": "resources/content/recipes/GoldenNecklace.tres"
+    },
+    {
+      "id": "GoldenRing",
+      "output": "GoldenRing",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "饰品",
+      "path": "resources/content/recipes/GoldenRing.tres"
+    },
+    {
+      "id": "GoldenShoes_left",
+      "output": "GoldenShoes_left",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/GoldenShoes_left.tres"
+    },
+    {
+      "id": "GoldenShoes_right",
+      "output": "GoldenShoes_right",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "防具",
+      "path": "resources/content/recipes/GoldenShoes_right.tres"
+    },
+    {
+      "id": "IronBelt",
+      "output": "IronBelt",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "饰品",
+      "path": "resources/content/recipes/IronBelt.tres"
+    },
+    {
+      "id": "IronBreastplate",
+      "output": "IronBreastplate",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/IronBreastplate.tres"
+    },
+    {
+      "id": "IronHandguard_left",
+      "output": "IronHandguard_left",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/IronHandguard_left.tres"
+    },
+    {
+      "id": "IronHandguard_right",
+      "output": "IronHandguard_right",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/IronHandguard_right.tres"
+    },
+    {
+      "id": "IronHelmet",
+      "output": "IronHelmet",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/IronHelmet.tres"
+    },
+    {
+      "id": "IronLegguard_left",
+      "output": "IronLegguard_left",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/IronLegguard_left.tres"
+    },
+    {
+      "id": "IronLegguard_right",
+      "output": "IronLegguard_right",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/IronLegguard_right.tres"
+    },
+    {
+      "id": "IronNecklace",
+      "output": "IronNecklace",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "饰品",
+      "path": "resources/content/recipes/IronNecklace.tres"
+    },
+    {
+      "id": "IronRing",
+      "output": "IronRing",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "饰品",
+      "path": "resources/content/recipes/IronRing.tres"
+    },
+    {
+      "id": "IronShoes_left",
+      "output": "IronShoes_left",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/IronShoes_left.tres"
+    },
+    {
+      "id": "IronShoes_right",
+      "output": "IronShoes_right",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "防具",
+      "path": "resources/content/recipes/IronShoes_right.tres"
+    },
+    {
+      "id": "LeatherBelt",
+      "output": "LeatherBelt",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1,
+        "leather": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "饰品",
+      "path": "resources/content/recipes/LeatherBelt.tres"
+    },
+    {
+      "id": "LeatherBreastplate",
+      "output": "LeatherBreastplate",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1,
+        "leather": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/LeatherBreastplate.tres"
+    },
+    {
+      "id": "LeatherHandguard_left",
+      "output": "LeatherHandguard_left",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1,
+        "leather": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/LeatherHandguard_left.tres"
+    },
+    {
+      "id": "LeatherHandguard_right",
+      "output": "LeatherHandguard_right",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1,
+        "leather": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/LeatherHandguard_right.tres"
+    },
+    {
+      "id": "LeatherHelmet",
+      "output": "LeatherHelmet",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1,
+        "leather": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/LeatherHelmet.tres"
+    },
+    {
+      "id": "LeatherLegguard_left",
+      "output": "LeatherLegguard_left",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1,
+        "leather": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/LeatherLegguard_left.tres"
+    },
+    {
+      "id": "LeatherLegguard_right",
+      "output": "LeatherLegguard_right",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1,
+        "leather": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/LeatherLegguard_right.tres"
+    },
+    {
+      "id": "LeatherShoes_left",
+      "output": "LeatherShoes_left",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1,
+        "leather": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/LeatherShoes_left.tres"
+    },
+    {
+      "id": "LeatherShoes_right",
+      "output": "LeatherShoes_right",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1,
+        "leather": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "防具",
+      "path": "resources/content/recipes/LeatherShoes_right.tres"
+    },
+    {
+      "id": "Ax",
+      "output": "Ax",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "工具",
+      "path": "resources/content/recipes/Ax.tres"
+    },
+    {
+      "id": "FishingRod",
+      "output": "FishingRod",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "工具",
+      "path": "resources/content/recipes/FishingRod.tres"
+    },
+    {
+      "id": "GoldenAx",
+      "output": "GoldenAx",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "工具",
+      "path": "resources/content/recipes/GoldenAx.tres"
+    },
+    {
+      "id": "GoldenPickaxe",
+      "output": "GoldenPickaxe",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "工具",
+      "path": "resources/content/recipes/GoldenPickaxe.tres"
+    },
+    {
+      "id": "GoldenSword",
+      "output": "GoldenSword",
+      "inputs": {
+        "gold_alloy": 2,
+        "gold_filament": 1,
+        "rope": 1
+      },
+      "station": "master_forge",
+      "amount": 1,
+      "cost": 12,
+      "category": "武器",
+      "path": "resources/content/recipes/GoldenSword.tres"
+    },
+    {
+      "id": "IronAx",
+      "output": "IronAx",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "工具",
+      "path": "resources/content/recipes/IronAx.tres"
+    },
+    {
+      "id": "IronHammer",
+      "output": "IronHammer",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "武器",
+      "path": "resources/content/recipes/IronHammer.tres"
+    },
+    {
+      "id": "IronPickaxe",
+      "output": "IronPickaxe",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "工具",
+      "path": "resources/content/recipes/IronPickaxe.tres"
+    },
+    {
+      "id": "IronSword",
+      "output": "IronSword",
+      "inputs": {
+        "water_cloth": 2,
+        "water_jade": 1,
+        "rope": 1
+      },
+      "station": "loom",
+      "amount": 1,
+      "cost": 8,
+      "category": "武器",
+      "path": "resources/content/recipes/IronSword.tres"
+    },
+    {
+      "id": "Pickaxe",
+      "output": "Pickaxe",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "工具",
+      "path": "resources/content/recipes/Pickaxe.tres"
+    },
+    {
+      "id": "Shovel",
+      "output": "Shovel",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "武器",
+      "path": "resources/content/recipes/Shovel.tres"
+    },
+    {
+      "id": "StoneAx",
+      "output": "StoneAx",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "工具",
+      "path": "resources/content/recipes/StoneAx.tres"
+    },
+    {
+      "id": "StoneHammer",
+      "output": "StoneHammer",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "武器",
+      "path": "resources/content/recipes/StoneHammer.tres"
+    },
+    {
+      "id": "StonePickaxe",
+      "output": "StonePickaxe",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "工具",
+      "path": "resources/content/recipes/StonePickaxe.tres"
+    },
+    {
+      "id": "StoneSword",
+      "output": "StoneSword",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "武器",
+      "path": "resources/content/recipes/StoneSword.tres"
+    },
+    {
+      "id": "Truncheon",
+      "output": "Truncheon",
+      "inputs": {
+        "wood_board": 2,
+        "wood_thread": 1,
+        "rope": 1
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 4,
+      "category": "武器",
+      "path": "resources/content/recipes/Truncheon.tres"
+    }
+  ],
+  "maps": [
+    {
+      "biome": "wood",
+      "tier": 1,
+      "scene": "scenes/map_scenes/map_env/wood/main/ancient_tree.tscn",
+      "profile": "resources/content/terrain/wood/ancient_tree.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "wood_fiber",
+        "berry",
+        "leaf",
+        "wood_bark",
+        "wood_resin",
+        "wood_bamboo"
+      ]
+    },
+    {
+      "biome": "wood",
+      "tier": 1,
+      "scene": "scenes/map_scenes/map_env/wood/main/deep_forest.tscn",
+      "profile": "resources/content/terrain/wood/deep_forest.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "wood_fiber",
+        "berry",
+        "leaf",
+        "wood_herb",
+        "wood_mushroom",
+        "wood_resin",
+        "wood_bark"
+      ]
+    },
+    {
+      "biome": "wood",
+      "tier": 1,
+      "scene": "scenes/map_scenes/map_env/wood/main/sea_of_flowers.tscn",
+      "profile": "resources/content/terrain/wood/sea_of_flowers.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "wood_fiber",
+        "berry",
+        "leaf",
+        "wood_honey",
+        "wood_seed",
+        "wood_herb"
+      ]
+    },
+    {
+      "biome": "wood",
+      "tier": 1,
+      "scene": "scenes/map_scenes/map_env/wood/main/spirit_bamboo_path.tscn",
+      "profile": "resources/content/terrain/wood/spirit_bamboo_path.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "wood_fiber",
+        "berry",
+        "leaf",
+        "wood_bamboo",
+        "wood_bark"
+      ]
+    },
+    {
+      "biome": "wood",
+      "tier": 1,
+      "scene": "scenes/map_scenes/map_env/wood/main/vine_swamp.tscn",
+      "profile": "resources/content/terrain/wood/vine_swamp.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "wood_fiber",
+        "berry",
+        "leaf",
+        "wood_mushroom",
+        "wood_herb",
+        "fish",
+        "wood_seed"
+      ]
+    },
+    {
+      "biome": "wood",
+      "tier": 1,
+      "scene": "scenes/map_scenes/map_env/wood/market/jade_abyss_exchange.tscn",
+      "profile": "resources/content/terrain/wood/jade_abyss_exchange.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "wood_fiber",
+        "berry",
+        "leaf",
+        "wood_honey",
+        "wood_herb"
+      ]
+    },
+    {
+      "biome": "wood",
+      "tier": 1,
+      "scene": "scenes/map_scenes/map_env/wood/secondary/ancient_root_tunnel.tscn",
+      "profile": "resources/content/terrain/wood/ancient_root_tunnel.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "wood_fiber",
+        "berry",
+        "leaf",
+        "wood_bark",
+        "wood_resin",
+        "wood_bamboo"
+      ]
+    },
+    {
+      "biome": "wood",
+      "tier": 1,
+      "scene": "scenes/map_scenes/map_env/wood/secondary/bamboo_wind_path.tscn",
+      "profile": "resources/content/terrain/wood/bamboo_wind_path.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "wood_fiber",
+        "berry",
+        "leaf",
+        "wood_seed",
+        "wood_herb",
+        "wood_mushroom"
+      ]
+    },
+    {
+      "biome": "wood",
+      "tier": 1,
+      "scene": "scenes/map_scenes/map_env/wood/secondary/honey_meadow.tscn",
+      "profile": "resources/content/terrain/wood/honey_meadow.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "wood_fiber",
+        "berry",
+        "leaf",
+        "wood_bamboo",
+        "wood_honey"
+      ]
+    },
+    {
+      "biome": "wood",
+      "tier": 1,
+      "scene": "scenes/map_scenes/map_env/wood/secondary/mossy_valley.tscn",
+      "profile": "resources/content/terrain/wood/mossy_valley.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "wood_fiber",
+        "berry",
+        "leaf",
+        "wood_resin",
+        "wood_mushroom",
+        "wood_bark"
+      ]
+    },
+    {
+      "biome": "wood",
+      "tier": 1,
+      "scene": "scenes/map_scenes/map_env/wood/secondary/tree_shadow_path.tscn",
+      "profile": "resources/content/terrain/wood/tree_shadow_path.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "wood_fiber",
+        "berry",
+        "leaf",
+        "wood_herb",
+        "wood_honey",
+        "wood_seed"
+      ]
+    },
+    {
+      "biome": "wood",
+      "tier": 1,
+      "scene": "scenes/map_scenes/map_env/wood/transmitting/gate_of_jade_abyss.tscn",
+      "profile": "resources/content/terrain/wood/gate_of_jade_abyss.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "wood_fiber",
+        "berry",
+        "leaf",
+        "wood_bamboo",
+        "wood_bark"
+      ]
+    },
+    {
+      "biome": "earth",
+      "tier": 2,
+      "scene": "scenes/map_scenes/map_env/earth/main/fossil_cliff.tscn",
+      "profile": "resources/content/terrain/earth/fossil_cliff.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "earth_clay",
+        "earth_bone",
+        "earth_ochre",
+        "earth_salt"
+      ]
+    },
+    {
+      "biome": "earth",
+      "tier": 2,
+      "scene": "scenes/map_scenes/map_env/earth/main/gem_vein.tscn",
+      "profile": "resources/content/terrain/earth/gem_vein.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "earth_clay",
+        "earth_quartz",
+        "earth_flint",
+        "earth_bone",
+        "earth_coal"
+      ]
+    },
+    {
+      "biome": "earth",
+      "tier": 2,
+      "scene": "scenes/map_scenes/map_env/earth/main/karst_cave.tscn",
+      "profile": "resources/content/terrain/earth/karst_cave.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "earth_clay",
+        "earth_coal",
+        "earth_ore",
+        "earth_quartz"
+      ]
+    },
+    {
+      "biome": "earth",
+      "tier": 2,
+      "scene": "scenes/map_scenes/map_env/earth/main/meteor_crater.tscn",
+      "profile": "resources/content/terrain/earth/meteor_crater.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "earth_clay",
+        "earth_ore",
+        "earth_quartz",
+        "earth_salt",
+        "earth_coal"
+      ]
+    },
+    {
+      "biome": "earth",
+      "tier": 2,
+      "scene": "scenes/map_scenes/map_env/earth/main/rocky_plain.tscn",
+      "profile": "resources/content/terrain/earth/rocky_plain.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "earth_clay",
+        "earth_ore",
+        "earth_salt",
+        "earth_bone",
+        "earth_ochre"
+      ]
+    },
+    {
+      "biome": "earth",
+      "tier": 2,
+      "scene": "scenes/map_scenes/map_env/earth/market/stone_market.tscn",
+      "profile": "resources/content/terrain/earth/stone_market.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "earth_clay",
+        "earth_quartz",
+        "earth_ore"
+      ]
+    },
+    {
+      "biome": "earth",
+      "tier": 2,
+      "scene": "scenes/map_scenes/map_env/earth/secondary/boulder_maze.tscn",
+      "profile": "resources/content/terrain/earth/boulder_maze.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "earth_clay",
+        "earth_coal",
+        "earth_flint",
+        "earth_salt"
+      ]
+    },
+    {
+      "biome": "earth",
+      "tier": 2,
+      "scene": "scenes/map_scenes/map_env/earth/secondary/crystal_cave.tscn",
+      "profile": "resources/content/terrain/earth/crystal_cave.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "earth_clay",
+        "earth_ochre",
+        "earth_ore",
+        "earth_bone"
+      ]
+    },
+    {
+      "biome": "earth",
+      "tier": 2,
+      "scene": "scenes/map_scenes/map_env/earth/secondary/gravel_highland.tscn",
+      "profile": "resources/content/terrain/earth/gravel_highland.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "earth_clay",
+        "earth_salt",
+        "earth_quartz"
+      ]
+    },
+    {
+      "biome": "earth",
+      "tier": 2,
+      "scene": "scenes/map_scenes/map_env/earth/secondary/quicksand_vortex.tscn",
+      "profile": "resources/content/terrain/earth/quicksand_vortex.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "earth_clay",
+        "earth_flint",
+        "earth_bone",
+        "earth_coal"
+      ]
+    },
+    {
+      "biome": "earth",
+      "tier": 2,
+      "scene": "scenes/map_scenes/map_env/earth/secondary/sandstone_canyon.tscn",
+      "profile": "resources/content/terrain/earth/sandstone_canyon.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "earth_clay",
+        "earth_ore",
+        "earth_quartz",
+        "earth_ochre"
+      ]
+    },
+    {
+      "biome": "earth",
+      "tier": 2,
+      "scene": "scenes/map_scenes/map_env/earth/transmitting/gate_of_stone.tscn",
+      "profile": "resources/content/terrain/earth/gate_of_stone.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "earth_clay",
+        "earth_salt",
+        "earth_coal"
+      ]
+    },
+    {
+      "biome": "water",
+      "tier": 3,
+      "scene": "scenes/map_scenes/map_env/water/main/coral_shoal.tscn",
+      "profile": "resources/content/terrain/water/coral_shoal.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "water_coral",
+        "water_pearl",
+        "fish",
+        "water_glue"
+      ]
+    },
+    {
+      "biome": "water",
+      "tier": 3,
+      "scene": "scenes/map_scenes/map_env/water/main/crystal_river.tscn",
+      "profile": "resources/content/terrain/water/crystal_river.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "water_coral",
+        "water_icejade",
+        "water_kelp",
+        "fish",
+        "water_pearl"
+      ]
+    },
+    {
+      "biome": "water",
+      "tier": 3,
+      "scene": "scenes/map_scenes/map_env/water/main/deep_sea_rift.tscn",
+      "profile": "resources/content/terrain/water/deep_sea_rift.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "water_coral",
+        "water_silk",
+        "water_glue",
+        "water_icejade",
+        "water_silverfish"
+      ]
+    },
+    {
+      "biome": "water",
+      "tier": 3,
+      "scene": "scenes/map_scenes/map_env/water/main/frozen_lake.tscn",
+      "profile": "resources/content/terrain/water/frozen_lake.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "water_coral",
+        "water_icejade",
+        "water_silverfish",
+        "fish",
+        "water_glue"
+      ]
+    },
+    {
+      "biome": "water",
+      "tier": 3,
+      "scene": "scenes/map_scenes/map_env/water/main/waterfall_cave.tscn",
+      "profile": "resources/content/terrain/water/waterfall_cave.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "water_coral",
+        "water_kelp",
+        "water_silverfish",
+        "water_pearl"
+      ]
+    },
+    {
+      "biome": "water",
+      "tier": 3,
+      "scene": "scenes/map_scenes/map_env/water/market/abyss_sea_market.tscn",
+      "profile": "resources/content/terrain/water/abyss_sea_market.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "water_coral",
+        "water_icejade",
+        "water_silk"
+      ]
+    },
+    {
+      "biome": "water",
+      "tier": 3,
+      "scene": "scenes/map_scenes/map_env/water/secondary/crystal_shoal.tscn",
+      "profile": "resources/content/terrain/water/crystal_shoal.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "water_coral",
+        "fish",
+        "water_driftwood",
+        "water_pearl",
+        "water_glue"
+      ]
+    },
+    {
+      "biome": "water",
+      "tier": 3,
+      "scene": "scenes/map_scenes/map_env/water/secondary/deep_sea_undercurrent.tscn",
+      "profile": "resources/content/terrain/water/deep_sea_undercurrent.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "water_coral",
+        "water_silverfish",
+        "water_silk",
+        "water_kelp"
+      ]
+    },
+    {
+      "biome": "water",
+      "tier": 3,
+      "scene": "scenes/map_scenes/map_env/water/secondary/frozen_lake_shore.tscn",
+      "profile": "resources/content/terrain/water/frozen_lake_shore.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "water_coral",
+        "fish",
+        "water_glue",
+        "water_icejade"
+      ]
+    },
+    {
+      "biome": "water",
+      "tier": 3,
+      "scene": "scenes/map_scenes/map_env/water/secondary/shallow_reef.tscn",
+      "profile": "resources/content/terrain/water/shallow_reef.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "water_coral",
+        "water_pearl",
+        "water_kelp",
+        "water_driftwood"
+      ]
+    },
+    {
+      "biome": "water",
+      "tier": 3,
+      "scene": "scenes/map_scenes/map_env/water/secondary/waterfall_pool.tscn",
+      "profile": "resources/content/terrain/water/waterfall_pool.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "water_coral",
+        "fish",
+        "water_silk",
+        "water_icejade",
+        "water_silverfish"
+      ]
+    },
+    {
+      "biome": "water",
+      "tier": 3,
+      "scene": "scenes/map_scenes/map_env/water/transmitting/gate_of_surging_sea.tscn",
+      "profile": "resources/content/terrain/water/gate_of_surging_sea.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "water_coral",
+        "water_glue",
+        "water_driftwood"
+      ]
+    },
+    {
+      "biome": "fire",
+      "tier": 4,
+      "scene": "scenes/map_scenes/map_env/fire/main/ash_plain.tscn",
+      "profile": "resources/content/terrain/fire/ash_plain.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "fire_obsidian",
+        "fire_flower",
+        "fire_ash"
+      ]
+    },
+    {
+      "biome": "fire",
+      "tier": 4,
+      "scene": "scenes/map_scenes/map_env/fire/main/lava_riverside.tscn",
+      "profile": "resources/content/terrain/fire/lava_riverside.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "fire_obsidian",
+        "fire_ember",
+        "fire_crystal",
+        "fire_ore"
+      ]
+    },
+    {
+      "biome": "fire",
+      "tier": 4,
+      "scene": "scenes/map_scenes/map_env/fire/main/obsidian_cliff.tscn",
+      "profile": "resources/content/terrain/fire/obsidian_cliff.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "fire_obsidian",
+        "fire_sulfur",
+        "fire_ash",
+        "fire_scale"
+      ]
+    },
+    {
+      "biome": "fire",
+      "tier": 4,
+      "scene": "scenes/map_scenes/map_env/fire/main/sulfur_rift.tscn",
+      "profile": "resources/content/terrain/fire/sulfur_rift.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "fire_obsidian",
+        "fire_flower",
+        "fire_ore"
+      ]
+    },
+    {
+      "biome": "fire",
+      "tier": 4,
+      "scene": "scenes/map_scenes/map_env/fire/main/volcanic_foothills.tscn",
+      "profile": "resources/content/terrain/fire/volcanic_foothills.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "fire_obsidian",
+        "fire_crystal",
+        "fire_scale",
+        "fire_ember"
+      ]
+    },
+    {
+      "biome": "fire",
+      "tier": 4,
+      "scene": "scenes/map_scenes/map_env/fire/market/scorched_wilds_exchange.tscn",
+      "profile": "resources/content/terrain/fire/scorched_wilds_exchange.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "fire_obsidian",
+        "fire_ash",
+        "fire_sulfur"
+      ]
+    },
+    {
+      "biome": "fire",
+      "tier": 4,
+      "scene": "scenes/map_scenes/map_env/fire/secondary/ash_hill.tscn",
+      "profile": "resources/content/terrain/fire/ash_hill.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "fire_obsidian",
+        "fire_ore",
+        "fire_ember",
+        "fire_flower"
+      ]
+    },
+    {
+      "biome": "fire",
+      "tier": 4,
+      "scene": "scenes/map_scenes/map_env/fire/secondary/geothermal_valley.tscn",
+      "profile": "resources/content/terrain/fire/geothermal_valley.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "fire_obsidian",
+        "fire_scale",
+        "fire_sulfur",
+        "fire_crystal"
+      ]
+    },
+    {
+      "biome": "fire",
+      "tier": 4,
+      "scene": "scenes/map_scenes/map_env/fire/secondary/igneous_cliff.tscn",
+      "profile": "resources/content/terrain/fire/igneous_cliff.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "fire_obsidian",
+        "fire_flower",
+        "fire_ash"
+      ]
+    },
+    {
+      "biome": "fire",
+      "tier": 4,
+      "scene": "scenes/map_scenes/map_env/fire/secondary/lava_plateau.tscn",
+      "profile": "resources/content/terrain/fire/lava_plateau.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "fire_obsidian",
+        "fire_ember",
+        "fire_crystal",
+        "fire_ore"
+      ]
+    },
+    {
+      "biome": "fire",
+      "tier": 4,
+      "scene": "scenes/map_scenes/map_env/fire/secondary/sulfur_passage.tscn",
+      "profile": "resources/content/terrain/fire/sulfur_passage.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "fire_obsidian",
+        "fire_sulfur",
+        "fire_ash",
+        "fire_scale"
+      ]
+    },
+    {
+      "biome": "fire",
+      "tier": 4,
+      "scene": "scenes/map_scenes/map_env/fire/transmitting/gate_of_scorched_wilds.tscn",
+      "profile": "resources/content/terrain/fire/gate_of_scorched_wilds.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "fire_obsidian",
+        "fire_flower",
+        "fire_ore"
+      ]
+    },
+    {
+      "biome": "gold",
+      "tier": 5,
+      "scene": "scenes/map_scenes/map_env/gold/main/copper_rust_forest.tscn",
+      "profile": "resources/content/terrain/gold/copper_rust_forest.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "gold_iron",
+        "gold_copper",
+        "gold_silver",
+        "gold_magnet"
+      ]
+    },
+    {
+      "biome": "gold",
+      "tier": 5,
+      "scene": "scenes/map_scenes/map_env/gold/main/gear_wasteland.tscn",
+      "profile": "resources/content/terrain/gold/gear_wasteland.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "gold_iron",
+        "gold_gear",
+        "gold_core",
+        "gold_copper",
+        "gold_wire"
+      ]
+    },
+    {
+      "biome": "gold",
+      "tier": 5,
+      "scene": "scenes/map_scenes/map_env/gold/main/golden_sand_plain.tscn",
+      "profile": "resources/content/terrain/gold/golden_sand_plain.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "gold_iron",
+        "gold_sand",
+        "gold_wire",
+        "gold_silver",
+        "gold_core"
+      ]
+    },
+    {
+      "biome": "gold",
+      "tier": 5,
+      "scene": "scenes/map_scenes/map_env/gold/main/iron_ridge_canyon.tscn",
+      "profile": "resources/content/terrain/gold/iron_ridge_canyon.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "gold_iron",
+        "gold_magnet",
+        "gold_wire"
+      ]
+    },
+    {
+      "biome": "gold",
+      "tier": 5,
+      "scene": "scenes/map_scenes/map_env/gold/main/magnetite_mine.tscn",
+      "profile": "resources/content/terrain/gold/magnetite_mine.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "gold_iron",
+        "gold_magnet",
+        "gold_gear",
+        "gold_core"
+      ]
+    },
+    {
+      "biome": "gold",
+      "tier": 5,
+      "scene": "scenes/map_scenes/map_env/gold/market/steel_dome_exchange.tscn",
+      "profile": "resources/content/terrain/gold/steel_dome_exchange.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "gold_iron",
+        "gold_silver",
+        "gold_sand"
+      ]
+    },
+    {
+      "biome": "gold",
+      "tier": 5,
+      "scene": "scenes/map_scenes/map_env/gold/secondary/alloy_rift_valley.tscn",
+      "profile": "resources/content/terrain/gold/alloy_rift_valley.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "gold_iron",
+        "gold_wire",
+        "gold_copper",
+        "gold_magnet"
+      ]
+    },
+    {
+      "biome": "gold",
+      "tier": 5,
+      "scene": "scenes/map_scenes/map_env/gold/secondary/magnetite_hills.tscn",
+      "profile": "resources/content/terrain/gold/magnetite_hills.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "gold_iron",
+        "gold_core",
+        "gold_sand",
+        "gold_gear"
+      ]
+    },
+    {
+      "biome": "gold",
+      "tier": 5,
+      "scene": "scenes/map_scenes/map_env/gold/secondary/ore_vein_field.tscn",
+      "profile": "resources/content/terrain/gold/ore_vein_field.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "gold_iron",
+        "gold_magnet",
+        "gold_silver"
+      ]
+    },
+    {
+      "biome": "gold",
+      "tier": 5,
+      "scene": "scenes/map_scenes/map_env/gold/secondary/rusted_plains.tscn",
+      "profile": "resources/content/terrain/gold/rusted_plains.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "gold_iron",
+        "gold_copper",
+        "gold_gear",
+        "gold_wire"
+      ]
+    },
+    {
+      "biome": "gold",
+      "tier": 5,
+      "scene": "scenes/map_scenes/map_env/gold/secondary/smelting_ruins.tscn",
+      "profile": "resources/content/terrain/gold/smelting_ruins.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "gold_iron",
+        "gold_sand",
+        "gold_silver",
+        "gold_core"
+      ]
+    },
+    {
+      "biome": "gold",
+      "tier": 5,
+      "scene": "scenes/map_scenes/map_env/gold/transmitting/gate_steel_dome.tscn",
+      "profile": "resources/content/terrain/gold/gate_steel_dome.tres",
+      "resources": [
+        "branch",
+        "stone",
+        "gold_iron",
+        "gold_magnet",
+        "gold_wire"
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "wood_warden",
+      "tier": 1,
+      "name": "青藤守御套装",
+      "bonuses": [
+        [
+          2,
+          {
+            "1": 10
+          }
+        ],
+        [
+          4,
+          {
+            "5": 100
+          }
+        ]
+      ]
+    },
+    {
+      "id": "wood_scholar",
+      "tier": 1,
+      "name": "青藤灵术套装",
+      "bonuses": [
+        [
+          2,
+          {
+            "2": 10
+          }
+        ],
+        [
+          4,
+          {
+            "6": 10
+          }
+        ]
+      ]
+    },
+    {
+      "id": "earth_warden",
+      "tier": 2,
+      "name": "岩骨守御套装",
+      "bonuses": [
+        [
+          2,
+          {
+            "1": 20
+          }
+        ],
+        [
+          4,
+          {
+            "5": 200
+          }
+        ]
+      ]
+    },
+    {
+      "id": "earth_scholar",
+      "tier": 2,
+      "name": "岩骨灵术套装",
+      "bonuses": [
+        [
+          2,
+          {
+            "2": 20
+          }
+        ],
+        [
+          4,
+          {
+            "6": 20
+          }
+        ]
+      ]
+    },
+    {
+      "id": "water_warden",
+      "tier": 3,
+      "name": "沧澜守御套装",
+      "bonuses": [
+        [
+          2,
+          {
+            "1": 30
+          }
+        ],
+        [
+          4,
+          {
+            "5": 300
+          }
+        ]
+      ]
+    },
+    {
+      "id": "water_scholar",
+      "tier": 3,
+      "name": "沧澜灵术套装",
+      "bonuses": [
+        [
+          2,
+          {
+            "2": 30
+          }
+        ],
+        [
+          4,
+          {
+            "6": 30
+          }
+        ]
+      ]
+    },
+    {
+      "id": "fire_warden",
+      "tier": 4,
+      "name": "赤曜守御套装",
+      "bonuses": [
+        [
+          2,
+          {
+            "1": 40
+          }
+        ],
+        [
+          4,
+          {
+            "5": 400
+          }
+        ]
+      ]
+    },
+    {
+      "id": "fire_scholar",
+      "tier": 4,
+      "name": "赤曜灵术套装",
+      "bonuses": [
+        [
+          2,
+          {
+            "2": 40
+          }
+        ],
+        [
+          4,
+          {
+            "6": 40
+          }
+        ]
+      ]
+    },
+    {
+      "id": "gold_warden",
+      "tier": 5,
+      "name": "天工守御套装",
+      "bonuses": [
+        [
+          2,
+          {
+            "1": 50
+          }
+        ],
+        [
+          4,
+          {
+            "5": 500
+          }
+        ]
+      ]
+    },
+    {
+      "id": "gold_scholar",
+      "tier": 5,
+      "name": "天工灵术套装",
+      "bonuses": [
+        [
+          2,
+          {
+            "2": 50
+          }
+        ],
+        [
+          4,
+          {
+            "6": 50
+          }
+        ]
+      ]
+    }
+  ],
+  "monsters": [
+    {
+      "path": "resources/monster/anvil_cuihuotiewei.tres",
+      "name": "淬火铁卫",
+      "biome": "earth",
+      "tier": 2,
+      "pool": "resources/content/drops/anvil_cuihuotiewei.tres",
+      "material": "earth_ore"
+    },
+    {
+      "path": "resources/monster/anvil_duantiezhano.tres",
+      "name": "锻铁战偶",
+      "biome": "earth",
+      "tier": 2,
+      "pool": "resources/content/drops/anvil_duantiezhano.tres",
+      "material": "earth_flint"
+    },
+    {
+      "path": "resources/monster/anvil_rongduanmobing.tres",
+      "name": "熔锻魔兵",
+      "biome": "fire",
+      "tier": 4,
+      "pool": "resources/content/drops/anvil_rongduanmobing.tres",
+      "material": "fire_flower"
+    },
+    {
+      "path": "resources/monster/berrybush_ducongyao.tres",
+      "name": "毒丛妖",
+      "biome": "wood",
+      "tier": 1,
+      "pool": "resources/content/drops/berrybush_ducongyao.tres",
+      "material": "wood_bark"
+    },
+    {
+      "path": "resources/monster/berrybush_mantengdushou.tres",
+      "name": "蔓藤毒兽",
+      "biome": "wood",
+      "tier": 1,
+      "pool": "resources/content/drops/berrybush_mantengdushou.tres",
+      "material": "wood_seed"
+    },
+    {
+      "path": "resources/monster/berrybush_yeguoshou.tres",
+      "name": "野果兽",
+      "biome": "wood",
+      "tier": 1,
+      "pool": "resources/content/drops/berrybush_yeguoshou.tres",
+      "material": "wood_bamboo"
+    },
+    {
+      "path": "resources/monster/fertileland_dimaiyao.tres",
+      "name": "地脉芽妖",
+      "biome": "wood",
+      "tier": 1,
+      "pool": "resources/content/drops/fertileland_dimaiyao.tres",
+      "material": "wood_fiber"
+    },
+    {
+      "path": "resources/monster/fertileland_nizhaogenxuguai.tres",
+      "name": "泥沼根须怪",
+      "biome": "water",
+      "tier": 3,
+      "pool": "resources/content/drops/fertileland_nizhaogenxuguai.tres",
+      "material": "water_silverfish"
+    },
+    {
+      "path": "resources/monster/fertileland_wotuyinmo.tres",
+      "name": "沃土蚓魔",
+      "biome": "water",
+      "tier": 3,
+      "pool": "resources/content/drops/fertileland_wotuyinmo.tres",
+      "material": "water_kelp"
+    },
+    {
+      "path": "resources/monster/fishingspot_shenshuijuao.tres",
+      "name": "深水巨螯",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/fishingspot_shenshuijuao.tres",
+      "material": "gold_gear"
+    },
+    {
+      "path": "resources/monster/fishingspot_shenyuanyumo.tres",
+      "name": "深渊鱼魔",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/fishingspot_shenyuanyumo.tres",
+      "material": "gold_gear"
+    },
+    {
+      "path": "resources/monster/fishingspot_shiyuyao.tres",
+      "name": "噬鱼妖",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/fishingspot_shiyuyao.tres",
+      "material": "gold_gear"
+    },
+    {
+      "path": "resources/monster/golddeposit_jingjinyanguai.tres",
+      "name": "晶金岩怪",
+      "biome": "earth",
+      "tier": 2,
+      "pool": "resources/content/drops/golddeposit_jingjinyanguai.tres",
+      "material": "earth_flint"
+    },
+    {
+      "path": "resources/monster/golddeposit_liujinhuanshou.tres",
+      "name": "鎏金幻兽",
+      "biome": "earth",
+      "tier": 2,
+      "pool": "resources/content/drops/golddeposit_liujinhuanshou.tres",
+      "material": "earth_clay"
+    },
+    {
+      "path": "resources/monster/golddeposit_suijingshoucaishou.tres",
+      "name": "碎金守财兽",
+      "biome": "earth",
+      "tier": 2,
+      "pool": "resources/content/drops/golddeposit_suijingshoucaishou.tres",
+      "material": "earth_flint"
+    },
+    {
+      "path": "resources/monster/iceberg_binglenghanshou.tres",
+      "name": "冰棱寒兽",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/iceberg_binglenghanshou.tres",
+      "material": "gold_magnet"
+    },
+    {
+      "path": "resources/monster/iceberg_dongjingmoxiang.tres",
+      "name": "冻晶魔像",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/iceberg_dongjingmoxiang.tres",
+      "material": "gold_copper"
+    },
+    {
+      "path": "resources/monster/iceberg_hanshuangbingpo.tres",
+      "name": "寒霜冰魄",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/iceberg_hanshuangbingpo.tres",
+      "material": "gold_sand"
+    },
+    {
+      "path": "resources/monster/irondeposit_heitiezhanshou.tres",
+      "name": "黑铁战兽",
+      "biome": "earth",
+      "tier": 2,
+      "pool": "resources/content/drops/irondeposit_heitiezhanshou.tres",
+      "material": "earth_bone"
+    },
+    {
+      "path": "resources/monster/irondeposit_kuangtiekuilai.tres",
+      "name": "矿铁傀儡",
+      "biome": "earth",
+      "tier": 2,
+      "pool": "resources/content/drops/irondeposit_kuangtiekuilai.tres",
+      "material": "earth_ore"
+    },
+    {
+      "path": "resources/monster/irondeposit_tielinmo.tres",
+      "name": "铁鳞魔",
+      "biome": "earth",
+      "tier": 2,
+      "pool": "resources/content/drops/irondeposit_tielinmo.tres",
+      "material": "earth_ore"
+    },
+    {
+      "path": "resources/monster/lake_bibolinggui.tres",
+      "name": "碧波灵龟",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/lake_bibolinggui.tres",
+      "material": "gold_copper"
+    },
+    {
+      "path": "resources/monster/lake_hudiyouying.tres",
+      "name": "湖底幽影",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/lake_hudiyouying.tres",
+      "material": "gold_gear"
+    },
+    {
+      "path": "resources/monster/lake_huxinshuiyan.tres",
+      "name": "湖心水魇",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/lake_huxinshuiyan.tres",
+      "material": "gold_gear"
+    },
+    {
+      "path": "resources/monster/lavalake_chiyanrongshou.tres",
+      "name": "赤焰熔兽",
+      "biome": "fire",
+      "tier": 4,
+      "pool": "resources/content/drops/lavalake_chiyanrongshou.tres",
+      "material": "fire_flower"
+    },
+    {
+      "path": "resources/monster/lavalake_ronghuoyanxi.tres",
+      "name": "熔火岩蜥",
+      "biome": "fire",
+      "tier": 4,
+      "pool": "resources/content/drops/lavalake_ronghuoyanxi.tres",
+      "material": "fire_ash"
+    },
+    {
+      "path": "resources/monster/lavalake_yanliumohun.tres",
+      "name": "炎流魔魂",
+      "biome": "fire",
+      "tier": 4,
+      "pool": "resources/content/drops/lavalake_yanliumohun.tres",
+      "material": "fire_scale"
+    },
+    {
+      "path": "resources/monster/merchant_heishihuwei.tres",
+      "name": "黑市护卫",
+      "biome": "earth",
+      "tier": 2,
+      "pool": "resources/content/drops/merchant_heishihuwei.tres",
+      "material": "earth_clay"
+    },
+    {
+      "path": "resources/monster/merchant_heixinyongbing.tres",
+      "name": "黑心佣兵",
+      "biome": "water",
+      "tier": 3,
+      "pool": "resources/content/drops/merchant_heixinyongbing.tres",
+      "material": "water_silk"
+    },
+    {
+      "path": "resources/monster/merchant_youdangdaofei.tres",
+      "name": "游荡盗匪",
+      "biome": "earth",
+      "tier": 2,
+      "pool": "resources/content/drops/merchant_youdangdaofei.tres",
+      "material": "earth_quartz"
+    },
+    {
+      "path": "resources/monster/river_hezhaoshuiguai.tres",
+      "name": "河沼水怪",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/river_hezhaoshuiguai.tres",
+      "material": "gold_copper"
+    },
+    {
+      "path": "resources/monster/river_jiliuyoujiao.tres",
+      "name": "激流游蛟",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/river_jiliuyoujiao.tres",
+      "material": "gold_silver"
+    },
+    {
+      "path": "resources/monster/river_zhulangshuiling.tres",
+      "name": "逐浪水灵",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/river_zhulangshuiling.tres",
+      "material": "gold_iron"
+    },
+    {
+      "path": "resources/monster/rockwall_lieyanjuling.tres",
+      "name": "裂岩巨灵",
+      "biome": "water",
+      "tier": 3,
+      "pool": "resources/content/drops/rockwall_lieyanjuling.tres",
+      "material": "water_glue"
+    },
+    {
+      "path": "resources/monster/rockwall_shijiashouwei.tres",
+      "name": "石甲守卫",
+      "biome": "water",
+      "tier": 3,
+      "pool": "resources/content/drops/rockwall_shijiashouwei.tres",
+      "material": "water_silk"
+    },
+    {
+      "path": "resources/monster/rockwall_yankeshou.tres",
+      "name": "岩壳兽",
+      "biome": "water",
+      "tier": 3,
+      "pool": "resources/content/drops/rockwall_yankeshou.tres",
+      "material": "water_silk"
+    },
+    {
+      "path": "resources/monster/sandpile_huangmoshaxingshou.tres",
+      "name": "荒漠沙行兽",
+      "biome": "water",
+      "tier": 3,
+      "pool": "resources/content/drops/sandpile_huangmoshaxingshou.tres",
+      "material": "water_glue"
+    },
+    {
+      "path": "resources/monster/sandpile_huangshayanyinshou.tres",
+      "name": "黄沙岩隐兽",
+      "biome": "water",
+      "tier": 3,
+      "pool": "resources/content/drops/sandpile_huangshayanyinshou.tres",
+      "material": "water_silverfish"
+    },
+    {
+      "path": "resources/monster/sandpile_liushashaxie.tres",
+      "name": "流沙沙蝎",
+      "biome": "water",
+      "tier": 3,
+      "pool": "resources/content/drops/sandpile_liushashaxie.tres",
+      "material": "water_pearl"
+    },
+    {
+      "path": "resources/monster/snowpile_hanshuangxueguai.tres",
+      "name": "寒霜雪怪",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/snowpile_hanshuangxueguai.tres",
+      "material": "gold_sand"
+    },
+    {
+      "path": "resources/monster/snowpile_linfengxueyao.tres",
+      "name": "凛风雪妖",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/snowpile_linfengxueyao.tres",
+      "material": "gold_copper"
+    },
+    {
+      "path": "resources/monster/snowpile_xueyuanxuerongshou.tres",
+      "name": "雪原雪绒兽",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/snowpile_xueyuanxuerongshou.tres",
+      "material": "gold_wire"
+    },
+    {
+      "path": "resources/monster/treasurechest_cangbaoxieling.tres",
+      "name": "藏宝邪灵",
+      "biome": "wood",
+      "tier": 1,
+      "pool": "resources/content/drops/treasurechest_cangbaoxieling.tres",
+      "material": "wood_seed"
+    },
+    {
+      "path": "resources/monster/treasurechest_mibaoshiying.tres",
+      "name": "秘宝噬影",
+      "biome": "water",
+      "tier": 3,
+      "pool": "resources/content/drops/treasurechest_mibaoshiying.tres",
+      "material": "water_pearl"
+    },
+    {
+      "path": "resources/monster/treasurechest_shouxianghuanling.tres",
+      "name": "守箱幻灵",
+      "biome": "earth",
+      "tier": 2,
+      "pool": "resources/content/drops/treasurechest_shouxianghuanling.tres",
+      "material": "earth_bone"
+    },
+    {
+      "path": "resources/monster/tree_gulinshuren.tres",
+      "name": "古林树人",
+      "biome": "wood",
+      "tier": 1,
+      "pool": "resources/content/drops/tree_gulinshuren.tres",
+      "material": "wood_mushroom"
+    },
+    {
+      "path": "resources/monster/tree_kumujing.tres",
+      "name": "枯木精",
+      "biome": "wood",
+      "tier": 1,
+      "pool": "resources/content/drops/tree_kumujing.tres",
+      "material": "wood_resin"
+    },
+    {
+      "path": "resources/monster/tree_shutengmo.tres",
+      "name": "树藤魔",
+      "biome": "wood",
+      "tier": 1,
+      "pool": "resources/content/drops/tree_shutengmo.tres",
+      "material": "wood_resin"
+    },
+    {
+      "path": "resources/monster/undergroundlake_anyuan_shuiling.tres",
+      "name": "暗渊水灵",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/undergroundlake_anyuan_shuiling.tres",
+      "material": "gold_wire"
+    },
+    {
+      "path": "resources/monster/undergroundlake_didi_youlinshou.tres",
+      "name": "地底幽鳞兽",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/undergroundlake_didi_youlinshou.tres",
+      "material": "gold_iron"
+    },
+    {
+      "path": "resources/monster/undergroundlake_xueju_shuixi.tres",
+      "name": "穴居水蜥",
+      "biome": "gold",
+      "tier": 5,
+      "pool": "resources/content/drops/undergroundlake_xueju_shuixi.tres",
+      "material": "gold_gear"
+    }
+  ],
+  "stations": {
+    "": "徒手",
+    "workbench": "工作台",
+    "kiln": "陶窑",
+    "alchemy": "炼药台",
+    "loom": "织造台",
+    "forge": "锻造炉",
+    "master_forge": "精工台"
+  }
+}

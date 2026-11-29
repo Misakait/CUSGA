@@ -14,6 +14,12 @@ class_name TerrainCardData
 ## 地形卡显示图标。
 @export var CardIcon: Texture2D
 
+## 地图资源点的材质主题色；白色时按采集标签选择兼容配色。
+@export var WorldTint: Color = Color.WHITE
+
+## 地图资源点的卡框与鼠标命中倍率；不改变实体阻挡尺寸。
+@export_range(0.8, 1.4, 0.02) var WorldVisualScale: float = 1.0
+
 ## 地形卡描述文本。
 @export_multiline var Description: String = ""
 

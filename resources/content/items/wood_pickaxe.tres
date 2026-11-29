@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/tool/tool_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/StonePickaxe.png" id="icon"]
+
+[resource]
+script = ExtResource("script")
+ValidSlots = Array[int]([6])
+TargetGatheringTag = &"stone"
+GatheringTimeReduction = 8
+YieldGrowth = 0
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"wood", &"content_item"])
+BuyPrice = 80
+SellPrice = 40
+CardId = &"wood_pickaxe"
+CardName = "青藤镐"
+CardIcon = ExtResource("icon")
+Description = "对应矿石采集：减少 8 行动值，每条成功掉落额外 +0。"

@@ -1,18 +1,19 @@
 [gd_resource type="Resource" format=3 uid="uid://c5ge1tt8p2huf"]
 
-[ext_resource type="Script" uid="uid://d3ajy7b7py2kl" path="res://resources/item/tool/tool_data.gd" id="1_6wh3m"]
-[ext_resource type="Texture2D" uid="uid://6vcdcjctnm2h" path="res://res/tool/GoldenAx.png" id="1_mj5lb"]
+[ext_resource type="Script" path="res://resources/item/tool/tool_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/GoldenAx.png" id="icon"]
 
 [resource]
-script = ExtResource("1_6wh3m")
+script = ExtResource("script")
 ValidSlots = Array[int]([5])
+TargetGatheringTag = &"wood"
+GatheringTimeReduction = 24
+YieldGrowth = 2
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"GoldenAx", &"gold", &"content_item"])
 BuyPrice = 800
 SellPrice = 400
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"GoldenAx"])
 CardId = &"GoldenAx"
 CardName = "金斧"
-CardIcon = ExtResource("1_mj5lb")
-Description = "你把他打造得又沉又锋利
-"
-metadata/_custom_type_script = "uid://d3ajy7b7py2kl"
+CardIcon = ExtResource("icon")
+Description = "对应木材采集：减少 24 行动值，每条成功掉落额外 +2。"

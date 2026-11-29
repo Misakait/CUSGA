@@ -1,0 +1,205 @@
+[gd_resource type="Resource" script_class="RoomTerrainProfile" format=3]
+
+[ext_resource type="Script" path="res://core/map/room_terrain_profile.gd" id="profile"]
+[ext_resource type="Script" path="res://core/map/room_terrain_pool_entry.gd" id="entry"]
+[ext_resource type="Script" path="res://resources/interaction/terrain_card_data.gd" id="terrain"]
+[ext_resource type="Script" path="res://resources/interaction/reusable_gathering_interaction.gd" id="gather"]
+[ext_resource type="Script" path="res://resources/loot/loot_drop.gd" id="drop"]
+[ext_resource type="Script" path="res://resources/loot/loot_table.gd" id="loot"]
+[ext_resource type="Resource" path="res://items/items/branch.tres" id="item0"]
+[ext_resource type="Texture2D" path="res://res/content/icons/branch.svg" id="icon0"]
+[ext_resource type="Resource" path="res://items/items/littlerock.tres" id="item1"]
+[ext_resource type="Texture2D" path="res://res/content/icons/stone.svg" id="icon1"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_iron.tres" id="item2"]
+[ext_resource type="Texture2D" path="res://res/content/icons/gold_iron.svg" id="icon2"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_magnet.tres" id="item3"]
+[ext_resource type="Texture2D" path="res://res/content/icons/gold_magnet.svg" id="icon3"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_silver.tres" id="item4"]
+[ext_resource type="Texture2D" path="res://res/content/icons/gold_silver.svg" id="icon4"]
+
+[sub_resource type="Resource" id="drop0"]
+script = ExtResource("drop")
+Item = ExtResource("item0")
+MinAmount = 2
+MaxAmount = 4
+
+[sub_resource type="Resource" id="loot0"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("drop0")])
+
+[sub_resource type="Resource" id="gather0"]
+script = ExtResource("gather")
+TimeCost = 36
+GatheringTag = &"wood"
+EncounterTag = &"gold_encounter"
+MinimumTimeCost = 4
+EffectiveToolSlot = 5
+MaxHarvestCount = 3
+RefreshTimeCost = 200
+DropTable = SubResource("loot0")
+
+[sub_resource type="Resource" id="terrain0"]
+script = ExtResource("terrain")
+CardId = &"ore_vein_field_branch"
+CardName = "树枝林"
+CardIcon = ExtResource("icon0")
+WorldTint = Color(0.721569, 0.600000, 0.388235, 1)
+WorldVisualScale = 1.2
+Description = "可采集 3 次，每次 2～4 个；耗尽后经过 200 行动值再生。基础耗时 36，对应工具可减耗。"
+InteractionBehavior = SubResource("gather0")
+
+[sub_resource type="Resource" id="entry0"]
+script = ExtResource("entry")
+TerrainData = SubResource("terrain0")
+Weight = 2.0
+
+[sub_resource type="Resource" id="drop1"]
+script = ExtResource("drop")
+Item = ExtResource("item1")
+MinAmount = 2
+MaxAmount = 4
+
+[sub_resource type="Resource" id="loot1"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("drop1")])
+
+[sub_resource type="Resource" id="gather1"]
+script = ExtResource("gather")
+TimeCost = 36
+GatheringTag = &"stone"
+EncounterTag = &"gold_encounter"
+MinimumTimeCost = 4
+EffectiveToolSlot = 6
+MaxHarvestCount = 3
+RefreshTimeCost = 200
+DropTable = SubResource("loot1")
+
+[sub_resource type="Resource" id="terrain1"]
+script = ExtResource("terrain")
+CardId = &"ore_vein_field_stone"
+CardName = "小石块矿脉"
+CardIcon = ExtResource("icon1")
+WorldTint = Color(0.701961, 0.705882, 0.682353, 1)
+WorldVisualScale = 1.08
+Description = "可采集 3 次，每次 2～4 个；耗尽后经过 200 行动值再生。基础耗时 36，对应工具可减耗。"
+InteractionBehavior = SubResource("gather1")
+
+[sub_resource type="Resource" id="entry1"]
+script = ExtResource("entry")
+TerrainData = SubResource("terrain1")
+Weight = 2.0
+
+[sub_resource type="Resource" id="drop2"]
+script = ExtResource("drop")
+Item = ExtResource("item2")
+MinAmount = 2
+MaxAmount = 4
+
+[sub_resource type="Resource" id="loot2"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("drop2")])
+
+[sub_resource type="Resource" id="gather2"]
+script = ExtResource("gather")
+TimeCost = 36
+GatheringTag = &"stone"
+EncounterTag = &"gold_encounter"
+MinimumTimeCost = 4
+EffectiveToolSlot = 6
+MaxHarvestCount = 3
+RefreshTimeCost = 200
+DropTable = SubResource("loot2")
+
+[sub_resource type="Resource" id="terrain2"]
+script = ExtResource("terrain")
+CardId = &"ore_vein_field_gold_iron"
+CardName = "精铁矿矿脉"
+CardIcon = ExtResource("icon2")
+WorldTint = Color(0.678431, 0.717647, 0.784314, 1)
+WorldVisualScale = 1.18
+Description = "可采集 3 次，每次 2～4 个；耗尽后经过 200 行动值再生。基础耗时 36，对应工具可减耗。"
+InteractionBehavior = SubResource("gather2")
+
+[sub_resource type="Resource" id="entry2"]
+script = ExtResource("entry")
+TerrainData = SubResource("terrain2")
+Weight = 2.0
+
+[sub_resource type="Resource" id="drop3"]
+script = ExtResource("drop")
+Item = ExtResource("item3")
+MinAmount = 2
+MaxAmount = 4
+
+[sub_resource type="Resource" id="loot3"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("drop3")])
+
+[sub_resource type="Resource" id="gather3"]
+script = ExtResource("gather")
+TimeCost = 36
+GatheringTag = &"stone"
+EncounterTag = &"gold_encounter"
+MinimumTimeCost = 4
+EffectiveToolSlot = 6
+MaxHarvestCount = 3
+RefreshTimeCost = 200
+DropTable = SubResource("loot3")
+
+[sub_resource type="Resource" id="terrain3"]
+script = ExtResource("terrain")
+CardId = &"ore_vein_field_gold_magnet"
+CardName = "磁石矿脉"
+CardIcon = ExtResource("icon3")
+WorldTint = Color(0.576471, 0.623529, 0.725490, 1)
+WorldVisualScale = 1.16
+Description = "可采集 3 次，每次 2～4 个；耗尽后经过 200 行动值再生。基础耗时 36，对应工具可减耗。"
+InteractionBehavior = SubResource("gather3")
+
+[sub_resource type="Resource" id="entry3"]
+script = ExtResource("entry")
+TerrainData = SubResource("terrain3")
+Weight = 3.0
+
+[sub_resource type="Resource" id="drop4"]
+script = ExtResource("drop")
+Item = ExtResource("item4")
+MinAmount = 2
+MaxAmount = 4
+
+[sub_resource type="Resource" id="loot4"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("drop4")])
+
+[sub_resource type="Resource" id="gather4"]
+script = ExtResource("gather")
+TimeCost = 36
+GatheringTag = &"stone"
+EncounterTag = &"gold_encounter"
+MinimumTimeCost = 4
+EffectiveToolSlot = 6
+MaxHarvestCount = 3
+RefreshTimeCost = 200
+DropTable = SubResource("loot4")
+
+[sub_resource type="Resource" id="terrain4"]
+script = ExtResource("terrain")
+CardId = &"ore_vein_field_gold_silver"
+CardName = "银矿矿脉"
+CardIcon = ExtResource("icon4")
+WorldTint = Color(0.827451, 0.862745, 0.898039, 1)
+WorldVisualScale = 1.14
+Description = "可采集 3 次，每次 2～4 个；耗尽后经过 200 行动值再生。基础耗时 36，对应工具可减耗。"
+InteractionBehavior = SubResource("gather4")
+
+[sub_resource type="Resource" id="entry4"]
+script = ExtResource("entry")
+TerrainData = SubResource("terrain4")
+Weight = 3.0
+
+[resource]
+script = ExtResource("profile")
+TerrainPool = Array[ExtResource("entry")]([SubResource("entry0"), SubResource("entry1"), SubResource("entry2"), SubResource("entry3"), SubResource("entry4")])
+GuaranteedEntries = Array[ExtResource("entry")]([SubResource("entry0"), SubResource("entry1"), SubResource("entry2"), SubResource("entry3"), SubResource("entry4")])
+MinCount = 6
+MaxCount = 8

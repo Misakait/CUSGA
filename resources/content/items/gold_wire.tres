@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/item_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/content/icons/gold_wire.svg" id="icon"]
+
+[resource]
+script = ExtResource("script")
+MaxStackSize = 64
+ItemTags = Array[StringName]([&"gold", &"content_item"])
+BuyPrice = 40
+SellPrice = 20
+CardId = &"gold_wire"
+CardName = "精金丝"
+CardIcon = ExtResource("icon")
+Description = "金生态材料，可用于加工、补给或装备制作。"

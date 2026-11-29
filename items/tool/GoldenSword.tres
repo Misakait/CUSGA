@@ -1,17 +1,24 @@
 [gd_resource type="Resource" format=3 uid="uid://bpnbkglgu4iqy"]
 
-[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="1_5ve86"]
-[ext_resource type="Texture2D" uid="uid://c2j02363pk87g" path="res://res/tool/GoldenSword.png" id="1_bj4ui"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/GoldenSword.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 0
+MinValue = 150
+MaxValue = 150
 
 [resource]
-script = ExtResource("1_5ve86")
+script = ExtResource("script")
 ValidSlots = Array[int]([4])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"GoldenSword", &"gold", &"content_item"])
 BuyPrice = 910
 SellPrice = 455
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"GoldenSword"])
 CardId = &"GoldenSword"
 CardName = "金剑"
-CardIcon = ExtResource("1_bj4ui")
-Description = "看起来很华丽"
-metadata/_custom_type_script = "uid://brrku88jpbiw5"
+CardIcon = ExtResource("icon")
+Description = "物攻 +150"

@@ -1,15 +1,24 @@
 [gd_resource type="Resource" format=3 uid="uid://bdnl3rc3gx6sq"]
 
-[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="1_lv0sf"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/StoneHammer.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 0
+MinValue = 30
+MaxValue = 30
 
 [resource]
-script = ExtResource("1_lv0sf")
+script = ExtResource("script")
 ValidSlots = Array[int]([4])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"StoneHammer", &"wood", &"content_item"])
 BuyPrice = 110
 SellPrice = 55
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"StoneHammer"])
 CardId = &"StoneHammer"
 CardName = "石锤"
-Description = "锤石！锤怪！"
-metadata/_custom_type_script = "uid://brrku88jpbiw5"
+CardIcon = ExtResource("icon")
+Description = "物攻 +30"

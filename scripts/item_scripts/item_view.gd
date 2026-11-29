@@ -7,11 +7,13 @@ signal Released(card: Node2D)
 signal HoverStarted(card: Node2D)
 signal HoverEnded(card: Node2D)
 
+const TEMPLATE_TINT: Shader = preload("res://resources/interaction/card_template_tint.gdshader")
+
 ## 动画参数资产；每个实例复制动画库后应用，避免共享资源被运行时改写。
 @export var MotionConfig: Resource = preload("res://resources/interaction/item_motion_config.tres")
 ## 地形实体使用的物理层；默认第 6 层，与玩家的碰撞掩码一致。
 @export_flags_2d_physics var TerrainCollisionLayer: int = 32
-## 地形卡视觉基础倍率；不缩放碰撞形状。
+## 地形卡视觉与鼠标命中基础倍率；不缩放实体阻挡形状。
 @export_range(0.25, 5.0, 0.05) var TerrainVisualScale: float = 1.0
 
 var RoomPosition: Vector2i = Vector2i.ZERO
@@ -22,6 +24,9 @@ var _card_data: Resource = null
 var _interaction_disabled: bool = false
 var _hovered: bool = false
 var _base_visual_scale: Vector2 = Vector2.ONE
+var _resource_tint: Color = Color("83b86d")
+var _icon_base_scale: Vector2 = Vector2.ONE
+var _template_material: ShaderMaterial = null
 ## 长按破坏期间的整卡抖动；在 _ready 中按动作参数构造，节点未就绪时保持为空。
 var _shake: DestroyShake = null
 
@@ -29,6 +34,7 @@ var _shake: DestroyShake = null
 @onready var _button: Button = $Visuals/PlayerView
 @onready var _label: Label = $Visuals/PlayerView/Label
 @onready var _icon: Sprite2D = $Visuals/PlayerView/Icon
+@onready var _status: Label = $Visuals/PlayerView/Amount
 ## 不参与抖动的进度锚点；长按圆环锚定它而不是 _icon，否则整张卡牌一抖圆环就会跟着抖。
 ## 它挂在根节点下而不是 Visuals 子树里，因为被抖动的正是 Visuals。
 @onready var _progress_anchor: Marker2D = $ProgressAnchor
@@ -42,6 +48,12 @@ var _shake: DestroyShake = null
 ## @return 无返回值。
 func _ready() -> void:
 	_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# 只对现有模板底图换色，保留原卡框和物品图标；每张卡使用独立材质。
+	_template_material = ShaderMaterial.new()
+	_template_material.shader = TEMPLATE_TINT
+	_button.material = _template_material
+	_status.offset_left = 0.0
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_interaction.input_pickable = true
 	_interaction.collision_layer = 1
 	_interaction.collision_mask = 0
@@ -92,12 +104,9 @@ func InitializeTerrain(terrain_instance: RefCounted) -> void:
 		return
 	_terrain_instance = terrain_instance
 	_card_data = data
-	_base_visual_scale = Vector2.ONE * TerrainVisualScale
 	_collision.set_deferred("disabled", false)
 	collision_layer = TerrainCollisionLayer
 	collision_mask = 0
-	_configure_motion()
-	_animation_player.play("Idle")
 	RefreshView()
 
 
@@ -150,23 +159,93 @@ func RefreshView() -> void:
 		return
 	_label.text = String(_card_data.get("CardName"))
 	_icon.texture = _card_data.get("CardIcon") as Texture2D
+	# 不同物品图标原图大小不同；固定图标占用范围，避免大纹理盖住名称与状态。
+	if _icon.texture != null:
+		_icon_base_scale = Vector2.ONE * (62.0 / maxf(_icon.texture.get_width(), _icon.texture.get_height()))
+	var configured_scale: Variant = _card_data.get("WorldVisualScale")
+	var resource_scale: float = float(configured_scale) if configured_scale is float else 1.0
+	_base_visual_scale = Vector2.ONE * TerrainVisualScale * clampf(resource_scale, 0.8, 1.4)
+	_interaction.scale = _base_visual_scale
+	_resource_tint = _resolve_resource_tint()
+	_configure_motion()
+	_apply_state_appearance()
 	# 锚点位置由图标纹理尺寸推导，纹理变化后必须重算，否则圆环会停在旧图标的右下角。
 	if _shake != null:
 		_shake.SyncAnchor(_icon, _progress_anchor)
-	_base_visual_scale = Vector2.ONE * TerrainVisualScale
 	_visuals.visible = true
-	_visuals.scale = _base_visual_scale
-	_visuals.self_modulate = Color.WHITE if not _interaction_disabled else Color(0.48, 0.48, 0.48)
+	_visuals.scale = _base_visual_scale * (0.72 if _interaction_disabled else 1.0)
+	if not _interaction_disabled:
+		_animation_player.play("Idle")
+	else:
+		_animation_player.stop()
+		_visuals.modulate = Color.WHITE
+	_update_status()
 
 
 ## 禁用或恢复交互；冷却中的地形仍保留实体碰撞。
 ## @param disabled 是否禁止鼠标命中。
 ## @return 无返回值。
 func SetInteractionDisabled(disabled: bool) -> void:
+	var changed: bool = disabled != _interaction_disabled
 	_interaction_disabled = disabled
 	_update_pickable()
-	if is_node_ready():
-		_visuals.self_modulate = Color(0.48, 0.48, 0.48) if disabled else Color.WHITE
+	if not is_node_ready() or _card_data == null:
+		return
+	if changed:
+		if _hovered:
+			_on_mouse_exited()
+		# 冷却不是普通禁用色：停止呼吸与悬停，避免动画下一帧把耗尽态覆盖回亮色。
+		_animation_player.stop()
+		_visuals.modulate = Color.WHITE
+		_visuals.scale = _base_visual_scale * (0.72 if disabled else 1.0)
+		_apply_state_appearance()
+		if disabled:
+			SetDestroying(false)
+		else:
+			_animation_player.play("Idle")
+	_update_status()
+
+
+func _resolve_resource_tint() -> Color:
+	var configured: Variant = _card_data.get("WorldTint")
+	if configured is Color and configured != Color.WHITE:
+		return configured
+	var behavior: Resource = _card_data.get("InteractionBehavior") as Resource
+	if behavior is GatheringInteraction or behavior is ReusableGatheringInteraction:
+		match String(behavior.get("GatheringTag")):
+			"stone", "earth", "ore": return Color("b6a18b")
+			"fishing", "water": return Color("63c6de")
+			"wood": return Color("b69262")
+	return Color("83b86d")
+
+
+func _apply_state_appearance() -> void:
+	var tint: Color = Color("777d79") if _interaction_disabled else _resource_tint
+	_template_material.set_shader_parameter("template_tint", tint)
+	_icon.scale = _icon_base_scale * (0.65 if _interaction_disabled else 1.0)
+	_icon.self_modulate = Color(0.36, 0.39, 0.37) if _interaction_disabled else Color.WHITE
+	_label.add_theme_color_override("font_color", Color("aab2ad") if _interaction_disabled else Color("f3f3e8"))
+	_status.add_theme_color_override("font_color", Color("e6dcc7"))
+	_status.visible = _interaction_disabled
+	_visuals.self_modulate = Color.WHITE
+
+
+func _update_status() -> void:
+	if _terrain_instance == null:
+		return
+	var behavior: Resource = _card_data.get("InteractionBehavior") as Resource
+	if behavior is ReusableGatheringInteraction:
+		if _interaction_disabled:
+			var time: Node = get_node_or_null("/root/TimeSystem")
+			var now: int = int(time.get("TotalTimePassed")) if time != null else 0
+			var remaining: int = maxi(0, int(_terrain_instance.get("RefreshReadyTotalTime")) - now)
+			_status.text = "再生 %d" % remaining
+		else:
+			var count: int = int(_terrain_instance.get("RemainingGatheringCount"))
+			var maximum: int = int(behavior.get("MaxHarvestCount"))
+			_status.text = "可采 %d/%d" % [maximum if count < 0 else count, maximum]
+	else:
+		_status.text = "不可用" if _interaction_disabled else "可采集" if behavior is GatheringInteraction else "可交互"
 
 
 ## 切换「正在被长按破坏」的抖动表现；重复调用同一状态不产生额外影响。

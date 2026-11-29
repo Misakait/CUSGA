@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://resources/monster/monster_skill_entry_data.gd" id="csv_entry_script"]
 [ext_resource type="Script" path="res://resources/monster/monster_skill_set_data.gd" id="csv_set_script"]
 [ext_resource type="Script" path="res://resources/stats/starting_stats.gd" id="csv_stats_script"]
+[ext_resource type="Resource" path="res://resources/content/drops/irondeposit_kuangtiekuilai.tres" id="content_drop_pool"]
+
 [sub_resource type="Resource" id="CSV_MonsterSkillSet"]
 script = ExtResource("csv_set_script")
 Skills = Array[ExtResource("csv_entry_script")]([])
@@ -48,3 +50,5 @@ ElementalProperty = 2
 SkillSet = SubResource("CSV_MonsterSkillSet")
 metadata/_custom_type_script = "uid://buhigatdeqss6"
 Faction = 0
+
+drop_pool = ExtResource("content_drop_pool")

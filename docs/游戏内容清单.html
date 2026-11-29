@@ -1,0 +1,861 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CUSGA 游戏内容清单</title>
+<style>body{margin:0;background:#f4f1e9;color:#29332d;font:16px/1.7 "Microsoft YaHei",sans-serif}main{max-width:1500px;margin:auto;padding:32px}h1{font-size:38px;margin:10px 0}h2{margin-top:55px;border-bottom:2px solid #b6c3b1;padding-bottom:8px}p{max-width:1100px}header{position:sticky;top:0;background:#173a2e;color:white;padding:15px 32px;z-index:2;display:flex;align-items:center;gap:20px}header input{border:0;border-radius:6px;padding:11px;width:min(500px,65vw);font:inherit}.table-wrap{overflow:auto;background:white;border:1px solid #c9d1c7;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #dce3d9;min-width:80px}th{background:#e1eadf;color:#173a2e}td:last-child{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}tr:nth-child(even){background:#f8faf6}tr:hover{background:#edf4e9}.note{color:#c3dec8;font-size:14px}footer{padding:40px;text-align:center;color:#657061}@media print{header{position:static}input{display:none}main{padding:0}table{font-size:10px}}</style>
+<header><strong>CUSGA · 内容清单</strong><input id="search" placeholder="搜索物品、材料、配方或地图名称"><span class="note">筛选所有表格 · 清空恢复全部</span></header><main><h1>游戏内容清单</h1>
+<p>更新日期：2026-11-29。本文列出当前已经接入游戏的五生态内容，覆盖 246 项物品配置（包括沿用旧物品）、200 个生产配方、10 套套装、60 张地图和 51 种生态怪物。没有把旧稿中的养殖、强化或附魔设想写成已经实现的功能。</p>
+<p>本清单由 `resources/content/content_manifest.json` 与实际资源生成；规则和数值的权威汇总仍是《游戏机制与玩法内容》。遗珍、设施、装备、补给都使用实际库存和既有结算流程。</p>
+<h2>开始游玩</h2>
+<p>1. 新开一局，选择两张开局技能卡。空行囊仍为空手起步。</p>
+<p>2. 在木生态收集树枝、小石块、粗麻；按 Tab 搜索“工作台”，使用树枝6、小石块4、粗麻3制作。</p>
+<p>3. 打开背包，左键工作台选择“放置”；靠近按 F 打开制作。附近有墙体、其它实体阻挡时换到可达的一侧。</p>
+<p>4. 寻找树脂和古树皮，加工韧木板与树皮纤维，制作青藤武器、工具、防具及32格行囊。行囊也要从背包菜单“使用补给”才生效。</p>
+<p>5. 按木→土→水→火→金推进；陶窑、炼药台、织造台、锻造炉、精工台依次扩展制作能力。所有基本配方只使用当前及以前阶段材料。</p>
+<p>6. 五行遗珍可掉落，也可稳定合成。归藏匣按 F 会将能完整容纳的遗珍整组移入本局收获，寄存后本局不可撤回，结束本局后进入仓库。</p>
+<p>7. 想完成本局，在精工台将五种遗珍各1个制作成“五行归途印”，制作并放置归途祭坛，持印靠近按 F 通关。需要通关的遗珍先留在背包，避免提前寄存。</p>
+<h2>共通规则</h2>
+<p>- 资源点保证种类首先生成，再按地图物资池补充。每点可采3次，每次基础产出2～4个，概率100%；耗尽后按行动时间恢复，现实站着等待不会再生。</p>
+<p>- 木、土、水、火、金资源刷新分别为120、140、160、180、200行动值。木材、矿石、钓鱼基础耗时分别按阶段为20、24、28、32、36行动值；草药类为14、16、18、20、22行动值。工具减耗后最低4行动值。长按实际秒数＝实际行动值÷10。</p>
+<p>- 工具减耗只取指定槽位且标签相同的工具。新工具减耗8、12、16、20、24行动值，额外产量0、0、1、1、2；旧普通斧头保留17、普通镐保留10。</p>
+<p>- 装备每件独占1格。普通装备为固定属性，遗珍之刃的每项属性在列出的85%～100%整数区间首次独立生成，穿脱不重随机。</p>
+<p>- 守御、灵术每生态各一套，2件和4件效果累加；同一件装备只计一次套装件数。</p>
+<p>- 消耗品从点击的来源槽位扣1件；恢复受当前上限限制。死亡、失效来源、相关状态全满时不扣物品或时间。背包扩容为目标容量32、40、48、56、64格，本局结束后新局恢复基础容量。</p>
+<p>- 设施配方必须在当前房间对应设施180像素范围内，且没有实体遮挡；普通篝火范围仍为120像素。材料不足、设施不满足、产物放不下均不制作、不扣费。每次制作耗时按下表，乘以执行次数。</p>
+<p>- 采集遭遇白天4%、夜晚12%。每生态3条遭遇规则，按现有规则逐条独立判定，因此单次采集至少触发一次的总概率分别为1−0.96³≈11.5264%、1−0.88³≈31.8528%；命中第一条即返回对应怪物。通道驻守在入夜时生成，基础概率28%，最终值为clamp((0.28＋适用加法修正之和)×适用倍率之积,0,1)；当前无标签默认修正为+0、×1。</p>
+<p>- 每只生态怪物抽取3次掉落，放回抽取；每次为本生态原料40%、本生态遗珍15%、属性卡胚30%、通用卡胚5%、遗珍武器2%、皮革8%。2%是单次抽取概率，单怪至少一件稀有武器概率1−0.98³≈5.8808%。</p>
+<p>- 局外商店只出售12种木阶段开局用品；高级装备保留卖价，但不直接上架。已寄存遗珍可以出售换金币用于下次出发、仓库和带入容量升级。</p>
+<p>- 正式内容关闭死亡测试赠小麦；普通背包物品仍不会自动带出。归藏只有五种遗珍获得正式资格，容量默认5格，满格不扣货。持久化开关由轮回配置控制，正式配置已开启；在既有正式结算中保存，不恢复旧局。新物品目录已加入全局编号索引，保证重启读回遗珍与装备。</p>
+<h2>阶段目标</h2>
+<div class="table-wrap"><table>
+<tr><th>阶段</th><th>主要成长</th><th>制作设施与目标</th></tr>
+<tr><td>木</td><td>基础补给、青藤守御／灵术装备、工具和32格行囊</td><td>工作台、药草营帐、青木遗珍</td></tr>
+<tr><td>土</td><td>岩骨装备、冶炼与药剂、40格行囊</td><td>陶窑、炼药台、归藏匣、地脉遗珍</td></tr>
+<tr><td>水</td><td>鲛绡织造、寒玉法术材料、48格行囊</td><td>织造台、沧澜装备、沧海遗珍</td></tr>
+<tr><td>火</td><td>淬火钢、火琉璃、耐热甲衬、56格行囊</td><td>锻造炉、赤曜装备、赤焰遗珍</td></tr>
+<tr><td>金</td><td>合金、灵磁金丝、聚能晶核、64格行囊</td><td>精工台、天工装备、归途祭坛与通关</td></tr>
+</table></div>
+<h2>套装与属性</h2>
+<p>所有普通装备属性为加法，率类属性使用小数；本轮套装不配置率类属性。最高阶4件可以由任意四个不同合法部位满足。</p>
+<div class="table-wrap"><table>
+<tr><th>套装</th><th>2件额外效果</th><th>4件额外效果</th><th>资源</th></tr>
+<tr><td>青藤守御套装</td><td>物防 +10</td><td>生命上限 +100</td><td>resources/content/sets/wood_warden.tres</td></tr>
+<tr><td>青藤灵术套装</td><td>法强 +10</td><td>能量上限 +10</td><td>resources/content/sets/wood_scholar.tres</td></tr>
+<tr><td>岩骨守御套装</td><td>物防 +20</td><td>生命上限 +200</td><td>resources/content/sets/earth_warden.tres</td></tr>
+<tr><td>岩骨灵术套装</td><td>法强 +20</td><td>能量上限 +20</td><td>resources/content/sets/earth_scholar.tres</td></tr>
+<tr><td>沧澜守御套装</td><td>物防 +30</td><td>生命上限 +300</td><td>resources/content/sets/water_warden.tres</td></tr>
+<tr><td>沧澜灵术套装</td><td>法强 +30</td><td>能量上限 +30</td><td>resources/content/sets/water_scholar.tres</td></tr>
+<tr><td>赤曜守御套装</td><td>物防 +40</td><td>生命上限 +400</td><td>resources/content/sets/fire_warden.tres</td></tr>
+<tr><td>赤曜灵术套装</td><td>法强 +40</td><td>能量上限 +40</td><td>resources/content/sets/fire_scholar.tres</td></tr>
+<tr><td>天工守御套装</td><td>物防 +50</td><td>生命上限 +500</td><td>resources/content/sets/gold_warden.tres</td></tr>
+<tr><td>天工灵术套装</td><td>法强 +50</td><td>能量上限 +50</td><td>resources/content/sets/gold_scholar.tres</td></tr>
+</table></div>
+<h2>已接入物品</h2>
+<p>买入／卖出单位为金币／件；有买价不代表上架。来源中的地图名对应下面的地图清单。</p>
+<div class="table-wrap"><table>
+<tr><th>生态</th><th>类别</th><th>物品</th><th>来源</th><th>用途</th><th>效果</th><th>槽位</th><th>买价／卖价</th><th>资源路径</th></tr>
+<tr><td>木</td><td>工具</td><td>斧头</td><td>合成</td><td>穿戴提升对应采集效率</td><td>木材：减耗17，额外产量0</td><td>斧</td><td>90/45</td><td>items/tool/Ax.tres</td></tr>
+<tr><td>木</td><td>工具</td><td>钓鱼竿</td><td>合成</td><td>穿戴提升对应采集效率</td><td>钓鱼：减耗8，额外产量0</td><td>鱼竿</td><td>70/35</td><td>items/tool/FishingRod.tres</td></tr>
+<tr><td>木</td><td>工具</td><td>镐子</td><td>合成</td><td>穿戴提升对应采集效率</td><td>矿石：减耗10，额外产量0</td><td>镐</td><td>90/45</td><td>items/tool/Pickaxe.tres</td></tr>
+<tr><td>木</td><td>工具</td><td>石斧</td><td>合成</td><td>穿戴提升对应采集效率</td><td>木材：减耗8，额外产量0</td><td>斧</td><td>90/45</td><td>items/tool/StoneAx.tres</td></tr>
+<tr><td>木</td><td>工具</td><td>石镐</td><td>合成</td><td>穿戴提升对应采集效率</td><td>矿石：减耗8，额外产量0</td><td>镐</td><td>90/45</td><td>items/tool/StonePickaxe.tres</td></tr>
+<tr><td>木</td><td>工具</td><td>青藤斧</td><td>合成</td><td>穿戴提升对应采集效率</td><td>木材：减耗8，额外产量0</td><td>斧</td><td>80/40</td><td>resources/content/items/wood_axe.tres</td></tr>
+<tr><td>木</td><td>工具</td><td>青藤镐</td><td>合成</td><td>穿戴提升对应采集效率</td><td>矿石：减耗8，额外产量0</td><td>镐</td><td>80/40</td><td>resources/content/items/wood_pickaxe.tres</td></tr>
+<tr><td>木</td><td>工具</td><td>青藤鱼竿</td><td>合成</td><td>穿戴提升对应采集效率</td><td>钓鱼：减耗8，额外产量0</td><td>鱼竿</td><td>80/40</td><td>resources/content/items/wood_rod.tres</td></tr>
+<tr><td>木</td><td>建筑</td><td>篝火</td><td>合成</td><td>放置后靠近按 F 使用</td><td>篝火：50行动值恢复最多200生命</td><td>—</td><td>0/0</td><td>items/environment/campfire.tres</td></tr>
+<tr><td>木</td><td>建筑</td><td>药草营帐</td><td>合成</td><td>放置后靠近按 F 使用</td><td>每次休息消耗 40 行动值，最多恢复 400 生命。</td><td>—</td><td>8/4</td><td>resources/content/items/shelter.tres</td></tr>
+<tr><td>木</td><td>建筑</td><td>工作台</td><td>合成</td><td>放置后靠近按 F 使用</td><td>放置后靠近按 F 打开工作台。对应配方需要在设施交互范围内制作。</td><td>—</td><td>8/4</td><td>resources/content/items/workbench.tres</td></tr>
+<tr><td>木</td><td>探索目标</td><td>青木遗珍</td><td>合成；对应生态怪物掉落</td><td>青藤遗珍之刃、五行归途印</td><td>加工与制作原料</td><td>—</td><td>300/150</td><td>resources/content/items/wood_essence.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>浆果</td><td>地图采集：ancient_tree、deep_forest、sea_of_flowers、spirit_bamboo_path、vine_swamp、jade_abyss_exchange、ancient_root_tunnel、bamboo_wind_path、honey_meadow、mossy_valley、tree_shadow_path、gate_of_jade_abyss</td><td>浆果干粮、岩盐干粮</td><td>加工与制作原料</td><td>—</td><td>20/10</td><td>items/items/berry.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>树枝</td><td>地图采集：ancient_tree、deep_forest、sea_of_flowers、spirit_bamboo_path、vine_swamp、jade_abyss_exchange、ancient_root_tunnel、bamboo_wind_path、honey_meadow、mossy_valley、tree_shadow_path、gate_of_jade_abyss、fossil_cliff、gem_vein、karst_cave、meteor_crater、rocky_plain、stone_market、boulder_maze、crystal_cave、gravel_highland、quicksand_vortex、sandstone_canyon、gate_of_stone、coral_shoal、crystal_river、deep_sea_rift、frozen_lake、waterfall_cave、abyss_sea_market、crystal_shoal、deep_sea_undercurrent、frozen_lake_shore、shallow_reef、waterfall_pool、gate_of_surging_sea、ash_plain、lava_riverside、obsidian_cliff、sulfur_rift、volcanic_foothills、scorched_wilds_exchange、ash_hill、geothermal_valley、igneous_cliff、lava_plateau、sulfur_passage、gate_of_scorched_wilds、copper_rust_forest、gear_wasteland、golden_sand_plain、iron_ridge_canyon、magnetite_mine、steel_dome_exchange、alloy_rift_valley、magnetite_hills、ore_vein_field、rusted_plains、smelting_ruins、gate_steel_dome</td><td>韧木板、陶砖、工作台、篝火、青藤战刃、青藤灵杖、岩骨战刃、岩骨灵杖、沧澜战刃、沧澜灵杖、赤曜战刃、赤曜灵杖、天工战刃、天工灵杖</td><td>加工与制作原料</td><td>—</td><td>20/10</td><td>items/items/branch.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>鱼</td><td>地图采集：vine_swamp、coral_shoal、crystal_river、frozen_lake、crystal_shoal、frozen_lake_shore、waterfall_pool</td><td>盐烤鲜鱼</td><td>加工与制作原料</td><td>—</td><td>60/30</td><td>items/items/fish.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>树叶</td><td>地图采集：ancient_tree、deep_forest、sea_of_flowers、spirit_bamboo_path、vine_swamp、jade_abyss_exchange、ancient_root_tunnel、bamboo_wind_path、honey_meadow、mossy_valley、tree_shadow_path、gate_of_jade_abyss</td><td>树叶绷带</td><td>加工与制作原料</td><td>—</td><td>20/10</td><td>items/items/leaf.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>皮革</td><td>生态怪物掉落</td><td>皮革腰带、皮革胸甲、皮革护手左、皮革护手右、皮革头盔、皮革护腿左、皮革护腿右、皮革鞋子左、皮革鞋子右</td><td>加工与制作原料</td><td>—</td><td>60/30</td><td>items/items/leather.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>麻绳</td><td>合成</td><td>岩骨甲片、陶窑、药草营帐、归藏匣、青藤头盔、青藤胸甲、青藤护腿、青藤靴子、青藤护手、青藤吊坠、青藤戒指、青藤腰带、青藤斧、青藤镐、青藤鱼竿、岩骨头盔、岩骨胸甲、岩骨护腿、岩骨靴子、岩骨护手、岩骨吊坠、岩骨戒指、岩骨腰带、岩骨斧、岩骨镐、岩骨鱼竿、沧澜头盔、沧澜胸甲、沧澜护腿、沧澜靴子、沧澜护手、沧澜吊坠、沧澜戒指、沧澜腰带、沧澜斧、沧澜镐、沧澜鱼竿、赤曜头盔、赤曜胸甲、赤曜护腿、赤曜靴子、赤曜护手、赤曜吊坠、赤曜戒指、赤曜腰带、赤曜斧、赤曜镐、赤曜鱼竿、天工头盔、天工胸甲、天工护腿、天工靴子、天工护手、天工吊坠、天工戒指、天工腰带、天工斧、天工镐、天工鱼竿、青藤行囊、岩骨行囊、沧澜行囊、赤曜行囊、天工行囊、金头盔、金腰带、金胸甲、金护手左、金护手右、金护腿左、金护腿右、金项链、金戒指、黄金鞋子左、黄金鞋子右、铁腰带、铁胸甲、铁护手左、铁护手右、铁头盔、铁护腿左、铁护腿右、铁项链、铁戒指、铁鞋左、铁鞋右、皮革腰带、皮革胸甲、皮革护手左、皮革护手右、皮革头盔、皮革护腿左、皮革护腿右、皮革鞋子左、皮革鞋子右、斧头、钓鱼竿、金斧、金镐、金剑、铁斧、铁锤、铁镐、铁剑、镐子、铲子、石斧、石锤、石镐、石剑、长棍子</td><td>加工与制作原料</td><td>—</td><td>8/4</td><td>resources/content/items/rope.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>小石块</td><td>地图采集：ancient_tree、deep_forest、sea_of_flowers、spirit_bamboo_path、vine_swamp、jade_abyss_exchange、ancient_root_tunnel、bamboo_wind_path、honey_meadow、mossy_valley、tree_shadow_path、gate_of_jade_abyss、fossil_cliff、gem_vein、karst_cave、meteor_crater、rocky_plain、stone_market、boulder_maze、crystal_cave、gravel_highland、quicksand_vortex、sandstone_canyon、gate_of_stone、coral_shoal、crystal_river、deep_sea_rift、frozen_lake、waterfall_cave、abyss_sea_market、crystal_shoal、deep_sea_undercurrent、frozen_lake_shore、shallow_reef、waterfall_pool、gate_of_surging_sea、ash_plain、lava_riverside、obsidian_cliff、sulfur_rift、volcanic_foothills、scorched_wilds_exchange、ash_hill、geothermal_valley、igneous_cliff、lava_plateau、sulfur_passage、gate_of_scorched_wilds、copper_rust_forest、gear_wasteland、golden_sand_plain、iron_ridge_canyon、magnetite_mine、steel_dome_exchange、alloy_rift_valley、magnetite_hills、ore_vein_field、rusted_plains、smelting_ruins、gate_steel_dome</td><td>工作台、陶窑</td><td>加工与制作原料</td><td>—</td><td>20/10</td><td>items/items/littlerock.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>韧竹</td><td>地图采集：ancient_tree、spirit_bamboo_path、ancient_root_tunnel、honey_meadow、gate_of_jade_abyss</td><td>青木遗珍</td><td>加工与制作原料</td><td>—</td><td>8/4</td><td>resources/content/items/wood_bamboo.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>古树皮</td><td>地图采集：ancient_tree、deep_forest、spirit_bamboo_path、ancient_root_tunnel、mossy_valley、gate_of_jade_abyss</td><td>树皮纤维</td><td>加工与制作原料</td><td>—</td><td>8/4</td><td>resources/content/items/wood_bark.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>韧木板</td><td>合成</td><td>织造台、药草营帐、归藏匣、青藤头盔、青藤灵术头盔、青藤胸甲、青藤灵术胸甲、青藤护腿、青藤灵术护腿、青藤靴子、青藤灵术靴子、青藤护手、青藤灵术护手、青藤吊坠、青藤戒指、青藤腰带、青藤战刃、青藤灵杖、青藤遗珍之刃、青藤斧、青藤镐、青藤鱼竿、青藤行囊、皮革腰带、皮革胸甲、皮革护手左、皮革护手右、皮革头盔、皮革护腿左、皮革护腿右、皮革鞋子左、皮革鞋子右、斧头、钓鱼竿、镐子、铲子、石斧、石锤、石镐、石剑、长棍子</td><td>加工与制作原料</td><td>—</td><td>8/4</td><td>resources/content/items/wood_board.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>粗麻</td><td>地图采集：ancient_tree、deep_forest、sea_of_flowers、spirit_bamboo_path、vine_swamp、jade_abyss_exchange、ancient_root_tunnel、bamboo_wind_path、honey_meadow、mossy_valley、tree_shadow_path、gate_of_jade_abyss</td><td>麻绳、树皮纤维、工作台、草药绷带、树叶绷带</td><td>加工与制作原料</td><td>—</td><td>8/4</td><td>resources/content/items/wood_fiber.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>灵草</td><td>地图采集：deep_forest、sea_of_flowers、vine_swamp、jade_abyss_exchange、bamboo_wind_path、tree_shadow_path</td><td>炼药台、药草营帐、青藤灵术头盔、青藤灵术胸甲、青藤灵术护腿、青藤灵术靴子、青藤灵术护手、岩骨灵术头盔、岩骨灵术胸甲、岩骨灵术护腿、岩骨灵术靴子、岩骨灵术护手、沧澜灵术头盔、沧澜灵术胸甲、沧澜灵术护腿、沧澜灵术靴子、沧澜灵术护手、赤曜灵术头盔、赤曜灵术胸甲、赤曜灵术护腿、赤曜灵术靴子、赤曜灵术护手、天工灵术头盔、天工灵术胸甲、天工灵术护腿、天工灵术靴子、天工灵术护手、草药绷带、蜂蜜草茶、岩骨药膏、石英清露、矿工炖汤、寒玉药剂、鲛绡绷带、赤焰愈伤膏、精金凝神露</td><td>加工与制作原料</td><td>—</td><td>8/4</td><td>resources/content/items/wood_herb.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>野蜂蜜</td><td>地图采集：sea_of_flowers、jade_abyss_exchange、honey_meadow、tree_shadow_path</td><td>青木遗珍、青菇汤、蜂蜜草茶、石英清露、珠光清露、天工行军粮、五域珍馐</td><td>加工与制作原料</td><td>—</td><td>8/4</td><td>resources/content/items/wood_honey.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>青伞菇</td><td>地图采集：deep_forest、vine_swamp、bamboo_wind_path、mossy_valley</td><td>青菇汤、矿工炖汤、暖玉浓汤</td><td>加工与制作原料</td><td>—</td><td>8/4</td><td>resources/content/items/wood_mushroom.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>树脂</td><td>地图采集：ancient_tree、deep_forest、ancient_root_tunnel、mossy_valley</td><td>韧木板、青木遗珍、炼药台、岩骨药膏</td><td>加工与制作原料</td><td>—</td><td>8/4</td><td>resources/content/items/wood_resin.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>草籽</td><td>地图采集：sea_of_flowers、vine_swamp、bamboo_wind_path、tree_shadow_path</td><td>浆果干粮、岩盐干粮</td><td>加工与制作原料</td><td>—</td><td>8/4</td><td>resources/content/items/wood_seed.tres</td></tr>
+<tr><td>木</td><td>材料</td><td>树皮纤维</td><td>合成</td><td>青藤头盔、青藤灵术头盔、青藤胸甲、青藤灵术胸甲、青藤护腿、青藤灵术护腿、青藤靴子、青藤灵术靴子、青藤护手、青藤灵术护手、青藤吊坠、青藤戒指、青藤腰带、青藤战刃、青藤灵杖、青藤遗珍之刃、青藤斧、青藤镐、青藤鱼竿、青藤行囊、皮革腰带、皮革胸甲、皮革护手左、皮革护手右、皮革头盔、皮革护腿左、皮革护腿右、皮革鞋子左、皮革鞋子右、斧头、钓鱼竿、镐子、铲子、石斧、石锤、石镐、石剑、长棍子</td><td>加工与制作原料</td><td>—</td><td>8/4</td><td>resources/content/items/wood_thread.tres</td></tr>
+<tr><td>木</td><td>武器</td><td>铲子</td><td>合成</td><td>穿戴提升输出</td><td>物攻 +30</td><td>武器</td><td>70/35</td><td>items/tool/Shovel.tres</td></tr>
+<tr><td>木</td><td>武器</td><td>石锤</td><td>合成</td><td>穿戴提升输出</td><td>物攻 +30</td><td>武器</td><td>110/55</td><td>items/tool/StoneHammer.tres</td></tr>
+<tr><td>木</td><td>武器</td><td>石剑</td><td>合成</td><td>穿戴提升输出</td><td>物攻 +30</td><td>武器</td><td>100/50</td><td>items/tool/StoneSword.tres</td></tr>
+<tr><td>木</td><td>武器</td><td>长棍子</td><td>合成</td><td>穿戴提升输出</td><td>物攻 +30</td><td>武器</td><td>70/35</td><td>items/tool/Truncheon.tres</td></tr>
+<tr><td>木</td><td>武器</td><td>青藤战刃</td><td>合成</td><td>穿戴提升输出</td><td>物攻 +35；固定物穿 +3</td><td>武器</td><td>80/40</td><td>resources/content/items/wood_blade.tres</td></tr>
+<tr><td>木</td><td>武器</td><td>青藤遗珍之刃</td><td>合成；对应生态怪物掉落</td><td>穿戴提升输出</td><td>物攻 +40～48；法强 +12～15；固定物穿 +4～5</td><td>武器</td><td>80/40</td><td>resources/content/items/wood_relic_weapon.tres</td></tr>
+<tr><td>木</td><td>武器</td><td>青藤灵杖</td><td>合成</td><td>穿戴提升输出</td><td>法强 +35；能量上限 +5</td><td>武器</td><td>80/40</td><td>resources/content/items/wood_staff.tres</td></tr>
+<tr><td>木</td><td>补给</td><td>浆果干粮</td><td>合成</td><td>背包左键菜单使用</td><td>生命+100；饱食+25；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>8/4</td><td>resources/content/items/berry_ration.tres</td></tr>
+<tr><td>木</td><td>补给</td><td>草药绷带</td><td>合成</td><td>背包左键菜单使用</td><td>生命+220；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>8/4</td><td>resources/content/items/herb_bandage.tres</td></tr>
+<tr><td>木</td><td>补给</td><td>蜂蜜草茶</td><td>合成</td><td>背包左键菜单使用</td><td>能量+35；饱食+10；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>8/4</td><td>resources/content/items/honey_tea.tres</td></tr>
+<tr><td>木</td><td>补给</td><td>树叶绷带</td><td>合成</td><td>背包左键菜单使用</td><td>生命+100；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>8/4</td><td>resources/content/items/leaf_bandage.tres</td></tr>
+<tr><td>木</td><td>补给</td><td>青菇汤</td><td>合成</td><td>背包左键菜单使用</td><td>生命+150；能量+20；饱食+30；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>8/4</td><td>resources/content/items/mushroom_soup.tres</td></tr>
+<tr><td>木</td><td>补给</td><td>青藤行囊</td><td>合成</td><td>背包左键菜单使用</td><td>背包提升至32格，本局生效，不能重复叠加；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>8/4</td><td>resources/content/items/wood_satchel.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>皮革胸甲</td><td>合成</td><td>穿戴提升属性</td><td>物防 +6；法抗 +4；生命上限 +90</td><td>胸甲</td><td>120/60</td><td>items/equip/LeatherBreastplate.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>皮革护手左</td><td>合成</td><td>穿戴提升属性</td><td>物防 +6；法抗 +4</td><td>左护手</td><td>56/28</td><td>items/equip/LeatherHandguard_left.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>皮革护手右</td><td>合成</td><td>穿戴提升属性</td><td>物防 +6；法抗 +4</td><td>右护手</td><td>56/28</td><td>items/equip/LeatherHandguard_right.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>皮革头盔</td><td>合成</td><td>穿戴提升属性</td><td>物防 +6；法抗 +4</td><td>头盔</td><td>80/40</td><td>items/equip/LeatherHelmet.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>皮革护腿左</td><td>合成</td><td>穿戴提升属性</td><td>物防 +6；法抗 +4</td><td>护腿</td><td>96/48</td><td>items/equip/LeatherLegguard_left.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>皮革护腿右</td><td>合成</td><td>穿戴提升属性</td><td>物防 +6；法抗 +4</td><td>护腿</td><td>96/48</td><td>items/equip/LeatherLegguard_right.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>皮革鞋子左</td><td>合成</td><td>穿戴提升属性</td><td>物防 +6；法抗 +4</td><td>靴子</td><td>64/32</td><td>items/equip/LeatherShoes_left.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>皮革鞋子右</td><td>合成</td><td>穿戴提升属性</td><td>物防 +6；法抗 +4</td><td>靴子</td><td>64/32</td><td>items/equip/LeatherShoes_right.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>青藤靴子</td><td>合成</td><td>穿戴提升属性</td><td>物防 +8；法抗 +5；速度 +3；青藤守御套装</td><td>靴子</td><td>80/40</td><td>resources/content/items/wood_boots.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>青藤胸甲</td><td>合成</td><td>穿戴提升属性</td><td>物防 +8；法抗 +5；生命上限 +100；青藤守御套装</td><td>胸甲</td><td>80/40</td><td>resources/content/items/wood_chest.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>青藤护手</td><td>合成</td><td>穿戴提升属性</td><td>物防 +8；法抗 +5；青藤守御套装</td><td>左护手／右护手</td><td>80/40</td><td>resources/content/items/wood_gloves.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>青藤头盔</td><td>合成</td><td>穿戴提升属性</td><td>物防 +8；法抗 +5；青藤守御套装</td><td>头盔</td><td>80/40</td><td>resources/content/items/wood_helmet.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>青藤护腿</td><td>合成</td><td>穿戴提升属性</td><td>物防 +8；法抗 +5；青藤守御套装</td><td>护腿</td><td>80/40</td><td>resources/content/items/wood_legs.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>青藤灵术靴子</td><td>合成</td><td>穿戴提升属性</td><td>法强 +9；法抗 +8；物防 +3；青藤灵术套装</td><td>靴子</td><td>80/40</td><td>resources/content/items/wood_scholar_boots.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>青藤灵术胸甲</td><td>合成</td><td>穿戴提升属性</td><td>法强 +9；法抗 +8；物防 +3；能量上限 +8；青藤灵术套装</td><td>胸甲</td><td>80/40</td><td>resources/content/items/wood_scholar_chest.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>青藤灵术护手</td><td>合成</td><td>穿戴提升属性</td><td>法强 +9；法抗 +8；物防 +3；青藤灵术套装</td><td>左护手／右护手</td><td>80/40</td><td>resources/content/items/wood_scholar_gloves.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>青藤灵术头盔</td><td>合成</td><td>穿戴提升属性</td><td>法强 +9；法抗 +8；物防 +3；青藤灵术套装</td><td>头盔</td><td>80/40</td><td>resources/content/items/wood_scholar_helmet.tres</td></tr>
+<tr><td>木</td><td>防具</td><td>青藤灵术护腿</td><td>合成</td><td>穿戴提升属性</td><td>法强 +9；法抗 +8；物防 +3；青藤灵术套装</td><td>护腿</td><td>80/40</td><td>resources/content/items/wood_scholar_legs.tres</td></tr>
+<tr><td>木</td><td>饰品</td><td>皮革腰带</td><td>合成</td><td>穿戴提升属性</td><td>生命上限 +80；物防 +4</td><td>腰带</td><td>72/36</td><td>items/equip/LeatherBelt.tres</td></tr>
+<tr><td>木</td><td>饰品</td><td>青藤腰带</td><td>合成</td><td>穿戴提升属性</td><td>生命上限 +100；物防 +5</td><td>腰带</td><td>80/40</td><td>resources/content/items/wood_belt.tres</td></tr>
+<tr><td>木</td><td>饰品</td><td>青藤吊坠</td><td>合成</td><td>穿戴提升属性</td><td>法强 +12；能量上限 +6</td><td>吊坠</td><td>80/40</td><td>resources/content/items/wood_pendant.tres</td></tr>
+<tr><td>木</td><td>饰品</td><td>青藤戒指</td><td>合成</td><td>穿戴提升属性</td><td>物攻 +10；法强 +6</td><td>戒指一／戒指二</td><td>80/40</td><td>resources/content/items/wood_ring.tres</td></tr>
+<tr><td>土</td><td>工具</td><td>岩骨斧</td><td>合成</td><td>穿戴提升对应采集效率</td><td>木材：减耗12，额外产量0</td><td>斧</td><td>160/80</td><td>resources/content/items/earth_axe.tres</td></tr>
+<tr><td>土</td><td>工具</td><td>岩骨镐</td><td>合成</td><td>穿戴提升对应采集效率</td><td>矿石：减耗12，额外产量0</td><td>镐</td><td>160/80</td><td>resources/content/items/earth_pickaxe.tres</td></tr>
+<tr><td>土</td><td>工具</td><td>岩骨鱼竿</td><td>合成</td><td>穿戴提升对应采集效率</td><td>钓鱼：减耗12，额外产量0</td><td>鱼竿</td><td>160/80</td><td>resources/content/items/earth_rod.tres</td></tr>
+<tr><td>土</td><td>建筑</td><td>炼药台</td><td>合成</td><td>放置后靠近按 F 使用</td><td>放置后靠近按 F 打开炼药台。对应配方需要在设施交互范围内制作。</td><td>—</td><td>16/8</td><td>resources/content/items/alchemy.tres</td></tr>
+<tr><td>土</td><td>建筑</td><td>归藏匣</td><td>合成</td><td>放置后靠近按 F 使用</td><td>靠近按 F，将背包中可容纳的五行遗珍整组寄存。寄存后本局不可撤回，本局结束后进入局外仓库。</td><td>—</td><td>16/8</td><td>resources/content/items/harvest_vault.tres</td></tr>
+<tr><td>土</td><td>建筑</td><td>陶窑</td><td>合成</td><td>放置后靠近按 F 使用</td><td>放置后靠近按 F 打开陶窑。对应配方需要在设施交互范围内制作。</td><td>—</td><td>16/8</td><td>resources/content/items/kiln.tres</td></tr>
+<tr><td>土</td><td>探索目标</td><td>地脉遗珍</td><td>合成；对应生态怪物掉落</td><td>岩骨遗珍之刃、五行归途印</td><td>加工与制作原料</td><td>—</td><td>600/300</td><td>resources/content/items/earth_essence.tres</td></tr>
+<tr><td>土</td><td>材料</td><td>化石骨</td><td>地图采集：fossil_cliff、gem_vein、rocky_plain、crystal_cave、quicksand_vortex</td><td>岩骨甲片、岩骨药膏</td><td>加工与制作原料</td><td>—</td><td>16/8</td><td>resources/content/items/earth_bone.tres</td></tr>
+<tr><td>土</td><td>材料</td><td>陶砖</td><td>合成</td><td>炼药台、锻造炉、归藏匣</td><td>加工与制作原料</td><td>—</td><td>16/8</td><td>resources/content/items/earth_brick.tres</td></tr>
+<tr><td>土</td><td>材料</td><td>黏土</td><td>地图采集：fossil_cliff、gem_vein、karst_cave、meteor_crater、rocky_plain、stone_market、boulder_maze、crystal_cave、gravel_highland、quicksand_vortex、sandstone_canyon、gate_of_stone</td><td>陶砖、陶窑</td><td>加工与制作原料</td><td>—</td><td>16/8</td><td>resources/content/items/earth_clay.tres</td></tr>
+<tr><td>土</td><td>材料</td><td>煤块</td><td>地图采集：gem_vein、karst_cave、meteor_crater、boulder_maze、quicksand_vortex、gate_of_stone</td><td>生铁锭</td><td>加工与制作原料</td><td>—</td><td>16/8</td><td>resources/content/items/earth_coal.tres</td></tr>
+<tr><td>土</td><td>材料</td><td>燧石</td><td>地图采集：gem_vein、boulder_maze、quicksand_vortex</td><td>岩骨甲片、地脉遗珍</td><td>加工与制作原料</td><td>—</td><td>16/8</td><td>resources/content/items/earth_flint.tres</td></tr>
+<tr><td>土</td><td>材料</td><td>生铁锭</td><td>合成</td><td>淬火钢、岩骨头盔、岩骨灵术头盔、岩骨胸甲、岩骨灵术胸甲、岩骨护腿、岩骨灵术护腿、岩骨靴子、岩骨灵术靴子、岩骨护手、岩骨灵术护手、岩骨吊坠、岩骨戒指、岩骨腰带、岩骨战刃、岩骨灵杖、岩骨遗珍之刃、岩骨斧、岩骨镐、岩骨鱼竿、岩骨行囊</td><td>加工与制作原料</td><td>—</td><td>16/8</td><td>resources/content/items/earth_ingot.tres</td></tr>
+<tr><td>土</td><td>材料</td><td>赭石</td><td>地图采集：fossil_cliff、rocky_plain、crystal_cave、sandstone_canyon</td><td>岩骨甲片</td><td>加工与制作原料</td><td>—</td><td>16/8</td><td>resources/content/items/earth_ochre.tres</td></tr>
+<tr><td>土</td><td>材料</td><td>粗铁矿</td><td>地图采集：karst_cave、meteor_crater、rocky_plain、stone_market、crystal_cave、sandstone_canyon</td><td>生铁锭</td><td>加工与制作原料</td><td>—</td><td>16/8</td><td>resources/content/items/earth_ore.tres</td></tr>
+<tr><td>土</td><td>材料</td><td>岩骨甲片</td><td>合成</td><td>岩骨头盔、岩骨灵术头盔、岩骨胸甲、岩骨灵术胸甲、岩骨护腿、岩骨灵术护腿、岩骨靴子、岩骨灵术靴子、岩骨护手、岩骨灵术护手、岩骨吊坠、岩骨戒指、岩骨腰带、岩骨战刃、岩骨灵杖、岩骨遗珍之刃、岩骨斧、岩骨镐、岩骨鱼竿、岩骨行囊</td><td>加工与制作原料</td><td>—</td><td>16/8</td><td>resources/content/items/earth_plate.tres</td></tr>
+<tr><td>土</td><td>材料</td><td>石英</td><td>地图采集：gem_vein、karst_cave、meteor_crater、stone_market、gravel_highland、sandstone_canyon</td><td>寒玉髓、火琉璃、地脉遗珍、石英清露</td><td>加工与制作原料</td><td>—</td><td>16/8</td><td>resources/content/items/earth_quartz.tres</td></tr>
+<tr><td>土</td><td>材料</td><td>岩盐</td><td>地图采集：fossil_cliff、meteor_crater、rocky_plain、boulder_maze、gravel_highland、gate_of_stone</td><td>地脉遗珍、岩盐干粮、矿工炖汤、银鳞鱼宴、焰花烤鱼、五域珍馐、盐烤鲜鱼</td><td>加工与制作原料</td><td>—</td><td>16/8</td><td>resources/content/items/earth_salt.tres</td></tr>
+<tr><td>土</td><td>武器</td><td>岩骨战刃</td><td>合成</td><td>穿戴提升输出</td><td>物攻 +70；固定物穿 +6</td><td>武器</td><td>160/80</td><td>resources/content/items/earth_blade.tres</td></tr>
+<tr><td>土</td><td>武器</td><td>岩骨遗珍之刃</td><td>合成；对应生态怪物掉落</td><td>穿戴提升输出</td><td>物攻 +81～96；法强 +25～30；固定物穿 +8～10</td><td>武器</td><td>160/80</td><td>resources/content/items/earth_relic_weapon.tres</td></tr>
+<tr><td>土</td><td>武器</td><td>岩骨灵杖</td><td>合成</td><td>穿戴提升输出</td><td>法强 +70；能量上限 +10</td><td>武器</td><td>160/80</td><td>resources/content/items/earth_staff.tres</td></tr>
+<tr><td>土</td><td>补给</td><td>石英清露</td><td>合成</td><td>背包左键菜单使用</td><td>能量+55；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>16/8</td><td>resources/content/items/earth_elixir.tres</td></tr>
+<tr><td>土</td><td>补给</td><td>岩盐干粮</td><td>合成</td><td>天工行军粮</td><td>生命+220；饱食+40；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>16/8</td><td>resources/content/items/earth_ration.tres</td></tr>
+<tr><td>土</td><td>补给</td><td>岩骨行囊</td><td>合成</td><td>背包左键菜单使用</td><td>背包提升至40格，本局生效，不能重复叠加；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>16/8</td><td>resources/content/items/earth_satchel.tres</td></tr>
+<tr><td>土</td><td>补给</td><td>矿工炖汤</td><td>合成</td><td>背包左键菜单使用</td><td>生命+300；能量+25；饱食+35；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>16/8</td><td>resources/content/items/earth_stew.tres</td></tr>
+<tr><td>土</td><td>补给</td><td>岩骨药膏</td><td>合成</td><td>背包左键菜单使用</td><td>生命+400；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>16/8</td><td>resources/content/items/earth_tonic.tres</td></tr>
+<tr><td>土</td><td>补给</td><td>盐烤鲜鱼</td><td>合成</td><td>背包左键菜单使用</td><td>生命+280；能量+15；饱食+40；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>16/8</td><td>resources/content/items/grilled_fish.tres</td></tr>
+<tr><td>土</td><td>防具</td><td>岩骨靴子</td><td>合成</td><td>穿戴提升属性</td><td>物防 +16；法抗 +10；速度 +6；岩骨守御套装</td><td>靴子</td><td>160/80</td><td>resources/content/items/earth_boots.tres</td></tr>
+<tr><td>土</td><td>防具</td><td>岩骨胸甲</td><td>合成</td><td>穿戴提升属性</td><td>物防 +16；法抗 +10；生命上限 +200；岩骨守御套装</td><td>胸甲</td><td>160/80</td><td>resources/content/items/earth_chest.tres</td></tr>
+<tr><td>土</td><td>防具</td><td>岩骨护手</td><td>合成</td><td>穿戴提升属性</td><td>物防 +16；法抗 +10；岩骨守御套装</td><td>左护手／右护手</td><td>160/80</td><td>resources/content/items/earth_gloves.tres</td></tr>
+<tr><td>土</td><td>防具</td><td>岩骨头盔</td><td>合成</td><td>穿戴提升属性</td><td>物防 +16；法抗 +10；岩骨守御套装</td><td>头盔</td><td>160/80</td><td>resources/content/items/earth_helmet.tres</td></tr>
+<tr><td>土</td><td>防具</td><td>岩骨护腿</td><td>合成</td><td>穿戴提升属性</td><td>物防 +16；法抗 +10；岩骨守御套装</td><td>护腿</td><td>160/80</td><td>resources/content/items/earth_legs.tres</td></tr>
+<tr><td>土</td><td>防具</td><td>岩骨灵术靴子</td><td>合成</td><td>穿戴提升属性</td><td>法强 +18；法抗 +16；物防 +6；岩骨灵术套装</td><td>靴子</td><td>160/80</td><td>resources/content/items/earth_scholar_boots.tres</td></tr>
+<tr><td>土</td><td>防具</td><td>岩骨灵术胸甲</td><td>合成</td><td>穿戴提升属性</td><td>法强 +18；法抗 +16；物防 +6；能量上限 +16；岩骨灵术套装</td><td>胸甲</td><td>160/80</td><td>resources/content/items/earth_scholar_chest.tres</td></tr>
+<tr><td>土</td><td>防具</td><td>岩骨灵术护手</td><td>合成</td><td>穿戴提升属性</td><td>法强 +18；法抗 +16；物防 +6；岩骨灵术套装</td><td>左护手／右护手</td><td>160/80</td><td>resources/content/items/earth_scholar_gloves.tres</td></tr>
+<tr><td>土</td><td>防具</td><td>岩骨灵术头盔</td><td>合成</td><td>穿戴提升属性</td><td>法强 +18；法抗 +16；物防 +6；岩骨灵术套装</td><td>头盔</td><td>160/80</td><td>resources/content/items/earth_scholar_helmet.tres</td></tr>
+<tr><td>土</td><td>防具</td><td>岩骨灵术护腿</td><td>合成</td><td>穿戴提升属性</td><td>法强 +18；法抗 +16；物防 +6；岩骨灵术套装</td><td>护腿</td><td>160/80</td><td>resources/content/items/earth_scholar_legs.tres</td></tr>
+<tr><td>土</td><td>饰品</td><td>岩骨腰带</td><td>合成</td><td>穿戴提升属性</td><td>生命上限 +200；物防 +10</td><td>腰带</td><td>160/80</td><td>resources/content/items/earth_belt.tres</td></tr>
+<tr><td>土</td><td>饰品</td><td>岩骨吊坠</td><td>合成</td><td>穿戴提升属性</td><td>法强 +24；能量上限 +12</td><td>吊坠</td><td>160/80</td><td>resources/content/items/earth_pendant.tres</td></tr>
+<tr><td>土</td><td>饰品</td><td>岩骨戒指</td><td>合成</td><td>穿戴提升属性</td><td>物攻 +20；法强 +12</td><td>戒指一／戒指二</td><td>160/80</td><td>resources/content/items/earth_ring.tres</td></tr>
+<tr><td>水</td><td>工具</td><td>铁斧</td><td>合成</td><td>穿戴提升对应采集效率</td><td>木材：减耗16，额外产量1</td><td>斧</td><td>280/140</td><td>items/tool/IronAx.tres</td></tr>
+<tr><td>水</td><td>工具</td><td>铁镐</td><td>合成</td><td>穿戴提升对应采集效率</td><td>矿石：减耗16，额外产量1</td><td>镐</td><td>280/140</td><td>items/tool/IronPickaxe.tres</td></tr>
+<tr><td>水</td><td>工具</td><td>沧澜斧</td><td>合成</td><td>穿戴提升对应采集效率</td><td>木材：减耗16，额外产量1</td><td>斧</td><td>240/120</td><td>resources/content/items/water_axe.tres</td></tr>
+<tr><td>水</td><td>工具</td><td>沧澜镐</td><td>合成</td><td>穿戴提升对应采集效率</td><td>矿石：减耗16，额外产量1</td><td>镐</td><td>240/120</td><td>resources/content/items/water_pickaxe.tres</td></tr>
+<tr><td>水</td><td>工具</td><td>沧澜鱼竿</td><td>合成</td><td>穿戴提升对应采集效率</td><td>钓鱼：减耗16，额外产量1</td><td>鱼竿</td><td>240/120</td><td>resources/content/items/water_rod.tres</td></tr>
+<tr><td>水</td><td>建筑</td><td>织造台</td><td>合成</td><td>放置后靠近按 F 使用</td><td>放置后靠近按 F 打开织造台。对应配方需要在设施交互范围内制作。</td><td>—</td><td>24/12</td><td>resources/content/items/loom.tres</td></tr>
+<tr><td>水</td><td>探索目标</td><td>沧海遗珍</td><td>合成；对应生态怪物掉落</td><td>沧澜遗珍之刃、五行归途印</td><td>加工与制作原料</td><td>—</td><td>900/450</td><td>resources/content/items/water_essence.tres</td></tr>
+<tr><td>水</td><td>材料</td><td>沉木板</td><td>合成</td><td>精工台</td><td>加工与制作原料</td><td>—</td><td>24/12</td><td>resources/content/items/water_board.tres</td></tr>
+<tr><td>水</td><td>材料</td><td>鲛绡布</td><td>合成</td><td>耐热甲衬、沧澜头盔、沧澜灵术头盔、沧澜胸甲、沧澜灵术胸甲、沧澜护腿、沧澜灵术护腿、沧澜靴子、沧澜灵术靴子、沧澜护手、沧澜灵术护手、沧澜吊坠、沧澜戒指、沧澜腰带、沧澜战刃、沧澜灵杖、沧澜遗珍之刃、沧澜斧、沧澜镐、沧澜鱼竿、鲛绡绷带、沧澜行囊、铁腰带、铁胸甲、铁护手左、铁护手右、铁头盔、铁护腿左、铁护腿右、铁项链、铁戒指、铁鞋左、铁鞋右、铁斧、铁锤、铁镐、铁剑</td><td>加工与制作原料</td><td>—</td><td>24/12</td><td>resources/content/items/water_cloth.tres</td></tr>
+<tr><td>水</td><td>材料</td><td>珊瑚</td><td>地图采集：coral_shoal、crystal_river、deep_sea_rift、frozen_lake、waterfall_cave、abyss_sea_market、crystal_shoal、deep_sea_undercurrent、frozen_lake_shore、shallow_reef、waterfall_pool、gate_of_surging_sea</td><td>织造台</td><td>加工与制作原料</td><td>—</td><td>24/12</td><td>resources/content/items/water_coral.tres</td></tr>
+<tr><td>水</td><td>材料</td><td>沉木</td><td>地图采集：crystal_shoal、shallow_reef、gate_of_surging_sea</td><td>沉木板</td><td>加工与制作原料</td><td>—</td><td>24/12</td><td>resources/content/items/water_driftwood.tres</td></tr>
+<tr><td>水</td><td>材料</td><td>蚌胶</td><td>地图采集：coral_shoal、deep_sea_rift、frozen_lake、crystal_shoal、frozen_lake_shore、gate_of_surging_sea</td><td>鲛绡布、沉木板、沧海遗珍、寒玉药剂、赤焰愈伤膏</td><td>加工与制作原料</td><td>—</td><td>24/12</td><td>resources/content/items/water_glue.tres</td></tr>
+<tr><td>水</td><td>材料</td><td>寒玉</td><td>地图采集：crystal_river、deep_sea_rift、frozen_lake、abyss_sea_market、frozen_lake_shore、waterfall_pool</td><td>寒玉髓、沧海遗珍、寒玉药剂</td><td>加工与制作原料</td><td>—</td><td>24/12</td><td>resources/content/items/water_icejade.tres</td></tr>
+<tr><td>水</td><td>材料</td><td>寒玉髓</td><td>合成</td><td>聚能晶核、沧澜头盔、沧澜灵术头盔、沧澜胸甲、沧澜灵术胸甲、沧澜护腿、沧澜灵术护腿、沧澜靴子、沧澜灵术靴子、沧澜护手、沧澜灵术护手、沧澜吊坠、沧澜戒指、沧澜腰带、沧澜战刃、沧澜灵杖、沧澜遗珍之刃、沧澜斧、沧澜镐、沧澜鱼竿、沧澜行囊、铁腰带、铁胸甲、铁护手左、铁护手右、铁头盔、铁护腿左、铁护腿右、铁项链、铁戒指、铁鞋左、铁鞋右、铁斧、铁锤、铁镐、铁剑</td><td>加工与制作原料</td><td>—</td><td>24/12</td><td>resources/content/items/water_jade.tres</td></tr>
+<tr><td>水</td><td>材料</td><td>海带</td><td>地图采集：crystal_river、waterfall_cave、deep_sea_undercurrent、shallow_reef</td><td>银鳞鱼宴、珠光清露、暖玉浓汤</td><td>加工与制作原料</td><td>—</td><td>24/12</td><td>resources/content/items/water_kelp.tres</td></tr>
+<tr><td>水</td><td>材料</td><td>珍珠</td><td>地图采集：coral_shoal、crystal_river、waterfall_cave、crystal_shoal、shallow_reef</td><td>沧海遗珍、珠光清露、炽晶灵液、聚能复苏剂</td><td>加工与制作原料</td><td>—</td><td>24/12</td><td>resources/content/items/water_pearl.tres</td></tr>
+<tr><td>水</td><td>材料</td><td>鲛绡</td><td>地图采集：deep_sea_rift、abyss_sea_market、deep_sea_undercurrent、waterfall_pool</td><td>鲛绡布、织造台</td><td>加工与制作原料</td><td>—</td><td>24/12</td><td>resources/content/items/water_silk.tres</td></tr>
+<tr><td>水</td><td>材料</td><td>银鳞鱼</td><td>地图采集：deep_sea_rift、frozen_lake、waterfall_cave、deep_sea_undercurrent、waterfall_pool</td><td>银鳞鱼宴、焰花烤鱼</td><td>加工与制作原料</td><td>—</td><td>24/12</td><td>resources/content/items/water_silverfish.tres</td></tr>
+<tr><td>水</td><td>武器</td><td>铁锤</td><td>合成</td><td>穿戴提升输出</td><td>物攻 +90</td><td>武器</td><td>320/160</td><td>items/tool/IronHammer.tres</td></tr>
+<tr><td>水</td><td>武器</td><td>铁剑</td><td>合成</td><td>穿戴提升输出</td><td>物攻 +90</td><td>武器</td><td>310/155</td><td>items/tool/IronSword.tres</td></tr>
+<tr><td>水</td><td>武器</td><td>沧澜战刃</td><td>合成</td><td>穿戴提升输出</td><td>物攻 +105；固定物穿 +9</td><td>武器</td><td>240/120</td><td>resources/content/items/water_blade.tres</td></tr>
+<tr><td>水</td><td>武器</td><td>沧澜遗珍之刃</td><td>合成；对应生态怪物掉落</td><td>穿戴提升输出</td><td>物攻 +122～144；法强 +38～45；固定物穿 +12～15</td><td>武器</td><td>240/120</td><td>resources/content/items/water_relic_weapon.tres</td></tr>
+<tr><td>水</td><td>武器</td><td>沧澜灵杖</td><td>合成</td><td>穿戴提升输出</td><td>法强 +105；能量上限 +15</td><td>武器</td><td>240/120</td><td>resources/content/items/water_staff.tres</td></tr>
+<tr><td>水</td><td>补给</td><td>银鳞鱼宴</td><td>合成</td><td>五域珍馐</td><td>生命+450；能量+25；饱食+50；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>24/12</td><td>resources/content/items/water_meal.tres</td></tr>
+<tr><td>水</td><td>补给</td><td>寒玉药剂</td><td>合成</td><td>背包左键菜单使用</td><td>生命+650；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>24/12</td><td>resources/content/items/water_potion.tres</td></tr>
+<tr><td>水</td><td>补给</td><td>沧澜行囊</td><td>合成</td><td>背包左键菜单使用</td><td>背包提升至48格，本局生效，不能重复叠加；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>24/12</td><td>resources/content/items/water_satchel.tres</td></tr>
+<tr><td>水</td><td>补给</td><td>珠光清露</td><td>合成</td><td>精金凝神露</td><td>生命+100；能量+75；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>24/12</td><td>resources/content/items/water_tonic.tres</td></tr>
+<tr><td>水</td><td>补给</td><td>鲛绡绷带</td><td>合成</td><td>背包左键菜单使用</td><td>生命+550；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>24/12</td><td>resources/content/items/water_wrap.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>铁胸甲</td><td>合成</td><td>穿戴提升属性</td><td>物防 +18；法抗 +12；生命上限 +270</td><td>胸甲</td><td>360/180</td><td>items/equip/IronBreastplate.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>铁护手左</td><td>合成</td><td>穿戴提升属性</td><td>物防 +18；法抗 +12</td><td>左护手</td><td>168/84</td><td>items/equip/IronHandguard_left.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>铁护手右</td><td>合成</td><td>穿戴提升属性</td><td>物防 +18；法抗 +12</td><td>右护手</td><td>168/84</td><td>items/equip/IronHandguard_right.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>铁头盔</td><td>合成</td><td>穿戴提升属性</td><td>物防 +18；法抗 +12</td><td>头盔</td><td>240/120</td><td>items/equip/IronHelmet.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>铁护腿左</td><td>合成</td><td>穿戴提升属性</td><td>物防 +18；法抗 +12</td><td>护腿</td><td>288/144</td><td>items/equip/IronLegguard_left.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>铁护腿右</td><td>合成</td><td>穿戴提升属性</td><td>物防 +18；法抗 +12</td><td>护腿</td><td>288/144</td><td>items/equip/IronLegguard_right.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>铁鞋左</td><td>合成</td><td>穿戴提升属性</td><td>物防 +18；法抗 +12</td><td>靴子</td><td>192/96</td><td>items/equip/IronShoes_left.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>铁鞋右</td><td>合成</td><td>穿戴提升属性</td><td>物防 +18；法抗 +12</td><td>靴子</td><td>192/96</td><td>items/equip/IronShoes_right.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>沧澜靴子</td><td>合成</td><td>穿戴提升属性</td><td>物防 +24；法抗 +15；速度 +9；沧澜守御套装</td><td>靴子</td><td>240/120</td><td>resources/content/items/water_boots.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>沧澜胸甲</td><td>合成</td><td>穿戴提升属性</td><td>物防 +24；法抗 +15；生命上限 +300；沧澜守御套装</td><td>胸甲</td><td>240/120</td><td>resources/content/items/water_chest.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>沧澜护手</td><td>合成</td><td>穿戴提升属性</td><td>物防 +24；法抗 +15；沧澜守御套装</td><td>左护手／右护手</td><td>240/120</td><td>resources/content/items/water_gloves.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>沧澜头盔</td><td>合成</td><td>穿戴提升属性</td><td>物防 +24；法抗 +15；沧澜守御套装</td><td>头盔</td><td>240/120</td><td>resources/content/items/water_helmet.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>沧澜护腿</td><td>合成</td><td>穿戴提升属性</td><td>物防 +24；法抗 +15；沧澜守御套装</td><td>护腿</td><td>240/120</td><td>resources/content/items/water_legs.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>沧澜灵术靴子</td><td>合成</td><td>穿戴提升属性</td><td>法强 +27；法抗 +24；物防 +9；沧澜灵术套装</td><td>靴子</td><td>240/120</td><td>resources/content/items/water_scholar_boots.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>沧澜灵术胸甲</td><td>合成</td><td>穿戴提升属性</td><td>法强 +27；法抗 +24；物防 +9；能量上限 +24；沧澜灵术套装</td><td>胸甲</td><td>240/120</td><td>resources/content/items/water_scholar_chest.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>沧澜灵术护手</td><td>合成</td><td>穿戴提升属性</td><td>法强 +27；法抗 +24；物防 +9；沧澜灵术套装</td><td>左护手／右护手</td><td>240/120</td><td>resources/content/items/water_scholar_gloves.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>沧澜灵术头盔</td><td>合成</td><td>穿戴提升属性</td><td>法强 +27；法抗 +24；物防 +9；沧澜灵术套装</td><td>头盔</td><td>240/120</td><td>resources/content/items/water_scholar_helmet.tres</td></tr>
+<tr><td>水</td><td>防具</td><td>沧澜灵术护腿</td><td>合成</td><td>穿戴提升属性</td><td>法强 +27；法抗 +24；物防 +9；沧澜灵术套装</td><td>护腿</td><td>240/120</td><td>resources/content/items/water_scholar_legs.tres</td></tr>
+<tr><td>水</td><td>饰品</td><td>铁腰带</td><td>合成</td><td>穿戴提升属性</td><td>生命上限 +240；物防 +12</td><td>腰带</td><td>216/108</td><td>items/equip/IronBelt.tres</td></tr>
+<tr><td>水</td><td>饰品</td><td>铁项链</td><td>合成</td><td>穿戴提升属性</td><td>法强 +30；能量上限 +15</td><td>吊坠</td><td>264/132</td><td>items/equip/IronNecklace.tres</td></tr>
+<tr><td>水</td><td>饰品</td><td>铁戒指</td><td>合成</td><td>穿戴提升属性</td><td>物攻 +27；法强 +15</td><td>戒指一／戒指二</td><td>192/96</td><td>items/equip/IronRing.tres</td></tr>
+<tr><td>水</td><td>饰品</td><td>沧澜腰带</td><td>合成</td><td>穿戴提升属性</td><td>生命上限 +300；物防 +15</td><td>腰带</td><td>240/120</td><td>resources/content/items/water_belt.tres</td></tr>
+<tr><td>水</td><td>饰品</td><td>沧澜吊坠</td><td>合成</td><td>穿戴提升属性</td><td>法强 +36；能量上限 +18</td><td>吊坠</td><td>240/120</td><td>resources/content/items/water_pendant.tres</td></tr>
+<tr><td>水</td><td>饰品</td><td>沧澜戒指</td><td>合成</td><td>穿戴提升属性</td><td>物攻 +30；法强 +18</td><td>戒指一／戒指二</td><td>240/120</td><td>resources/content/items/water_ring.tres</td></tr>
+<tr><td>火</td><td>工具</td><td>赤曜斧</td><td>合成</td><td>穿戴提升对应采集效率</td><td>木材：减耗20，额外产量1</td><td>斧</td><td>320/160</td><td>resources/content/items/fire_axe.tres</td></tr>
+<tr><td>火</td><td>工具</td><td>赤曜镐</td><td>合成</td><td>穿戴提升对应采集效率</td><td>矿石：减耗20，额外产量1</td><td>镐</td><td>320/160</td><td>resources/content/items/fire_pickaxe.tres</td></tr>
+<tr><td>火</td><td>工具</td><td>赤曜鱼竿</td><td>合成</td><td>穿戴提升对应采集效率</td><td>钓鱼：减耗20，额外产量1</td><td>鱼竿</td><td>320/160</td><td>resources/content/items/fire_rod.tres</td></tr>
+<tr><td>火</td><td>建筑</td><td>锻造炉</td><td>合成</td><td>放置后靠近按 F 使用</td><td>放置后靠近按 F 打开锻造炉。对应配方需要在设施交互范围内制作。</td><td>—</td><td>32/16</td><td>resources/content/items/forge.tres</td></tr>
+<tr><td>火</td><td>探索目标</td><td>赤焰遗珍</td><td>合成；对应生态怪物掉落</td><td>赤曜遗珍之刃、五行归途印</td><td>加工与制作原料</td><td>—</td><td>1200/600</td><td>resources/content/items/fire_essence.tres</td></tr>
+<tr><td>火</td><td>材料</td><td>火山灰</td><td>地图采集：ash_plain、obsidian_cliff、scorched_wilds_exchange、igneous_cliff、sulfur_passage</td><td>赤焰遗珍、赤焰愈伤膏</td><td>加工与制作原料</td><td>—</td><td>32/16</td><td>resources/content/items/fire_ash.tres</td></tr>
+<tr><td>火</td><td>材料</td><td>炽晶</td><td>地图采集：lava_riverside、volcanic_foothills、geothermal_valley、lava_plateau</td><td>火琉璃、炽晶灵液</td><td>加工与制作原料</td><td>—</td><td>32/16</td><td>resources/content/items/fire_crystal.tres</td></tr>
+<tr><td>火</td><td>材料</td><td>余烬</td><td>地图采集：lava_riverside、volcanic_foothills、ash_hill、lava_plateau</td><td>淬火钢、赤焰遗珍、锻造炉</td><td>加工与制作原料</td><td>—</td><td>32/16</td><td>resources/content/items/fire_ember.tres</td></tr>
+<tr><td>火</td><td>材料</td><td>焰花</td><td>地图采集：ash_plain、sulfur_rift、ash_hill、igneous_cliff、gate_of_scorched_wilds</td><td>赤焰遗珍、焰花烤鱼、炽晶灵液、暖玉浓汤、五域珍馐</td><td>加工与制作原料</td><td>—</td><td>32/16</td><td>resources/content/items/fire_flower.tres</td></tr>
+<tr><td>火</td><td>材料</td><td>火琉璃</td><td>合成</td><td>聚能晶核、精工台、归途祭坛</td><td>加工与制作原料</td><td>—</td><td>32/16</td><td>resources/content/items/fire_glass.tres</td></tr>
+<tr><td>火</td><td>材料</td><td>耐热甲衬</td><td>合成</td><td>赤曜头盔、赤曜灵术头盔、赤曜胸甲、赤曜灵术胸甲、赤曜护腿、赤曜灵术护腿、赤曜靴子、赤曜灵术靴子、赤曜护手、赤曜灵术护手、赤曜吊坠、赤曜戒指、赤曜腰带、赤曜战刃、赤曜灵杖、赤曜遗珍之刃、赤曜斧、赤曜镐、赤曜鱼竿、赤曜行囊</td><td>加工与制作原料</td><td>—</td><td>32/16</td><td>resources/content/items/fire_lining.tres</td></tr>
+<tr><td>火</td><td>材料</td><td>黑曜石</td><td>地图采集：ash_plain、lava_riverside、obsidian_cliff、sulfur_rift、volcanic_foothills、scorched_wilds_exchange、ash_hill、geothermal_valley、igneous_cliff、lava_plateau、sulfur_passage、gate_of_scorched_wilds</td><td>锻造炉</td><td>加工与制作原料</td><td>—</td><td>32/16</td><td>resources/content/items/fire_obsidian.tres</td></tr>
+<tr><td>火</td><td>材料</td><td>赤铁矿</td><td>地图采集：lava_riverside、sulfur_rift、ash_hill、lava_plateau、gate_of_scorched_wilds</td><td>淬火钢</td><td>加工与制作原料</td><td>—</td><td>32/16</td><td>resources/content/items/fire_ore.tres</td></tr>
+<tr><td>火</td><td>材料</td><td>熔甲片</td><td>地图采集：obsidian_cliff、volcanic_foothills、geothermal_valley、sulfur_passage</td><td>耐热甲衬</td><td>加工与制作原料</td><td>—</td><td>32/16</td><td>resources/content/items/fire_scale.tres</td></tr>
+<tr><td>火</td><td>材料</td><td>淬火钢</td><td>合成</td><td>精金合金、赤曜头盔、赤曜灵术头盔、赤曜胸甲、赤曜灵术胸甲、赤曜护腿、赤曜灵术护腿、赤曜靴子、赤曜灵术靴子、赤曜护手、赤曜灵术护手、赤曜吊坠、赤曜戒指、赤曜腰带、赤曜战刃、赤曜灵杖、赤曜遗珍之刃、赤曜斧、赤曜镐、赤曜鱼竿、赤曜行囊</td><td>加工与制作原料</td><td>—</td><td>32/16</td><td>resources/content/items/fire_steel.tres</td></tr>
+<tr><td>火</td><td>材料</td><td>硫磺</td><td>地图采集：obsidian_cliff、scorched_wilds_exchange、geothermal_valley、sulfur_passage</td><td>淬火钢</td><td>加工与制作原料</td><td>—</td><td>32/16</td><td>resources/content/items/fire_sulfur.tres</td></tr>
+<tr><td>火</td><td>武器</td><td>赤曜战刃</td><td>合成</td><td>穿戴提升输出</td><td>物攻 +140；固定物穿 +12</td><td>武器</td><td>320/160</td><td>resources/content/items/fire_blade.tres</td></tr>
+<tr><td>火</td><td>武器</td><td>赤曜遗珍之刃</td><td>合成；对应生态怪物掉落</td><td>穿戴提升输出</td><td>物攻 +163～192；法强 +51～60；固定物穿 +17～20</td><td>武器</td><td>320/160</td><td>resources/content/items/fire_relic_weapon.tres</td></tr>
+<tr><td>火</td><td>武器</td><td>赤曜灵杖</td><td>合成</td><td>穿戴提升输出</td><td>法强 +140；能量上限 +20</td><td>武器</td><td>320/160</td><td>resources/content/items/fire_staff.tres</td></tr>
+<tr><td>火</td><td>补给</td><td>暖玉浓汤</td><td>合成</td><td>背包左键菜单使用</td><td>生命+500；能量+50；饱食+55；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>32/16</td><td>resources/content/items/fire_broth.tres</td></tr>
+<tr><td>火</td><td>补给</td><td>焰花烤鱼</td><td>合成</td><td>背包左键菜单使用</td><td>生命+650；能量+35；饱食+60；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>32/16</td><td>resources/content/items/fire_meal.tres</td></tr>
+<tr><td>火</td><td>补给</td><td>赤焰愈伤膏</td><td>合成</td><td>聚能复苏剂</td><td>生命+900；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>32/16</td><td>resources/content/items/fire_potion.tres</td></tr>
+<tr><td>火</td><td>补给</td><td>赤曜行囊</td><td>合成</td><td>背包左键菜单使用</td><td>背包提升至56格，本局生效，不能重复叠加；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>32/16</td><td>resources/content/items/fire_satchel.tres</td></tr>
+<tr><td>火</td><td>补给</td><td>炽晶灵液</td><td>合成</td><td>背包左键菜单使用</td><td>生命+200；能量+100；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>32/16</td><td>resources/content/items/fire_tonic.tres</td></tr>
+<tr><td>火</td><td>防具</td><td>赤曜靴子</td><td>合成</td><td>穿戴提升属性</td><td>物防 +32；法抗 +20；速度 +12；赤曜守御套装</td><td>靴子</td><td>320/160</td><td>resources/content/items/fire_boots.tres</td></tr>
+<tr><td>火</td><td>防具</td><td>赤曜胸甲</td><td>合成</td><td>穿戴提升属性</td><td>物防 +32；法抗 +20；生命上限 +400；赤曜守御套装</td><td>胸甲</td><td>320/160</td><td>resources/content/items/fire_chest.tres</td></tr>
+<tr><td>火</td><td>防具</td><td>赤曜护手</td><td>合成</td><td>穿戴提升属性</td><td>物防 +32；法抗 +20；赤曜守御套装</td><td>左护手／右护手</td><td>320/160</td><td>resources/content/items/fire_gloves.tres</td></tr>
+<tr><td>火</td><td>防具</td><td>赤曜头盔</td><td>合成</td><td>穿戴提升属性</td><td>物防 +32；法抗 +20；赤曜守御套装</td><td>头盔</td><td>320/160</td><td>resources/content/items/fire_helmet.tres</td></tr>
+<tr><td>火</td><td>防具</td><td>赤曜护腿</td><td>合成</td><td>穿戴提升属性</td><td>物防 +32；法抗 +20；赤曜守御套装</td><td>护腿</td><td>320/160</td><td>resources/content/items/fire_legs.tres</td></tr>
+<tr><td>火</td><td>防具</td><td>赤曜灵术靴子</td><td>合成</td><td>穿戴提升属性</td><td>法强 +36；法抗 +32；物防 +12；赤曜灵术套装</td><td>靴子</td><td>320/160</td><td>resources/content/items/fire_scholar_boots.tres</td></tr>
+<tr><td>火</td><td>防具</td><td>赤曜灵术胸甲</td><td>合成</td><td>穿戴提升属性</td><td>法强 +36；法抗 +32；物防 +12；能量上限 +32；赤曜灵术套装</td><td>胸甲</td><td>320/160</td><td>resources/content/items/fire_scholar_chest.tres</td></tr>
+<tr><td>火</td><td>防具</td><td>赤曜灵术护手</td><td>合成</td><td>穿戴提升属性</td><td>法强 +36；法抗 +32；物防 +12；赤曜灵术套装</td><td>左护手／右护手</td><td>320/160</td><td>resources/content/items/fire_scholar_gloves.tres</td></tr>
+<tr><td>火</td><td>防具</td><td>赤曜灵术头盔</td><td>合成</td><td>穿戴提升属性</td><td>法强 +36；法抗 +32；物防 +12；赤曜灵术套装</td><td>头盔</td><td>320/160</td><td>resources/content/items/fire_scholar_helmet.tres</td></tr>
+<tr><td>火</td><td>防具</td><td>赤曜灵术护腿</td><td>合成</td><td>穿戴提升属性</td><td>法强 +36；法抗 +32；物防 +12；赤曜灵术套装</td><td>护腿</td><td>320/160</td><td>resources/content/items/fire_scholar_legs.tres</td></tr>
+<tr><td>火</td><td>饰品</td><td>赤曜腰带</td><td>合成</td><td>穿戴提升属性</td><td>生命上限 +400；物防 +20</td><td>腰带</td><td>320/160</td><td>resources/content/items/fire_belt.tres</td></tr>
+<tr><td>火</td><td>饰品</td><td>赤曜吊坠</td><td>合成</td><td>穿戴提升属性</td><td>法强 +48；能量上限 +24</td><td>吊坠</td><td>320/160</td><td>resources/content/items/fire_pendant.tres</td></tr>
+<tr><td>火</td><td>饰品</td><td>赤曜戒指</td><td>合成</td><td>穿戴提升属性</td><td>物攻 +40；法强 +24</td><td>戒指一／戒指二</td><td>320/160</td><td>resources/content/items/fire_ring.tres</td></tr>
+<tr><td>金</td><td>工具</td><td>金斧</td><td>合成</td><td>穿戴提升对应采集效率</td><td>木材：减耗24，额外产量2</td><td>斧</td><td>800/400</td><td>items/tool/GoldenAx.tres</td></tr>
+<tr><td>金</td><td>工具</td><td>金镐</td><td>合成</td><td>穿戴提升对应采集效率</td><td>矿石：减耗24，额外产量2</td><td>镐</td><td>800/400</td><td>items/tool/GoldenPickaxe.tres</td></tr>
+<tr><td>金</td><td>工具</td><td>天工斧</td><td>合成</td><td>穿戴提升对应采集效率</td><td>木材：减耗24，额外产量2</td><td>斧</td><td>400/200</td><td>resources/content/items/gold_axe.tres</td></tr>
+<tr><td>金</td><td>工具</td><td>天工镐</td><td>合成</td><td>穿戴提升对应采集效率</td><td>矿石：减耗24，额外产量2</td><td>镐</td><td>400/200</td><td>resources/content/items/gold_pickaxe.tres</td></tr>
+<tr><td>金</td><td>工具</td><td>天工鱼竿</td><td>合成</td><td>穿戴提升对应采集效率</td><td>钓鱼：减耗24，额外产量2</td><td>鱼竿</td><td>400/200</td><td>resources/content/items/gold_rod.tres</td></tr>
+<tr><td>金</td><td>建筑</td><td>精工台</td><td>合成</td><td>放置后靠近按 F 使用</td><td>放置后靠近按 F 打开精工台。对应配方需要在设施交互范围内制作。</td><td>—</td><td>40/20</td><td>resources/content/items/master_forge.tres</td></tr>
+<tr><td>金</td><td>建筑</td><td>归途祭坛</td><td>合成</td><td>放置后靠近按 F 使用</td><td>持有五行归途印，靠近按 F 完成本局通关并结算。</td><td>—</td><td>40/20</td><td>resources/content/items/return_altar.tres</td></tr>
+<tr><td>金</td><td>探索目标</td><td>五行归途印</td><td>合成</td><td>归藏寄存或归途通关</td><td>归途祭坛通关消耗1个</td><td>—</td><td>40/20</td><td>resources/content/items/five_seal.tres</td></tr>
+<tr><td>金</td><td>探索目标</td><td>精金遗珍</td><td>合成；对应生态怪物掉落</td><td>天工遗珍之刃、五行归途印</td><td>加工与制作原料</td><td>—</td><td>1500/750</td><td>resources/content/items/gold_essence.tres</td></tr>
+<tr><td>金</td><td>材料</td><td>精金合金</td><td>合成</td><td>精工台、归途祭坛、天工头盔、天工灵术头盔、天工胸甲、天工灵术胸甲、天工护腿、天工灵术护腿、天工靴子、天工灵术靴子、天工护手、天工灵术护手、天工吊坠、天工戒指、天工腰带、天工战刃、天工灵杖、天工遗珍之刃、天工斧、天工镐、天工鱼竿、天工行囊、金头盔、金腰带、金胸甲、金护手左、金护手右、金护腿左、金护腿右、金项链、金戒指、黄金鞋子左、黄金鞋子右、金斧、金镐、金剑</td><td>加工与制作原料</td><td>—</td><td>40/20</td><td>resources/content/items/gold_alloy.tres</td></tr>
+<tr><td>金</td><td>材料</td><td>赤铜矿</td><td>地图采集：copper_rust_forest、gear_wasteland、alloy_rift_valley、rusted_plains</td><td>精金合金、精金遗珍</td><td>加工与制作原料</td><td>—</td><td>40/20</td><td>resources/content/items/gold_copper.tres</td></tr>
+<tr><td>金</td><td>材料</td><td>晶核碎片</td><td>地图采集：gear_wasteland、golden_sand_plain、magnetite_mine、magnetite_hills、smelting_ruins</td><td>聚能晶核</td><td>加工与制作原料</td><td>—</td><td>40/20</td><td>resources/content/items/gold_core.tres</td></tr>
+<tr><td>金</td><td>材料</td><td>聚能晶核</td><td>合成</td><td>归途祭坛、聚能复苏剂</td><td>加工与制作原料</td><td>—</td><td>40/20</td><td>resources/content/items/gold_crystal.tres</td></tr>
+<tr><td>金</td><td>材料</td><td>灵磁金丝</td><td>合成</td><td>天工头盔、天工灵术头盔、天工胸甲、天工灵术胸甲、天工护腿、天工灵术护腿、天工靴子、天工灵术靴子、天工护手、天工灵术护手、天工吊坠、天工戒指、天工腰带、天工战刃、天工灵杖、天工遗珍之刃、天工斧、天工镐、天工鱼竿、天工行囊、金头盔、金腰带、金胸甲、金护手左、金护手右、金护腿左、金护腿右、金项链、金戒指、黄金鞋子左、黄金鞋子右、金斧、金镐、金剑</td><td>加工与制作原料</td><td>—</td><td>40/20</td><td>resources/content/items/gold_filament.tres</td></tr>
+<tr><td>金</td><td>材料</td><td>旧齿轮</td><td>地图采集：gear_wasteland、magnetite_mine、magnetite_hills、rusted_plains</td><td>精工台</td><td>加工与制作原料</td><td>—</td><td>40/20</td><td>resources/content/items/gold_gear.tres</td></tr>
+<tr><td>金</td><td>材料</td><td>精铁矿</td><td>地图采集：copper_rust_forest、gear_wasteland、golden_sand_plain、iron_ridge_canyon、magnetite_mine、steel_dome_exchange、alloy_rift_valley、magnetite_hills、ore_vein_field、rusted_plains、smelting_ruins、gate_steel_dome</td><td>精金合金</td><td>加工与制作原料</td><td>—</td><td>40/20</td><td>resources/content/items/gold_iron.tres</td></tr>
+<tr><td>金</td><td>材料</td><td>磁石</td><td>地图采集：copper_rust_forest、iron_ridge_canyon、magnetite_mine、alloy_rift_valley、ore_vein_field、gate_steel_dome</td><td>灵磁金丝、精金遗珍</td><td>加工与制作原料</td><td>—</td><td>40/20</td><td>resources/content/items/gold_magnet.tres</td></tr>
+<tr><td>金</td><td>材料</td><td>金砂</td><td>地图采集：golden_sand_plain、steel_dome_exchange、magnetite_hills、smelting_ruins</td><td>天工行军粮</td><td>加工与制作原料</td><td>—</td><td>40/20</td><td>resources/content/items/gold_sand.tres</td></tr>
+<tr><td>金</td><td>材料</td><td>银矿</td><td>地图采集：copper_rust_forest、golden_sand_plain、steel_dome_exchange、ore_vein_field、smelting_ruins</td><td>精金遗珍、精金凝神露</td><td>加工与制作原料</td><td>—</td><td>40/20</td><td>resources/content/items/gold_silver.tres</td></tr>
+<tr><td>金</td><td>材料</td><td>精金丝</td><td>地图采集：gear_wasteland、golden_sand_plain、iron_ridge_canyon、alloy_rift_valley、rusted_plains、gate_steel_dome</td><td>灵磁金丝</td><td>加工与制作原料</td><td>—</td><td>40/20</td><td>resources/content/items/gold_wire.tres</td></tr>
+<tr><td>金</td><td>武器</td><td>金剑</td><td>合成</td><td>穿戴提升输出</td><td>物攻 +150</td><td>武器</td><td>910/455</td><td>items/tool/GoldenSword.tres</td></tr>
+<tr><td>金</td><td>武器</td><td>天工战刃</td><td>合成</td><td>穿戴提升输出</td><td>物攻 +175；固定物穿 +15</td><td>武器</td><td>400/200</td><td>resources/content/items/gold_blade.tres</td></tr>
+<tr><td>金</td><td>武器</td><td>天工遗珍之刃</td><td>合成；对应生态怪物掉落</td><td>穿戴提升输出</td><td>物攻 +204～240；法强 +63～75；固定物穿 +21～25</td><td>武器</td><td>400/200</td><td>resources/content/items/gold_relic_weapon.tres</td></tr>
+<tr><td>金</td><td>武器</td><td>天工灵杖</td><td>合成</td><td>穿戴提升输出</td><td>法强 +175；能量上限 +25</td><td>武器</td><td>400/200</td><td>resources/content/items/gold_staff.tres</td></tr>
+<tr><td>金</td><td>补给</td><td>天工行军粮</td><td>合成</td><td>背包左键菜单使用</td><td>生命+850；能量+50；饱食+80；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>40/20</td><td>resources/content/items/gold_meal.tres</td></tr>
+<tr><td>金</td><td>补给</td><td>聚能复苏剂</td><td>合成</td><td>背包左键菜单使用</td><td>生命+1300；能量+60；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>40/20</td><td>resources/content/items/gold_potion.tres</td></tr>
+<tr><td>金</td><td>补给</td><td>天工行囊</td><td>合成</td><td>背包左键菜单使用</td><td>背包提升至64格，本局生效，不能重复叠加；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>40/20</td><td>resources/content/items/gold_satchel.tres</td></tr>
+<tr><td>金</td><td>补给</td><td>五域珍馐</td><td>合成</td><td>背包左键菜单使用</td><td>生命+1000；能量+80；饱食+100；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>40/20</td><td>resources/content/items/gold_stew.tres</td></tr>
+<tr><td>金</td><td>补给</td><td>精金凝神露</td><td>合成</td><td>背包左键菜单使用</td><td>生命+350；能量+130；使用耗时2行动值；相关状态全满或容量已达标时不消耗</td><td>—</td><td>40/20</td><td>resources/content/items/gold_tonic.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>金头盔</td><td>合成</td><td>穿戴提升属性</td><td>物防 +30；法抗 +20</td><td>头盔</td><td>700/350</td><td>items/equip/GlodenHelmet.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>金胸甲</td><td>合成</td><td>穿戴提升属性</td><td>物防 +30；法抗 +20；生命上限 +450</td><td>胸甲</td><td>1050/525</td><td>items/equip/GoldenBreastplate.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>金护手左</td><td>合成</td><td>穿戴提升属性</td><td>物防 +30；法抗 +20</td><td>左护手</td><td>490/245</td><td>items/equip/GoldenHandguard_left.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>金护手右</td><td>合成</td><td>穿戴提升属性</td><td>物防 +30；法抗 +20</td><td>右护手</td><td>490/245</td><td>items/equip/GoldenHandguard_right.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>金护腿左</td><td>合成</td><td>穿戴提升属性</td><td>物防 +30；法抗 +20</td><td>护腿</td><td>840/420</td><td>items/equip/GoldenLegguard_left.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>金护腿右</td><td>合成</td><td>穿戴提升属性</td><td>物防 +30；法抗 +20</td><td>护腿</td><td>840/420</td><td>items/equip/GoldenLegguard_right.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>黄金鞋子左</td><td>合成</td><td>穿戴提升属性</td><td>物防 +30；法抗 +20</td><td>靴子</td><td>560/280</td><td>items/equip/GoldenShoes_left.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>黄金鞋子右</td><td>合成</td><td>穿戴提升属性</td><td>物防 +30；法抗 +20</td><td>靴子</td><td>560/280</td><td>items/equip/GoldenShoes_right.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>天工靴子</td><td>合成</td><td>穿戴提升属性</td><td>物防 +40；法抗 +25；速度 +15；天工守御套装</td><td>靴子</td><td>400/200</td><td>resources/content/items/gold_boots.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>天工胸甲</td><td>合成</td><td>穿戴提升属性</td><td>物防 +40；法抗 +25；生命上限 +500；天工守御套装</td><td>胸甲</td><td>400/200</td><td>resources/content/items/gold_chest.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>天工护手</td><td>合成</td><td>穿戴提升属性</td><td>物防 +40；法抗 +25；天工守御套装</td><td>左护手／右护手</td><td>400/200</td><td>resources/content/items/gold_gloves.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>天工头盔</td><td>合成</td><td>穿戴提升属性</td><td>物防 +40；法抗 +25；天工守御套装</td><td>头盔</td><td>400/200</td><td>resources/content/items/gold_helmet.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>天工护腿</td><td>合成</td><td>穿戴提升属性</td><td>物防 +40；法抗 +25；天工守御套装</td><td>护腿</td><td>400/200</td><td>resources/content/items/gold_legs.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>天工灵术靴子</td><td>合成</td><td>穿戴提升属性</td><td>法强 +45；法抗 +40；物防 +15；天工灵术套装</td><td>靴子</td><td>400/200</td><td>resources/content/items/gold_scholar_boots.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>天工灵术胸甲</td><td>合成</td><td>穿戴提升属性</td><td>法强 +45；法抗 +40；物防 +15；能量上限 +40；天工灵术套装</td><td>胸甲</td><td>400/200</td><td>resources/content/items/gold_scholar_chest.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>天工灵术护手</td><td>合成</td><td>穿戴提升属性</td><td>法强 +45；法抗 +40；物防 +15；天工灵术套装</td><td>左护手／右护手</td><td>400/200</td><td>resources/content/items/gold_scholar_gloves.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>天工灵术头盔</td><td>合成</td><td>穿戴提升属性</td><td>法强 +45；法抗 +40；物防 +15；天工灵术套装</td><td>头盔</td><td>400/200</td><td>resources/content/items/gold_scholar_helmet.tres</td></tr>
+<tr><td>金</td><td>防具</td><td>天工灵术护腿</td><td>合成</td><td>穿戴提升属性</td><td>法强 +45；法抗 +40；物防 +15；天工灵术套装</td><td>护腿</td><td>400/200</td><td>resources/content/items/gold_scholar_legs.tres</td></tr>
+<tr><td>金</td><td>饰品</td><td>金腰带</td><td>合成</td><td>穿戴提升属性</td><td>生命上限 +400；物防 +20</td><td>腰带</td><td>630/315</td><td>items/equip/GoldenBelt.tres</td></tr>
+<tr><td>金</td><td>饰品</td><td>金项链</td><td>合成</td><td>穿戴提升属性</td><td>法强 +50；能量上限 +25</td><td>吊坠</td><td>770/385</td><td>items/equip/GoldenNecklace.tres</td></tr>
+<tr><td>金</td><td>饰品</td><td>金戒指</td><td>合成</td><td>穿戴提升属性</td><td>物攻 +45；法强 +25</td><td>戒指一／戒指二</td><td>560/280</td><td>items/equip/GoldenRing.tres</td></tr>
+<tr><td>金</td><td>饰品</td><td>天工腰带</td><td>合成</td><td>穿戴提升属性</td><td>生命上限 +500；物防 +25</td><td>腰带</td><td>400/200</td><td>resources/content/items/gold_belt.tres</td></tr>
+<tr><td>金</td><td>饰品</td><td>天工吊坠</td><td>合成</td><td>穿戴提升属性</td><td>法强 +60；能量上限 +30</td><td>吊坠</td><td>400/200</td><td>resources/content/items/gold_pendant.tres</td></tr>
+<tr><td>金</td><td>饰品</td><td>天工戒指</td><td>合成</td><td>穿戴提升属性</td><td>物攻 +50；法强 +30</td><td>戒指一／戒指二</td><td>400/200</td><td>resources/content/items/gold_ring.tres</td></tr>
+</table></div>
+<h2>实际合成链</h2>
+<p>材料数量和产量的单位为个，耗时的单位为每次配方执行的行动值。合成界面数量表示执行次数，材料、产量和时间同时乘以次数。</p>
+<div class="table-wrap"><table>
+<tr><th>生态</th><th>产物</th><th>单次材料</th><th>单次产量</th><th>设施</th><th>行动值</th><th>配方路径</th></tr>
+<tr><td>木</td><td>麻绳</td><td>粗麻×3</td><td>2</td><td>徒手</td><td>4</td><td>resources/content/recipes/rope.tres</td></tr>
+<tr><td>木</td><td>韧木板</td><td>树枝×3 + 树脂×1</td><td>2</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_board.tres</td></tr>
+<tr><td>木</td><td>树皮纤维</td><td>古树皮×2 + 粗麻×1</td><td>2</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_thread.tres</td></tr>
+<tr><td>土</td><td>陶砖</td><td>黏土×3 + 树枝×1</td><td>2</td><td>陶窑</td><td>6</td><td>resources/content/recipes/earth_brick.tres</td></tr>
+<tr><td>土</td><td>生铁锭</td><td>粗铁矿×3 + 煤块×1</td><td>1</td><td>陶窑</td><td>6</td><td>resources/content/recipes/earth_ingot.tres</td></tr>
+<tr><td>土</td><td>岩骨甲片</td><td>化石骨×2 + 燧石×2 + 赭石×1 + 麻绳×1</td><td>2</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_plate.tres</td></tr>
+<tr><td>水</td><td>鲛绡布</td><td>鲛绡×2 + 蚌胶×1</td><td>2</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_cloth.tres</td></tr>
+<tr><td>水</td><td>寒玉髓</td><td>寒玉×2 + 石英×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_jade.tres</td></tr>
+<tr><td>水</td><td>沉木板</td><td>沉木×3 + 蚌胶×1</td><td>2</td><td>工作台</td><td>8</td><td>resources/content/recipes/water_board.tres</td></tr>
+<tr><td>火</td><td>淬火钢</td><td>赤铁矿×3 + 生铁锭×1 + 余烬×1 + 硫磺×1</td><td>2</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_steel.tres</td></tr>
+<tr><td>火</td><td>火琉璃</td><td>炽晶×2 + 石英×1</td><td>2</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_glass.tres</td></tr>
+<tr><td>火</td><td>耐热甲衬</td><td>熔甲片×2 + 鲛绡布×1</td><td>2</td><td>织造台</td><td>10</td><td>resources/content/recipes/fire_lining.tres</td></tr>
+<tr><td>金</td><td>精金合金</td><td>精铁矿×2 + 赤铜矿×2 + 淬火钢×1</td><td>2</td><td>锻造炉</td><td>12</td><td>resources/content/recipes/gold_alloy.tres</td></tr>
+<tr><td>金</td><td>灵磁金丝</td><td>精金丝×2 + 磁石×1</td><td>2</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_filament.tres</td></tr>
+<tr><td>金</td><td>聚能晶核</td><td>晶核碎片×3 + 寒玉髓×1 + 火琉璃×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_crystal.tres</td></tr>
+<tr><td>木</td><td>青木遗珍</td><td>树脂×4 + 韧竹×4 + 野蜂蜜×4</td><td>1</td><td>工作台</td><td>12</td><td>resources/content/recipes/wood_essence.tres</td></tr>
+<tr><td>土</td><td>地脉遗珍</td><td>燧石×4 + 岩盐×4 + 石英×4</td><td>1</td><td>陶窑</td><td>12</td><td>resources/content/recipes/earth_essence.tres</td></tr>
+<tr><td>水</td><td>沧海遗珍</td><td>珍珠×4 + 蚌胶×4 + 寒玉×4</td><td>1</td><td>织造台</td><td>12</td><td>resources/content/recipes/water_essence.tres</td></tr>
+<tr><td>火</td><td>赤焰遗珍</td><td>余烬×4 + 焰花×4 + 火山灰×4</td><td>1</td><td>锻造炉</td><td>12</td><td>resources/content/recipes/fire_essence.tres</td></tr>
+<tr><td>金</td><td>精金遗珍</td><td>赤铜矿×4 + 磁石×4 + 银矿×4</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_essence.tres</td></tr>
+<tr><td>木</td><td>工作台</td><td>树枝×6 + 小石块×4 + 粗麻×3</td><td>1</td><td>徒手</td><td>8</td><td>resources/content/recipes/workbench.tres</td></tr>
+<tr><td>土</td><td>陶窑</td><td>黏土×6 + 小石块×8 + 麻绳×2</td><td>1</td><td>工作台</td><td>8</td><td>resources/content/recipes/kiln.tres</td></tr>
+<tr><td>土</td><td>炼药台</td><td>陶砖×4 + 灵草×5 + 树脂×2</td><td>1</td><td>工作台</td><td>8</td><td>resources/content/recipes/alchemy.tres</td></tr>
+<tr><td>水</td><td>织造台</td><td>珊瑚×4 + 鲛绡×4 + 韧木板×4</td><td>1</td><td>工作台</td><td>8</td><td>resources/content/recipes/loom.tres</td></tr>
+<tr><td>火</td><td>锻造炉</td><td>黑曜石×6 + 余烬×4 + 陶砖×6</td><td>1</td><td>陶窑</td><td>8</td><td>resources/content/recipes/forge.tres</td></tr>
+<tr><td>金</td><td>精工台</td><td>精金合金×4 + 旧齿轮×4 + 火琉璃×3 + 沉木板×2</td><td>1</td><td>锻造炉</td><td>8</td><td>resources/content/recipes/master_forge.tres</td></tr>
+<tr><td>木</td><td>药草营帐</td><td>韧木板×4 + 麻绳×3 + 灵草×4</td><td>1</td><td>工作台</td><td>8</td><td>resources/content/recipes/shelter.tres</td></tr>
+<tr><td>土</td><td>归藏匣</td><td>韧木板×4 + 陶砖×3 + 麻绳×2</td><td>1</td><td>工作台</td><td>8</td><td>resources/content/recipes/harvest_vault.tres</td></tr>
+<tr><td>金</td><td>归途祭坛</td><td>精金合金×4 + 聚能晶核×2 + 火琉璃×4</td><td>1</td><td>精工台</td><td>8</td><td>resources/content/recipes/return_altar.tres</td></tr>
+<tr><td>木</td><td>篝火</td><td>树枝×1</td><td>1</td><td>徒手</td><td>0</td><td>resources/recipe/res/campfire_recipe.tres</td></tr>
+<tr><td>木</td><td>青藤头盔</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_helmet.tres</td></tr>
+<tr><td>木</td><td>青藤灵术头盔</td><td>树皮纤维×2 + 韧木板×1 + 灵草×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_scholar_helmet.tres</td></tr>
+<tr><td>木</td><td>青藤胸甲</td><td>韧木板×3 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_chest.tres</td></tr>
+<tr><td>木</td><td>青藤灵术胸甲</td><td>树皮纤维×2 + 韧木板×1 + 灵草×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_scholar_chest.tres</td></tr>
+<tr><td>木</td><td>青藤护腿</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_legs.tres</td></tr>
+<tr><td>木</td><td>青藤灵术护腿</td><td>树皮纤维×2 + 韧木板×1 + 灵草×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_scholar_legs.tres</td></tr>
+<tr><td>木</td><td>青藤靴子</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_boots.tres</td></tr>
+<tr><td>木</td><td>青藤灵术靴子</td><td>树皮纤维×2 + 韧木板×1 + 灵草×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_scholar_boots.tres</td></tr>
+<tr><td>木</td><td>青藤护手</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_gloves.tres</td></tr>
+<tr><td>木</td><td>青藤灵术护手</td><td>树皮纤维×2 + 韧木板×1 + 灵草×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_scholar_gloves.tres</td></tr>
+<tr><td>木</td><td>青藤吊坠</td><td>树皮纤维×2 + 韧木板×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_pendant.tres</td></tr>
+<tr><td>木</td><td>青藤戒指</td><td>树皮纤维×2 + 韧木板×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_ring.tres</td></tr>
+<tr><td>木</td><td>青藤腰带</td><td>树皮纤维×2 + 韧木板×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_belt.tres</td></tr>
+<tr><td>木</td><td>青藤战刃</td><td>韧木板×3 + 树皮纤维×2 + 树枝×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_blade.tres</td></tr>
+<tr><td>木</td><td>青藤灵杖</td><td>韧木板×3 + 树皮纤维×2 + 树枝×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_staff.tres</td></tr>
+<tr><td>木</td><td>青藤遗珍之刃</td><td>青木遗珍×2 + 韧木板×4 + 树皮纤维×3</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_relic_weapon.tres</td></tr>
+<tr><td>木</td><td>青藤斧</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_axe.tres</td></tr>
+<tr><td>木</td><td>青藤镐</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_pickaxe.tres</td></tr>
+<tr><td>木</td><td>青藤鱼竿</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/wood_rod.tres</td></tr>
+<tr><td>土</td><td>岩骨头盔</td><td>岩骨甲片×2 + 生铁锭×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_helmet.tres</td></tr>
+<tr><td>土</td><td>岩骨灵术头盔</td><td>生铁锭×2 + 岩骨甲片×1 + 灵草×2</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_scholar_helmet.tres</td></tr>
+<tr><td>土</td><td>岩骨胸甲</td><td>岩骨甲片×3 + 生铁锭×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_chest.tres</td></tr>
+<tr><td>土</td><td>岩骨灵术胸甲</td><td>生铁锭×2 + 岩骨甲片×1 + 灵草×2</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_scholar_chest.tres</td></tr>
+<tr><td>土</td><td>岩骨护腿</td><td>岩骨甲片×2 + 生铁锭×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_legs.tres</td></tr>
+<tr><td>土</td><td>岩骨灵术护腿</td><td>生铁锭×2 + 岩骨甲片×1 + 灵草×2</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_scholar_legs.tres</td></tr>
+<tr><td>土</td><td>岩骨靴子</td><td>岩骨甲片×2 + 生铁锭×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_boots.tres</td></tr>
+<tr><td>土</td><td>岩骨灵术靴子</td><td>生铁锭×2 + 岩骨甲片×1 + 灵草×2</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_scholar_boots.tres</td></tr>
+<tr><td>土</td><td>岩骨护手</td><td>岩骨甲片×2 + 生铁锭×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_gloves.tres</td></tr>
+<tr><td>土</td><td>岩骨灵术护手</td><td>生铁锭×2 + 岩骨甲片×1 + 灵草×2</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_scholar_gloves.tres</td></tr>
+<tr><td>土</td><td>岩骨吊坠</td><td>生铁锭×2 + 岩骨甲片×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_pendant.tres</td></tr>
+<tr><td>土</td><td>岩骨戒指</td><td>生铁锭×2 + 岩骨甲片×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_ring.tres</td></tr>
+<tr><td>土</td><td>岩骨腰带</td><td>生铁锭×2 + 岩骨甲片×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_belt.tres</td></tr>
+<tr><td>土</td><td>岩骨战刃</td><td>岩骨甲片×3 + 生铁锭×2 + 树枝×2</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_blade.tres</td></tr>
+<tr><td>土</td><td>岩骨灵杖</td><td>岩骨甲片×3 + 生铁锭×2 + 树枝×2</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_staff.tres</td></tr>
+<tr><td>土</td><td>岩骨遗珍之刃</td><td>地脉遗珍×2 + 岩骨甲片×4 + 生铁锭×3</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_relic_weapon.tres</td></tr>
+<tr><td>土</td><td>岩骨斧</td><td>岩骨甲片×2 + 生铁锭×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_axe.tres</td></tr>
+<tr><td>土</td><td>岩骨镐</td><td>岩骨甲片×2 + 生铁锭×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_pickaxe.tres</td></tr>
+<tr><td>土</td><td>岩骨鱼竿</td><td>岩骨甲片×2 + 生铁锭×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>6</td><td>resources/content/recipes/earth_rod.tres</td></tr>
+<tr><td>水</td><td>沧澜头盔</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_helmet.tres</td></tr>
+<tr><td>水</td><td>沧澜灵术头盔</td><td>寒玉髓×2 + 鲛绡布×1 + 灵草×2</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_scholar_helmet.tres</td></tr>
+<tr><td>水</td><td>沧澜胸甲</td><td>鲛绡布×3 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_chest.tres</td></tr>
+<tr><td>水</td><td>沧澜灵术胸甲</td><td>寒玉髓×2 + 鲛绡布×1 + 灵草×2</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_scholar_chest.tres</td></tr>
+<tr><td>水</td><td>沧澜护腿</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_legs.tres</td></tr>
+<tr><td>水</td><td>沧澜灵术护腿</td><td>寒玉髓×2 + 鲛绡布×1 + 灵草×2</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_scholar_legs.tres</td></tr>
+<tr><td>水</td><td>沧澜靴子</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_boots.tres</td></tr>
+<tr><td>水</td><td>沧澜灵术靴子</td><td>寒玉髓×2 + 鲛绡布×1 + 灵草×2</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_scholar_boots.tres</td></tr>
+<tr><td>水</td><td>沧澜护手</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_gloves.tres</td></tr>
+<tr><td>水</td><td>沧澜灵术护手</td><td>寒玉髓×2 + 鲛绡布×1 + 灵草×2</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_scholar_gloves.tres</td></tr>
+<tr><td>水</td><td>沧澜吊坠</td><td>寒玉髓×2 + 鲛绡布×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_pendant.tres</td></tr>
+<tr><td>水</td><td>沧澜戒指</td><td>寒玉髓×2 + 鲛绡布×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_ring.tres</td></tr>
+<tr><td>水</td><td>沧澜腰带</td><td>寒玉髓×2 + 鲛绡布×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_belt.tres</td></tr>
+<tr><td>水</td><td>沧澜战刃</td><td>鲛绡布×3 + 寒玉髓×2 + 树枝×2</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_blade.tres</td></tr>
+<tr><td>水</td><td>沧澜灵杖</td><td>鲛绡布×3 + 寒玉髓×2 + 树枝×2</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_staff.tres</td></tr>
+<tr><td>水</td><td>沧澜遗珍之刃</td><td>沧海遗珍×2 + 鲛绡布×4 + 寒玉髓×3</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_relic_weapon.tres</td></tr>
+<tr><td>水</td><td>沧澜斧</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_axe.tres</td></tr>
+<tr><td>水</td><td>沧澜镐</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_pickaxe.tres</td></tr>
+<tr><td>水</td><td>沧澜鱼竿</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_rod.tres</td></tr>
+<tr><td>火</td><td>赤曜头盔</td><td>淬火钢×2 + 耐热甲衬×1 + 麻绳×1</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_helmet.tres</td></tr>
+<tr><td>火</td><td>赤曜灵术头盔</td><td>耐热甲衬×2 + 淬火钢×1 + 灵草×2</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_scholar_helmet.tres</td></tr>
+<tr><td>火</td><td>赤曜胸甲</td><td>淬火钢×3 + 耐热甲衬×1 + 麻绳×1</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_chest.tres</td></tr>
+<tr><td>火</td><td>赤曜灵术胸甲</td><td>耐热甲衬×2 + 淬火钢×1 + 灵草×2</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_scholar_chest.tres</td></tr>
+<tr><td>火</td><td>赤曜护腿</td><td>淬火钢×2 + 耐热甲衬×1 + 麻绳×1</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_legs.tres</td></tr>
+<tr><td>火</td><td>赤曜灵术护腿</td><td>耐热甲衬×2 + 淬火钢×1 + 灵草×2</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_scholar_legs.tres</td></tr>
+<tr><td>火</td><td>赤曜靴子</td><td>淬火钢×2 + 耐热甲衬×1 + 麻绳×1</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_boots.tres</td></tr>
+<tr><td>火</td><td>赤曜灵术靴子</td><td>耐热甲衬×2 + 淬火钢×1 + 灵草×2</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_scholar_boots.tres</td></tr>
+<tr><td>火</td><td>赤曜护手</td><td>淬火钢×2 + 耐热甲衬×1 + 麻绳×1</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_gloves.tres</td></tr>
+<tr><td>火</td><td>赤曜灵术护手</td><td>耐热甲衬×2 + 淬火钢×1 + 灵草×2</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_scholar_gloves.tres</td></tr>
+<tr><td>火</td><td>赤曜吊坠</td><td>耐热甲衬×2 + 淬火钢×1 + 麻绳×1</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_pendant.tres</td></tr>
+<tr><td>火</td><td>赤曜戒指</td><td>耐热甲衬×2 + 淬火钢×1 + 麻绳×1</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_ring.tres</td></tr>
+<tr><td>火</td><td>赤曜腰带</td><td>耐热甲衬×2 + 淬火钢×1 + 麻绳×1</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_belt.tres</td></tr>
+<tr><td>火</td><td>赤曜战刃</td><td>淬火钢×3 + 耐热甲衬×2 + 树枝×2</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_blade.tres</td></tr>
+<tr><td>火</td><td>赤曜灵杖</td><td>淬火钢×3 + 耐热甲衬×2 + 树枝×2</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_staff.tres</td></tr>
+<tr><td>火</td><td>赤曜遗珍之刃</td><td>赤焰遗珍×2 + 淬火钢×4 + 耐热甲衬×3</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_relic_weapon.tres</td></tr>
+<tr><td>火</td><td>赤曜斧</td><td>淬火钢×2 + 耐热甲衬×1 + 麻绳×1</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_axe.tres</td></tr>
+<tr><td>火</td><td>赤曜镐</td><td>淬火钢×2 + 耐热甲衬×1 + 麻绳×1</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_pickaxe.tres</td></tr>
+<tr><td>火</td><td>赤曜鱼竿</td><td>淬火钢×2 + 耐热甲衬×1 + 麻绳×1</td><td>1</td><td>锻造炉</td><td>10</td><td>resources/content/recipes/fire_rod.tres</td></tr>
+<tr><td>金</td><td>天工头盔</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_helmet.tres</td></tr>
+<tr><td>金</td><td>天工灵术头盔</td><td>灵磁金丝×2 + 精金合金×1 + 灵草×2</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_scholar_helmet.tres</td></tr>
+<tr><td>金</td><td>天工胸甲</td><td>精金合金×3 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_chest.tres</td></tr>
+<tr><td>金</td><td>天工灵术胸甲</td><td>灵磁金丝×2 + 精金合金×1 + 灵草×2</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_scholar_chest.tres</td></tr>
+<tr><td>金</td><td>天工护腿</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_legs.tres</td></tr>
+<tr><td>金</td><td>天工灵术护腿</td><td>灵磁金丝×2 + 精金合金×1 + 灵草×2</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_scholar_legs.tres</td></tr>
+<tr><td>金</td><td>天工靴子</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_boots.tres</td></tr>
+<tr><td>金</td><td>天工灵术靴子</td><td>灵磁金丝×2 + 精金合金×1 + 灵草×2</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_scholar_boots.tres</td></tr>
+<tr><td>金</td><td>天工护手</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_gloves.tres</td></tr>
+<tr><td>金</td><td>天工灵术护手</td><td>灵磁金丝×2 + 精金合金×1 + 灵草×2</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_scholar_gloves.tres</td></tr>
+<tr><td>金</td><td>天工吊坠</td><td>灵磁金丝×2 + 精金合金×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_pendant.tres</td></tr>
+<tr><td>金</td><td>天工戒指</td><td>灵磁金丝×2 + 精金合金×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_ring.tres</td></tr>
+<tr><td>金</td><td>天工腰带</td><td>灵磁金丝×2 + 精金合金×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_belt.tres</td></tr>
+<tr><td>金</td><td>天工战刃</td><td>精金合金×3 + 灵磁金丝×2 + 树枝×2</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_blade.tres</td></tr>
+<tr><td>金</td><td>天工灵杖</td><td>精金合金×3 + 灵磁金丝×2 + 树枝×2</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_staff.tres</td></tr>
+<tr><td>金</td><td>天工遗珍之刃</td><td>精金遗珍×2 + 精金合金×4 + 灵磁金丝×3</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_relic_weapon.tres</td></tr>
+<tr><td>金</td><td>天工斧</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_axe.tres</td></tr>
+<tr><td>金</td><td>天工镐</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_pickaxe.tres</td></tr>
+<tr><td>金</td><td>天工鱼竿</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/gold_rod.tres</td></tr>
+<tr><td>木</td><td>浆果干粮</td><td>浆果×3 + 草籽×1</td><td>1</td><td>徒手</td><td>4</td><td>resources/content/recipes/berry_ration.tres</td></tr>
+<tr><td>木</td><td>草药绷带</td><td>灵草×2 + 粗麻×1</td><td>1</td><td>徒手</td><td>4</td><td>resources/content/recipes/herb_bandage.tres</td></tr>
+<tr><td>木</td><td>青菇汤</td><td>青伞菇×2 + 野蜂蜜×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/mushroom_soup.tres</td></tr>
+<tr><td>木</td><td>蜂蜜草茶</td><td>野蜂蜜×1 + 灵草×2</td><td>1</td><td>徒手</td><td>4</td><td>resources/content/recipes/honey_tea.tres</td></tr>
+<tr><td>土</td><td>岩盐干粮</td><td>岩盐×1 + 草籽×3 + 浆果×2</td><td>1</td><td>陶窑</td><td>4</td><td>resources/content/recipes/earth_ration.tres</td></tr>
+<tr><td>土</td><td>岩骨药膏</td><td>化石骨×1 + 灵草×3 + 树脂×1</td><td>1</td><td>炼药台</td><td>4</td><td>resources/content/recipes/earth_tonic.tres</td></tr>
+<tr><td>土</td><td>石英清露</td><td>石英×1 + 野蜂蜜×1 + 灵草×2</td><td>1</td><td>炼药台</td><td>4</td><td>resources/content/recipes/earth_elixir.tres</td></tr>
+<tr><td>土</td><td>矿工炖汤</td><td>青伞菇×3 + 岩盐×1 + 灵草×1</td><td>1</td><td>陶窑</td><td>4</td><td>resources/content/recipes/earth_stew.tres</td></tr>
+<tr><td>水</td><td>银鳞鱼宴</td><td>银鳞鱼×2 + 海带×2 + 岩盐×1</td><td>1</td><td>织造台</td><td>4</td><td>resources/content/recipes/water_meal.tres</td></tr>
+<tr><td>水</td><td>寒玉药剂</td><td>寒玉×1 + 灵草×3 + 蚌胶×1</td><td>1</td><td>炼药台</td><td>4</td><td>resources/content/recipes/water_potion.tres</td></tr>
+<tr><td>水</td><td>珠光清露</td><td>珍珠×1 + 海带×2 + 野蜂蜜×1</td><td>1</td><td>炼药台</td><td>4</td><td>resources/content/recipes/water_tonic.tres</td></tr>
+<tr><td>水</td><td>鲛绡绷带</td><td>鲛绡布×1 + 灵草×2</td><td>1</td><td>炼药台</td><td>4</td><td>resources/content/recipes/water_wrap.tres</td></tr>
+<tr><td>火</td><td>焰花烤鱼</td><td>银鳞鱼×2 + 焰花×2 + 岩盐×1</td><td>1</td><td>锻造炉</td><td>4</td><td>resources/content/recipes/fire_meal.tres</td></tr>
+<tr><td>火</td><td>赤焰愈伤膏</td><td>火山灰×2 + 灵草×3 + 蚌胶×1</td><td>1</td><td>炼药台</td><td>4</td><td>resources/content/recipes/fire_potion.tres</td></tr>
+<tr><td>火</td><td>炽晶灵液</td><td>炽晶×1 + 焰花×2 + 珍珠×1</td><td>1</td><td>炼药台</td><td>4</td><td>resources/content/recipes/fire_tonic.tres</td></tr>
+<tr><td>火</td><td>暖玉浓汤</td><td>焰花×2 + 海带×2 + 青伞菇×2</td><td>1</td><td>锻造炉</td><td>4</td><td>resources/content/recipes/fire_broth.tres</td></tr>
+<tr><td>金</td><td>天工行军粮</td><td>金砂×1 + 野蜂蜜×2 + 岩盐干粮×2</td><td>1</td><td>精工台</td><td>4</td><td>resources/content/recipes/gold_meal.tres</td></tr>
+<tr><td>金</td><td>聚能复苏剂</td><td>聚能晶核×1 + 赤焰愈伤膏×1 + 珍珠×2</td><td>1</td><td>炼药台</td><td>4</td><td>resources/content/recipes/gold_potion.tres</td></tr>
+<tr><td>金</td><td>精金凝神露</td><td>银矿×1 + 珠光清露×1 + 灵草×3</td><td>1</td><td>炼药台</td><td>4</td><td>resources/content/recipes/gold_tonic.tres</td></tr>
+<tr><td>金</td><td>五域珍馐</td><td>银鳞鱼宴×1 + 焰花×2 + 野蜂蜜×2 + 岩盐×1</td><td>1</td><td>精工台</td><td>4</td><td>resources/content/recipes/gold_stew.tres</td></tr>
+<tr><td>木</td><td>树叶绷带</td><td>树叶×3 + 粗麻×1</td><td>1</td><td>徒手</td><td>2</td><td>resources/content/recipes/leaf_bandage.tres</td></tr>
+<tr><td>土</td><td>盐烤鲜鱼</td><td>鱼×2 + 岩盐×1</td><td>1</td><td>陶窑</td><td>4</td><td>resources/content/recipes/grilled_fish.tres</td></tr>
+<tr><td>木</td><td>青藤行囊</td><td>韧木板×4 + 树皮纤维×2 + 麻绳×3</td><td>1</td><td>工作台</td><td>8</td><td>resources/content/recipes/wood_satchel.tres</td></tr>
+<tr><td>土</td><td>岩骨行囊</td><td>岩骨甲片×4 + 生铁锭×2 + 麻绳×3</td><td>1</td><td>工作台</td><td>8</td><td>resources/content/recipes/earth_satchel.tres</td></tr>
+<tr><td>水</td><td>沧澜行囊</td><td>鲛绡布×4 + 寒玉髓×2 + 麻绳×3</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/water_satchel.tres</td></tr>
+<tr><td>火</td><td>赤曜行囊</td><td>淬火钢×4 + 耐热甲衬×2 + 麻绳×3</td><td>1</td><td>锻造炉</td><td>8</td><td>resources/content/recipes/fire_satchel.tres</td></tr>
+<tr><td>金</td><td>天工行囊</td><td>精金合金×4 + 灵磁金丝×2 + 麻绳×3</td><td>1</td><td>精工台</td><td>8</td><td>resources/content/recipes/gold_satchel.tres</td></tr>
+<tr><td>金</td><td>五行归途印</td><td>青木遗珍×1 + 地脉遗珍×1 + 沧海遗珍×1 + 赤焰遗珍×1 + 精金遗珍×1</td><td>1</td><td>精工台</td><td>20</td><td>resources/content/recipes/five_seal.tres</td></tr>
+<tr><td>金</td><td>金头盔</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GlodenHelmet.tres</td></tr>
+<tr><td>金</td><td>金腰带</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenBelt.tres</td></tr>
+<tr><td>金</td><td>金胸甲</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenBreastplate.tres</td></tr>
+<tr><td>金</td><td>金护手左</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenHandguard_left.tres</td></tr>
+<tr><td>金</td><td>金护手右</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenHandguard_right.tres</td></tr>
+<tr><td>金</td><td>金护腿左</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenLegguard_left.tres</td></tr>
+<tr><td>金</td><td>金护腿右</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenLegguard_right.tres</td></tr>
+<tr><td>金</td><td>金项链</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenNecklace.tres</td></tr>
+<tr><td>金</td><td>金戒指</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenRing.tres</td></tr>
+<tr><td>金</td><td>黄金鞋子左</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenShoes_left.tres</td></tr>
+<tr><td>金</td><td>黄金鞋子右</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenShoes_right.tres</td></tr>
+<tr><td>水</td><td>铁腰带</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronBelt.tres</td></tr>
+<tr><td>水</td><td>铁胸甲</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronBreastplate.tres</td></tr>
+<tr><td>水</td><td>铁护手左</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronHandguard_left.tres</td></tr>
+<tr><td>水</td><td>铁护手右</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronHandguard_right.tres</td></tr>
+<tr><td>水</td><td>铁头盔</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronHelmet.tres</td></tr>
+<tr><td>水</td><td>铁护腿左</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronLegguard_left.tres</td></tr>
+<tr><td>水</td><td>铁护腿右</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronLegguard_right.tres</td></tr>
+<tr><td>水</td><td>铁项链</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronNecklace.tres</td></tr>
+<tr><td>水</td><td>铁戒指</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronRing.tres</td></tr>
+<tr><td>水</td><td>铁鞋左</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronShoes_left.tres</td></tr>
+<tr><td>水</td><td>铁鞋右</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronShoes_right.tres</td></tr>
+<tr><td>木</td><td>皮革腰带</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1 + 皮革×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/LeatherBelt.tres</td></tr>
+<tr><td>木</td><td>皮革胸甲</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1 + 皮革×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/LeatherBreastplate.tres</td></tr>
+<tr><td>木</td><td>皮革护手左</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1 + 皮革×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/LeatherHandguard_left.tres</td></tr>
+<tr><td>木</td><td>皮革护手右</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1 + 皮革×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/LeatherHandguard_right.tres</td></tr>
+<tr><td>木</td><td>皮革头盔</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1 + 皮革×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/LeatherHelmet.tres</td></tr>
+<tr><td>木</td><td>皮革护腿左</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1 + 皮革×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/LeatherLegguard_left.tres</td></tr>
+<tr><td>木</td><td>皮革护腿右</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1 + 皮革×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/LeatherLegguard_right.tres</td></tr>
+<tr><td>木</td><td>皮革鞋子左</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1 + 皮革×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/LeatherShoes_left.tres</td></tr>
+<tr><td>木</td><td>皮革鞋子右</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1 + 皮革×2</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/LeatherShoes_right.tres</td></tr>
+<tr><td>木</td><td>斧头</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/Ax.tres</td></tr>
+<tr><td>木</td><td>钓鱼竿</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/FishingRod.tres</td></tr>
+<tr><td>金</td><td>金斧</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenAx.tres</td></tr>
+<tr><td>金</td><td>金镐</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenPickaxe.tres</td></tr>
+<tr><td>金</td><td>金剑</td><td>精金合金×2 + 灵磁金丝×1 + 麻绳×1</td><td>1</td><td>精工台</td><td>12</td><td>resources/content/recipes/GoldenSword.tres</td></tr>
+<tr><td>水</td><td>铁斧</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronAx.tres</td></tr>
+<tr><td>水</td><td>铁锤</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronHammer.tres</td></tr>
+<tr><td>水</td><td>铁镐</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronPickaxe.tres</td></tr>
+<tr><td>水</td><td>铁剑</td><td>鲛绡布×2 + 寒玉髓×1 + 麻绳×1</td><td>1</td><td>织造台</td><td>8</td><td>resources/content/recipes/IronSword.tres</td></tr>
+<tr><td>木</td><td>镐子</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/Pickaxe.tres</td></tr>
+<tr><td>木</td><td>铲子</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/Shovel.tres</td></tr>
+<tr><td>木</td><td>石斧</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/StoneAx.tres</td></tr>
+<tr><td>木</td><td>石锤</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/StoneHammer.tres</td></tr>
+<tr><td>木</td><td>石镐</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/StonePickaxe.tres</td></tr>
+<tr><td>木</td><td>石剑</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/StoneSword.tres</td></tr>
+<tr><td>木</td><td>长棍子</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/Truncheon.tres</td></tr>
+</table></div>
+<h2>资源点与掉落物外观</h2>
+<p>沿用 `res/UI/卡牌模板.png` 和原有物品图标，只调整模板颜色与尺寸。资源点用材料本色，掉落物用浅金色 `#ddc995`。模板换色保留原图的明暗和像素边框，不重画卡面。</p>
+<p>资源点原始卡面100×140，场景根倍率0.4，再乘 `WorldVisualScale`；下表尺寸为房间坐标像素，不含相机缩放。掉落卡倍率0.26，尺寸26×36.4，鼠标区域24.18×35.62；正常资源点倍率0.88～1.24，宽35.2～49.6、高49.28～69.44。两者均保留原模板比例。</p>
+<p>可再生点耗尽后模板变为灰色 `#777d79`，整体缩到正常的72%，图标再缩到65%并变暗，停止待机及悬停动画。在原数量标签显示“再生 剩余行动值”，禁止再次采集；实体阻挡与房间位置保留。行动时间到期后恢复原色、原尺寸和交互，现实等待不恢复。一次性资源点仍在采集后移除。</p>
+<p>颜色与尺寸源为 `TerrainCardData.WorldTint/WorldVisualScale`，生成维护在 `tools/content/resource_node_appearance.py`；旧模板缺少显式颜色时，按木材`#b69262`、矿物`#b6a18b`、水域`#63c6de`、植物`#83b86d`选择。图标适配到资源点62像素、掉落卡52像素的卡内范围，之后随整卡缩放。</p>
+<div class="table-wrap"><table>
+<tr><th>材料</th><th>模板色</th><th>资源点倍率</th><th>正常卡面尺寸（像素）</th><th>示例配置与子资源</th></tr>
+<tr><td>浆果</td><td>#ce77a5</td><td>0.94</td><td>37.60×52.64</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain3</td></tr>
+<tr><td>树枝</td><td>#b89963</td><td>1.2</td><td>48.00×67.20</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain0</td></tr>
+<tr><td>鱼</td><td>#66bfd3</td><td>1.08</td><td>43.20×60.48</td><td>resources/content/terrain/wood/vine_swamp.tres / terrain7</td></tr>
+<tr><td>树叶</td><td>#8ac26c</td><td>0.9</td><td>36.00×50.40</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain4</td></tr>
+<tr><td>小石块</td><td>#b3b4ae</td><td>1.08</td><td>43.20×60.48</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain1</td></tr>
+<tr><td>韧竹</td><td>#87bf55</td><td>1.24</td><td>49.60×69.44</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain7</td></tr>
+<tr><td>古树皮</td><td>#b58b69</td><td>1.22</td><td>48.80×68.32</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain5</td></tr>
+<tr><td>粗麻</td><td>#c9bd7a</td><td>0.98</td><td>39.20×54.88</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain2</td></tr>
+<tr><td>灵草</td><td>#66c59a</td><td>0.9</td><td>36.00×50.40</td><td>resources/content/terrain/wood/deep_forest.tres / terrain5</td></tr>
+<tr><td>野蜂蜜</td><td>#efc35b</td><td>1.02</td><td>40.80×57.12</td><td>resources/content/terrain/wood/sea_of_flowers.tres / terrain5</td></tr>
+<tr><td>青伞菇</td><td>#b6a0cd</td><td>0.9</td><td>36.00×50.40</td><td>resources/content/terrain/wood/deep_forest.tres / terrain6</td></tr>
+<tr><td>树脂</td><td>#dfa54b</td><td>1.16</td><td>46.40×64.96</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain6</td></tr>
+<tr><td>草籽</td><td>#abc867</td><td>0.88</td><td>35.20×49.28</td><td>resources/content/terrain/wood/sea_of_flowers.tres / terrain6</td></tr>
+<tr><td>化石骨</td><td>#d8c7a0</td><td>1.14</td><td>45.60×63.84</td><td>resources/content/terrain/earth/fossil_cliff.tres / terrain3</td></tr>
+<tr><td>黏土</td><td>#c18c73</td><td>1.04</td><td>41.60×58.24</td><td>resources/content/terrain/earth/fossil_cliff.tres / terrain2</td></tr>
+<tr><td>煤块</td><td>#929aa7</td><td>1.1</td><td>44.00×61.60</td><td>resources/content/terrain/earth/gem_vein.tres / terrain6</td></tr>
+<tr><td>燧石</td><td>#a4a8ae</td><td>1.08</td><td>43.20×60.48</td><td>resources/content/terrain/earth/gem_vein.tres / terrain4</td></tr>
+<tr><td>赭石</td><td>#c88051</td><td>1.06</td><td>42.40×59.36</td><td>resources/content/terrain/earth/fossil_cliff.tres / terrain4</td></tr>
+<tr><td>粗铁矿</td><td>#bf8d79</td><td>1.16</td><td>46.40×64.96</td><td>resources/content/terrain/earth/karst_cave.tres / terrain4</td></tr>
+<tr><td>石英</td><td>#c4b9e5</td><td>1.1</td><td>44.00×61.60</td><td>resources/content/terrain/earth/gem_vein.tres / terrain3</td></tr>
+<tr><td>岩盐</td><td>#dfdcd1</td><td>1.02</td><td>40.80×57.12</td><td>resources/content/terrain/earth/fossil_cliff.tres / terrain5</td></tr>
+<tr><td>珊瑚</td><td>#e99f9c</td><td>1.0</td><td>40.00×56.00</td><td>resources/content/terrain/water/coral_shoal.tres / terrain2</td></tr>
+<tr><td>沉木</td><td>#9aaf9d</td><td>1.2</td><td>48.00×67.20</td><td>resources/content/terrain/water/crystal_shoal.tres / terrain4</td></tr>
+<tr><td>蚌胶</td><td>#d7c59b</td><td>0.96</td><td>38.40×53.76</td><td>resources/content/terrain/water/coral_shoal.tres / terrain5</td></tr>
+<tr><td>寒玉</td><td>#8bdcdd</td><td>1.14</td><td>45.60×63.84</td><td>resources/content/terrain/water/crystal_river.tres / terrain3</td></tr>
+<tr><td>海带</td><td>#64ad92</td><td>1.12</td><td>44.80×62.72</td><td>resources/content/terrain/water/crystal_river.tres / terrain4</td></tr>
+<tr><td>珍珠</td><td>#e4dce7</td><td>0.96</td><td>38.40×53.76</td><td>resources/content/terrain/water/coral_shoal.tres / terrain3</td></tr>
+<tr><td>鲛绡</td><td>#aab6e0</td><td>1.0</td><td>40.00×56.00</td><td>resources/content/terrain/water/deep_sea_rift.tres / terrain3</td></tr>
+<tr><td>银鳞鱼</td><td>#a3d6e3</td><td>1.1</td><td>44.00×61.60</td><td>resources/content/terrain/water/deep_sea_rift.tres / terrain6</td></tr>
+<tr><td>火山灰</td><td>#b3aaa5</td><td>1.0</td><td>40.00×56.00</td><td>resources/content/terrain/fire/ash_plain.tres / terrain4</td></tr>
+<tr><td>炽晶</td><td>#f2b076</td><td>1.14</td><td>45.60×63.84</td><td>resources/content/terrain/fire/lava_riverside.tres / terrain4</td></tr>
+<tr><td>余烬</td><td>#ef965c</td><td>1.04</td><td>41.60×58.24</td><td>resources/content/terrain/fire/lava_riverside.tres / terrain3</td></tr>
+<tr><td>焰花</td><td>#ed7f78</td><td>0.94</td><td>37.60×52.64</td><td>resources/content/terrain/fire/ash_plain.tres / terrain3</td></tr>
+<tr><td>黑曜石</td><td>#a18dbb</td><td>1.18</td><td>47.20×66.08</td><td>resources/content/terrain/fire/ash_plain.tres / terrain2</td></tr>
+<tr><td>赤铁矿</td><td>#cb7964</td><td>1.16</td><td>46.40×64.96</td><td>resources/content/terrain/fire/lava_riverside.tres / terrain5</td></tr>
+<tr><td>熔甲片</td><td>#be8d75</td><td>1.1</td><td>44.00×61.60</td><td>resources/content/terrain/fire/obsidian_cliff.tres / terrain5</td></tr>
+<tr><td>硫磺</td><td>#ddd36a</td><td>1.06</td><td>42.40×59.36</td><td>resources/content/terrain/fire/obsidian_cliff.tres / terrain3</td></tr>
+<tr><td>赤铜矿</td><td>#d79569</td><td>1.14</td><td>45.60×63.84</td><td>resources/content/terrain/gold/copper_rust_forest.tres / terrain3</td></tr>
+<tr><td>晶核碎片</td><td>#a6c7ed</td><td>1.12</td><td>44.80×62.72</td><td>resources/content/terrain/gold/gear_wasteland.tres / terrain4</td></tr>
+<tr><td>旧齿轮</td><td>#c0a180</td><td>1.1</td><td>44.00×61.60</td><td>resources/content/terrain/gold/gear_wasteland.tres / terrain3</td></tr>
+<tr><td>精铁矿</td><td>#adb7c8</td><td>1.18</td><td>47.20×66.08</td><td>resources/content/terrain/gold/copper_rust_forest.tres / terrain2</td></tr>
+<tr><td>磁石</td><td>#939fb9</td><td>1.16</td><td>46.40×64.96</td><td>resources/content/terrain/gold/copper_rust_forest.tres / terrain5</td></tr>
+<tr><td>金砂</td><td>#e6c96f</td><td>1.04</td><td>41.60×58.24</td><td>resources/content/terrain/gold/golden_sand_plain.tres / terrain3</td></tr>
+<tr><td>银矿</td><td>#d3dce5</td><td>1.14</td><td>45.60×63.84</td><td>resources/content/terrain/gold/copper_rust_forest.tres / terrain4</td></tr>
+<tr><td>精金丝</td><td>#ead081</td><td>1.0</td><td>40.00×56.00</td><td>resources/content/terrain/gold/gear_wasteland.tres / terrain6</td></tr>
+</table></div>
+<h2>地图与物资</h2>
+<p>每张地图的下列资源种类在初次生成时各保证至少一个点，其余点按权重补充；场景沿用既有地图。</p>
+<div class="table-wrap"><table>
+<tr><th>生态</th><th>地点标识</th><th>保证出现的资源</th><th>场景路径</th><th>物资配置</th></tr>
+<tr><td>木</td><td>ancient_tree</td><td>树枝、小石块、粗麻、浆果、树叶、古树皮、树脂、韧竹</td><td>scenes/map_scenes/map_env/wood/main/ancient_tree.tscn</td><td>resources/content/terrain/wood/ancient_tree.tres</td></tr>
+<tr><td>木</td><td>deep_forest</td><td>树枝、小石块、粗麻、浆果、树叶、灵草、青伞菇、树脂、古树皮</td><td>scenes/map_scenes/map_env/wood/main/deep_forest.tscn</td><td>resources/content/terrain/wood/deep_forest.tres</td></tr>
+<tr><td>木</td><td>sea_of_flowers</td><td>树枝、小石块、粗麻、浆果、树叶、野蜂蜜、草籽、灵草</td><td>scenes/map_scenes/map_env/wood/main/sea_of_flowers.tscn</td><td>resources/content/terrain/wood/sea_of_flowers.tres</td></tr>
+<tr><td>木</td><td>spirit_bamboo_path</td><td>树枝、小石块、粗麻、浆果、树叶、韧竹、古树皮</td><td>scenes/map_scenes/map_env/wood/main/spirit_bamboo_path.tscn</td><td>resources/content/terrain/wood/spirit_bamboo_path.tres</td></tr>
+<tr><td>木</td><td>vine_swamp</td><td>树枝、小石块、粗麻、浆果、树叶、青伞菇、灵草、鱼、草籽</td><td>scenes/map_scenes/map_env/wood/main/vine_swamp.tscn</td><td>resources/content/terrain/wood/vine_swamp.tres</td></tr>
+<tr><td>木</td><td>jade_abyss_exchange</td><td>树枝、小石块、粗麻、浆果、树叶、野蜂蜜、灵草</td><td>scenes/map_scenes/map_env/wood/market/jade_abyss_exchange.tscn</td><td>resources/content/terrain/wood/jade_abyss_exchange.tres</td></tr>
+<tr><td>木</td><td>ancient_root_tunnel</td><td>树枝、小石块、粗麻、浆果、树叶、古树皮、树脂、韧竹</td><td>scenes/map_scenes/map_env/wood/secondary/ancient_root_tunnel.tscn</td><td>resources/content/terrain/wood/ancient_root_tunnel.tres</td></tr>
+<tr><td>木</td><td>bamboo_wind_path</td><td>树枝、小石块、粗麻、浆果、树叶、草籽、灵草、青伞菇</td><td>scenes/map_scenes/map_env/wood/secondary/bamboo_wind_path.tscn</td><td>resources/content/terrain/wood/bamboo_wind_path.tres</td></tr>
+<tr><td>木</td><td>honey_meadow</td><td>树枝、小石块、粗麻、浆果、树叶、韧竹、野蜂蜜</td><td>scenes/map_scenes/map_env/wood/secondary/honey_meadow.tscn</td><td>resources/content/terrain/wood/honey_meadow.tres</td></tr>
+<tr><td>木</td><td>mossy_valley</td><td>树枝、小石块、粗麻、浆果、树叶、树脂、青伞菇、古树皮</td><td>scenes/map_scenes/map_env/wood/secondary/mossy_valley.tscn</td><td>resources/content/terrain/wood/mossy_valley.tres</td></tr>
+<tr><td>木</td><td>tree_shadow_path</td><td>树枝、小石块、粗麻、浆果、树叶、灵草、野蜂蜜、草籽</td><td>scenes/map_scenes/map_env/wood/secondary/tree_shadow_path.tscn</td><td>resources/content/terrain/wood/tree_shadow_path.tres</td></tr>
+<tr><td>木</td><td>gate_of_jade_abyss</td><td>树枝、小石块、粗麻、浆果、树叶、韧竹、古树皮</td><td>scenes/map_scenes/map_env/wood/transmitting/gate_of_jade_abyss.tscn</td><td>resources/content/terrain/wood/gate_of_jade_abyss.tres</td></tr>
+<tr><td>土</td><td>fossil_cliff</td><td>树枝、小石块、黏土、化石骨、赭石、岩盐</td><td>scenes/map_scenes/map_env/earth/main/fossil_cliff.tscn</td><td>resources/content/terrain/earth/fossil_cliff.tres</td></tr>
+<tr><td>土</td><td>gem_vein</td><td>树枝、小石块、黏土、石英、燧石、化石骨、煤块</td><td>scenes/map_scenes/map_env/earth/main/gem_vein.tscn</td><td>resources/content/terrain/earth/gem_vein.tres</td></tr>
+<tr><td>土</td><td>karst_cave</td><td>树枝、小石块、黏土、煤块、粗铁矿、石英</td><td>scenes/map_scenes/map_env/earth/main/karst_cave.tscn</td><td>resources/content/terrain/earth/karst_cave.tres</td></tr>
+<tr><td>土</td><td>meteor_crater</td><td>树枝、小石块、黏土、粗铁矿、石英、岩盐、煤块</td><td>scenes/map_scenes/map_env/earth/main/meteor_crater.tscn</td><td>resources/content/terrain/earth/meteor_crater.tres</td></tr>
+<tr><td>土</td><td>rocky_plain</td><td>树枝、小石块、黏土、粗铁矿、岩盐、化石骨、赭石</td><td>scenes/map_scenes/map_env/earth/main/rocky_plain.tscn</td><td>resources/content/terrain/earth/rocky_plain.tres</td></tr>
+<tr><td>土</td><td>stone_market</td><td>树枝、小石块、黏土、石英、粗铁矿</td><td>scenes/map_scenes/map_env/earth/market/stone_market.tscn</td><td>resources/content/terrain/earth/stone_market.tres</td></tr>
+<tr><td>土</td><td>boulder_maze</td><td>树枝、小石块、黏土、煤块、燧石、岩盐</td><td>scenes/map_scenes/map_env/earth/secondary/boulder_maze.tscn</td><td>resources/content/terrain/earth/boulder_maze.tres</td></tr>
+<tr><td>土</td><td>crystal_cave</td><td>树枝、小石块、黏土、赭石、粗铁矿、化石骨</td><td>scenes/map_scenes/map_env/earth/secondary/crystal_cave.tscn</td><td>resources/content/terrain/earth/crystal_cave.tres</td></tr>
+<tr><td>土</td><td>gravel_highland</td><td>树枝、小石块、黏土、岩盐、石英</td><td>scenes/map_scenes/map_env/earth/secondary/gravel_highland.tscn</td><td>resources/content/terrain/earth/gravel_highland.tres</td></tr>
+<tr><td>土</td><td>quicksand_vortex</td><td>树枝、小石块、黏土、燧石、化石骨、煤块</td><td>scenes/map_scenes/map_env/earth/secondary/quicksand_vortex.tscn</td><td>resources/content/terrain/earth/quicksand_vortex.tres</td></tr>
+<tr><td>土</td><td>sandstone_canyon</td><td>树枝、小石块、黏土、粗铁矿、石英、赭石</td><td>scenes/map_scenes/map_env/earth/secondary/sandstone_canyon.tscn</td><td>resources/content/terrain/earth/sandstone_canyon.tres</td></tr>
+<tr><td>土</td><td>gate_of_stone</td><td>树枝、小石块、黏土、岩盐、煤块</td><td>scenes/map_scenes/map_env/earth/transmitting/gate_of_stone.tscn</td><td>resources/content/terrain/earth/gate_of_stone.tres</td></tr>
+<tr><td>水</td><td>coral_shoal</td><td>树枝、小石块、珊瑚、珍珠、鱼、蚌胶</td><td>scenes/map_scenes/map_env/water/main/coral_shoal.tscn</td><td>resources/content/terrain/water/coral_shoal.tres</td></tr>
+<tr><td>水</td><td>crystal_river</td><td>树枝、小石块、珊瑚、寒玉、海带、鱼、珍珠</td><td>scenes/map_scenes/map_env/water/main/crystal_river.tscn</td><td>resources/content/terrain/water/crystal_river.tres</td></tr>
+<tr><td>水</td><td>deep_sea_rift</td><td>树枝、小石块、珊瑚、鲛绡、蚌胶、寒玉、银鳞鱼</td><td>scenes/map_scenes/map_env/water/main/deep_sea_rift.tscn</td><td>resources/content/terrain/water/deep_sea_rift.tres</td></tr>
+<tr><td>水</td><td>frozen_lake</td><td>树枝、小石块、珊瑚、寒玉、银鳞鱼、鱼、蚌胶</td><td>scenes/map_scenes/map_env/water/main/frozen_lake.tscn</td><td>resources/content/terrain/water/frozen_lake.tres</td></tr>
+<tr><td>水</td><td>waterfall_cave</td><td>树枝、小石块、珊瑚、海带、银鳞鱼、珍珠</td><td>scenes/map_scenes/map_env/water/main/waterfall_cave.tscn</td><td>resources/content/terrain/water/waterfall_cave.tres</td></tr>
+<tr><td>水</td><td>abyss_sea_market</td><td>树枝、小石块、珊瑚、寒玉、鲛绡</td><td>scenes/map_scenes/map_env/water/market/abyss_sea_market.tscn</td><td>resources/content/terrain/water/abyss_sea_market.tres</td></tr>
+<tr><td>水</td><td>crystal_shoal</td><td>树枝、小石块、珊瑚、鱼、沉木、珍珠、蚌胶</td><td>scenes/map_scenes/map_env/water/secondary/crystal_shoal.tscn</td><td>resources/content/terrain/water/crystal_shoal.tres</td></tr>
+<tr><td>水</td><td>deep_sea_undercurrent</td><td>树枝、小石块、珊瑚、银鳞鱼、鲛绡、海带</td><td>scenes/map_scenes/map_env/water/secondary/deep_sea_undercurrent.tscn</td><td>resources/content/terrain/water/deep_sea_undercurrent.tres</td></tr>
+<tr><td>水</td><td>frozen_lake_shore</td><td>树枝、小石块、珊瑚、鱼、蚌胶、寒玉</td><td>scenes/map_scenes/map_env/water/secondary/frozen_lake_shore.tscn</td><td>resources/content/terrain/water/frozen_lake_shore.tres</td></tr>
+<tr><td>水</td><td>shallow_reef</td><td>树枝、小石块、珊瑚、珍珠、海带、沉木</td><td>scenes/map_scenes/map_env/water/secondary/shallow_reef.tscn</td><td>resources/content/terrain/water/shallow_reef.tres</td></tr>
+<tr><td>水</td><td>waterfall_pool</td><td>树枝、小石块、珊瑚、鱼、鲛绡、寒玉、银鳞鱼</td><td>scenes/map_scenes/map_env/water/secondary/waterfall_pool.tscn</td><td>resources/content/terrain/water/waterfall_pool.tres</td></tr>
+<tr><td>水</td><td>gate_of_surging_sea</td><td>树枝、小石块、珊瑚、蚌胶、沉木</td><td>scenes/map_scenes/map_env/water/transmitting/gate_of_surging_sea.tscn</td><td>resources/content/terrain/water/gate_of_surging_sea.tres</td></tr>
+<tr><td>火</td><td>ash_plain</td><td>树枝、小石块、黑曜石、焰花、火山灰</td><td>scenes/map_scenes/map_env/fire/main/ash_plain.tscn</td><td>resources/content/terrain/fire/ash_plain.tres</td></tr>
+<tr><td>火</td><td>lava_riverside</td><td>树枝、小石块、黑曜石、余烬、炽晶、赤铁矿</td><td>scenes/map_scenes/map_env/fire/main/lava_riverside.tscn</td><td>resources/content/terrain/fire/lava_riverside.tres</td></tr>
+<tr><td>火</td><td>obsidian_cliff</td><td>树枝、小石块、黑曜石、硫磺、火山灰、熔甲片</td><td>scenes/map_scenes/map_env/fire/main/obsidian_cliff.tscn</td><td>resources/content/terrain/fire/obsidian_cliff.tres</td></tr>
+<tr><td>火</td><td>sulfur_rift</td><td>树枝、小石块、黑曜石、焰花、赤铁矿</td><td>scenes/map_scenes/map_env/fire/main/sulfur_rift.tscn</td><td>resources/content/terrain/fire/sulfur_rift.tres</td></tr>
+<tr><td>火</td><td>volcanic_foothills</td><td>树枝、小石块、黑曜石、炽晶、熔甲片、余烬</td><td>scenes/map_scenes/map_env/fire/main/volcanic_foothills.tscn</td><td>resources/content/terrain/fire/volcanic_foothills.tres</td></tr>
+<tr><td>火</td><td>scorched_wilds_exchange</td><td>树枝、小石块、黑曜石、火山灰、硫磺</td><td>scenes/map_scenes/map_env/fire/market/scorched_wilds_exchange.tscn</td><td>resources/content/terrain/fire/scorched_wilds_exchange.tres</td></tr>
+<tr><td>火</td><td>ash_hill</td><td>树枝、小石块、黑曜石、赤铁矿、余烬、焰花</td><td>scenes/map_scenes/map_env/fire/secondary/ash_hill.tscn</td><td>resources/content/terrain/fire/ash_hill.tres</td></tr>
+<tr><td>火</td><td>geothermal_valley</td><td>树枝、小石块、黑曜石、熔甲片、硫磺、炽晶</td><td>scenes/map_scenes/map_env/fire/secondary/geothermal_valley.tscn</td><td>resources/content/terrain/fire/geothermal_valley.tres</td></tr>
+<tr><td>火</td><td>igneous_cliff</td><td>树枝、小石块、黑曜石、焰花、火山灰</td><td>scenes/map_scenes/map_env/fire/secondary/igneous_cliff.tscn</td><td>resources/content/terrain/fire/igneous_cliff.tres</td></tr>
+<tr><td>火</td><td>lava_plateau</td><td>树枝、小石块、黑曜石、余烬、炽晶、赤铁矿</td><td>scenes/map_scenes/map_env/fire/secondary/lava_plateau.tscn</td><td>resources/content/terrain/fire/lava_plateau.tres</td></tr>
+<tr><td>火</td><td>sulfur_passage</td><td>树枝、小石块、黑曜石、硫磺、火山灰、熔甲片</td><td>scenes/map_scenes/map_env/fire/secondary/sulfur_passage.tscn</td><td>resources/content/terrain/fire/sulfur_passage.tres</td></tr>
+<tr><td>火</td><td>gate_of_scorched_wilds</td><td>树枝、小石块、黑曜石、焰花、赤铁矿</td><td>scenes/map_scenes/map_env/fire/transmitting/gate_of_scorched_wilds.tscn</td><td>resources/content/terrain/fire/gate_of_scorched_wilds.tres</td></tr>
+<tr><td>金</td><td>copper_rust_forest</td><td>树枝、小石块、精铁矿、赤铜矿、银矿、磁石</td><td>scenes/map_scenes/map_env/gold/main/copper_rust_forest.tscn</td><td>resources/content/terrain/gold/copper_rust_forest.tres</td></tr>
+<tr><td>金</td><td>gear_wasteland</td><td>树枝、小石块、精铁矿、旧齿轮、晶核碎片、赤铜矿、精金丝</td><td>scenes/map_scenes/map_env/gold/main/gear_wasteland.tscn</td><td>resources/content/terrain/gold/gear_wasteland.tres</td></tr>
+<tr><td>金</td><td>golden_sand_plain</td><td>树枝、小石块、精铁矿、金砂、精金丝、银矿、晶核碎片</td><td>scenes/map_scenes/map_env/gold/main/golden_sand_plain.tscn</td><td>resources/content/terrain/gold/golden_sand_plain.tres</td></tr>
+<tr><td>金</td><td>iron_ridge_canyon</td><td>树枝、小石块、精铁矿、磁石、精金丝</td><td>scenes/map_scenes/map_env/gold/main/iron_ridge_canyon.tscn</td><td>resources/content/terrain/gold/iron_ridge_canyon.tres</td></tr>
+<tr><td>金</td><td>magnetite_mine</td><td>树枝、小石块、精铁矿、磁石、旧齿轮、晶核碎片</td><td>scenes/map_scenes/map_env/gold/main/magnetite_mine.tscn</td><td>resources/content/terrain/gold/magnetite_mine.tres</td></tr>
+<tr><td>金</td><td>steel_dome_exchange</td><td>树枝、小石块、精铁矿、银矿、金砂</td><td>scenes/map_scenes/map_env/gold/market/steel_dome_exchange.tscn</td><td>resources/content/terrain/gold/steel_dome_exchange.tres</td></tr>
+<tr><td>金</td><td>alloy_rift_valley</td><td>树枝、小石块、精铁矿、精金丝、赤铜矿、磁石</td><td>scenes/map_scenes/map_env/gold/secondary/alloy_rift_valley.tscn</td><td>resources/content/terrain/gold/alloy_rift_valley.tres</td></tr>
+<tr><td>金</td><td>magnetite_hills</td><td>树枝、小石块、精铁矿、晶核碎片、金砂、旧齿轮</td><td>scenes/map_scenes/map_env/gold/secondary/magnetite_hills.tscn</td><td>resources/content/terrain/gold/magnetite_hills.tres</td></tr>
+<tr><td>金</td><td>ore_vein_field</td><td>树枝、小石块、精铁矿、磁石、银矿</td><td>scenes/map_scenes/map_env/gold/secondary/ore_vein_field.tscn</td><td>resources/content/terrain/gold/ore_vein_field.tres</td></tr>
+<tr><td>金</td><td>rusted_plains</td><td>树枝、小石块、精铁矿、赤铜矿、旧齿轮、精金丝</td><td>scenes/map_scenes/map_env/gold/secondary/rusted_plains.tscn</td><td>resources/content/terrain/gold/rusted_plains.tres</td></tr>
+<tr><td>金</td><td>smelting_ruins</td><td>树枝、小石块、精铁矿、金砂、银矿、晶核碎片</td><td>scenes/map_scenes/map_env/gold/secondary/smelting_ruins.tscn</td><td>resources/content/terrain/gold/smelting_ruins.tres</td></tr>
+<tr><td>金</td><td>gate_steel_dome</td><td>树枝、小石块、精铁矿、磁石、精金丝</td><td>scenes/map_scenes/map_env/gold/transmitting/gate_steel_dome.tscn</td><td>resources/content/terrain/gold/gate_steel_dome.tres</td></tr>
+</table></div>
+<h2>怪物与掉落</h2>
+<p>本轮只修改怪物掉落表，基础属性、等级成长、五行、技能和行为全部沿用原有配置。下表直接读取每只怪物 `InitialAttributes` 指向的子资源；未显式配置的字段沿用 `resources/stats/starting_stats.gd` 默认值，不使用统一生态数值覆盖。实际战斗仍受既有等级、房间倍率和状态影响。</p>
+<div class="table-wrap"><table>
+<tr><th>生态</th><th>怪物</th><th>基础生命</th><th>基础物攻</th><th>基础物防</th><th>基础法强</th><th>基础法抗</th><th>基础速度</th><th>资源</th></tr>
+<tr><td>土</td><td>淬火铁卫</td><td>1000</td><td>100</td><td>320</td><td>120</td><td>240</td><td>105</td><td>resources/monster/anvil_cuihuotiewei.tres</td></tr>
+<tr><td>土</td><td>锻铁战偶</td><td>1000</td><td>140</td><td>320</td><td>60</td><td>160</td><td>90</td><td>resources/monster/anvil_duantiezhano.tres</td></tr>
+<tr><td>火</td><td>熔锻魔兵</td><td>1000</td><td>120</td><td>180</td><td>170</td><td>180</td><td>115</td><td>resources/monster/anvil_rongduanmobing.tres</td></tr>
+<tr><td>木</td><td>毒丛妖</td><td>1000</td><td>80</td><td>140</td><td>150</td><td>200</td><td>113</td><td>resources/monster/berrybush_ducongyao.tres</td></tr>
+<tr><td>木</td><td>蔓藤毒兽</td><td>1000</td><td>140</td><td>220</td><td>180</td><td>280</td><td>118</td><td>resources/monster/berrybush_mantengdushou.tres</td></tr>
+<tr><td>木</td><td>野果兽</td><td>1000</td><td>120</td><td>180</td><td>140</td><td>240</td><td>110</td><td>resources/monster/berrybush_yeguoshou.tres</td></tr>
+<tr><td>木</td><td>地脉芽妖</td><td>1000</td><td>100</td><td>180</td><td>150</td><td>240</td><td>115</td><td>resources/monster/fertileland_dimaiyao.tres</td></tr>
+<tr><td>水</td><td>泥沼根须怪</td><td>1000</td><td>130</td><td>320</td><td>110</td><td>300</td><td>95</td><td>resources/monster/fertileland_nizhaogenxuguai.tres</td></tr>
+<tr><td>水</td><td>沃土蚓魔</td><td>1000</td><td>90</td><td>240</td><td>90</td><td>220</td><td>85</td><td>resources/monster/fertileland_wotuyinmo.tres</td></tr>
+<tr><td>金</td><td>深水巨螯</td><td>1000</td><td>110</td><td>160</td><td>130</td><td>220</td><td>115</td><td>resources/monster/fishingspot_shenshuijuao.tres</td></tr>
+<tr><td>金</td><td>深渊鱼魔</td><td>1000</td><td>110</td><td>200</td><td>170</td><td>260</td><td>125</td><td>resources/monster/fishingspot_shenyuanyumo.tres</td></tr>
+<tr><td>金</td><td>噬鱼妖</td><td>1000</td><td>80</td><td>120</td><td>130</td><td>180</td><td>120</td><td>resources/monster/fishingspot_shiyuyao.tres</td></tr>
+<tr><td>土</td><td>晶金岩怪</td><td>1000</td><td>160</td><td>320</td><td>80</td><td>200</td><td>100</td><td>resources/monster/golddeposit_jingjinyanguai.tres</td></tr>
+<tr><td>土</td><td>鎏金幻兽</td><td>1000</td><td>160</td><td>240</td><td>60</td><td>160</td><td>95</td><td>resources/monster/golddeposit_liujinhuanshou.tres</td></tr>
+<tr><td>土</td><td>碎金守财兽</td><td>1000</td><td>200</td><td>400</td><td>100</td><td>260</td><td>102</td><td>resources/monster/golddeposit_suijingshoucaishou.tres</td></tr>
+<tr><td>金</td><td>冰棱寒兽</td><td>1000</td><td>90</td><td>120</td><td>110</td><td>220</td><td>118</td><td>resources/monster/iceberg_binglenghanshou.tres</td></tr>
+<tr><td>金</td><td>冻晶魔像</td><td>1000</td><td>90</td><td>240</td><td>150</td><td>220</td><td>115</td><td>resources/monster/iceberg_dongjingmoxiang.tres</td></tr>
+<tr><td>金</td><td>寒霜冰魄</td><td>1000</td><td>110</td><td>200</td><td>150</td><td>340</td><td>131</td><td>resources/monster/iceberg_hanshuangbingpo.tres</td></tr>
+<tr><td>土</td><td>黑铁战兽</td><td>1000</td><td>200</td><td>320</td><td>100</td><td>240</td><td>105</td><td>resources/monster/irondeposit_heitiezhanshou.tres</td></tr>
+<tr><td>土</td><td>矿铁傀儡</td><td>1000</td><td>160</td><td>360</td><td>80</td><td>200</td><td>95</td><td>resources/monster/irondeposit_kuangtiekuilai.tres</td></tr>
+<tr><td>土</td><td>铁鳞魔</td><td>1000</td><td>140</td><td>240</td><td>80</td><td>160</td><td>95</td><td>resources/monster/irondeposit_tielinmo.tres</td></tr>
+<tr><td>金</td><td>碧波灵龟</td><td>1000</td><td>90</td><td>220</td><td>140</td><td>280</td><td>115</td><td>resources/monster/lake_bibolinggui.tres</td></tr>
+<tr><td>金</td><td>湖底幽影</td><td>1000</td><td>70</td><td>120</td><td>110</td><td>220</td><td>120</td><td>resources/monster/lake_hudiyouying.tres</td></tr>
+<tr><td>金</td><td>湖心水魇</td><td>1000</td><td>110</td><td>200</td><td>150</td><td>260</td><td>125</td><td>resources/monster/lake_huxinshuiyan.tres</td></tr>
+<tr><td>火</td><td>赤焰熔兽</td><td>1000</td><td>170</td><td>220</td><td>190</td><td>220</td><td>120</td><td>resources/monster/lavalake_chiyanrongshou.tres</td></tr>
+<tr><td>火</td><td>熔火岩蜥</td><td>1000</td><td>120</td><td>180</td><td>150</td><td>140</td><td>117</td><td>resources/monster/lavalake_ronghuoyanxi.tres</td></tr>
+<tr><td>火</td><td>炎流魔魂</td><td>1000</td><td>120</td><td>140</td><td>200</td><td>180</td><td>115</td><td>resources/monster/lavalake_yanliumohun.tres</td></tr>
+<tr><td>土</td><td>黑市护卫</td><td>1000</td><td>140</td><td>300</td><td>80</td><td>240</td><td>95</td><td>resources/monster/merchant_heishihuwei.tres</td></tr>
+<tr><td>水</td><td>黑心佣兵</td><td>1000</td><td>130</td><td>320</td><td>110</td><td>300</td><td>95</td><td>resources/monster/merchant_heixinyongbing.tres</td></tr>
+<tr><td>土</td><td>游荡盗匪</td><td>1000</td><td>120</td><td>200</td><td>60</td><td>160</td><td>95</td><td>resources/monster/merchant_youdangdaofei.tres</td></tr>
+<tr><td>金</td><td>河沼水怪</td><td>1000</td><td>90</td><td>160</td><td>130</td><td>220</td><td>120</td><td>resources/monster/river_hezhaoshuiguai.tres</td></tr>
+<tr><td>金</td><td>激流游蛟</td><td>1000</td><td>80</td><td>120</td><td>110</td><td>180</td><td>122</td><td>resources/monster/river_jiliuyoujiao.tres</td></tr>
+<tr><td>金</td><td>逐浪水灵</td><td>1000</td><td>110</td><td>200</td><td>160</td><td>260</td><td>130</td><td>resources/monster/river_zhulangshuiling.tres</td></tr>
+<tr><td>水</td><td>裂岩巨灵</td><td>1000</td><td>150</td><td>360</td><td>120</td><td>300</td><td>95</td><td>resources/monster/rockwall_lieyanjuling.tres</td></tr>
+<tr><td>水</td><td>石甲守卫</td><td>1000</td><td>110</td><td>420</td><td>90</td><td>320</td><td>82</td><td>resources/monster/rockwall_shijiashouwei.tres</td></tr>
+<tr><td>水</td><td>岩壳兽</td><td>1000</td><td>110</td><td>280</td><td>70</td><td>220</td><td>85</td><td>resources/monster/rockwall_yankeshou.tres</td></tr>
+<tr><td>水</td><td>荒漠沙行兽</td><td>1000</td><td>130</td><td>280</td><td>90</td><td>260</td><td>90</td><td>resources/monster/sandpile_huangmoshaxingshou.tres</td></tr>
+<tr><td>水</td><td>黄沙岩隐兽</td><td>1000</td><td>150</td><td>80</td><td>110</td><td>80</td><td>95</td><td>resources/monster/sandpile_huangshayanyinshou.tres</td></tr>
+<tr><td>水</td><td>流沙沙蝎</td><td>1000</td><td>110</td><td>240</td><td>70</td><td>220</td><td>88</td><td>resources/monster/sandpile_liushashaxie.tres</td></tr>
+<tr><td>金</td><td>寒霜雪怪</td><td>1000</td><td>90</td><td>160</td><td>130</td><td>300</td><td>126</td><td>resources/monster/snowpile_hanshuangxueguai.tres</td></tr>
+<tr><td>金</td><td>凛风雪妖</td><td>1000</td><td>110</td><td>200</td><td>160</td><td>300</td><td>133</td><td>resources/monster/snowpile_linfengxueyao.tres</td></tr>
+<tr><td>金</td><td>雪原雪绒兽</td><td>1000</td><td>90</td><td>120</td><td>110</td><td>220</td><td>118</td><td>resources/monster/snowpile_xueyuanxuerongshou.tres</td></tr>
+<tr><td>木</td><td>藏宝邪灵</td><td>1000</td><td>120</td><td>220</td><td>170</td><td>280</td><td>120</td><td>resources/monster/treasurechest_cangbaoxieling.tres</td></tr>
+<tr><td>水</td><td>秘宝噬影</td><td>1000</td><td>120</td><td>280</td><td>100</td><td>300</td><td>95</td><td>resources/monster/treasurechest_mibaoshiying.tres</td></tr>
+<tr><td>土</td><td>守箱幻灵</td><td>1000</td><td>120</td><td>240</td><td>70</td><td>180</td><td>97</td><td>resources/monster/treasurechest_shouxianghuanling.tres</td></tr>
+<tr><td>木</td><td>古林树人</td><td>1000</td><td>120</td><td>220</td><td>160</td><td>280</td><td>115</td><td>resources/monster/tree_gulinshuren.tres</td></tr>
+<tr><td>木</td><td>枯木精</td><td>1000</td><td>80</td><td>140</td><td>120</td><td>200</td><td>105</td><td>resources/monster/tree_kumujing.tres</td></tr>
+<tr><td>木</td><td>树藤魔</td><td>1000</td><td>100</td><td>180</td><td>160</td><td>240</td><td>110</td><td>resources/monster/tree_shutengmo.tres</td></tr>
+<tr><td>金</td><td>暗渊水灵</td><td>1000</td><td>70</td><td>120</td><td>120</td><td>180</td><td>120</td><td>resources/monster/undergroundlake_anyuan_shuiling.tres</td></tr>
+<tr><td>金</td><td>地底幽鳞兽</td><td>1000</td><td>130</td><td>200</td><td>150</td><td>260</td><td>125</td><td>resources/monster/undergroundlake_didi_youlinshou.tres</td></tr>
+<tr><td>金</td><td>穴居水蜥</td><td>1000</td><td>100</td><td>160</td><td>130</td><td>220</td><td>127</td><td>resources/monster/undergroundlake_xueju_shuixi.tres</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>生态</th><th>怪物</th><th>40%原料</th><th>怪物资源</th><th>掉落池</th></tr>
+<tr><td>土</td><td>淬火铁卫</td><td>粗铁矿</td><td>resources/monster/anvil_cuihuotiewei.tres</td><td>resources/content/drops/anvil_cuihuotiewei.tres</td></tr>
+<tr><td>土</td><td>锻铁战偶</td><td>燧石</td><td>resources/monster/anvil_duantiezhano.tres</td><td>resources/content/drops/anvil_duantiezhano.tres</td></tr>
+<tr><td>火</td><td>熔锻魔兵</td><td>焰花</td><td>resources/monster/anvil_rongduanmobing.tres</td><td>resources/content/drops/anvil_rongduanmobing.tres</td></tr>
+<tr><td>木</td><td>毒丛妖</td><td>古树皮</td><td>resources/monster/berrybush_ducongyao.tres</td><td>resources/content/drops/berrybush_ducongyao.tres</td></tr>
+<tr><td>木</td><td>蔓藤毒兽</td><td>草籽</td><td>resources/monster/berrybush_mantengdushou.tres</td><td>resources/content/drops/berrybush_mantengdushou.tres</td></tr>
+<tr><td>木</td><td>野果兽</td><td>韧竹</td><td>resources/monster/berrybush_yeguoshou.tres</td><td>resources/content/drops/berrybush_yeguoshou.tres</td></tr>
+<tr><td>木</td><td>地脉芽妖</td><td>粗麻</td><td>resources/monster/fertileland_dimaiyao.tres</td><td>resources/content/drops/fertileland_dimaiyao.tres</td></tr>
+<tr><td>水</td><td>泥沼根须怪</td><td>银鳞鱼</td><td>resources/monster/fertileland_nizhaogenxuguai.tres</td><td>resources/content/drops/fertileland_nizhaogenxuguai.tres</td></tr>
+<tr><td>水</td><td>沃土蚓魔</td><td>海带</td><td>resources/monster/fertileland_wotuyinmo.tres</td><td>resources/content/drops/fertileland_wotuyinmo.tres</td></tr>
+<tr><td>金</td><td>深水巨螯</td><td>旧齿轮</td><td>resources/monster/fishingspot_shenshuijuao.tres</td><td>resources/content/drops/fishingspot_shenshuijuao.tres</td></tr>
+<tr><td>金</td><td>深渊鱼魔</td><td>旧齿轮</td><td>resources/monster/fishingspot_shenyuanyumo.tres</td><td>resources/content/drops/fishingspot_shenyuanyumo.tres</td></tr>
+<tr><td>金</td><td>噬鱼妖</td><td>旧齿轮</td><td>resources/monster/fishingspot_shiyuyao.tres</td><td>resources/content/drops/fishingspot_shiyuyao.tres</td></tr>
+<tr><td>土</td><td>晶金岩怪</td><td>燧石</td><td>resources/monster/golddeposit_jingjinyanguai.tres</td><td>resources/content/drops/golddeposit_jingjinyanguai.tres</td></tr>
+<tr><td>土</td><td>鎏金幻兽</td><td>黏土</td><td>resources/monster/golddeposit_liujinhuanshou.tres</td><td>resources/content/drops/golddeposit_liujinhuanshou.tres</td></tr>
+<tr><td>土</td><td>碎金守财兽</td><td>燧石</td><td>resources/monster/golddeposit_suijingshoucaishou.tres</td><td>resources/content/drops/golddeposit_suijingshoucaishou.tres</td></tr>
+<tr><td>金</td><td>冰棱寒兽</td><td>磁石</td><td>resources/monster/iceberg_binglenghanshou.tres</td><td>resources/content/drops/iceberg_binglenghanshou.tres</td></tr>
+<tr><td>金</td><td>冻晶魔像</td><td>赤铜矿</td><td>resources/monster/iceberg_dongjingmoxiang.tres</td><td>resources/content/drops/iceberg_dongjingmoxiang.tres</td></tr>
+<tr><td>金</td><td>寒霜冰魄</td><td>金砂</td><td>resources/monster/iceberg_hanshuangbingpo.tres</td><td>resources/content/drops/iceberg_hanshuangbingpo.tres</td></tr>
+<tr><td>土</td><td>黑铁战兽</td><td>化石骨</td><td>resources/monster/irondeposit_heitiezhanshou.tres</td><td>resources/content/drops/irondeposit_heitiezhanshou.tres</td></tr>
+<tr><td>土</td><td>矿铁傀儡</td><td>粗铁矿</td><td>resources/monster/irondeposit_kuangtiekuilai.tres</td><td>resources/content/drops/irondeposit_kuangtiekuilai.tres</td></tr>
+<tr><td>土</td><td>铁鳞魔</td><td>粗铁矿</td><td>resources/monster/irondeposit_tielinmo.tres</td><td>resources/content/drops/irondeposit_tielinmo.tres</td></tr>
+<tr><td>金</td><td>碧波灵龟</td><td>赤铜矿</td><td>resources/monster/lake_bibolinggui.tres</td><td>resources/content/drops/lake_bibolinggui.tres</td></tr>
+<tr><td>金</td><td>湖底幽影</td><td>旧齿轮</td><td>resources/monster/lake_hudiyouying.tres</td><td>resources/content/drops/lake_hudiyouying.tres</td></tr>
+<tr><td>金</td><td>湖心水魇</td><td>旧齿轮</td><td>resources/monster/lake_huxinshuiyan.tres</td><td>resources/content/drops/lake_huxinshuiyan.tres</td></tr>
+<tr><td>火</td><td>赤焰熔兽</td><td>焰花</td><td>resources/monster/lavalake_chiyanrongshou.tres</td><td>resources/content/drops/lavalake_chiyanrongshou.tres</td></tr>
+<tr><td>火</td><td>熔火岩蜥</td><td>火山灰</td><td>resources/monster/lavalake_ronghuoyanxi.tres</td><td>resources/content/drops/lavalake_ronghuoyanxi.tres</td></tr>
+<tr><td>火</td><td>炎流魔魂</td><td>熔甲片</td><td>resources/monster/lavalake_yanliumohun.tres</td><td>resources/content/drops/lavalake_yanliumohun.tres</td></tr>
+<tr><td>土</td><td>黑市护卫</td><td>黏土</td><td>resources/monster/merchant_heishihuwei.tres</td><td>resources/content/drops/merchant_heishihuwei.tres</td></tr>
+<tr><td>水</td><td>黑心佣兵</td><td>鲛绡</td><td>resources/monster/merchant_heixinyongbing.tres</td><td>resources/content/drops/merchant_heixinyongbing.tres</td></tr>
+<tr><td>土</td><td>游荡盗匪</td><td>石英</td><td>resources/monster/merchant_youdangdaofei.tres</td><td>resources/content/drops/merchant_youdangdaofei.tres</td></tr>
+<tr><td>金</td><td>河沼水怪</td><td>赤铜矿</td><td>resources/monster/river_hezhaoshuiguai.tres</td><td>resources/content/drops/river_hezhaoshuiguai.tres</td></tr>
+<tr><td>金</td><td>激流游蛟</td><td>银矿</td><td>resources/monster/river_jiliuyoujiao.tres</td><td>resources/content/drops/river_jiliuyoujiao.tres</td></tr>
+<tr><td>金</td><td>逐浪水灵</td><td>精铁矿</td><td>resources/monster/river_zhulangshuiling.tres</td><td>resources/content/drops/river_zhulangshuiling.tres</td></tr>
+<tr><td>水</td><td>裂岩巨灵</td><td>蚌胶</td><td>resources/monster/rockwall_lieyanjuling.tres</td><td>resources/content/drops/rockwall_lieyanjuling.tres</td></tr>
+<tr><td>水</td><td>石甲守卫</td><td>鲛绡</td><td>resources/monster/rockwall_shijiashouwei.tres</td><td>resources/content/drops/rockwall_shijiashouwei.tres</td></tr>
+<tr><td>水</td><td>岩壳兽</td><td>鲛绡</td><td>resources/monster/rockwall_yankeshou.tres</td><td>resources/content/drops/rockwall_yankeshou.tres</td></tr>
+<tr><td>水</td><td>荒漠沙行兽</td><td>蚌胶</td><td>resources/monster/sandpile_huangmoshaxingshou.tres</td><td>resources/content/drops/sandpile_huangmoshaxingshou.tres</td></tr>
+<tr><td>水</td><td>黄沙岩隐兽</td><td>银鳞鱼</td><td>resources/monster/sandpile_huangshayanyinshou.tres</td><td>resources/content/drops/sandpile_huangshayanyinshou.tres</td></tr>
+<tr><td>水</td><td>流沙沙蝎</td><td>珍珠</td><td>resources/monster/sandpile_liushashaxie.tres</td><td>resources/content/drops/sandpile_liushashaxie.tres</td></tr>
+<tr><td>金</td><td>寒霜雪怪</td><td>金砂</td><td>resources/monster/snowpile_hanshuangxueguai.tres</td><td>resources/content/drops/snowpile_hanshuangxueguai.tres</td></tr>
+<tr><td>金</td><td>凛风雪妖</td><td>赤铜矿</td><td>resources/monster/snowpile_linfengxueyao.tres</td><td>resources/content/drops/snowpile_linfengxueyao.tres</td></tr>
+<tr><td>金</td><td>雪原雪绒兽</td><td>精金丝</td><td>resources/monster/snowpile_xueyuanxuerongshou.tres</td><td>resources/content/drops/snowpile_xueyuanxuerongshou.tres</td></tr>
+<tr><td>木</td><td>藏宝邪灵</td><td>草籽</td><td>resources/monster/treasurechest_cangbaoxieling.tres</td><td>resources/content/drops/treasurechest_cangbaoxieling.tres</td></tr>
+<tr><td>水</td><td>秘宝噬影</td><td>珍珠</td><td>resources/monster/treasurechest_mibaoshiying.tres</td><td>resources/content/drops/treasurechest_mibaoshiying.tres</td></tr>
+<tr><td>土</td><td>守箱幻灵</td><td>化石骨</td><td>resources/monster/treasurechest_shouxianghuanling.tres</td><td>resources/content/drops/treasurechest_shouxianghuanling.tres</td></tr>
+<tr><td>木</td><td>古林树人</td><td>青伞菇</td><td>resources/monster/tree_gulinshuren.tres</td><td>resources/content/drops/tree_gulinshuren.tres</td></tr>
+<tr><td>木</td><td>枯木精</td><td>树脂</td><td>resources/monster/tree_kumujing.tres</td><td>resources/content/drops/tree_kumujing.tres</td></tr>
+<tr><td>木</td><td>树藤魔</td><td>树脂</td><td>resources/monster/tree_shutengmo.tres</td><td>resources/content/drops/tree_shutengmo.tres</td></tr>
+<tr><td>金</td><td>暗渊水灵</td><td>精金丝</td><td>resources/monster/undergroundlake_anyuan_shuiling.tres</td><td>resources/content/drops/undergroundlake_anyuan_shuiling.tres</td></tr>
+<tr><td>金</td><td>地底幽鳞兽</td><td>精铁矿</td><td>resources/monster/undergroundlake_didi_youlinshou.tres</td><td>resources/content/drops/undergroundlake_didi_youlinshou.tres</td></tr>
+<tr><td>金</td><td>穴居水蜥</td><td>旧齿轮</td><td>resources/monster/undergroundlake_xueju_shuixi.tres</td><td>resources/content/drops/undergroundlake_xueju_shuixi.tres</td></tr>
+</table></div>
+<h2>既有技能卡</h2>
+<p>属性卡胚和通用卡胚通过既有刻印界面使用，本轮保留正式技能卡规则与星级。下表列出正式五行技能资源，不将测试卡算作新增内容。</p>
+<div class="table-wrap"><table>
+<tr><th>卡牌标识</th><th>技能名称</th><th>星级</th><th>卡牌资源</th><th>战斗技能资源</th></tr>
+<tr><td>earth_magic_houtufenglingmai</td><td>厚土封灵脉</td><td>3</td><td>resources/skill_cards/earth_magic_houtufenglingmai.tres</td><td>resources/combat_skills/earth_magic_houtufenglingmai.tres</td></tr>
+<tr><td>earth_magic_shachenlongtiandi</td><td>沙尘笼天地</td><td>3</td><td>resources/skill_cards/earth_magic_shachenlongtiandi.tres</td><td>resources/combat_skills/earth_magic_shachenlongtiandi.tres</td></tr>
+<tr><td>earth_magic_shixiao</td><td>石啸</td><td>3</td><td>resources/skill_cards/earth_magic_shixiao.tres</td><td>resources/combat_skills/earth_magic_shixiao.tres</td></tr>
+<tr><td>earth_magic_tushu</td><td>土术</td><td>3</td><td>resources/skill_cards/earth_magic_tushu.tres</td><td>resources/combat_skills/earth_magic_tushu.tres</td></tr>
+<tr><td>earth_magic_zhentujue</td><td>镇土诀</td><td>3</td><td>resources/skill_cards/earth_magic_zhentujue.tres</td><td>resources/combat_skills/earth_magic_zhentujue.tres</td></tr>
+<tr><td>earth_magic_zhuoyanyin</td><td>浊岩引</td><td>3</td><td>resources/skill_cards/earth_magic_zhuoyanyin.tres</td><td>resources/combat_skills/earth_magic_zhuoyanyin.tres</td></tr>
+<tr><td>earth_phys_chenyansuiqianjun</td><td>沉岩碎千钧</td><td>3</td><td>resources/skill_cards/earth_phys_chenyansuiqianjun.tres</td><td>resources/combat_skills/earth_phys_chenyansuiqianjun.tres</td></tr>
+<tr><td>earth_phys_houtuzhensifang</td><td>厚土镇四方</td><td>3</td><td>resources/skill_cards/earth_phys_houtuzhensifang.tres</td><td>resources/combat_skills/earth_phys_houtuzhensifang.tres</td></tr>
+<tr><td>earth_phys_panshizhuang</td><td>磐石撞</td><td>3</td><td>resources/skill_cards/earth_phys_panshizhuang.tres</td><td>resources/combat_skills/earth_phys_panshizhuang.tres</td></tr>
+<tr><td>earth_phys_tuji</td><td>土击</td><td>3</td><td>resources/skill_cards/earth_phys_tuji.tres</td><td>resources/combat_skills/earth_phys_tuji.tres</td></tr>
+<tr><td>earth_phys_yanbeng</td><td>岩崩</td><td>3</td><td>resources/skill_cards/earth_phys_yanbeng.tres</td><td>resources/combat_skills/earth_phys_yanbeng.tres</td></tr>
+<tr><td>earth_phys_yanbengji</td><td>岩崩击</td><td>3</td><td>resources/skill_cards/earth_phys_yanbengji.tres</td><td>resources/combat_skills/earth_phys_yanbengji.tres</td></tr>
+<tr><td>fire_magic_fenzhuo</td><td>焚灼</td><td>3</td><td>resources/skill_cards/fire_magic_fenzhuo.tres</td><td>resources/combat_skills/fire_magic_fenzhuo.tres</td></tr>
+<tr><td>fire_magic_huoshu</td><td>火术</td><td>3</td><td>resources/skill_cards/fire_magic_huoshu.tres</td><td>resources/combat_skills/fire_magic_huoshu.tres</td></tr>
+<tr><td>fire_magic_jinhuoyin</td><td>烬火引</td><td>3</td><td>resources/skill_cards/fire_magic_jinhuoyin.tres</td><td>resources/combat_skills/fire_magic_jinhuoyin.tres</td></tr>
+<tr><td>fire_magic_lieyantunbafang</td><td>烈焰吞八方</td><td>3</td><td>resources/skill_cards/fire_magic_lieyantunbafang.tres</td><td>resources/combat_skills/fire_magic_lieyantunbafang.tres</td></tr>
+<tr><td>fire_magic_ranhunzhou</td><td>燃魂咒</td><td>3</td><td>resources/skill_cards/fire_magic_ranhunzhou.tres</td><td>resources/combat_skills/fire_magic_ranhunzhou.tres</td></tr>
+<tr><td>fire_magic_shenhuolianfanqu</td><td>神火炼凡躯</td><td>3</td><td>resources/skill_cards/fire_magic_shenhuolianfanqu.tres</td><td>resources/combat_skills/fire_magic_shenhuolianfanqu.tres</td></tr>
+<tr><td>fire_phys_chiyanfencangqiong</td><td>赤焰焚苍穹</td><td>3</td><td>resources/skill_cards/fire_phys_chiyanfencangqiong.tres</td><td>resources/combat_skills/fire_phys_chiyanfencangqiong.tres</td></tr>
+<tr><td>fire_phys_fentianji</td><td>焚天击</td><td>3</td><td>resources/skill_cards/fire_phys_fentianji.tres</td><td>resources/combat_skills/fire_phys_fentianji.tres</td></tr>
+<tr><td>fire_phys_huoji</td><td>火击</td><td>3</td><td>resources/skill_cards/fire_phys_huoji.tres</td><td>resources/combat_skills/fire_phys_huoji.tres</td></tr>
+<tr><td>fire_phys_liaoyuanfensiye</td><td>燎原焚四野</td><td>3</td><td>resources/skill_cards/fire_phys_liaoyuanfensiye.tres</td><td>resources/combat_skills/fire_phys_liaoyuanfensiye.tres</td></tr>
+<tr><td>fire_phys_lieyanquan</td><td>烈炎拳</td><td>3</td><td>resources/skill_cards/fire_phys_lieyanquan.tres</td><td>resources/combat_skills/fire_phys_lieyanquan.tres</td></tr>
+<tr><td>fire_phys_yanyong</td><td>炎涌</td><td>3</td><td>resources/skill_cards/fire_phys_yanyong.tres</td><td>resources/combat_skills/fire_phys_yanyong.tres</td></tr>
+<tr><td>metal_magic_jinmangfubafang</td><td>金芒覆八方</td><td>3</td><td>resources/skill_cards/metal_magic_jinmangfubafang.tres</td><td>resources/combat_skills/metal_magic_jinmangfubafang.tres</td></tr>
+<tr><td>metal_magic_jinshu</td><td>金术</td><td>3</td><td>resources/skill_cards/metal_magic_jinshu.tres</td><td>resources/combat_skills/metal_magic_jinshu.tres</td></tr>
+<tr><td>metal_magic_liuguangzhou</td><td>鎏光咒</td><td>3</td><td>resources/skill_cards/metal_magic_liuguangzhou.tres</td><td>resources/combat_skills/metal_magic_liuguangzhou.tres</td></tr>
+<tr><td>metal_magic_ruimang</td><td>锐芒</td><td>3</td><td>resources/skill_cards/metal_magic_ruimang.tres</td><td>resources/combat_skills/metal_magic_ruimang.tres</td></tr>
+<tr><td>metal_magic_suixingjue</td><td>碎星诀</td><td>3</td><td>resources/skill_cards/metal_magic_suixingjue.tres</td><td>resources/combat_skills/metal_magic_suixingjue.tres</td></tr>
+<tr><td>metal_magic_xuanjinzhenshenhun</td><td>玄金镇神魂</td><td>3</td><td>resources/skill_cards/metal_magic_xuanjinzhenshenhun.tres</td><td>resources/combat_skills/metal_magic_xuanjinzhenshenhun.tres</td></tr>
+<tr><td>metal_phys_jinji</td><td>金击</td><td>3</td><td>resources/skill_cards/metal_phys_jinji.tres</td><td>resources/combat_skills/metal_phys_jinji.tres</td></tr>
+<tr><td>metal_phys_liejinzhan</td><td>裂金斩</td><td>3</td><td>resources/skill_cards/metal_phys_liejinzhan.tres</td><td>resources/combat_skills/metal_phys_liejinzhan.tres</td></tr>
+<tr><td>metal_phys_qianfengpodishi</td><td>千锋破敌势</td><td>3</td><td>resources/skill_cards/metal_phys_qianfengpodishi.tres</td><td>resources/combat_skills/metal_phys_qianfengpodishi.tres</td></tr>
+<tr><td>metal_phys_qiege</td><td>切割</td><td>3</td><td>resources/skill_cards/metal_phys_qiege.tres</td><td>resources/combat_skills/metal_phys_qiege.tres</td></tr>
+<tr><td>metal_phys_ruifengji</td><td>锐锋击</td><td>3</td><td>resources/skill_cards/metal_phys_ruifengji.tres</td><td>resources/combat_skills/metal_phys_ruifengji.tres</td></tr>
+<tr><td>metal_phys_suitiekuangji</td><td>碎铁狂击</td><td>3</td><td>resources/skill_cards/metal_phys_suitiekuangji.tres</td><td>resources/combat_skills/metal_phys_suitiekuangji.tres</td></tr>
+<tr><td>water_magic_hanxiyin</td><td>寒汐引</td><td>3</td><td>resources/skill_cards/water_magic_hanxiyin.tres</td><td>resources/combat_skills/water_magic_hanxiyin.tres</td></tr>
+<tr><td>water_magic_langjue</td><td>浪决</td><td>3</td><td>resources/skill_cards/water_magic_langjue.tres</td><td>resources/combat_skills/water_magic_langjue.tres</td></tr>
+<tr><td>water_magic_ningshuijue</td><td>凝水诀</td><td>3</td><td>resources/skill_cards/water_magic_ningshuijue.tres</td><td>resources/combat_skills/water_magic_ningshuijue.tres</td></tr>
+<tr><td>water_magic_shuishu</td><td>水术</td><td>3</td><td>resources/skill_cards/water_magic_shuishu.tres</td><td>resources/combat_skills/water_magic_shuishu.tres</td></tr>
+<tr><td>water_magic_xuanshuimielingtai</td><td>玄水灭灵台</td><td>3</td><td>resources/skill_cards/water_magic_xuanshuimielingtai.tres</td><td>resources/combat_skills/water_magic_xuanshuimielingtai.tres</td></tr>
+<tr><td>water_magic_yanyusuoqianchuan</td><td>烟雨锁千川</td><td>3</td><td>resources/skill_cards/water_magic_yanyusuoqianchuan.tres</td><td>resources/combat_skills/water_magic_yanyusuoqianchuan.tres</td></tr>
+<tr><td>water_phys_canghaifufanchen</td><td>沧海覆凡尘</td><td>3</td><td>resources/skill_cards/water_phys_canghaifufanchen.tres</td><td>resources/combat_skills/water_phys_canghaifufanchen.tres</td></tr>
+<tr><td>water_phys_hanlangchong</td><td>寒浪冲</td><td>3</td><td>resources/skill_cards/water_phys_hanlangchong.tres</td><td>resources/combat_skills/water_phys_hanlangchong.tres</td></tr>
+<tr><td>water_phys_hongtaoxijuanlai</td><td>洪涛席卷来</td><td>3</td><td>resources/skill_cards/water_phys_hongtaoxijuanlai.tres</td><td>resources/combat_skills/water_phys_hongtaoxijuanlai.tres</td></tr>
+<tr><td>water_phys_langji</td><td>浪击</td><td>3</td><td>resources/skill_cards/water_phys_langji.tres</td><td>resources/combat_skills/water_phys_langji.tres</td></tr>
+<tr><td>water_phys_liubozhuang</td><td>流波撞</td><td>3</td><td>resources/skill_cards/water_phys_liubozhuang.tres</td><td>resources/combat_skills/water_phys_liubozhuang.tres</td></tr>
+<tr><td>water_phys_shuiji</td><td>水击</td><td>3</td><td>resources/skill_cards/water_phys_shuiji.tres</td><td>resources/combat_skills/water_phys_shuiji.tres</td></tr>
+<tr><td>wood_magic_cuiwumansiye</td><td>翠雾漫四野</td><td>3</td><td>resources/skill_cards/wood_magic_cuiwumansiye.tres</td><td>resources/combat_skills/wood_magic_cuiwumansiye.tres</td></tr>
+<tr><td>wood_magic_dutengyin</td><td>毒藤引</td><td>3</td><td>resources/skill_cards/wood_magic_dutengyin.tres</td><td>resources/combat_skills/wood_magic_dutengyin.tres</td></tr>
+<tr><td>wood_magic_lingmushishengji</td><td>灵木噬生机</td><td>3</td><td>resources/skill_cards/wood_magic_lingmushishengji.tres</td><td>resources/combat_skills/wood_magic_lingmushishengji.tres</td></tr>
+<tr><td>wood_magic_mushu</td><td>木术</td><td>3</td><td>resources/skill_cards/wood_magic_mushu.tres</td><td>resources/combat_skills/wood_magic_mushu.tres</td></tr>
+<tr><td>wood_magic_qinglingzhou</td><td>青灵咒</td><td>3</td><td>resources/skill_cards/wood_magic_qinglingzhou.tres</td><td>resources/combat_skills/wood_magic_qinglingzhou.tres</td></tr>
+<tr><td>wood_magic_tengxiang</td><td>藤响</td><td>3</td><td>resources/skill_cards/wood_magic_tengxiang.tres</td><td>resources/combat_skills/wood_magic_tengxiang.tres</td></tr>
+<tr><td>wood_phys_cangtengci</td><td>苍藤刺</td><td>3</td><td>resources/skill_cards/wood_phys_cangtengci.tres</td><td>resources/combat_skills/wood_phys_cangtengci.tres</td></tr>
+<tr><td>wood_phys_chouzhi</td><td>抽枝</td><td>3</td><td>resources/skill_cards/wood_phys_chouzhi.tres</td><td>resources/combat_skills/wood_phys_chouzhi.tres</td></tr>
+<tr><td>wood_phys_gumuhanshanyue</td><td>古木撼山岳</td><td>3</td><td>resources/skill_cards/wood_phys_gumuhanshanyue.tres</td><td>resources/combat_skills/wood_phys_gumuhanshanyue.tres</td></tr>
+<tr><td>wood_phys_manzhijiao</td><td>蔓枝绞</td><td>3</td><td>resources/skill_cards/wood_phys_manzhijiao.tres</td><td>resources/combat_skills/wood_phys_manzhijiao.tres</td></tr>
+<tr><td>wood_phys_muji</td><td>木击</td><td>3</td><td>resources/skill_cards/wood_phys_muji.tres</td><td>resources/combat_skills/wood_phys_muji.tres</td></tr>
+<tr><td>wood_phys_wanzhiluanpuxi</td><td>万枝乱扑袭</td><td>3</td><td>resources/skill_cards/wood_phys_wanzhiluanpuxi.tres</td><td>resources/combat_skills/wood_phys_wanzhiluanpuxi.tres</td></tr>
+</table></div>
+<h2>保留的旧资源</h2>
+<p>以下文件仍保留以兼容已有引用；它们不计入上面已接入内容的数量。名称像药剂、食物不代表已具有使用效果，请优先使用本清单的实际补给配方。</p>
+<div class="table-wrap"><table>
+<tr><th>名称</th><th>资源路径</th><th>状态</th></tr>
+<tr><td>土</td><td>items/element/earth.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>火</td><td>items/element/fire.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>金</td><td>items/element/gold.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>水</td><td>items/element/water.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>木</td><td>items/element/wood.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>献祭节点</td><td>items/environment/altar.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>铁砧</td><td>items/environment/anvil.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>浆果丛</td><td>items/environment/berrybush.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>金矿体</td><td>items/environment/golddeposit.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>冰山</td><td>items/environment/iceberg.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>铁矿体</td><td>items/environment/irondeposit.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>商人</td><td>items/environment/merchant.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>石壁</td><td>items/environment/rockwall.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>沙堆</td><td>items/environment/sandpile.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>雪堆</td><td>items/environment/snowpile.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>宝箱</td><td>items/environment/treasurechest.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>树木</td><td>items/environment/tree.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>工作台</td><td>items/environment/workbench.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>宝箱</td><td>items/item1.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>火</td><td>items/item2.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>金</td><td>items/item3.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>芦荟</td><td>items/items/aloe.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>苹果</td><td>items/items/apple.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>苹果片</td><td>items/items/applechips.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>苹果核</td><td>items/items/applecore.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>烤苹果核</td><td>items/items/bakedapplecore.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>鸟蛋</td><td>items/items/birdegg.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>肉汤</td><td>items/items/broth.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>小虫子</td><td>items/items/bug.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>烤肉</td><td>items/items/cookedmeat.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>美味的鱼</td><td>items/items/deliciousfish.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>美味汤</td><td>items/items/delicioussoup.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>蛋汤</td><td>items/items/eggsoup.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>鱼汤</td><td>items/items/fishsoup.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>火把</td><td>items/items/flametorch.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>金锭</td><td>items/items/goldingot.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>冰！</td><td>items/items/ice.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>铁锭</td><td>items/items/ironingot.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>生命药剂</td><td>items/items/lifepotion.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>魔法药剂</td><td>items/items/magicpotion.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>粉末</td><td>items/items/powder.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>被加工过得鱼</td><td>items/items/processedfish.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>烤鱼</td><td>items/items/roastfish.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>沙子</td><td>items/items/sand.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>睡袋</td><td>items/items/sleepingbag.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>雪</td><td>items/items/snow.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>石碗</td><td>items/items/stonebowl.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>甘蔗</td><td>items/items/sugarcane.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>帐篷</td><td>items/items/tent.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>小麦</td><td>items/items/wheat.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+<tr><td>木碗</td><td>items/items/woodenbowl.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
+</table></div>
+<h2>验收与验证边界</h2>
+<p>建议从空手新局按阶段目标游玩。自动化验证覆盖资源加载、配方可达性、地图保证产出、设施门槛、补给精确扣除、行囊、再生、装备成长、怪物掉落、套装合法部位、遗珍满格与重复请求、商店阶段限制。怪物基础属性不属于本轮可调整范围。</p>
+<p>Godot 4.7.1 主场景实测：制作并放置工作台；靠近且无遮挡可以制作，远离不能制作；按 F 打开制作界面；青藤战刃使物攻100→135；青藤四件使物防100→142、生命上限1000→1200；沧澜斧对木材减耗16，对矿石减耗0；归藏5个青木遗珍后从背包移走并在结算入仓；消耗归途印得到“五行归途”通关结局。</p>
+<p>没有将自动化测试等同于长时间人工游玩。完整通关所需时长、难度曲线及重复游玩体验，需要最终游玩验收。当前稀有目标由稳定合成和随机掉落共同提供，避免必需物资只靠低概率掉落。</p>
+<h2>配置维护</h2>
+<p>内容生成：先运行 `tools/content/build_five_biomes.py`，再运行 `tools/content/integrate_five_biomes.py`，最后运行 `tools/content/export_content_guide.py`。生成后必须用已连接的Godot4.7.1编辑器扫描并运行测试。</p>
+<p>逐项字段来源：物品 `CardName/CardId/BuyPrice/SellPrice/AttributeBonuses/TargetGatheringTag/GatheringTimeReduction/YieldGrowth/HealAmount/EnergyAmount/SatietyAmount/InventoryCapacity`；配方 `Inputs[].Amount/OutputAmount/RequiredStation/ActionCost`；房间 `GuaranteedEntries/TerrainPool/MinCount/MaxCount`；采集 `TimeCost/MinimumTimeCost/MaxHarvestCount/RefreshTimeCost/DropTable`；套装 `Tiers[].RequiredPieces/AttributeBonuses`；怪物 `InitialAttributes/drop_pool`。资源中的显式配置覆盖脚本默认值。</p></main><footer>本文件与已接入游戏配置同步生成 · 2026-11-29</footer><script>document.querySelector('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('table').forEach(t=>{t.querySelectorAll('tr').forEach((r,i)=>{r.hidden=i>0&&q&&!r.textContent.toLowerCase().includes(q)})})});</script></html>

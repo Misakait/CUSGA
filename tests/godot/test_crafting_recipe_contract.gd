@@ -246,7 +246,13 @@ func test_field_parity_between_csharp_and_gdscript() -> void:
 		var cs_text: String = CS_OPTIONAL.read(row[1])
 		var gd_text: String = _read(row[2])
 		assert_true(ResourceLoader.exists(row[2]), "%s 的 GDScript 生产脚本必须存在。" % label)
-		assert_eq(_gd_export_names(gd_text), row[3], "%s 的 GDScript 导出字段必须与旧 C# 同名同序。" % label)
+		var exported: Array = _gd_export_names(gd_text)
+		# 旧字段顺序保留，新设施字段只允许追加，避免破坏既有资产协议。
+		assert_eq(exported.slice(0, row[3].size()), row[3], "%s 必须保留原有字段顺序。" % label)
+		if label == "CraftingRecipe":
+			assert_eq(exported.slice(row[3].size()), ["RequiredStation", "Category", "ActionCost"], "新增字段必须是明确的设施、分类与耗时配置。")
+		else:
+			assert_eq(exported, row[3], "%s 的字段必须保持一致。" % label)
 		# C# 对照部分：垫片退役后整段退场，上面的 GDScript 断言仍照跑。
 		if not cs_text.is_empty():
 			assert_true(ResourceLoader.exists(row[1]), "%s 的旧 C# 垫片必须保留。" % label)
@@ -331,7 +337,12 @@ func test_production_scenes_avoid_csharp_crafting_scripts() -> void:
 	assert_eq(code_hits, [], "生产 GDScript 不得加载 crafting 的旧 C# 路径：%s" % str(code_hits))
 	var player: String = _read("res://scenes/player_scenes/player.tscn")
 	assert_true(player.contains(RECIPE_BOOK_GD), "玩家配方书必须使用 GDScript Resource。")
-	assert_true(player.contains(RECIPE_GD), "玩家配方必须使用 GDScript 配方脚本。")
+	var player_instance: Node = (load("res://scenes/player_scenes/player.tscn") as PackedScene).instantiate()
+	track(player_instance)
+	var book: Resource = player_instance.get_node("Components/CraftingComponent").get("RecipeBook")
+	assert_true(book != null and not book.get("Recipes").is_empty(), "玩家必须绑定实际生产配方书。")
+	for recipe: Resource in book.get("Recipes"):
+		assert_eq(recipe.get_script().resource_path, RECIPE_GD, "外置配方书中的全部配方必须使用GDScript脚本。")
 	assert_true(
 		player.contains("res://entities/components/crafting_component.gd"),
 		"玩家合成组件必须使用 GDScript 实现。"

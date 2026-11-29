@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/equip/LeatherHandguard_left.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 1
+MinValue = 16
+MaxValue = 16
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 3
+MinValue = 10
+MaxValue = 10
+
+[resource]
+script = ExtResource("script")
+ValidSlots = Array[int]([8, 9])
+SetType = PackedStringArray("earth_warden")
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"earth", &"content_item"])
+BuyPrice = 160
+SellPrice = 80
+CardId = &"earth_gloves"
+CardName = "岩骨护手"
+CardIcon = ExtResource("icon")
+Description = "物防 +16；法抗 +10\n岩骨守御套装：2/4 件激活效果，可混搭。"

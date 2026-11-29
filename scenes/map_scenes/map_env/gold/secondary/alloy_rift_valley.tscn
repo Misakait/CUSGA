@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dpayf38alv5e3"]
 
 [ext_resource type="Script" uid="uid://cf6crkad0yy76" path="res://scripts/map_scripts/map_env_base.gd" id="1_ew15n"]
-[ext_resource type="Resource" uid="uid://d12wclmkkm3uo" path="res://resources/map/terrain/gold_terrain.tres" id="2_ptm2l"]
+[ext_resource type="Resource" path="res://resources/content/terrain/gold/alloy_rift_valley.tres" id="2_ptm2l"]
 [ext_resource type="Script" uid="uid://dp5ycx38w6wa0" path="res://scripts/map_scripts/UIMapContainerController.gd" id="3_m3se8"]
 [ext_resource type="Script" uid="uid://dtnnsarck6haa" path="res://scripts/map_scripts/UIBridgeWithBoundaryController.gd" id="4_by0u6"]
 [ext_resource type="Script" uid="uid://buqi10sngi8oo" path="res://scripts/map_scripts/UIBridgeBoundaryController.gd" id="6_ffi4e"]

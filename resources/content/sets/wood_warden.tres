@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_set_data.gd" id="set"]
+[ext_resource type="Script" path="res://resources/item/equipment/set_bonus_tier.gd" id="tier"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_set_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="b0_1"]
+script = ExtResource("bonus")
+Attribute = 1
+Value = 10.0
+
+[sub_resource type="Resource" id="tier0"]
+script = ExtResource("tier")
+RequiredPieces = 2
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("b0_1")])
+
+[sub_resource type="Resource" id="b1_5"]
+script = ExtResource("bonus")
+Attribute = 5
+Value = 100.0
+
+[sub_resource type="Resource" id="tier1"]
+script = ExtResource("tier")
+RequiredPieces = 4
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("b1_5")])
+
+[resource]
+script = ExtResource("set")
+SetType = "wood_warden"
+Tiers = Array[ExtResource("tier")]([SubResource("tier0"), SubResource("tier1")])

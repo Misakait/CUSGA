@@ -31,6 +31,12 @@ var _inventory: Node = null
 ## 合成规则服务实例；服务不持有组件状态。
 var _crafting_service: RefCounted = null
 
+## 由建筑控制器提供设施可达性查询；参数为设施标识，返回附近是否存在可用设施。
+var StationAccess: Callable
+## 从设施打开时优先展示的配方类型；普通打开不限制配方可见性。
+var PreferredStation: StringName = &""
+var _crafting_in_progress: bool = false
+
 
 ## 读取绑定库存，供 CraftingUI 和 GameplayPort 的稳定协议使用。
 ## @return 当前玩家库存节点；未完成 _ready 时返回 null。
@@ -70,14 +76,14 @@ func _ready() -> void:
 ## @param quantity 合成次数，默认 1。
 ## @return 材料和产物空间均满足时返回 true。
 func CanCraft(recipe: Variant, quantity: int = 1) -> bool:
-	return _service().CanCraft(_inventory, recipe, quantity)
+	return GetRecipeBlockReason(recipe).is_empty() and _service().CanCraft(_inventory, recipe, quantity)
 
 
 ## 计算库存和配方共同允许的最大合成次数。
 ## @param recipe 要检查的配方资源。
 ## @return 可以完整执行的最大次数；输入无效时返回 0。
 func MaxCraftableQuantity(recipe: Variant) -> int:
-	return int(_service().MaxCraftableQuantity(_inventory, recipe))
+	return int(_service().MaxCraftableQuantity(_inventory, recipe)) if GetRecipeBlockReason(recipe).is_empty() else 0
 
 
 ## 合成一份配方。
@@ -92,10 +98,19 @@ func TryCraft(recipe: Variant, quantity: int = 1) -> bool:
 ## @param quantity 合成次数。
 ## @return CraftingFailureReason 整数值；0 表示成功。
 func TryCraftWithReason(recipe: Variant, quantity: int = 1) -> int:
+	if _crafting_in_progress or not GetRecipeBlockReason(recipe).is_empty():
+		LastFailureReason = CraftingFailureReason.InvalidRecipe
+		CraftingFailed.emit(recipe, quantity, LastFailureReason)
+		return LastFailureReason
+	_crafting_in_progress = true
 	var reason: int = int(_service().TryCraftWithReason(_inventory, recipe, quantity))
+	_crafting_in_progress = false
 	LastFailureReason = reason
 	if reason == CraftingFailureReason.None:
 		var output_amount: int = int(recipe.get("OutputAmount")) * quantity if recipe is Object else 0
+		var time_system: Node = get_node_or_null("/root/TimeSystem") if is_inside_tree() else null
+		if time_system != null and recipe.get("ActionCost") != null:
+			time_system.call("PassTime", int(recipe.get("ActionCost")) * quantity)
 		CraftingCompleted.emit(recipe, quantity, output_amount)
 		print("成功合成了 %d 个 %s！" % [output_amount, _get_item_name(recipe)])
 		return reason
@@ -142,3 +157,18 @@ func _service() -> RefCounted:
 	if _crafting_service == null:
 		_crafting_service = CRAFTING_SERVICE_SCRIPT.new()
 	return _crafting_service
+
+
+## 参数 recipe 为配方；返回所缺设施的提示，空字符串表示设施要求已满足。
+func GetRecipeBlockReason(recipe: Variant) -> String:
+	if not (recipe is Resource):
+		return "配方无效"
+	var station_value: Variant = recipe.get("RequiredStation")
+	var station: StringName = StringName(station_value) if station_value != null else &""
+	if station.is_empty():
+		return ""
+	if StationAccess.is_valid() and bool(StationAccess.call(station)):
+		return ""
+	var names: Dictionary = {"workbench": "工作台", "kiln": "陶窑", "alchemy": "炼药台",
+		"loom": "织造台", "forge": "锻造炉", "master_forge": "精工台"}
+	return "需要靠近%s" % names.get(String(station), String(station))

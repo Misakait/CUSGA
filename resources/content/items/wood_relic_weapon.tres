@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/GoldenSword.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 0
+MinValue = 40
+MaxValue = 48
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 2
+MinValue = 12
+MaxValue = 15
+
+[sub_resource type="Resource" id="bonus2"]
+script = ExtResource("bonus")
+Attribute = 7
+MinValue = 4
+MaxValue = 5
+
+[resource]
+script = ExtResource("script")
+ValidSlots = Array[int]([4])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1"), SubResource("bonus2")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"wood", &"content_item"])
+BuyPrice = 80
+SellPrice = 40
+CardId = &"wood_relic_weapon"
+CardName = "青藤遗珍之刃"
+CardIcon = ExtResource("icon")
+Description = "物攻 +40～48；法强 +12～15；固定物穿 +4～5"

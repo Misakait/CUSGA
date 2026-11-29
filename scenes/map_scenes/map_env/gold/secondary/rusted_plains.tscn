@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://3cbb711jvxp8"]
 
 [ext_resource type="Script" uid="uid://cf6crkad0yy76" path="res://scripts/map_scripts/map_env_base.gd" id="1_jfl8t"]
-[ext_resource type="Resource" uid="uid://d12wclmkkm3uo" path="res://resources/map/terrain/gold_terrain.tres" id="2_slhga"]
+[ext_resource type="Resource" path="res://resources/content/terrain/gold/rusted_plains.tres" id="2_slhga"]
 [ext_resource type="Script" uid="uid://dp5ycx38w6wa0" path="res://scripts/map_scripts/UIMapContainerController.gd" id="3_2qet1"]
 [ext_resource type="Script" uid="uid://dtnnsarck6haa" path="res://scripts/map_scripts/UIBridgeWithBoundaryController.gd" id="4_3e6ht"]
 [ext_resource type="Script" uid="uid://buqi10sngi8oo" path="res://scripts/map_scripts/UIBridgeBoundaryController.gd" id="6_cyfkp"]

@@ -46,7 +46,7 @@ func _has_declaration_line(text: String, keyword: String) -> bool:
 func test_loot_visual_scale_and_hit_area() -> void:
 	var view: String = FileAccess.get_file_as_string(LOOT_VIEW_GD)
 	for literal: String in [
-		"@export_range(0.05, 2.0, 0.01) var LootVisualScale: float = 0.4",
+		"@export_range(0.05, 2.0, 0.01) var LootVisualScale: float = 0.26",
 		"func IsPickupAvailable() -> bool:",
 		"_base_visual_scale = Vector2.ONE * LootVisualScale",
 	]:
@@ -61,8 +61,8 @@ func test_loot_visual_scale_and_hit_area() -> void:
 
 	var scene_text: String = FileAccess.get_file_as_string(LOOT_SCENE)
 	assert_true(
-		scene_text.contains("size = Vector2(37.2, 54.8)"),
-		"掉落物命中区域必须同步缩到 40%（93×137 → 37.2×54.8）。"
+		scene_text.contains("size = Vector2(24.18, 35.62)"),
+		"掉落物命中区域必须按原模板缩到26%（93×137→24.18×35.62）。"
 	)
 	assert_true(
 		scene_text.contains("RectangleShape2D_interaction"),

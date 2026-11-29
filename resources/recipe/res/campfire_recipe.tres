@@ -14,3 +14,5 @@ script = ExtResource("2_recipe")
 RecipeName = "篝火"
 Inputs = Array[Resource]([SubResource("Ingredient_branch")])
 OutputItem = ExtResource("5_campfire")
+
+Category = "建筑"

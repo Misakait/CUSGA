@@ -1,14 +1,24 @@
 [gd_resource type="Resource" format=3 uid="uid://cd1vgyxefpkma"]
 
-[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="1_185tu"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/IronSword.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 0
+MinValue = 90
+MaxValue = 90
 
 [resource]
-script = ExtResource("1_185tu")
+script = ExtResource("script")
 ValidSlots = Array[int]([4])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"IronSword", &"water", &"content_item"])
 BuyPrice = 310
 SellPrice = 155
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"IronSword"])
 CardId = &"IronSword"
-Description = "一把好用的铁剑"
-metadata/_custom_type_script = "uid://brrku88jpbiw5"
+CardName = "铁剑"
+CardIcon = ExtResource("icon")
+Description = "物攻 +90"

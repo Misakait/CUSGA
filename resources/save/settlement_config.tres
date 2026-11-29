@@ -3,5 +3,15 @@
 [ext_resource type="Script" uid="uid://dt7idgqliplym" path="res://resources/save/settlement_config.gd" id="1_config"]
 [ext_resource type="Resource" uid="uid://famuwpvx4nji" path="res://items/items/wheat.tres" id="1_v52jr"]
 
+[ext_resource type="Resource" path="res://resources/content/items/wood_essence.tres" id="content_wood_relic"]
+[ext_resource type="Resource" path="res://resources/content/items/earth_essence.tres" id="content_earth_relic"]
+[ext_resource type="Resource" path="res://resources/content/items/water_essence.tres" id="content_water_relic"]
+[ext_resource type="Resource" path="res://resources/content/items/fire_essence.tres" id="content_fire_relic"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_essence.tres" id="content_gold_relic"]
+
 [resource]
 script = ExtResource("1_config")
+
+enable_death_test_reward = false
+allowed_resources = Array[Resource]([ExtResource("content_wood_relic"), ExtResource("content_earth_relic"), ExtResource("content_water_relic"), ExtResource("content_fire_relic"), ExtResource("content_gold_relic")])
+persistence_enabled = true

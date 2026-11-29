@@ -9,6 +9,9 @@ class_name RoomTerrainProfile
 ## 当前房间可抽取的地形池；新增元素时创建 terrain_pool_entry，再配置地形与权重。
 @export var TerrainPool: Array[terrain_pool_entry] = []
 
+## 首次生成必定出现的资源点；先放这些点，再按物资池补足数量，避免必需材料完全缺席。
+@export var GuaranteedEntries: Array[terrain_pool_entry] = []
+
 ## 生成布局时允许的最少地形数量。
 @export var MinCount: int = 1
 

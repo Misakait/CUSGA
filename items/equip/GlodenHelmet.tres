@@ -1,18 +1,30 @@
 [gd_resource type="Resource" format=3 uid="uid://sfyolkuqsjxn"]
 
-[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="1_q3ypk"]
-[ext_resource type="Texture2D" uid="uid://baohsyjg4gxvl" path="res://res/equip/GlodenHelmet.png" id="1_rbodj"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/equip/GlodenHelmet.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 1
+MinValue = 30
+MaxValue = 30
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 3
+MinValue = 20
+MaxValue = 20
 
 [resource]
-script = ExtResource("1_q3ypk")
+script = ExtResource("script")
 ValidSlots = Array[int]([0])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"GlodenHelmet", &"gold", &"content_item"])
 BuyPrice = 700
 SellPrice = 350
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"GlodenHelmet"])
 CardId = &"GlodenHelmet"
 CardName = "金头盔"
-CardIcon = ExtResource("1_rbodj")
-Description = "一个由黄金制作的头盔，提供强大的防护
-"
-metadata/_custom_type_script = "uid://brrku88jpbiw5"
+CardIcon = ExtResource("icon")
+Description = "物防 +30；法抗 +20"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/consumable_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/content/icons/earth_stew.svg" id="icon"]
+
+[resource]
+script = ExtResource("script")
+HealAmount = 300
+EnergyAmount = 25
+SatietyAmount = 35
+UseTimeCost = 2
+InventoryCapacity = 0
+MaxStackSize = 20
+ItemTags = Array[StringName]([&"earth", &"content_item"])
+BuyPrice = 16
+SellPrice = 8
+CardId = &"earth_stew"
+CardName = "矿工炖汤"
+CardIcon = ExtResource("icon")
+Description = "使用：生命 +300，能量 +25，饱食 +35。消耗 2 行动值，相关状态全满时不消耗。"

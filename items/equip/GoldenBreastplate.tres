@@ -1,17 +1,36 @@
 [gd_resource type="Resource" format=3 uid="uid://daqehcsmhq78y"]
 
-[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="1_53aid"]
-[ext_resource type="Texture2D" uid="uid://dpw7wkgacy5uf" path="res://res/equip/GoldenBreastplate.png" id="1_xas4m"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/equip/GoldenBreastplate.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 1
+MinValue = 30
+MaxValue = 30
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 3
+MinValue = 20
+MaxValue = 20
+
+[sub_resource type="Resource" id="bonus2"]
+script = ExtResource("bonus")
+Attribute = 5
+MinValue = 450
+MaxValue = 450
 
 [resource]
-script = ExtResource("1_53aid")
+script = ExtResource("script")
 ValidSlots = Array[int]([1])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1"), SubResource("bonus2")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"GoldenBreastplate", &"gold", &"content_item"])
 BuyPrice = 1050
 SellPrice = 525
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"GoldenBreastplate"])
 CardId = &"GoldenBreastplate"
 CardName = "金胸甲"
-CardIcon = ExtResource("1_xas4m")
-Description = "由黄金做成的胸甲，提供强大的防御力，但穿起来几乎喘不过气了"
-metadata/_custom_type_script = "uid://brrku88jpbiw5"
+CardIcon = ExtResource("icon")
+Description = "物防 +30；法抗 +20；生命上限 +450"

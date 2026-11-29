@@ -82,6 +82,8 @@ func _register_with_save_manager() -> void:
 func load_all_items_from_items_folder() -> Dictionary:
 	var loaded_items: Dictionary = {}
 	load_items_recursively("res://items", loaded_items)
+	# 五生态沿用同一稳定编号索引；必须在存档参与者注册前加入，否则新遗珍读档会被当成未知物品。
+	load_items_recursively("res://resources/content/items", loaded_items)
 	return loaded_items
 
 ## 把目录中的 ItemData 兼容资源加入给定索引。

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/consumable_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/content/icons/wood_satchel.svg" id="icon"]
+
+[resource]
+script = ExtResource("script")
+HealAmount = 0
+EnergyAmount = 0
+SatietyAmount = 0
+UseTimeCost = 2
+InventoryCapacity = 32
+MaxStackSize = 20
+ItemTags = Array[StringName]([&"wood", &"content_item"])
+BuyPrice = 8
+SellPrice = 4
+CardId = &"wood_satchel"
+CardName = "青藤行囊"
+CardIcon = ExtResource("icon")
+Description = "使用后将本局背包容量提升至 32 格，已达目标不消耗。消耗 2 行动值。"

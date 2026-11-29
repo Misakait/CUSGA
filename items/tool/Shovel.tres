@@ -1,17 +1,24 @@
 [gd_resource type="Resource" format=3 uid="uid://dlr3asdupfmim"]
 
-[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="1_e7m0y"]
-[ext_resource type="Texture2D" uid="uid://cl54ynoa5f6ab" path="res://res/tool/Shovel.png" id="1_q6rn1"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/Shovel.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 0
+MinValue = 30
+MaxValue = 30
 
 [resource]
-script = ExtResource("1_e7m0y")
+script = ExtResource("script")
 ValidSlots = Array[int]([4])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"Shovel", &"wood", &"content_item"])
 BuyPrice = 70
 SellPrice = 35
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"Shovel"])
 CardId = &"Shovel"
 CardName = "铲子"
-CardIcon = ExtResource("1_q6rn1")
-Description = "铲土！铲怪！"
-metadata/_custom_type_script = "uid://brrku88jpbiw5"
+CardIcon = ExtResource("icon")
+Description = "物攻 +30"

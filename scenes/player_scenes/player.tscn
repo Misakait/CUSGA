@@ -18,6 +18,18 @@
 [ext_resource type="Resource" uid="uid://biacbm6kh04c4" path="res://resources/recipe/res/stone_axe_recipe_gd.tres" id="14_recipe_gd"]
 [ext_resource type="Resource" path="res://resources/recipe/res/campfire_recipe.tres" id="15_campfire"]
 
+[ext_resource type="Resource" path="res://resources/content/recipe_book.tres" id="content_book"]
+[ext_resource type="Resource" path="res://resources/content/sets/wood_warden.tres" id="content_set_wood_warden"]
+[ext_resource type="Resource" path="res://resources/content/sets/wood_scholar.tres" id="content_set_wood_scholar"]
+[ext_resource type="Resource" path="res://resources/content/sets/earth_warden.tres" id="content_set_earth_warden"]
+[ext_resource type="Resource" path="res://resources/content/sets/earth_scholar.tres" id="content_set_earth_scholar"]
+[ext_resource type="Resource" path="res://resources/content/sets/water_warden.tres" id="content_set_water_warden"]
+[ext_resource type="Resource" path="res://resources/content/sets/water_scholar.tres" id="content_set_water_scholar"]
+[ext_resource type="Resource" path="res://resources/content/sets/fire_warden.tres" id="content_set_fire_warden"]
+[ext_resource type="Resource" path="res://resources/content/sets/fire_scholar.tres" id="content_set_fire_scholar"]
+[ext_resource type="Resource" path="res://resources/content/sets/gold_warden.tres" id="content_set_gold_warden"]
+[ext_resource type="Resource" path="res://resources/content/sets/gold_scholar.tres" id="content_set_gold_scholar"]
+
 [sub_resource type="Resource" id="Resource_whhsb"]
 script = ExtResource("6_5ro12")
 
@@ -53,6 +65,7 @@ script = ExtResource("6_shuw1")
 
 [node name="EquipmentComponent" type="Node" parent="Components" unique_id=1177430014]
 script = ExtResource("7_b744r")
+AllSetDatabase = Array[ExtResource("content_set_wood_warden")]([ExtResource("content_set_wood_warden"), ExtResource("content_set_wood_scholar"), ExtResource("content_set_earth_warden"), ExtResource("content_set_earth_scholar"), ExtResource("content_set_water_warden"), ExtResource("content_set_water_scholar"), ExtResource("content_set_fire_warden"), ExtResource("content_set_fire_scholar"), ExtResource("content_set_gold_warden"), ExtResource("content_set_gold_scholar")])
 
 [node name="InventoryComponent" type="Node" parent="Components" unique_id=2126634881]
 script = ExtResource("8_j2xde")
@@ -62,7 +75,7 @@ script = ExtResource("12_bdeck")
 
 [node name="CraftingComponent" type="Node" parent="Components" unique_id=1234254339]
 script = ExtResource("9_v0ulg")
-RecipeBook = SubResource("Resource_oyr7h")
+RecipeBook = ExtResource("content_book")
 
 [node name="StatusComponent" type="Node" parent="Components" unique_id=935942802]
 unique_name_in_owner = true

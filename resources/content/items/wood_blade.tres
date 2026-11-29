@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/StoneSword.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 0
+MinValue = 35
+MaxValue = 35
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 7
+MinValue = 3
+MaxValue = 3
+
+[resource]
+script = ExtResource("script")
+ValidSlots = Array[int]([4])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"wood", &"content_item"])
+BuyPrice = 80
+SellPrice = 40
+CardId = &"wood_blade"
+CardName = "青藤战刃"
+CardIcon = ExtResource("icon")
+Description = "物攻 +35；固定物穿 +3"

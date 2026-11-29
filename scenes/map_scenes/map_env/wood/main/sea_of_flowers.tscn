@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://0pk4buf5expn"]
 
 [ext_resource type="Script" uid="uid://cf6crkad0yy76" path="res://scripts/map_scripts/map_env_base.gd" id="1_waslo"]
-[ext_resource type="Resource" uid="uid://cirik7pf566el" path="res://resources/map/terrain/wood_terrain.tres" id="2_sbj1x"]
+[ext_resource type="Resource" path="res://resources/content/terrain/wood/sea_of_flowers.tres" id="2_sbj1x"]
 [ext_resource type="Script" uid="uid://dp5ycx38w6wa0" path="res://scripts/map_scripts/UIMapContainerController.gd" id="3_retn1"]
 [ext_resource type="Script" uid="uid://dtnnsarck6haa" path="res://scripts/map_scripts/UIBridgeWithBoundaryController.gd" id="4_3t24n"]
 [ext_resource type="Texture2D" uid="uid://dcwiffofhyul0" path="res://res/UI/尘世原.png" id="5_ps4wv"]

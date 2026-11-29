@@ -1,17 +1,30 @@
 [gd_resource type="Resource" format=3 uid="uid://rs36q3q8nouq"]
 
-[ext_resource type="Texture2D" uid="uid://cqcrlowrcr68k" path="res://res/equip/LeatherLegguard_left.png" id="1_lpemd"]
-[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="2_yc32d"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/equip/LeatherLegguard_left.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 1
+MinValue = 6
+MaxValue = 6
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 3
+MinValue = 4
+MaxValue = 4
 
 [resource]
-script = ExtResource("2_yc32d")
+script = ExtResource("script")
 ValidSlots = Array[int]([2])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"LeatherLegguard_left", &"wood", &"content_item"])
 BuyPrice = 96
 SellPrice = 48
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"LeatherLegguard_left"])
 CardId = &"LeatherLegguard_left"
 CardName = "皮革护腿左"
-CardIcon = ExtResource("1_lpemd")
-Description = "一个由皮革制作成的护腿，感觉很舒服，给左腿穿戴"
-metadata/_custom_type_script = "uid://brrku88jpbiw5"
+CardIcon = ExtResource("icon")
+Description = "物防 +6；法抗 +4"

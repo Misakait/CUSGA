@@ -11,6 +11,8 @@
 [ext_resource type="Resource" uid="uid://l6g66xpbeh7b" path="res://resources/combat_skills/wood_phys_gumuhanshanyue.tres" id="csv_skill_4"]
 [ext_resource type="Script" uid="uid://xdlxtfwyjhfn" path="res://resources/stats/starting_stats.gd" id="csv_stats_script"]
 
+[ext_resource type="Resource" path="res://resources/content/drops/tree_kumujing.tres" id="content_drop_pool"]
+
 [sub_resource type="Resource" id="CSV_StartingStats"]
 script = ExtResource("csv_stats_script")
 BasePhysAtk = 80.0
@@ -47,6 +49,6 @@ script = ExtResource("2_monster")
 MonsterName = "枯木精"
 InitialAttributes = SubResource("CSV_StartingStats")
 ElementalProperty = 1
-drop_pool = SubResource("Resource_w6e0j")
+drop_pool = ExtResource("content_drop_pool")
 SkillSet = SubResource("CSV_MonsterSkillSet")
 metadata/_custom_type_script = "uid://buhigatdeqss6"

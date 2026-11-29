@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/buildings/building_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/content/icons/kiln.svg" id="icon"]
+[ext_resource type="Script" path="res://resources/buildings/crafting_station_interaction.gd" id="interaction"]
+[ext_resource type="Script" path="res://resources/loot/loot_drop.gd" id="drop"]
+[ext_resource type="Script" path="res://resources/loot/loot_table.gd" id="loot"]
+[ext_resource type="Resource" path="res://items/items/branch.tres" id="salvage"]
+
+[sub_resource type="Resource" id="interaction"]
+script = ExtResource("interaction")
+StationId = &"kiln"
+StationName = "陶窑"
+
+[sub_resource type="Resource" id="salvage_drop"]
+script = ExtResource("drop")
+Item = ExtResource("salvage")
+
+[sub_resource type="Resource" id="salvage_table"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("salvage_drop")])
+
+[resource]
+script = ExtResource("script")
+Interaction = SubResource("interaction")
+Footprint = Vector2(64, 64)
+InteractionRadius = 180.0
+DestructionLoot = SubResource("salvage_table")
+MaxStackSize = 64
+ItemTags = Array[StringName]([&"earth", &"content_item"])
+BuyPrice = 16
+SellPrice = 8
+CardId = &"kiln"
+CardName = "陶窑"
+CardIcon = ExtResource("icon")
+Description = "放置后靠近按 F 打开陶窑。对应配方需要在设施交互范围内制作。"

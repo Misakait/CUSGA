@@ -1,0 +1,243 @@
+[gd_resource type="Resource" script_class="RoomTerrainProfile" format=3]
+
+[ext_resource type="Script" path="res://core/map/room_terrain_profile.gd" id="profile"]
+[ext_resource type="Script" path="res://core/map/room_terrain_pool_entry.gd" id="entry"]
+[ext_resource type="Script" path="res://resources/interaction/terrain_card_data.gd" id="terrain"]
+[ext_resource type="Script" path="res://resources/interaction/reusable_gathering_interaction.gd" id="gather"]
+[ext_resource type="Script" path="res://resources/loot/loot_drop.gd" id="drop"]
+[ext_resource type="Script" path="res://resources/loot/loot_table.gd" id="loot"]
+[ext_resource type="Resource" path="res://items/items/branch.tres" id="item0"]
+[ext_resource type="Texture2D" path="res://res/content/icons/branch.svg" id="icon0"]
+[ext_resource type="Resource" path="res://items/items/littlerock.tres" id="item1"]
+[ext_resource type="Texture2D" path="res://res/content/icons/stone.svg" id="icon1"]
+[ext_resource type="Resource" path="res://resources/content/items/water_coral.tres" id="item2"]
+[ext_resource type="Texture2D" path="res://res/content/icons/water_coral.svg" id="icon2"]
+[ext_resource type="Resource" path="res://resources/content/items/water_kelp.tres" id="item3"]
+[ext_resource type="Texture2D" path="res://res/content/icons/water_kelp.svg" id="icon3"]
+[ext_resource type="Resource" path="res://resources/content/items/water_silverfish.tres" id="item4"]
+[ext_resource type="Texture2D" path="res://res/content/icons/water_silverfish.svg" id="icon4"]
+[ext_resource type="Resource" path="res://resources/content/items/water_pearl.tres" id="item5"]
+[ext_resource type="Texture2D" path="res://res/content/icons/water_pearl.svg" id="icon5"]
+
+[sub_resource type="Resource" id="drop0"]
+script = ExtResource("drop")
+Item = ExtResource("item0")
+MinAmount = 2
+MaxAmount = 4
+
+[sub_resource type="Resource" id="loot0"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("drop0")])
+
+[sub_resource type="Resource" id="gather0"]
+script = ExtResource("gather")
+TimeCost = 28
+GatheringTag = &"wood"
+EncounterTag = &"water_encounter"
+MinimumTimeCost = 4
+EffectiveToolSlot = 5
+MaxHarvestCount = 3
+RefreshTimeCost = 160
+DropTable = SubResource("loot0")
+
+[sub_resource type="Resource" id="terrain0"]
+script = ExtResource("terrain")
+CardId = &"waterfall_cave_branch"
+CardName = "树枝林"
+CardIcon = ExtResource("icon0")
+WorldTint = Color(0.721569, 0.600000, 0.388235, 1)
+WorldVisualScale = 1.2
+Description = "可采集 3 次，每次 2～4 个；耗尽后经过 160 行动值再生。基础耗时 28，对应工具可减耗。"
+InteractionBehavior = SubResource("gather0")
+
+[sub_resource type="Resource" id="entry0"]
+script = ExtResource("entry")
+TerrainData = SubResource("terrain0")
+Weight = 2.0
+
+[sub_resource type="Resource" id="drop1"]
+script = ExtResource("drop")
+Item = ExtResource("item1")
+MinAmount = 2
+MaxAmount = 4
+
+[sub_resource type="Resource" id="loot1"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("drop1")])
+
+[sub_resource type="Resource" id="gather1"]
+script = ExtResource("gather")
+TimeCost = 28
+GatheringTag = &"stone"
+EncounterTag = &"water_encounter"
+MinimumTimeCost = 4
+EffectiveToolSlot = 6
+MaxHarvestCount = 3
+RefreshTimeCost = 160
+DropTable = SubResource("loot1")
+
+[sub_resource type="Resource" id="terrain1"]
+script = ExtResource("terrain")
+CardId = &"waterfall_cave_stone"
+CardName = "小石块矿脉"
+CardIcon = ExtResource("icon1")
+WorldTint = Color(0.701961, 0.705882, 0.682353, 1)
+WorldVisualScale = 1.08
+Description = "可采集 3 次，每次 2～4 个；耗尽后经过 160 行动值再生。基础耗时 28，对应工具可减耗。"
+InteractionBehavior = SubResource("gather1")
+
+[sub_resource type="Resource" id="entry1"]
+script = ExtResource("entry")
+TerrainData = SubResource("terrain1")
+Weight = 2.0
+
+[sub_resource type="Resource" id="drop2"]
+script = ExtResource("drop")
+Item = ExtResource("item2")
+MinAmount = 2
+MaxAmount = 4
+
+[sub_resource type="Resource" id="loot2"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("drop2")])
+
+[sub_resource type="Resource" id="gather2"]
+script = ExtResource("gather")
+TimeCost = 28
+GatheringTag = &"stone"
+EncounterTag = &"water_encounter"
+MinimumTimeCost = 4
+EffectiveToolSlot = 6
+MaxHarvestCount = 3
+RefreshTimeCost = 160
+DropTable = SubResource("loot2")
+
+[sub_resource type="Resource" id="terrain2"]
+script = ExtResource("terrain")
+CardId = &"waterfall_cave_water_coral"
+CardName = "珊瑚矿脉"
+CardIcon = ExtResource("icon2")
+WorldTint = Color(0.913725, 0.623529, 0.611765, 1)
+WorldVisualScale = 1.0
+Description = "可采集 3 次，每次 2～4 个；耗尽后经过 160 行动值再生。基础耗时 28，对应工具可减耗。"
+InteractionBehavior = SubResource("gather2")
+
+[sub_resource type="Resource" id="entry2"]
+script = ExtResource("entry")
+TerrainData = SubResource("terrain2")
+Weight = 2.0
+
+[sub_resource type="Resource" id="drop3"]
+script = ExtResource("drop")
+Item = ExtResource("item3")
+MinAmount = 2
+MaxAmount = 4
+
+[sub_resource type="Resource" id="loot3"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("drop3")])
+
+[sub_resource type="Resource" id="gather3"]
+script = ExtResource("gather")
+TimeCost = 18
+GatheringTag = &"bush"
+EncounterTag = &"water_encounter"
+MinimumTimeCost = 4
+EffectiveToolSlot = 5
+MaxHarvestCount = 3
+RefreshTimeCost = 160
+DropTable = SubResource("loot3")
+
+[sub_resource type="Resource" id="terrain3"]
+script = ExtResource("terrain")
+CardId = &"waterfall_cave_water_kelp"
+CardName = "海带丛"
+CardIcon = ExtResource("icon3")
+WorldTint = Color(0.392157, 0.678431, 0.572549, 1)
+WorldVisualScale = 1.12
+Description = "可采集 3 次，每次 2～4 个；耗尽后经过 160 行动值再生。基础耗时 18，对应工具可减耗。"
+InteractionBehavior = SubResource("gather3")
+
+[sub_resource type="Resource" id="entry3"]
+script = ExtResource("entry")
+TerrainData = SubResource("terrain3")
+Weight = 3.0
+
+[sub_resource type="Resource" id="drop4"]
+script = ExtResource("drop")
+Item = ExtResource("item4")
+MinAmount = 2
+MaxAmount = 4
+
+[sub_resource type="Resource" id="loot4"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("drop4")])
+
+[sub_resource type="Resource" id="gather4"]
+script = ExtResource("gather")
+TimeCost = 28
+GatheringTag = &"fishing"
+EncounterTag = &"water_encounter"
+MinimumTimeCost = 4
+EffectiveToolSlot = 7
+MaxHarvestCount = 3
+RefreshTimeCost = 160
+DropTable = SubResource("loot4")
+
+[sub_resource type="Resource" id="terrain4"]
+script = ExtResource("terrain")
+CardId = &"waterfall_cave_water_silverfish"
+CardName = "银鳞鱼鱼群"
+CardIcon = ExtResource("icon4")
+WorldTint = Color(0.639216, 0.839216, 0.890196, 1)
+WorldVisualScale = 1.1
+Description = "可采集 3 次，每次 2～4 个；耗尽后经过 160 行动值再生。基础耗时 28，对应工具可减耗。"
+InteractionBehavior = SubResource("gather4")
+
+[sub_resource type="Resource" id="entry4"]
+script = ExtResource("entry")
+TerrainData = SubResource("terrain4")
+Weight = 3.0
+
+[sub_resource type="Resource" id="drop5"]
+script = ExtResource("drop")
+Item = ExtResource("item5")
+MinAmount = 2
+MaxAmount = 4
+
+[sub_resource type="Resource" id="loot5"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("drop5")])
+
+[sub_resource type="Resource" id="gather5"]
+script = ExtResource("gather")
+TimeCost = 28
+GatheringTag = &"stone"
+EncounterTag = &"water_encounter"
+MinimumTimeCost = 4
+EffectiveToolSlot = 6
+MaxHarvestCount = 3
+RefreshTimeCost = 160
+DropTable = SubResource("loot5")
+
+[sub_resource type="Resource" id="terrain5"]
+script = ExtResource("terrain")
+CardId = &"waterfall_cave_water_pearl"
+CardName = "珍珠矿脉"
+CardIcon = ExtResource("icon5")
+WorldTint = Color(0.894118, 0.862745, 0.905882, 1)
+WorldVisualScale = 0.96
+Description = "可采集 3 次，每次 2～4 个；耗尽后经过 160 行动值再生。基础耗时 28，对应工具可减耗。"
+InteractionBehavior = SubResource("gather5")
+
+[sub_resource type="Resource" id="entry5"]
+script = ExtResource("entry")
+TerrainData = SubResource("terrain5")
+Weight = 3.0
+
+[resource]
+script = ExtResource("profile")
+TerrainPool = Array[ExtResource("entry")]([SubResource("entry0"), SubResource("entry1"), SubResource("entry2"), SubResource("entry3"), SubResource("entry4"), SubResource("entry5")])
+GuaranteedEntries = Array[ExtResource("entry")]([SubResource("entry0"), SubResource("entry1"), SubResource("entry2"), SubResource("entry3"), SubResource("entry4"), SubResource("entry5")])
+MinCount = 7
+MaxCount = 9

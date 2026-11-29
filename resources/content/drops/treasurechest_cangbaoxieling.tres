@@ -1,0 +1,45 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/loot/monster_drop_pool.gd" id="pool"]
+[ext_resource type="Script" path="res://resources/loot/monster_drop_entry.gd" id="entry"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_seed.tres" id="item0"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_essence.tres" id="item1"]
+[ext_resource type="Resource" path="res://items/imprint/wood_embryo.tres" id="item2"]
+[ext_resource type="Resource" path="res://items/imprint/universal_embryo.tres" id="item3"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_relic_weapon.tres" id="item4"]
+[ext_resource type="Resource" path="res://items/items/leather.tres" id="item5"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+drop_weight = 40
+drop_item = ExtResource("item0")
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+drop_weight = 15
+drop_item = ExtResource("item1")
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+drop_weight = 30
+drop_item = ExtResource("item2")
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+drop_weight = 5
+drop_item = ExtResource("item3")
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+drop_weight = 2
+drop_item = ExtResource("item4")
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+drop_weight = 8
+drop_item = ExtResource("item5")
+
+[resource]
+script = ExtResource("pool")
+draw_count = 3
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5")])

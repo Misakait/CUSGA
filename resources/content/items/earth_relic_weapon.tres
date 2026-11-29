@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/GoldenSword.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 0
+MinValue = 81
+MaxValue = 96
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 2
+MinValue = 25
+MaxValue = 30
+
+[sub_resource type="Resource" id="bonus2"]
+script = ExtResource("bonus")
+Attribute = 7
+MinValue = 8
+MaxValue = 10
+
+[resource]
+script = ExtResource("script")
+ValidSlots = Array[int]([4])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1"), SubResource("bonus2")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"earth", &"content_item"])
+BuyPrice = 160
+SellPrice = 80
+CardId = &"earth_relic_weapon"
+CardName = "岩骨遗珍之刃"
+CardIcon = ExtResource("icon")
+Description = "物攻 +81～96；法强 +25～30；固定物穿 +8～10"

@@ -1,17 +1,30 @@
 [gd_resource type="Resource" format=3 uid="uid://cb48xa21lw3iq"]
 
-[ext_resource type="Texture2D" uid="uid://hak33cj1uoon" path="res://res/equip/IronNecklace.png" id="1_3omv6"]
-[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="1_6wf7h"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/equip/IronNecklace.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 2
+MinValue = 30
+MaxValue = 30
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 6
+MinValue = 15
+MaxValue = 15
 
 [resource]
-script = ExtResource("1_6wf7h")
+script = ExtResource("script")
 ValidSlots = Array[int]([11])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"IronNecklace", &"water", &"content_item"])
 BuyPrice = 264
 SellPrice = 132
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"IronNecklace"])
 CardId = &"IronNecklace"
 CardName = "铁项链"
-CardIcon = ExtResource("1_3omv6")
-Description = "至少是一个像样的的饰品"
-metadata/_custom_type_script = "uid://brrku88jpbiw5"
+CardIcon = ExtResource("icon")
+Description = "法强 +30；能量上限 +15"

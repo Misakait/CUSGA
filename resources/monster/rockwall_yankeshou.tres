@@ -11,6 +11,8 @@
 [ext_resource type="Resource" uid="uid://snpvhjlg0ump" path="res://resources/combat_skills/earth_phys_yanbeng.tres" id="csv_skill_4"]
 [ext_resource type="Script" uid="uid://xdlxtfwyjhfn" path="res://resources/stats/starting_stats.gd" id="csv_stats_script"]
 
+[ext_resource type="Resource" path="res://resources/content/drops/rockwall_yankeshou.tres" id="content_drop_pool"]
+
 [sub_resource type="Resource" id="CSV_StartingStats"]
 script = ExtResource("csv_stats_script")
 BasePhysAtk = 110.0
@@ -47,6 +49,6 @@ script = ExtResource("2_monster")
 MonsterName = "岩壳兽"
 InitialAttributes = SubResource("CSV_StartingStats")
 ElementalProperty = 4
-drop_pool = SubResource("Resource_1uc3y")
+drop_pool = ExtResource("content_drop_pool")
 SkillSet = SubResource("CSV_MonsterSkillSet")
 metadata/_custom_type_script = "uid://buhigatdeqss6"

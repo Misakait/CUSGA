@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
+[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" path="res://resources/content/items/earth_ingot.tres" id="output"]
+[ext_resource type="Resource" path="res://resources/content/items/earth_ore.tres" id="in0"]
+[ext_resource type="Resource" path="res://resources/content/items/earth_coal.tres" id="in1"]
+
+[sub_resource type="Resource" id="in0"]
+script = ExtResource("ingredient")
+RequiredItem = ExtResource("in0")
+Amount = 3
+
+[sub_resource type="Resource" id="in1"]
+script = ExtResource("ingredient")
+RequiredItem = ExtResource("in1")
+Amount = 1
+
+[resource]
+script = ExtResource("recipe")
+RecipeName = "生铁锭"
+Inputs = Array[Resource]([SubResource("in0"), SubResource("in1")])
+OutputItem = ExtResource("output")
+OutputAmount = 1
+RequiredStation = &"kiln"
+Category = "材料加工"
+ActionCost = 6

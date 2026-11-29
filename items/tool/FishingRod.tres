@@ -1,17 +1,19 @@
 [gd_resource type="Resource" format=3 uid="uid://cf0it77bsc0lp"]
 
-[ext_resource type="Script" uid="uid://d3ajy7b7py2kl" path="res://resources/item/tool/tool_data.gd" id="1_0sfpn"]
-[ext_resource type="Texture2D" uid="uid://dar6rv800agj0" path="res://res/tool/FishingRod.png" id="1_v4i48"]
+[ext_resource type="Script" path="res://resources/item/tool/tool_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/FishingRod.png" id="icon"]
 
 [resource]
-script = ExtResource("1_0sfpn")
+script = ExtResource("script")
 ValidSlots = Array[int]([7])
+TargetGatheringTag = &"fishing"
+GatheringTimeReduction = 8
+YieldGrowth = 0
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"FishingRod", &"wood", &"content_item"])
 BuyPrice = 70
 SellPrice = 35
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"FishingRod"])
 CardId = &"FishingRod"
 CardName = "钓鱼竿"
-CardIcon = ExtResource("1_v4i48")
-Description = "钓鱼！钓怪！"
-metadata/_custom_type_script = "uid://d3ajy7b7py2kl"
+CardIcon = ExtResource("icon")
+Description = "对应钓鱼采集：减少 8 行动值，每条成功掉落额外 +0。"

@@ -48,6 +48,7 @@ func Generate(profile: Resource) -> Array:
 		return []
 
 	var terrain_pool: Array = _read_resource_array(profile, "TerrainPool")
+	var guaranteed: Array = _read_resource_array(profile, "GuaranteedEntries")
 	if terrain_pool.is_empty():
 		return []
 
@@ -60,7 +61,7 @@ func Generate(profile: Resource) -> Array:
 		min_count,
 		available_slots
 	)
-	var count: int = _rng.randi_range(min_count, max_count)
+	var count: int = mini(available_slots, maxi(guaranteed.size(), _rng.randi_range(min_count, max_count)))
 
 	var placement_min: Vector2 = _read_vector2(profile, "PlacementMin", Vector2.ZERO)
 	var placement_max: Vector2 = _read_vector2(profile, "PlacementMax", Vector2.ZERO)
@@ -71,7 +72,7 @@ func Generate(profile: Resource) -> Array:
 
 	var placements: Array = []
 	for index in count:
-		var entry: Variant = _choose_terrain_entry(terrain_pool)
+		var entry: Variant = guaranteed[index] if index < guaranteed.size() else _choose_terrain_entry(terrain_pool)
 		var terrain_data: Resource = _read_terrain_data(entry)
 		if terrain_data == null:
 			continue

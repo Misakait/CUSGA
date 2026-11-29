@@ -18,6 +18,8 @@
 [ext_resource type="Script" path="res://resources/monster/monster_skill_entry_data.gd" id="csv_entry_script"]
 [ext_resource type="Script" path="res://resources/monster/monster_skill_set_data.gd" id="csv_set_script"]
 [ext_resource type="Script" path="res://resources/stats/starting_stats.gd" id="csv_stats_script"]
+[ext_resource type="Resource" path="res://resources/content/drops/merchant_heishihuwei.tres" id="content_drop_pool"]
+
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("3_stats")
 BaseMaxHealth = 125.0
@@ -767,3 +769,5 @@ SkillSet = SubResource("CSV_MonsterSkillSet")
 metadata/_custom_type_script = "uid://buhigatdeqss6"
 Faction = 0
 MaxHealth = 100
+
+drop_pool = ExtResource("content_drop_pool")

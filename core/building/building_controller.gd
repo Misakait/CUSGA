@@ -99,6 +99,9 @@ func _ready() -> void:
 	_store = get_node(StorePath)
 	_port = get_node(GameplayPortPath)
 	_coordinator = get_node(WorldCoordinatorPath)
+	var crafting: Node = _port.get("PlayerCrafting") as Node
+	if crafting != null:
+		crafting.set("StationAccess", Callable(self, "HasReachableStation"))
 	_player_body = get_node(PlayerBodyPath) as CharacterBody2D
 	_map_view = get_node(MapViewPath)
 	_map_model = get_node(MapModelPath)
@@ -880,3 +883,16 @@ func _has_floating_text() -> bool:
 		return false
 	return _floating_text.has_method(FLOATING_TEXT_SHOW_AT_TARGET) \
 		and _floating_text.has_method(FLOATING_TEXT_SHOW_AT_WORLD)
+
+
+## 参数 station 为配方所需设施；返回当前房间中是否存在距离、遮挡均合法的对应设施。
+func HasReachableStation(station: StringName) -> bool:
+	if not is_instance_valid(_store) or not is_instance_valid(_room_scene):
+		return false
+	if not is_instance_valid(_coordinator) or not _coordinator.call("CanUseWorld"):
+		return false
+	for record: Dictionary in _store.call("GetBuildings", _room):
+		var interaction: Resource = record["data"].get("Interaction")
+		if interaction != null and interaction.get("StationId") == station and _is_record_reachable(record):
+			return true
+	return false

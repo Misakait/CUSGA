@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/Truncheon.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 2
+MinValue = 105
+MaxValue = 105
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 6
+MinValue = 15
+MaxValue = 15
+
+[resource]
+script = ExtResource("script")
+ValidSlots = Array[int]([4])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"water", &"content_item"])
+BuyPrice = 240
+SellPrice = 120
+CardId = &"water_staff"
+CardName = "沧澜灵杖"
+CardIcon = ExtResource("icon")
+Description = "法强 +105；能量上限 +15"

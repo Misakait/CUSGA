@@ -38,6 +38,127 @@
 [ext_resource type="Script" uid="uid://cutc6r3yse8o2" path="res://core/map/room_loot_store.gd" id="40_loot_store"]
 [ext_resource type="Script" uid="uid://b4rqfaefga4gv" path="res://core/gameflow/run_snapshot.gd" id="41_run_snapshot"]
 
+[ext_resource type="Resource" path="res://resources/monster/berrybush_ducongyao.tres" id="content_wood_monster0"]
+[ext_resource type="Resource" path="res://resources/monster/berrybush_mantengdushou.tres" id="content_wood_monster1"]
+[ext_resource type="Resource" path="res://resources/monster/berrybush_yeguoshou.tres" id="content_wood_monster2"]
+[ext_resource type="Resource" path="res://resources/monster/anvil_cuihuotiewei.tres" id="content_earth_monster0"]
+[ext_resource type="Resource" path="res://resources/monster/anvil_duantiezhano.tres" id="content_earth_monster1"]
+[ext_resource type="Resource" path="res://resources/monster/golddeposit_jingjinyanguai.tres" id="content_earth_monster2"]
+[ext_resource type="Resource" path="res://resources/monster/fertileland_nizhaogenxuguai.tres" id="content_water_monster0"]
+[ext_resource type="Resource" path="res://resources/monster/fertileland_wotuyinmo.tres" id="content_water_monster1"]
+[ext_resource type="Resource" path="res://resources/monster/merchant_heixinyongbing.tres" id="content_water_monster2"]
+[ext_resource type="Resource" path="res://resources/monster/anvil_rongduanmobing.tres" id="content_fire_monster0"]
+[ext_resource type="Resource" path="res://resources/monster/lavalake_chiyanrongshou.tres" id="content_fire_monster1"]
+[ext_resource type="Resource" path="res://resources/monster/lavalake_ronghuoyanxi.tres" id="content_fire_monster2"]
+[ext_resource type="Resource" path="res://resources/monster/fishingspot_shenshuijuao.tres" id="content_gold_monster0"]
+[ext_resource type="Resource" path="res://resources/monster/fishingspot_shenyuanyumo.tres" id="content_gold_monster1"]
+[ext_resource type="Resource" path="res://resources/monster/fishingspot_shiyuyao.tres" id="content_gold_monster2"]
+
+[sub_resource type="Resource" id="content_wood_encounter0"]
+script = ExtResource("9_bb450")
+TriggerTag = &"wood_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_wood_monster0")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了木生态守卫！"
+
+[sub_resource type="Resource" id="content_wood_encounter1"]
+script = ExtResource("9_bb450")
+TriggerTag = &"wood_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_wood_monster1")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了木生态守卫！"
+
+[sub_resource type="Resource" id="content_wood_encounter2"]
+script = ExtResource("9_bb450")
+TriggerTag = &"wood_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_wood_monster2")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了木生态守卫！"
+
+[sub_resource type="Resource" id="content_earth_encounter0"]
+script = ExtResource("9_bb450")
+TriggerTag = &"earth_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_earth_monster0")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了土生态守卫！"
+
+[sub_resource type="Resource" id="content_earth_encounter1"]
+script = ExtResource("9_bb450")
+TriggerTag = &"earth_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_earth_monster1")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了土生态守卫！"
+
+[sub_resource type="Resource" id="content_earth_encounter2"]
+script = ExtResource("9_bb450")
+TriggerTag = &"earth_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_earth_monster2")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了土生态守卫！"
+
+[sub_resource type="Resource" id="content_water_encounter0"]
+script = ExtResource("9_bb450")
+TriggerTag = &"water_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_water_monster0")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了水生态守卫！"
+
+[sub_resource type="Resource" id="content_water_encounter1"]
+script = ExtResource("9_bb450")
+TriggerTag = &"water_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_water_monster1")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了水生态守卫！"
+
+[sub_resource type="Resource" id="content_water_encounter2"]
+script = ExtResource("9_bb450")
+TriggerTag = &"water_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_water_monster2")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了水生态守卫！"
+
+[sub_resource type="Resource" id="content_fire_encounter0"]
+script = ExtResource("9_bb450")
+TriggerTag = &"fire_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_fire_monster0")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了火生态守卫！"
+
+[sub_resource type="Resource" id="content_fire_encounter1"]
+script = ExtResource("9_bb450")
+TriggerTag = &"fire_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_fire_monster1")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了火生态守卫！"
+
+[sub_resource type="Resource" id="content_fire_encounter2"]
+script = ExtResource("9_bb450")
+TriggerTag = &"fire_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_fire_monster2")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了火生态守卫！"
+
+[sub_resource type="Resource" id="content_gold_encounter0"]
+script = ExtResource("9_bb450")
+TriggerTag = &"gold_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_gold_monster0")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了金生态守卫！"
+
+[sub_resource type="Resource" id="content_gold_encounter1"]
+script = ExtResource("9_bb450")
+TriggerTag = &"gold_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_gold_monster1")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了金生态守卫！"
+
+[sub_resource type="Resource" id="content_gold_encounter2"]
+script = ExtResource("9_bb450")
+TriggerTag = &"gold_encounter"
+MonsterToSpawn = Array[Resource]([ExtResource("content_gold_monster2")])
+ExtraChanceMultiplier = 1.0
+SpawnMessage = "采集惊动了金生态守卫！"
+
 [sub_resource type="Resource" id="Resource_nfivy"]
 script = ExtResource("9_bb450")
 TriggerTag = &"wood"
@@ -116,7 +237,9 @@ script = ExtResource("19_world_hold")
 
 [node name="EncounterManager" type="Node" parent="Gameplay" unique_id=2003392084]
 script = ExtResource("8_ft6cd")
-GatheringRules = Array[Resource]([SubResource("Resource_nfivy"), SubResource("Resource_1iba3"), SubResource("Resource_2ofn6")])
+BaseGatheringSpawnChance = 0.04
+NightChanceMultiplier = 3.0
+GatheringRules = Array[Resource]([SubResource("content_wood_encounter0"), SubResource("content_wood_encounter1"), SubResource("content_wood_encounter2"), SubResource("content_earth_encounter0"), SubResource("content_earth_encounter1"), SubResource("content_earth_encounter2"), SubResource("content_water_encounter0"), SubResource("content_water_encounter1"), SubResource("content_water_encounter2"), SubResource("content_fire_encounter0"), SubResource("content_fire_encounter1"), SubResource("content_fire_encounter2"), SubResource("content_gold_encounter0"), SubResource("content_gold_encounter1"), SubResource("content_gold_encounter2")])
 
 [node name="Player" parent="." unique_id=1931166684 instance=ExtResource("8_jlsqs")]
 

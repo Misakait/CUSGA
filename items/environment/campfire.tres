@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://resources/buildings/campfire_rest.tres" id="3_rest"]
 [ext_resource type="Script" uid="uid://14ol6fqeh53g" path="res://resources/loot/loot_table.gd" id="4_loot"]
 [ext_resource type="Script" uid="uid://dso04gkfdac6i" path="res://resources/loot/loot_drop.gd" id="5_drop"]
-[ext_resource type="Resource" uid="uid://bnhd0g54vqry3" path="res://resources/item/card/res_cards/branch.tres" id="6_branch"]
+[ext_resource type="Resource" path="res://items/items/branch.tres" id="6_branch"]
 
 [sub_resource type="Resource" id="Drop_branch"]
 script = ExtResource("5_drop")

@@ -1,17 +1,30 @@
 [gd_resource type="Resource" format=3 uid="uid://bpshu6yiul8ng"]
 
-[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="1_76ajm"]
-[ext_resource type="Texture2D" uid="uid://dqiittqn4xtlp" path="res://res/equip/GoldenRing.png" id="1_ujnpl"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/equip/GoldenRing.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 0
+MinValue = 45
+MaxValue = 45
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 2
+MinValue = 25
+MaxValue = 25
 
 [resource]
-script = ExtResource("1_76ajm")
+script = ExtResource("script")
 ValidSlots = Array[int]([12, 13])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"GoldenRing", &"gold", &"content_item"])
 BuyPrice = 560
 SellPrice = 280
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"GoldenRing"])
 CardId = &"GoldenRing"
 CardName = "金戒指"
-CardIcon = ExtResource("1_ujnpl")
-Description = "我有钱了！"
-metadata/_custom_type_script = "uid://brrku88jpbiw5"
+CardIcon = ExtResource("icon")
+Description = "物攻 +45；法强 +25"

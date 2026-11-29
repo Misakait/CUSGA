@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/consumable_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/content/icons/earth_satchel.svg" id="icon"]
+
+[resource]
+script = ExtResource("script")
+HealAmount = 0
+EnergyAmount = 0
+SatietyAmount = 0
+UseTimeCost = 2
+InventoryCapacity = 40
+MaxStackSize = 20
+ItemTags = Array[StringName]([&"earth", &"content_item"])
+BuyPrice = 16
+SellPrice = 8
+CardId = &"earth_satchel"
+CardName = "岩骨行囊"
+CardIcon = ExtResource("icon")
+Description = "使用后将本局背包容量提升至 40 格，已达目标不消耗。消耗 2 行动值。"

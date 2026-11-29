@@ -3,12 +3,35 @@
 [ext_resource type="Script" uid="uid://u4nusf1kaw5a" path="res://resources/map/map_attribute.gd" id="1_lrojp"]
 [ext_resource type="Script" uid="uid://cnpalblcgm1ee" path="res://resources/map/biome_definition_new.gd" id="3_fgb7l"]
 
+[ext_resource type="Script" path="res://resources/map/passage_guard_encounter_data.gd" id="content_encounter_script"]
+[ext_resource type="Resource" path="res://resources/monster/fertileland_nizhaogenxuguai.tres" id="content_monster0"]
+[ext_resource type="Resource" path="res://resources/monster/fertileland_wotuyinmo.tres" id="content_monster1"]
+[ext_resource type="Resource" path="res://resources/monster/merchant_heixinyongbing.tres" id="content_monster2"]
+[ext_resource type="Resource" path="res://resources/monster/rockwall_lieyanjuling.tres" id="content_monster3"]
+
+[sub_resource type="Resource" id="content_encounter0"]
+script = ExtResource("content_encounter_script")
+Monsters = Array[Resource]([ExtResource("content_monster0")])
+
+[sub_resource type="Resource" id="content_encounter1"]
+script = ExtResource("content_encounter_script")
+Monsters = Array[Resource]([ExtResource("content_monster1")])
+
+[sub_resource type="Resource" id="content_encounter2"]
+script = ExtResource("content_encounter_script")
+Monsters = Array[Resource]([ExtResource("content_monster2")])
+
+[sub_resource type="Resource" id="content_encounter3"]
+script = ExtResource("content_encounter_script")
+Monsters = Array[Resource]([ExtResource("content_monster3")])
+
 [sub_resource type="Resource" id="Resource_ykhb5"]
 script = ExtResource("1_lrojp")
 scene_name = "coral_shoal"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/water/main/coral_shoal.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_7dvim"]
 script = ExtResource("1_lrojp")
@@ -16,6 +39,7 @@ scene_name = "crystal_river"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/water/main/crystal_river.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_thdl5"]
 script = ExtResource("1_lrojp")
@@ -23,6 +47,7 @@ scene_name = "deep_sea_rift"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/water/main/deep_sea_rift.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_bap4s"]
 script = ExtResource("1_lrojp")
@@ -30,6 +55,7 @@ scene_name = "frozen_lake"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/water/main/frozen_lake.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_m7o5j"]
 script = ExtResource("1_lrojp")
@@ -37,31 +63,37 @@ scene_name = "waterfall_cave"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/water/main/waterfall_cave.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_i7crg"]
 script = ExtResource("1_lrojp")
 scene_name = "crystal_shoal_t1"
 scene_dir = "res://scenes/map_scenes/map_env/water/secondary/crystal_shoal.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_sd620"]
 script = ExtResource("1_lrojp")
 scene_name = "deep_sea_undercurrent_t1"
 scene_dir = "res://scenes/map_scenes/map_env/water/secondary/deep_sea_undercurrent.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_8pkbj"]
 script = ExtResource("1_lrojp")
 scene_name = "frozen_lake_shore_t1"
 scene_dir = "res://scenes/map_scenes/map_env/water/secondary/frozen_lake_shore.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_wf0pf"]
 script = ExtResource("1_lrojp")
 scene_name = "shallow_reef_t1"
 scene_dir = "res://scenes/map_scenes/map_env/water/secondary/shallow_reef.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_53gt7"]
 script = ExtResource("1_lrojp")
 scene_name = "waterfall_pool_t1"
 scene_dir = "res://scenes/map_scenes/map_env/water/secondary/waterfall_pool.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_v8gcw"]
 script = ExtResource("1_lrojp")
@@ -69,6 +101,7 @@ scene_name = "gate_of_surging_sea"
 category = 2
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/water/transmitting/gate_of_surging_sea.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_267ai"]
 script = ExtResource("1_lrojp")
@@ -76,6 +109,7 @@ scene_name = "abyss_sea_market"
 category = 3
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/water/market/abyss_sea_market.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [resource]
 script = ExtResource("3_fgb7l")

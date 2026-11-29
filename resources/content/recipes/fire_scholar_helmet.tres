@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
+[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" path="res://resources/content/items/fire_scholar_helmet.tres" id="output"]
+[ext_resource type="Resource" path="res://resources/content/items/fire_lining.tres" id="in0"]
+[ext_resource type="Resource" path="res://resources/content/items/fire_steel.tres" id="in1"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_herb.tres" id="in2"]
+
+[sub_resource type="Resource" id="in0"]
+script = ExtResource("ingredient")
+RequiredItem = ExtResource("in0")
+Amount = 2
+
+[sub_resource type="Resource" id="in1"]
+script = ExtResource("ingredient")
+RequiredItem = ExtResource("in1")
+Amount = 1
+
+[sub_resource type="Resource" id="in2"]
+script = ExtResource("ingredient")
+RequiredItem = ExtResource("in2")
+Amount = 2
+
+[resource]
+script = ExtResource("recipe")
+RecipeName = "赤曜灵术头盔"
+Inputs = Array[Resource]([SubResource("in0"), SubResource("in1"), SubResource("in2")])
+OutputItem = ExtResource("output")
+OutputAmount = 1
+RequiredStation = &"forge"
+Category = "防具"
+ActionCost = 10

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/GoldenSword.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 0
+MinValue = 204
+MaxValue = 240
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 2
+MinValue = 63
+MaxValue = 75
+
+[sub_resource type="Resource" id="bonus2"]
+script = ExtResource("bonus")
+Attribute = 7
+MinValue = 21
+MaxValue = 25
+
+[resource]
+script = ExtResource("script")
+ValidSlots = Array[int]([4])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1"), SubResource("bonus2")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"gold", &"content_item"])
+BuyPrice = 400
+SellPrice = 200
+CardId = &"gold_relic_weapon"
+CardName = "天工遗珍之刃"
+CardIcon = ExtResource("icon")
+Description = "物攻 +204～240；法强 +63～75；固定物穿 +21～25"

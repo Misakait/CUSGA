@@ -12,6 +12,8 @@
 [ext_resource type="Resource" uid="uid://tqtutau0o0o4" path="res://resources/combat_skills/water_phys_shuiji.tres" id="csv_skill_5"]
 [ext_resource type="Script" uid="uid://xdlxtfwyjhfn" path="res://resources/stats/starting_stats.gd" id="csv_stats_script"]
 
+[ext_resource type="Resource" path="res://resources/content/drops/fishingspot_shenshuijuao.tres" id="content_drop_pool"]
+
 [sub_resource type="Resource" id="CSV_StartingStats"]
 script = ExtResource("csv_stats_script")
 BasePhysAtk = 110.0
@@ -52,6 +54,6 @@ script = ExtResource("2_monster")
 MonsterName = "深水巨螯"
 InitialAttributes = SubResource("CSV_StartingStats")
 ElementalProperty = 3
-drop_pool = SubResource("Resource_xixpu")
+drop_pool = ExtResource("content_drop_pool")
 SkillSet = SubResource("CSV_MonsterSkillSet")
 metadata/_custom_type_script = "uid://buhigatdeqss6"

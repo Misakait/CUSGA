@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/consumable_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/content/icons/fire_broth.svg" id="icon"]
+
+[resource]
+script = ExtResource("script")
+HealAmount = 500
+EnergyAmount = 50
+SatietyAmount = 55
+UseTimeCost = 2
+InventoryCapacity = 0
+MaxStackSize = 20
+ItemTags = Array[StringName]([&"fire", &"content_item"])
+BuyPrice = 32
+SellPrice = 16
+CardId = &"fire_broth"
+CardName = "暖玉浓汤"
+CardIcon = ExtResource("icon")
+Description = "使用：生命 +500，能量 +50，饱食 +55。消耗 2 行动值，相关状态全满时不消耗。"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/consumable_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/content/icons/grilled_fish.svg" id="icon"]
+
+[resource]
+script = ExtResource("script")
+HealAmount = 280
+EnergyAmount = 15
+SatietyAmount = 40
+UseTimeCost = 2
+InventoryCapacity = 0
+MaxStackSize = 20
+ItemTags = Array[StringName]([&"earth", &"content_item"])
+BuyPrice = 16
+SellPrice = 8
+CardId = &"grilled_fish"
+CardName = "盐烤鲜鱼"
+CardIcon = ExtResource("icon")
+Description = "使用：生命 +280，能量 +15，饱食 +40。消耗 2 行动值，相关状态全满时不消耗。"

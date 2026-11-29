@@ -14,6 +14,9 @@ const SHORTCUT_SHIFT_CLICK: int = 0
 const SHORTCUT_ALT_CLICK: int = 1
 ## 建筑放置菜单项标识。
 const ACTION_PLACE_BUILDING: int = 1
+const ACTION_USE_CONSUMABLE: int = 2
+const CONSUMABLE_SERVICE: GDScript = preload("res://core/items/consumable_service.gd")
+var _consumable_service: RefCounted = CONSUMABLE_SERVICE.new()
 const SETTINGS_SECTION: String = "inventory"
 const SHOW_SELECTED_INFO_KEY: String = "show_selected_item_info"
 
@@ -459,14 +462,19 @@ func _handle_slot_use(slot_ui: Object) -> bool:
 	if item == null or _stack_is_empty(stack):
 		return false
 	# 普通物品没有可执行操作，点击仅选中并显示物品信息；建筑卡仍保留“放置”菜单。
-	if not item.has_method("IsBuildingCard") or not bool(item.call("IsBuildingCard")):
+	var is_building: bool = item.has_method("IsBuildingCard") and bool(item.call("IsBuildingCard"))
+	var is_consumable: bool = item.has_method("IsConsumable") and bool(item.call("IsConsumable"))
+	if not is_building and not is_consumable:
 		return false
 	_clear_item_menu()
 	_menu_item = item
 	_menu_slot_index = int(slot_ui.get("SlotIndex"))
 	_item_action_menu.clear()
 	_item_action_menu.add_separator(String(item.get("CardName")))
-	_item_action_menu.add_item("放置", ACTION_PLACE_BUILDING)
+	if is_building:
+		_item_action_menu.add_item("放置", ACTION_PLACE_BUILDING)
+	if is_consumable:
+		_item_action_menu.add_item("使用补给", ACTION_USE_CONSUMABLE)
 	_item_action_menu.add_item("取消", 0)
 	_hide_selected_tooltip()
 	_hide_hover_tooltip()
@@ -481,6 +489,9 @@ func _on_item_action_selected(action_id: int) -> void:
 	var item: Resource = _menu_item
 	var slot_index: int = _menu_slot_index
 	_clear_item_menu()
+	if action_id == ACTION_USE_CONSUMABLE:
+		_use_consumable(item, slot_index)
+		return
 	if action_id != ACTION_PLACE_BUILDING or not _can_interact() \
 		or not is_instance_valid(_player_inventory) or item == null or slot_index < 0:
 		return
@@ -556,3 +567,15 @@ func _exit_tree() -> void:
 			_disconnect_signal(slot, &"content_changed", Callable(self, "_on_slot_content_changed"))
 	if _crafting_button != null and _crafting_button.pressed.is_connected(_on_crafting_button_pressed):
 		_crafting_button.pressed.disconnect(_on_crafting_button_pressed)
+
+
+func _use_consumable(item: Resource, slot_index: int) -> void:
+	if not _can_interact() or _gameplay_port == null:
+		return
+	var coordinator: Node = _gameplay_port.get_parent().get_node_or_null("WorldInteractionCoordinator")
+	if coordinator == null or not coordinator.call("CanUseWorld"):
+		return
+	var result: Dictionary = _consumable_service.call("TryUse", _player_inventory, slot_index, item,
+		_gameplay_port.get("Player"), get_node_or_null("/root/TimeSystem"))
+	if _tooltip_panel != null:
+		_tooltip_panel.call("show_tooltip_now", "补给", String(result.get("message", "")))

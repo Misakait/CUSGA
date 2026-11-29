@@ -1,0 +1,43 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/equip/LeatherBreastplate.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 2
+MinValue = 18
+MaxValue = 18
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 3
+MinValue = 16
+MaxValue = 16
+
+[sub_resource type="Resource" id="bonus2"]
+script = ExtResource("bonus")
+Attribute = 1
+MinValue = 6
+MaxValue = 6
+
+[sub_resource type="Resource" id="bonus3"]
+script = ExtResource("bonus")
+Attribute = 6
+MinValue = 16
+MaxValue = 16
+
+[resource]
+script = ExtResource("script")
+ValidSlots = Array[int]([1])
+SetType = PackedStringArray("earth_scholar")
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1"), SubResource("bonus2"), SubResource("bonus3")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"earth", &"content_item"])
+BuyPrice = 160
+SellPrice = 80
+CardId = &"earth_scholar_chest"
+CardName = "岩骨灵术胸甲"
+CardIcon = ExtResource("icon")
+Description = "法强 +18；法抗 +16；物防 +6；能量上限 +16\n岩骨灵术套装：2/4 件激活效果，可混搭。"

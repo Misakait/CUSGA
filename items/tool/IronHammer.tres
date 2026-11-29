@@ -1,17 +1,24 @@
 [gd_resource type="Resource" format=3 uid="uid://cq3vpwaa6gy6t"]
 
-[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="1_k7gul"]
-[ext_resource type="Texture2D" uid="uid://3qbv2fgepjd3" path="res://res/tool/IronHammer.png" id="1_pqcp6"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/IronHammer.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 0
+MinValue = 90
+MaxValue = 90
 
 [resource]
-script = ExtResource("1_k7gul")
+script = ExtResource("script")
 ValidSlots = Array[int]([4])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"IronHammer", &"water", &"content_item"])
 BuyPrice = 320
 SellPrice = 160
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"IronHammer"])
 CardId = &"IronHammer"
 CardName = "铁锤"
-CardIcon = ExtResource("1_pqcp6")
-Description = "80！80！"
-metadata/_custom_type_script = "uid://brrku88jpbiw5"
+CardIcon = ExtResource("icon")
+Description = "物攻 +90"

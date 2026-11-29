@@ -15,6 +15,8 @@ var _container: GridContainer = null
 var _crafting: Node = null
 var _slots_by_recipe: Dictionary = {}
 var _recipes: Array = []
+var search_text: String = ""
+var category_filter: String = "全部"
 
 ## 绑定配方数据与格子容器。
 ## @param container RecipeSection 的 ScrollContainer 内的 GridContainer。
@@ -75,6 +77,11 @@ func _sorted_recipes() -> Array:
 		return []
 	for recipe: Variant in raw:
 		if recipe == null:
+			continue
+		var category: Variant = recipe.get("Category")
+		if category_filter != "全部" and category != category_filter:
+			continue
+		if not search_text.is_empty() and not _recipe_name(recipe).containsn(search_text):
 			continue
 		if _max_craftable(recipe) > 0:
 			craftable.append(recipe)
@@ -161,3 +168,10 @@ func _recipe_name(recipe: Variant) -> String:
 	if not recipe_name.strip_edges().is_empty():
 		return recipe_name
 	return String(ITEM_COMPAT.call("get_display_name", _resource(recipe, "OutputItem"), ""))
+
+
+## 参数 text、category 为名称检索和分类；无返回值，立即刷新可见配方。
+func set_filter(text: String, category: String) -> void:
+	search_text = text.strip_edges()
+	category_filter = category
+	refresh()

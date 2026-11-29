@@ -34,7 +34,8 @@ const MOTION_CONFIG_SCRIPT: String = "res://resources/interaction/item_motion_co
 
 ## 生产地形卡图标的静止坐标与缩放，夹具必须复刻它们才能验证锚点公式。
 const PRODUCTION_ICON_POSITION: Vector2 = Vector2(50, 83)
-const PRODUCTION_ICON_SCALE: Vector2 = Vector2(2, 2)
+## 64像素材质图标适配到62像素；夹具沿用实际静止尺寸核对圆环锚点。
+const PRODUCTION_ICON_SCALE: Vector2 = Vector2(0.96875, 0.96875)
 ## 生产卡框在卡牌节点空间里的左上角（Button 居中锚点 + 偏移 -50.5 / -70.5）。
 const PRODUCTION_PLAYER_VIEW_POSITION: Vector2 = Vector2(-50.5, -70.5)
 ## 夹具里卡牌节点的静止坐标。
@@ -261,12 +262,13 @@ func test_anchor_sync_during_shake_does_not_drift() -> void:
 		shake.call("_apply_random_offset")
 		shake.SyncAnchor(icon, anchor)
 		assert_true(
-			anchor.get_screen_transform().origin == anchor_before,
+			# 非整数图标倍率会产生亚像素浮点误差，不应误判成肉眼可见的锚点漂移。
+			anchor.get_screen_transform().origin.is_equal_approx(anchor_before),
 			"抖动期间重算锚点不得把当前抖动偏移烘进锚点。"
 		)
 	shake.Stop()
 	assert_true(
-		anchor.get_screen_transform().origin == anchor_before,
+		anchor.get_screen_transform().origin.is_equal_approx(anchor_before),
 		"停止抖动后锚点仍必须停在原处。"
 	)
 

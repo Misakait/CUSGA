@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
+[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_thread.tres" id="output"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_bark.tres" id="in0"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_fiber.tres" id="in1"]
+
+[sub_resource type="Resource" id="in0"]
+script = ExtResource("ingredient")
+RequiredItem = ExtResource("in0")
+Amount = 2
+
+[sub_resource type="Resource" id="in1"]
+script = ExtResource("ingredient")
+RequiredItem = ExtResource("in1")
+Amount = 1
+
+[resource]
+script = ExtResource("recipe")
+RecipeName = "树皮纤维"
+Inputs = Array[Resource]([SubResource("in0"), SubResource("in1")])
+OutputItem = ExtResource("output")
+OutputAmount = 2
+RequiredStation = &"workbench"
+Category = "材料加工"
+ActionCost = 4

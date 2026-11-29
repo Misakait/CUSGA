@@ -3,12 +3,35 @@
 [ext_resource type="Script" uid="uid://u4nusf1kaw5a" path="res://resources/map/map_attribute.gd" id="1_1r3vh"]
 [ext_resource type="Script" uid="uid://cnpalblcgm1ee" path="res://resources/map/biome_definition_new.gd" id="3_70bvo"]
 
+[ext_resource type="Script" path="res://resources/map/passage_guard_encounter_data.gd" id="content_encounter_script"]
+[ext_resource type="Resource" path="res://resources/monster/berrybush_ducongyao.tres" id="content_monster0"]
+[ext_resource type="Resource" path="res://resources/monster/berrybush_mantengdushou.tres" id="content_monster1"]
+[ext_resource type="Resource" path="res://resources/monster/berrybush_yeguoshou.tres" id="content_monster2"]
+[ext_resource type="Resource" path="res://resources/monster/fertileland_dimaiyao.tres" id="content_monster3"]
+
+[sub_resource type="Resource" id="content_encounter0"]
+script = ExtResource("content_encounter_script")
+Monsters = Array[Resource]([ExtResource("content_monster0")])
+
+[sub_resource type="Resource" id="content_encounter1"]
+script = ExtResource("content_encounter_script")
+Monsters = Array[Resource]([ExtResource("content_monster1")])
+
+[sub_resource type="Resource" id="content_encounter2"]
+script = ExtResource("content_encounter_script")
+Monsters = Array[Resource]([ExtResource("content_monster2")])
+
+[sub_resource type="Resource" id="content_encounter3"]
+script = ExtResource("content_encounter_script")
+Monsters = Array[Resource]([ExtResource("content_monster3")])
+
 [sub_resource type="Resource" id="Resource_jpbvq"]
 script = ExtResource("1_1r3vh")
 scene_name = "ancient_tree"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/wood/main/ancient_tree.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_d3x5l"]
 script = ExtResource("1_1r3vh")
@@ -16,6 +39,7 @@ scene_name = "deep_forest"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/wood/main/deep_forest.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_m5tcu"]
 script = ExtResource("1_1r3vh")
@@ -23,6 +47,7 @@ scene_name = "sea_of_flowers"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/wood/main/sea_of_flowers.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_hw5gh"]
 script = ExtResource("1_1r3vh")
@@ -30,6 +55,7 @@ scene_name = "spirit_bamboo_path"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/wood/main/spirit_bamboo_path.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_w8eam"]
 script = ExtResource("1_1r3vh")
@@ -37,32 +63,38 @@ scene_name = "vine_swamp"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/wood/main/vine_swamp.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_janqp"]
 script = ExtResource("1_1r3vh")
 scene_name = "ancient_root_tunnel_t1"
 category = 0
 scene_dir = "res://scenes/map_scenes/map_env/wood/secondary/ancient_root_tunnel.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_6mvl2"]
 script = ExtResource("1_1r3vh")
 scene_name = "bamboo_wind_path_t1"
 scene_dir = "res://scenes/map_scenes/map_env/wood/secondary/bamboo_wind_path.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_bpktq"]
 script = ExtResource("1_1r3vh")
 scene_name = "honey_meadow_t1"
 scene_dir = "res://scenes/map_scenes/map_env/wood/secondary/honey_meadow.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_ctewb"]
 script = ExtResource("1_1r3vh")
 scene_name = "mossy_valley_t1"
 scene_dir = "res://scenes/map_scenes/map_env/wood/secondary/mossy_valley.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_6krit"]
 script = ExtResource("1_1r3vh")
 scene_name = "tree_shadow_path_t1"
 scene_dir = "res://scenes/map_scenes/map_env/wood/secondary/tree_shadow_path.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_81lh4"]
 script = ExtResource("1_1r3vh")
@@ -70,6 +102,7 @@ scene_name = "gate_of_jade_abyss"
 category = 2
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/wood/transmitting/gate_of_jade_abyss.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_tf8ja"]
 script = ExtResource("1_1r3vh")
@@ -77,6 +110,7 @@ scene_name = "jade_abyss_exchange"
 category = 3
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/wood/market/jade_abyss_exchange.tscn"
+guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [resource]
 script = ExtResource("3_70bvo")

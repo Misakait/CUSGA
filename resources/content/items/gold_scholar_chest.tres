@@ -1,0 +1,43 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/equip/LeatherBreastplate.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 2
+MinValue = 45
+MaxValue = 45
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 3
+MinValue = 40
+MaxValue = 40
+
+[sub_resource type="Resource" id="bonus2"]
+script = ExtResource("bonus")
+Attribute = 1
+MinValue = 15
+MaxValue = 15
+
+[sub_resource type="Resource" id="bonus3"]
+script = ExtResource("bonus")
+Attribute = 6
+MinValue = 40
+MaxValue = 40
+
+[resource]
+script = ExtResource("script")
+ValidSlots = Array[int]([1])
+SetType = PackedStringArray("gold_scholar")
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1"), SubResource("bonus2"), SubResource("bonus3")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"gold", &"content_item"])
+BuyPrice = 400
+SellPrice = 200
+CardId = &"gold_scholar_chest"
+CardName = "天工灵术胸甲"
+CardIcon = ExtResource("icon")
+Description = "法强 +45；法抗 +40；物防 +15；能量上限 +40\n天工灵术套装：2/4 件激活效果，可混搭。"

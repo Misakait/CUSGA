@@ -21,3 +21,6 @@ card_table/__pycache__/
 card_table/.sync_backups/
 tests/CUSGA.Tests/bin/Debug/net8.0/
 tests/CUSGA.Tests/obj/
+
+# 内容生成工具的Python缓存
+tools/content/__pycache__/

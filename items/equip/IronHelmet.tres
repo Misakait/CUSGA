@@ -1,18 +1,30 @@
 [gd_resource type="Resource" format=3 uid="uid://i7wxni2pq0kk"]
 
-[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="1_cmodx"]
-[ext_resource type="Texture2D" uid="uid://bpoke77vwbbmo" path="res://res/equip/IronHelmet.png" id="1_tm0m3"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/equip/IronHelmet.png" id="icon"]
+[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+
+[sub_resource type="Resource" id="bonus0"]
+script = ExtResource("bonus")
+Attribute = 1
+MinValue = 18
+MaxValue = 18
+
+[sub_resource type="Resource" id="bonus1"]
+script = ExtResource("bonus")
+Attribute = 3
+MinValue = 12
+MaxValue = 12
 
 [resource]
-script = ExtResource("1_cmodx")
+script = ExtResource("script")
 ValidSlots = Array[int]([0])
+AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1")])
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"IronHelmet", &"water", &"content_item"])
 BuyPrice = 240
 SellPrice = 120
-MaxStackSize = 1
-ItemTags = Array[StringName]([&"IronHelmet"])
 CardId = &"IronHelmet"
 CardName = "铁头盔"
-CardIcon = ExtResource("1_tm0m3")
-Description = "一个由铁做成的头盔，提供良好的保护
-"
-metadata/_custom_type_script = "uid://brrku88jpbiw5"
+CardIcon = ExtResource("icon")
+Description = "物防 +18；法抗 +12"

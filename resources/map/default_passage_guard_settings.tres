@@ -19,6 +19,6 @@ script = ExtResource("6_modifier")
 
 [resource]
 script = ExtResource("1_settings")
-BaseGuardChance = 1.0
+BaseGuardChance = 0.28
 ProbabilityModifiers = Array[Resource]([SubResource("default_probability_modifier")])
 DefaultGuardPool = Array[Resource]([SubResource("guard_test_1"), SubResource("guard_test_2")])

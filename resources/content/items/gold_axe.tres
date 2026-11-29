@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/item/tool/tool_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/tool/StoneAx.png" id="icon"]
+
+[resource]
+script = ExtResource("script")
+ValidSlots = Array[int]([5])
+TargetGatheringTag = &"wood"
+GatheringTimeReduction = 24
+YieldGrowth = 2
+MaxStackSize = 1
+ItemTags = Array[StringName]([&"gold", &"content_item"])
+BuyPrice = 400
+SellPrice = 200
+CardId = &"gold_axe"
+CardName = "天工斧"
+CardIcon = ExtResource("icon")
+Description = "对应木材采集：减少 24 行动值，每条成功掉落额外 +2。"

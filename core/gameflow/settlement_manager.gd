@@ -20,6 +20,7 @@ var _last_result: Dictionary = {}
 var _timing_started: bool = false
 var _ending: bool = false
 var _navigating: bool = false
+var _selecting_harvest: bool = false
 var _panel: Node = null
 
 
@@ -137,10 +138,9 @@ func get_remaining_harvest_slots() -> int:
 
 
 ## 参数 source 为来源库存、slot_index 为精确槽位、amount 为数量。
-## 返回 ok/error；本期只校验入口并明确拒绝，不改变库存或收获。
-## 建筑开发阶段再确定选择的移转语义，不能由预留接口提前扣货。
+## 返回 ok/error；成功时精确扣除来源槽位并寄存真实堆叠，满仓不扣货。
 func try_select_reincarnation_item(source: Node, slot_index: int, amount: int) -> Dictionary:
-	if not is_run_active():
+	if _selecting_harvest or not is_run_active():
 		return _selection_error("当前无法选择收获")
 	if not is_instance_valid(source) or source.is_queued_for_deletion() or amount <= 0 or slot_index < 0:
 		return _selection_error("来源或数量无效")
@@ -155,22 +155,40 @@ func try_select_reincarnation_item(source: Node, slot_index: int, amount: int) -
 	var item: Resource = stack.get("Item") as Resource
 	if not can_reincarnate(item):
 		return _selection_error("该资源尚未允许轮回")
-	return _selection_error("轮回选择建筑尚未接入，物品未移转")
+	var count: int = int(stack.get("Amount"))
+	if amount > count:
+		return _selection_error("来源物品数量不足")
+	var rolled: Dictionary = stack.get("RolledAttributes")
+	if not _run.call("can_add_harvest", item, amount, rolled):
+		return _selection_error("收获空间不足，物品留在背包")
+	_selecting_harvest = true
+	# 账本预检与转移同步完成，先登记后触发库存信号，防止重入复制遗珍。
+	if not _run.call("add_harvest_item", item, amount, rolled):
+		_selecting_harvest = false
+		return _selection_error("当前无法寄存")
+	if amount == count:
+		source.call("TryClearStackAt", slot_index)
+	else:
+		stack.set("Amount", count - amount)
+		stack.emit_signal("OnStackChanged", stack)
+		source.emit_signal("InventoryChanged")
+	_selecting_harvest = false
+	return {"ok": true, "error": "", "amount": amount}
 
 
 ## 参数 selection_id 为选择编号、amount 为取消数量（-1 表示全部）。
-## 返回 ok/error；本期无建筑选择记录，拒绝取消且不改变任何资产。
+## 返回 ok/error；归藏匣寄存本局不可撤回，取消请求不改变任何资产。
 func try_remove_reincarnation_item(selection_id: String, amount: int = -1) -> Dictionary:
 	if not is_run_active():
 		return _selection_error("当前无法取消选择")
 	if selection_id.is_empty() or (amount != -1 and amount <= 0):
 		return _selection_error("选择编号或取消数量无效")
-	return _selection_error("轮回选择建筑尚未接入，物品未移转")
+	return _selection_error("遗珍寄存后不能在局内撤回，请在局外仓库领取")
 
 
-## 无参数；本期建筑未接入，返回空的独立选择数组。
+## 无参数；返回已经寄存的真实收获副本，供只读界面展示。
 func get_reincarnation_selection() -> Array:
-	return []
+	return _run.call("get_harvest") if is_run_active() else []
 
 
 ## 参数为 death/win/abandon 和可选结局编号、标题；返回独立结算结果。

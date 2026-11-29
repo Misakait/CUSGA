@@ -20,6 +20,9 @@ const EQUIPMENT_TYPES: GDScript = preload("res://core/constants/equipment_types.
 ## 用于装备额外产量和采集遭遇匹配的资源标签。
 @export var GatheringTag: StringName = &""
 
+## 遭遇使用的生态标签；空值沿用采集标签，使工具分类与生态怪物分别配置。
+@export var EncounterTag: StringName = &""
+
 ## 完成采集时使用的掉落表；创建 LootTableData 后在 Drops 中添加 LootDrop。
 @export var DropTable: LootTableData
 
@@ -58,8 +61,9 @@ func build_ops(
 		if not loots.is_empty():
 			ops.append({"type": "spawn_loot", "drops": loots})
 
-	if not GatheringTag.is_empty():
-		ops.append({"type": "check_gathering_encounter", "gathering_tag": GatheringTag})
+	var encounter_tag: StringName = EncounterTag if not EncounterTag.is_empty() else GatheringTag
+	if not encounter_tag.is_empty():
+		ops.append({"type": "check_gathering_encounter", "gathering_tag": encounter_tag})
 	ops.append({"type": "remove_source_card"})
 	return ops
 

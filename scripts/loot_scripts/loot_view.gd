@@ -14,6 +14,8 @@ signal HoverStarted(card: Node2D)
 ## 鼠标离开掉落物时发出。
 signal HoverEnded(card: Node2D)
 
+const TEMPLATE_TINT: Shader = preload("res://resources/interaction/card_template_tint.gdshader")
+
 ## 动画参数资源；每个掉落实例复制动画库，避免运行时修改共享资源。
 @export var MotionConfig: Resource = preload("res://resources/interaction/item_motion_config.tres")
 ## 掉落物视觉基准倍率，取值 1 表示使用场景原始大小。
@@ -21,7 +23,7 @@ signal HoverEnded(card: Node2D)
 ## 散射从零补间到它，飞入从它补间到零，因此只需要改这一处就能整体缩放掉落物。
 ## 本值**不**影响鼠标命中区域：命中形状是 Loot.tscn 里独立的 RectangleShape2D_interaction，
 ## 与视觉节点 Visuals 是兄弟关系，缩放 Visuals 不会带动它，需要同步调整时直接改场景里的形状尺寸。
-@export_range(0.05, 2.0, 0.01) var LootVisualScale: float = 0.4
+@export_range(0.05, 2.0, 0.01) var LootVisualScale: float = 0.26
 
 ## 房间坐标，由 BoardController 在生成时登记。
 var RoomPosition: Vector2i = Vector2i.ZERO
@@ -52,6 +54,10 @@ var _flight_finished: Callable = Callable()
 ## @return 无返回值。
 func _ready() -> void:
 	_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var template_material := ShaderMaterial.new()
+	template_material.shader = TEMPLATE_TINT
+	template_material.set_shader_parameter("template_tint", Color("ddc995"))
+	_button.material = template_material
 	_interaction.input_pickable = true
 	_interaction.collision_layer = 1
 	_interaction.collision_mask = 0
@@ -159,6 +165,9 @@ func RefreshView() -> void:
 		return
 	_label.text = String(_card_data.get("CardName"))
 	_icon.texture = _card_data.get("CardIcon") as Texture2D
+	# 保留原卡牌模板，仅把不同尺寸的图标适配到卡内。
+	if _icon.texture != null:
+		_icon.scale = Vector2.ONE * (52.0 / maxf(_icon.texture.get_width(), _icon.texture.get_height()))
 	# 掉落卡现在一张只承载一件物品，数量由卡牌张数表达，因此下面的数量分支暂时不生效。
 	# 保留而不是删除：旧局快照里可能仍有 amount > 1 的记录，恢复时会按记录原样建卡，
 	# 那时只有这条分支能让玩家看见真实数量，避免数量被静默吞掉。
