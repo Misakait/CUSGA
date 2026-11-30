@@ -1,6 +1,6 @@
 """从已接入的内容清单与实际资源导出玩家文档，不手工维护第二份数值。"""
 from pathlib import Path
-import json, re, html
+import json, re, html, colorsys
 
 ROOT=Path(__file__).resolve().parents[2]
 M=json.loads((ROOT/'resources/content/content_manifest.json').read_text(encoding='utf-8'))
@@ -109,18 +109,28 @@ for map_info in MAPS:
         if key in appearance_rows: continue
         block=re.search(r'\[sub_resource type="Resource" id="terrain'+str(n)+r'"\]\n(.*?)(?=\n\[)',text,re.S).group(1)
         rgb=[float(v) for v in re.search(r'WorldTint = Color\(([^)]+)\)',block).group(1).split(',')[:3]]
-        color='#'+''.join(f'{round(v*255):02x}' for v in rgb)
+        hue,saturation,value=colorsys.rgb_to_hsv(*rgb)
+        display_rgb=colorsys.hsv_to_rgb(hue,max(saturation,0.68),max(value,0.92))
+        color='#'+''.join(f'{round(v*255):02x}' for v in display_rgb)
         scale=float(re.search(r'WorldVisualScale = ([^\n]+)',block).group(1))
-        appearance_rows[key]=(name(key),color,scale,f'{40*scale:.2f}×{56*scale:.2f}',map_info['profile']+' / terrain'+str(n))
+        appearance_rows[key]=(name(key),color,scale,f'{49.6*scale:.2f}×{68*scale:.2f}',map_info['profile']+' / terrain'+str(n))
 sections.append('''## 资源点与掉落物外观
 
-沿用 `res/UI/卡牌模板.png` 和原有物品图标，只调整模板颜色与尺寸。资源点用材料本色，掉落物用浅金色 `#ddc995`。模板换色保留原图的明暗和像素边框，不重画卡面。
+资源点与掉落物共用已认可的圆角模板 `res/content/resource_cards/resource_frame.png`，保留原物品图标。模板为124×170透明PNG，具有大字标题、中央插画区和底栏；连续圆角、单条上沿亮边，无破损缺角或零碎高光。名称、状态与数量都实时显示，不画入模板。
 
-资源点原始卡面100×140，场景根倍率0.4，再乘 `WorldVisualScale`；下表尺寸为房间坐标像素，不含相机缩放。掉落卡倍率0.26，尺寸26×36.4，鼠标区域24.18×35.62；正常资源点倍率0.88～1.24，宽35.2～49.6、高49.28～69.44。两者均保留原模板比例。
+资源点场景根倍率0.4，再乘 `WorldVisualScale`；下表尺寸为房间坐标像素，不含相机缩放。掉落卡倍率0.26，卡面与鼠标区域均32.24×44.2；正常资源点倍率0.88～1.24，宽43.65～61.50、高59.84～84.32。资源点鼠标区域随正常尺寸变化，实体阻挡保持原尺寸；掉落物物理层和掩码仍为0，不阻挡玩家。
 
-可再生点耗尽后模板变为灰色 `#777d79`，整体缩到正常的72%，图标再缩到65%并变暗，停止待机及悬停动画。在原数量标签显示“再生 剩余行动值”，禁止再次采集；实体阻挡与房间位置保留。行动时间到期后恢复原色、原尺寸和交互，现实等待不恢复。一次性资源点仍在采集后移除。
+可采集时底栏右侧显示“可采集”，左侧显示剩余次数/最大次数，例如3/3、2/3。耗尽后右侧切为“恢复中”，左侧显示剩余行动值；整体缩到正常的72%，图标缩到65%并变暗，禁止采集，但保留悬停查看详情。恢复配色为主题色向RGB(0.62,0.68,0.60)混合68%；中央保留浅色底。游戏行动时间到期后自动恢复原色、原尺寸、完整次数及交互；现实等待不会恢复。一次性采集仍完成后移除，其他地形显示“可交互”。
 
-颜色与尺寸源为 `TerrainCardData.WorldTint/WorldVisualScale`，生成维护在 `tools/content/resource_node_appearance.py`；旧模板缺少显式颜色时，按木材`#b69262`、矿物`#b6a18b`、水域`#63c6de`、植物`#83b86d`选择。图标适配到资源点62像素、掉落卡52像素的卡内范围，之后随整卡缩放。
+颜色与尺寸源为 `TerrainCardData.WorldTint/WorldVisualScale`，生成维护在 `tools/content/resource_node_appearance.py`。显示时保持材质色的色相，将饱和度至少提高到0.68、亮度至少提高到0.92；下表记录显示主题色。缺少显式颜色时，木材/矿物/水域/植物仍分别回退到#b69262/#b6a18b/#63c6de/#83b86d后应用同一公式。换色由 `card_template_tint.gdshader` 完成，中央底色为RGB(1,0.99,0.87)向主题色混合12%，边框保留原稿明暗。
+
+掉落物按 `ItemTags` 中第一个匹配的生态标签显示木#65ce25、土/stone#ffae22、水/fishing#1dbef8、火#f57342、金#edc52d，未匹配时回退#ffae22。底栏显示“可拾取”；旧多件堆叠在左侧显示真实数量，单件不显示数字。靠近自动入包、满包不拾取、生成散射与拾取飞入规则不变。
+
+资源点和掉落物保持静止，不播放Idle呼吸。鼠标每次进入时播放一次Hover挤压回弹：默认0.25秒，0.07秒时缩放为静止大小×(0.92,1.08)，0.16秒时为×(1.08,0.95)，0.25秒精确回到静止大小，随后持续悬停也不再运动；不附加染色或残留放大。恢复态以自身72%大小为基准弹跳。快速离开会终止回弹并复位，鼠标命中与物理位置不变。时长及两段倍率继续读取 `item_motion_config.tres` 的 `HoverDuration/HoverSquash/HoverStretch`，结束倍率固定为1，不使用 `HoverRest`。恢复完成、散射落地后不启动呼吸；采集抖动、生成散射与拾取飞入保留，人物动画未调整。
+
+鼠标在同一资源上停留0.8秒后，复用已有 `TooltipPanel` 显示完整名称与说明；资源点还显示剩余采集次数、当前装备下的实际行动消耗，恢复中显示剩余恢复行动值，掉落物显示数量和自动拾取说明。移开、切换目标、拾取、移除、暂停或进入战斗会取消当前世界提示；切换目标重新等待，其他界面接管的提示不会被世界退出事件关闭。延迟与渐变沿用 `TooltipPanel.hover_delay=0.8`、`fade_duration=0.15`；接入脚本为 `core/ui/world_resource_tooltip.gd`，面板样式和字体不变。
+
+标题区域为x=8～114、y=5～62，名称默认28号字，超出106像素宽度时优先分成两行；四字名称若26号能单行放下则使用26号，超长名称最低24号，保留完整名称。“矿脉”作为完整词放在第二行。状态和次数从11号提高到22号，并加1像素深色描边；底栏加高到y=132～163。中央图标中心为(61,97)，适配到52像素后随整卡缩放。模板外框尺寸124×170、配色、物品原图和世界尺寸不变。公共排版与一次回弹实现位于 `scripts/item_scripts/resource_card_style.gd`；可用 `art_sources/resource_cards/build_assets.py` 重建模板，原稿及实机预览说明见 `art_sources/resource_cards/README.md`。
 
 '''+table(['材料','模板色','资源点倍率','正常卡面尺寸（像素）','示例配置与子资源'],[appearance_rows[k] for k in sorted(appearance_rows,key=lambda k:(I[k]['tier'],k))]))
 map_rows=[(NAMES[d['tier']-1],Path(d['scene']).stem,'、'.join(name(k) for k in d['resources']),d['scene'],d['profile']) for d in MAPS]

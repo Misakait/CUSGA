@@ -15,11 +15,12 @@ signal HoverStarted(card: Node2D)
 signal HoverEnded(card: Node2D)
 
 const TEMPLATE_TINT: Shader = preload("res://resources/interaction/card_template_tint.gdshader")
+const CARD_STYLE = preload("res://scripts/item_scripts/resource_card_style.gd")
 
-## 动画参数资源；每个掉落实例复制动画库，避免运行时修改共享资源。
+## 进入一次回弹、散射与拾取飞入参数资源；常驻呼吸已停用。
 @export var MotionConfig: Resource = preload("res://resources/interaction/item_motion_config.tres")
 ## 掉落物视觉基准倍率，取值 1 表示使用场景原始大小。
-## 待机、悬停、散射入场与飞入四种表现都以本值为基准：待机与悬停的动画关键帧由它派生，
+## 静止显示、悬停一次弹跳、散射入场与拾取飞入均以本值为基准。
 ## 散射从零补间到它，飞入从它补间到零，因此只需要改这一处就能整体缩放掉落物。
 ## 本值**不**影响鼠标命中区域：命中形状是 Loot.tscn 里独立的 RectangleShape2D_interaction，
 ## 与视觉节点 Visuals 是兄弟关系，缩放 Visuals 不会带动它，需要同步调整时直接改场景里的形状尺寸。
@@ -46,11 +47,12 @@ var _flight_finished: Callable = Callable()
 @onready var _label: Label = $Visuals/PlayerView/Label
 @onready var _icon: Sprite2D = $Visuals/PlayerView/Icon
 @onready var _amount: Label = $Visuals/PlayerView/Amount
+@onready var _state_label: Label = $Visuals/PlayerView/StateLabel
 @onready var _interaction: Area2D = $Interaction
 @onready var _animation_player: AnimationPlayer = $AnimationPlayer
 
 
-## 连接唯一的鼠标输入入口并启动待机动画。
+## 连接唯一的鼠标输入入口，关闭常驻呼吸，悬停只播放一次弹跳。
 ## @return 无返回值。
 func _ready() -> void:
 	_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -65,13 +67,13 @@ func _ready() -> void:
 	_interaction.mouse_entered.connect(_on_mouse_entered)
 	_interaction.mouse_exited.connect(_on_mouse_exited)
 	_configure_motion()
-	_animation_player.play("Idle")
 	_update_pickable()
 
 
 ## 释放活动 Tween 和飞行回调。
 ## @return 无返回值。
 func _exit_tree() -> void:
+	_on_mouse_exited()
 	_stop_tween()
 	_flight_target = null
 	_flight_finished = Callable()
@@ -95,13 +97,11 @@ func InitializeLoot(loot_stack: RefCounted) -> void:
 		return
 	_loot_stack = loot_stack
 	_card_data = loot_stack.get("Item") as Resource
-	# 必须先确立视觉基准再重建动画库：_configure_motion 会用 _base_visual_scale 重写 Idle/Hover
-	# 两段动画的关键帧，顺序颠倒会让动画回到场景原始大小，出现「待机变小但悬停弹回 100%」。
+	# 常驻卡面使用固定倍率，散射与飞入仍以此为起止大小。
 	_base_visual_scale = Vector2.ONE * LootVisualScale
 	collision_layer = 0
 	collision_mask = 0
 	_configure_motion()
-	_animation_player.play("Idle")
 	RefreshView()
 
 
@@ -163,9 +163,10 @@ func GetProgressAnchor() -> Node:
 func RefreshView() -> void:
 	if _card_data == null or not is_node_ready():
 		return
-	_label.text = String(_card_data.get("CardName"))
+	CARD_STYLE.SetName(_label, String(_card_data.get("CardName")))
+	_button.material.set_shader_parameter("template_tint", CARD_STYLE.LootTint(_card_data))
 	_icon.texture = _card_data.get("CardIcon") as Texture2D
-	# 保留原卡牌模板，仅把不同尺寸的图标适配到卡内。
+	# 与资源点共用圆角模板；图标只缩放适配，保留物品原图。
 	if _icon.texture != null:
 		_icon.scale = Vector2.ONE * (52.0 / maxf(_icon.texture.get_width(), _icon.texture.get_height()))
 	# 掉落卡现在一张只承载一件物品，数量由卡牌张数表达，因此下面的数量分支暂时不生效。
@@ -174,6 +175,7 @@ func RefreshView() -> void:
 	var amount: int = int(_loot_stack.get("Amount")) if _loot_stack != null else 0
 	_amount.visible = amount > 1
 	_amount.text = str(amount) if amount > 1 else ""
+	_state_label.text = "可拾取"
 	_visuals.scale = _base_visual_scale
 	_visuals.self_modulate = Color(0.48, 0.48, 0.48) if _interaction_disabled else Color.WHITE
 
@@ -182,6 +184,8 @@ func RefreshView() -> void:
 ## @param disabled 是否禁用交互。
 ## @return 无返回值。
 func SetInteractionDisabled(disabled: bool) -> void:
+	if disabled:
+		_on_mouse_exited()
 	_interaction_disabled = disabled
 	_update_pickable()
 	if is_node_ready():
@@ -191,6 +195,7 @@ func SetInteractionDisabled(disabled: bool) -> void:
 ## 拾取成功后关闭命中，飞行期间只保留视觉。
 ## @return 无返回值。
 func DisableForPickup() -> void:
+	_on_mouse_exited()
 	_interaction_disabled = true
 	_update_pickable()
 
@@ -200,6 +205,7 @@ func DisableForPickup() -> void:
 ## @param target_position 仓库记录的最终世界坐标。
 ## @return 无返回值。
 func PlayScatterFrom(spawn_origin: Vector2, target_position: Vector2) -> void:
+	_on_mouse_exited()
 	_stop_tween()
 	_animation_player.stop()
 	global_position = spawn_origin
@@ -269,27 +275,24 @@ func _on_interaction_input(viewport: Viewport, event: InputEvent, _shape_index: 
 	viewport.set_input_as_handled()
 
 
-## 鼠标进入时只播放视觉动画，不改变掉落位置和数据。
+## 鼠标进入时播放一次挤压回弹，再转发详情悬停信号。
 ## @return 无返回值。
 func _on_mouse_entered() -> void:
-	if _interaction_disabled or _flight_target != null:
+	if _interaction_disabled or _flight_target != null or _hovered:
 		return
-	if not _visuals.visible:
-		_visuals.visible = true
-	if is_zero_approx(_visuals.scale.x) or is_zero_approx(_visuals.scale.y):
-		_visuals.scale = _base_visual_scale
 	_hovered = true
-	_animation_player.play("Hover")
+	CARD_STYLE.PlayHoverBounce(_animation_player, _base_visual_scale, MotionConfig)
 	HoverStarted.emit(self)
 
 
-## 鼠标离开时恢复待机动画。
+## 鼠标离开时取消详情悬停，终止未完成弹跳并恢复固定大小。
 ## @return 无返回值。
 func _on_mouse_exited() -> void:
 	if not _hovered:
 		return
 	_hovered = false
-	_animation_player.play("Idle")
+	_animation_player.stop()
+	_visuals.scale = _base_visual_scale
 	HoverEnded.emit(self)
 
 
@@ -297,7 +300,6 @@ func _on_scatter_finished() -> void:
 	_active_tween = null
 	_visuals.visible = true
 	_visuals.scale = _base_visual_scale
-	_animation_player.play("Idle")
 	_update_pickable()
 
 
@@ -329,33 +331,7 @@ func _motion_float(field: StringName, fallback: float) -> float:
 
 
 func _configure_motion() -> void:
-	var shared: AnimationLibrary = _animation_player.get_animation_library("")
-	if shared == null:
-		return
-	var library: AnimationLibrary = shared.duplicate(true) as AnimationLibrary
-	_animation_player.remove_animation_library("")
-	_animation_player.add_animation_library("", library)
-	var idle: Animation = library.get_animation("Idle")
-	var hover: Animation = library.get_animation("Hover")
-	if idle == null or hover == null:
-		return
-	var idle_duration: float = _motion_float("IdleDuration", 1.8)
-	var idle_amplitude: float = _motion_float("IdleScaleAmplitude", 0.03)
-	var idle_tint: Color = MotionConfig.get("IdleTint") if MotionConfig != null else Color.WHITE
-	_set_track(idle, 0, [0.0, idle_duration / 2.0, idle_duration], [_base_visual_scale, _base_visual_scale * (1.0 + idle_amplitude), _base_visual_scale])
-	_set_track(idle, 1, [0.0, idle_duration / 2.0, idle_duration], [Color.WHITE, idle_tint, Color.WHITE])
-	idle.length = idle_duration
-	var hover_duration: float = _motion_float("HoverDuration", 0.25)
-	var squash: Vector2 = MotionConfig.get("HoverSquash") if MotionConfig != null else Vector2(0.92, 1.08)
-	var stretch: Vector2 = MotionConfig.get("HoverStretch") if MotionConfig != null else Vector2(1.08, 0.95)
-	var rest: Vector2 = MotionConfig.get("HoverRest") if MotionConfig != null else Vector2(1.04, 1.04)
-	var tint: Color = MotionConfig.get("HoverTint") if MotionConfig != null else Color.WHITE
-	_set_track(hover, 0, [0.0, hover_duration * 0.28, hover_duration * 0.64, hover_duration], [_base_visual_scale, _base_visual_scale * squash, _base_visual_scale * stretch, _base_visual_scale * rest])
-	_set_track(hover, 1, [0.0, hover_duration * 0.28, hover_duration * 0.64, hover_duration], [Color.WHITE, tint, Color.WHITE, tint])
-	hover.length = hover_duration
-
-
-func _set_track(animation: Animation, track_index: int, times: Array, values: Array) -> void:
-	for key_index in range(times.size()):
-		animation.track_set_key_time(track_index, key_index, float(times[key_index]))
-		animation.track_set_key_value(track_index, key_index, values[key_index])
+	# 不启动Idle；悬停进入时播放一次Hover，散射和飞入继续使用各自Tween。
+	_animation_player.stop()
+	_animation_player.active = false
+	_visuals.modulate = Color.WHITE

@@ -28,7 +28,7 @@ APPEARANCES = {
 
 
 def appearance(key):
-    """返回原卡牌模板需要的序列化颜色和尺寸倍率。"""
+    """返回圆角资源卡使用的基础材质色与尺寸倍率；显示端统一提升饱和度与亮度。"""
     color, scale = APPEARANCES[key]
     rgb = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     tint = 'Color(' + ', '.join(f'{v:.6f}' for v in rgb) + ', 1)'

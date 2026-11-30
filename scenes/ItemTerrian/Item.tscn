@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://xkui1sasq866"]
 
 [ext_resource type="FontFile" uid="uid://bsn23eohydwu7" path="res://res/font/Uranus_Pixel_11Px.ttf" id="1_4st0y"]
-[ext_resource type="Texture2D" uid="uid://cime5163xllty" path="res://res/UI/卡牌模板.png" id="2_rjja6"]
+[ext_resource type="Texture2D" path="res://res/content/resource_cards/resource_frame.png" id="2_rjja6"]
 [ext_resource type="Script" uid="uid://dlj862l0mk1ek" path="res://scripts/item_scripts/item_view.gd" id="3_item_view"]
 [ext_resource type="Script" uid="uid://dgwge1vm7cyhr" path="res://scripts/map_scripts/UIMapMarkerController.gd" id="4_marker_controller"]
 
@@ -33,22 +33,22 @@ shader_parameter/flash_amount = 0.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tcy2c"]
 texture = ExtResource("2_rjja6")
-region_rect = Rect2(0, 0, 100, 140)
+region_rect = Rect2(0, 0, 124, 170)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wwonk"]
 texture = ExtResource("2_rjja6")
-region_rect = Rect2(0, 0, 100, 140)
+region_rect = Rect2(0, 0, 124, 170)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7gw0y"]
 texture = ExtResource("2_rjja6")
-region_rect = Rect2(0, 0, 99, 139)
+region_rect = Rect2(0, 0, 124, 170)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kvmcx"]
 radius = 15.0
 height = 72.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_35b51"]
-size = Vector2(93, 137)
+size = Vector2(124, 170)
 
 [sub_resource type="Animation" id="Animation_hover"]
 resource_name = "Hover"
@@ -121,16 +121,17 @@ script = ExtResource("3_item_view")
 material = SubResource("ShaderMaterial_78iq1")
 
 [node name="PlayerView" type="Button" parent="Visuals" unique_id=2076499481]
-custom_minimum_size = Vector2(100, 140)
+texture_filter = 1
+custom_minimum_size = Vector2(124, 170)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -50.5
-offset_top = -70.5
-offset_right = 49.5
-offset_bottom = 69.5
+offset_left = -62.0
+offset_top = -85.0
+offset_right = 62.0
+offset_bottom = 85.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -142,27 +143,52 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_7gw0y")
 
 [node name="Label" type="Label" parent="Visuals/PlayerView" unique_id=509037851]
 layout_mode = 0
-offset_right = 99.0
-offset_bottom = 33.0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 114.0
+offset_bottom = 62.0
+mouse_filter = 2
 theme_override_fonts/font = ExtResource("1_4st0y")
+theme_override_colors/font_color = Color(1, 0.984, 0.89, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.25, 0.12, 1)
+theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 28
+theme_override_constants/line_spacing = -3
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Icon" type="Sprite2D" parent="Visuals/PlayerView" unique_id=89804512]
-position = Vector2(50, 83)
+position = Vector2(61, 97)
 scale = Vector2(2, 2)
 
 [node name="Amount" type="Label" parent="Visuals/PlayerView" unique_id=846697619]
-visible = false
 layout_mode = 0
-offset_left = 70.0
-offset_top = 108.0
-offset_right = 98.0
-offset_bottom = 136.0
+offset_left = 9.0
+offset_top = 132.0
+offset_right = 44.0
+offset_bottom = 163.0
+mouse_filter = 2
 theme_override_fonts/font = ExtResource("1_4st0y")
-theme_override_font_sizes/font_size = 20
-horizontal_alignment = 2
+theme_override_colors/font_outline_color = Color(0.16, 0.23, 0.1, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StateLabel" type="Label" parent="Visuals/PlayerView"]
+offset_left = 44.0
+offset_top = 132.0
+offset_right = 114.0
+offset_bottom = 163.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("1_4st0y")
+theme_override_colors/font_color = Color(1, 0.984, 0.89, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.23, 0.1, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 22
+text = "可采集"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ProgressAnchor" type="Marker2D" parent="." unique_id=1304926715]
 position = Vector2(2, 15)

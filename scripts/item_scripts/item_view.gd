@@ -8,8 +8,9 @@ signal HoverStarted(card: Node2D)
 signal HoverEnded(card: Node2D)
 
 const TEMPLATE_TINT: Shader = preload("res://resources/interaction/card_template_tint.gdshader")
+const CARD_STYLE = preload("res://scripts/item_scripts/resource_card_style.gd")
 
-## 动画参数资产；每个实例复制动画库后应用，避免共享资源被运行时改写。
+## 采集抖动与进入一次回弹的参数资产；不播放常驻呼吸，不改写共享参数。
 @export var MotionConfig: Resource = preload("res://resources/interaction/item_motion_config.tres")
 ## 地形实体使用的物理层；默认第 6 层，与玩家的碰撞掩码一致。
 @export_flags_2d_physics var TerrainCollisionLayer: int = 32
@@ -35,6 +36,7 @@ var _shake: DestroyShake = null
 @onready var _label: Label = $Visuals/PlayerView/Label
 @onready var _icon: Sprite2D = $Visuals/PlayerView/Icon
 @onready var _status: Label = $Visuals/PlayerView/Amount
+@onready var _state_label: Label = $Visuals/PlayerView/StateLabel
 ## 不参与抖动的进度锚点；长按圆环锚定它而不是 _icon，否则整张卡牌一抖圆环就会跟着抖。
 ## 它挂在根节点下而不是 Visuals 子树里，因为被抖动的正是 Visuals。
 @onready var _progress_anchor: Marker2D = $ProgressAnchor
@@ -44,16 +46,14 @@ var _shake: DestroyShake = null
 @onready var _marker_controller: Node = $MarkerController
 
 
-## 连接唯一的鼠标输入入口，并配置当前实例自己的视觉动作。
+## 连接唯一的鼠标输入入口，关闭常驻动画并初始化采集反馈。
 ## @return 无返回值。
 func _ready() -> void:
 	_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# 只对现有模板底图换色，保留原卡框和物品图标；每张卡使用独立材质。
+	# 圆角模板与文字分离，每张卡使用独立材质，耗尽时不会污染其他资源点。
 	_template_material = ShaderMaterial.new()
 	_template_material.shader = TEMPLATE_TINT
 	_button.material = _template_material
-	_status.offset_left = 0.0
-	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_interaction.input_pickable = true
 	_interaction.collision_layer = 1
 	_interaction.collision_mask = 0
@@ -61,7 +61,6 @@ func _ready() -> void:
 	_interaction.mouse_entered.connect(_on_mouse_entered)
 	_interaction.mouse_exited.connect(_on_mouse_exited)
 	_configure_motion()
-	_animation_player.play("Idle")
 	# 抖整张卡牌：抖 Visuals 让卡框、卡名与卡内图标一起动，而不是只抖卡里的物品图标。
 	# 抖动参数走与 Idle/Hover 相同的动作参数资产；资产缺失时由组件自带兜底值接管。
 	_shake = DestroyShake.new(
@@ -76,6 +75,7 @@ func _ready() -> void:
 ## 退出时终止抖动，避免 Tween 与贴图偏移残留到下一次复用。
 ## @return 无返回值。
 func _exit_tree() -> void:
+	_on_mouse_exited()
 	if _shake != null:
 		_shake.Stop()
 
@@ -157,16 +157,16 @@ func GetProgressAnchor() -> Node:
 func RefreshView() -> void:
 	if _card_data == null or not is_node_ready():
 		return
-	_label.text = String(_card_data.get("CardName"))
+	CARD_STYLE.SetName(_label, String(_card_data.get("CardName")))
 	_icon.texture = _card_data.get("CardIcon") as Texture2D
 	# 不同物品图标原图大小不同；固定图标占用范围，避免大纹理盖住名称与状态。
 	if _icon.texture != null:
-		_icon_base_scale = Vector2.ONE * (62.0 / maxf(_icon.texture.get_width(), _icon.texture.get_height()))
+		_icon_base_scale = Vector2.ONE * (52.0 / maxf(_icon.texture.get_width(), _icon.texture.get_height()))
 	var configured_scale: Variant = _card_data.get("WorldVisualScale")
 	var resource_scale: float = float(configured_scale) if configured_scale is float else 1.0
 	_base_visual_scale = Vector2.ONE * TerrainVisualScale * clampf(resource_scale, 0.8, 1.4)
 	_interaction.scale = _base_visual_scale
-	_resource_tint = _resolve_resource_tint()
+	_resource_tint = CARD_STYLE.BrightTint(_resolve_resource_tint())
 	_configure_motion()
 	_apply_state_appearance()
 	# 锚点位置由图标纹理尺寸推导，纹理变化后必须重算，否则圆环会停在旧图标的右下角。
@@ -174,16 +174,13 @@ func RefreshView() -> void:
 		_shake.SyncAnchor(_icon, _progress_anchor)
 	_visuals.visible = true
 	_visuals.scale = _base_visual_scale * (0.72 if _interaction_disabled else 1.0)
-	if not _interaction_disabled:
-		_animation_player.play("Idle")
-	else:
-		_animation_player.stop()
-		_visuals.modulate = Color.WHITE
+	_animation_player.stop()
+	_visuals.modulate = Color.WHITE
 	_update_status()
 
 
-## 禁用或恢复交互；冷却中的地形仍保留实体碰撞。
-## @param disabled 是否禁止鼠标命中。
+## 禁用或恢复采集；冷却中的地形仍保留实体碰撞和详情悬停。
+## @param disabled 是否禁止采集按下与点击。
 ## @return 无返回值。
 func SetInteractionDisabled(disabled: bool) -> void:
 	var changed: bool = disabled != _interaction_disabled
@@ -192,17 +189,13 @@ func SetInteractionDisabled(disabled: bool) -> void:
 	if not is_node_ready() or _card_data == null:
 		return
 	if changed:
-		if _hovered:
-			_on_mouse_exited()
-		# 冷却不是普通禁用色：停止呼吸与悬停，避免动画下一帧把耗尽态覆盖回亮色。
+		# 恢复态仍可悬停查看详情，只禁用采集，不把鼠标检测一同关闭。
 		_animation_player.stop()
 		_visuals.modulate = Color.WHITE
 		_visuals.scale = _base_visual_scale * (0.72 if disabled else 1.0)
 		_apply_state_appearance()
 		if disabled:
 			SetDestroying(false)
-		else:
-			_animation_player.play("Idle")
 	_update_status()
 
 
@@ -220,13 +213,12 @@ func _resolve_resource_tint() -> Color:
 
 
 func _apply_state_appearance() -> void:
-	var tint: Color = Color("777d79") if _interaction_disabled else _resource_tint
-	_template_material.set_shader_parameter("template_tint", tint)
+	_template_material.set_shader_parameter("template_tint", _resource_tint)
+	_template_material.set_shader_parameter("restoring", _interaction_disabled)
 	_icon.scale = _icon_base_scale * (0.65 if _interaction_disabled else 1.0)
 	_icon.self_modulate = Color(0.36, 0.39, 0.37) if _interaction_disabled else Color.WHITE
-	_label.add_theme_color_override("font_color", Color("aab2ad") if _interaction_disabled else Color("f3f3e8"))
-	_status.add_theme_color_override("font_color", Color("e6dcc7"))
-	_status.visible = _interaction_disabled
+	_label.add_theme_color_override("font_color", Color("fffbe3"))
+	_status.add_theme_color_override("font_color", Color("fffbe3"))
 	_visuals.self_modulate = Color.WHITE
 
 
@@ -239,13 +231,17 @@ func _update_status() -> void:
 			var time: Node = get_node_or_null("/root/TimeSystem")
 			var now: int = int(time.get("TotalTimePassed")) if time != null else 0
 			var remaining: int = maxi(0, int(_terrain_instance.get("RefreshReadyTotalTime")) - now)
-			_status.text = "再生 %d" % remaining
+			_state_label.text = "恢复中"
+			_status.text = str(remaining)
 		else:
 			var count: int = int(_terrain_instance.get("RemainingGatheringCount"))
 			var maximum: int = int(behavior.get("MaxHarvestCount"))
-			_status.text = "可采 %d/%d" % [maximum if count < 0 else count, maximum]
+			_state_label.text = "可采集"
+			_status.text = "%d/%d" % [maximum if count < 0 else count, maximum]
+		_status.visible = true
 	else:
-		_status.text = "不可用" if _interaction_disabled else "可采集" if behavior is GatheringInteraction else "可交互"
+		_status.visible = false
+		_state_label.text = "不可用" if _interaction_disabled else "可采集" if behavior is GatheringInteraction else "可交互"
 
 
 ## 切换「正在被长按破坏」的抖动表现；重复调用同一状态不产生额外影响。
@@ -265,7 +261,7 @@ func SetDestroying(destroying: bool) -> void:
 		_shake.Stop()
 
 
-## 保留棋盘卡旧高亮入口；悬停动画已经提供视觉反馈。
+## 保留棋盘卡旧高亮入口，进入时播放一次弹跳并转发详情悬停。
 ## @param highlighted 是否高亮。
 ## @return 无返回值。
 func SetHighlighted(highlighted: bool) -> void:
@@ -284,6 +280,8 @@ func _on_interaction_input(viewport: Viewport, event: InputEvent, _shape_index: 
 	var button: InputEventMouseButton = event as InputEventMouseButton
 	if button == null or button.button_index != MOUSE_BUTTON_LEFT:
 		return
+	if _interaction_disabled:
+		return
 	if button.pressed:
 		Pressed.emit(self)
 		if not _interaction_disabled:
@@ -294,15 +292,10 @@ func _on_interaction_input(viewport: Viewport, event: InputEvent, _shape_index: 
 
 
 func _on_mouse_entered() -> void:
-	if _interaction_disabled:
+	if _hovered:
 		return
-	# 悬停只能改视觉子树；如果上一段表现动画中断留下零缩放，先恢复基础倍率，避免卡牌看起来消失。
-	if not _visuals.visible:
-		_visuals.visible = true
-	if is_zero_approx(_visuals.scale.x) or is_zero_approx(_visuals.scale.y):
-		_visuals.scale = _base_visual_scale
 	_hovered = true
-	_animation_player.play("Hover")
+	CARD_STYLE.PlayHoverBounce(_animation_player, _base_visual_scale * (0.72 if _interaction_disabled else 1.0), MotionConfig)
 	HoverStarted.emit(self)
 
 
@@ -310,13 +303,14 @@ func _on_mouse_exited() -> void:
 	if not _hovered:
 		return
 	_hovered = false
-	_animation_player.play("Idle")
+	_animation_player.stop()
+	_visuals.scale = _base_visual_scale * (0.72 if _interaction_disabled else 1.0)
 	HoverEnded.emit(self)
 
 
 func _update_pickable() -> void:
 	if is_node_ready():
-		_interaction.input_pickable = not _interaction_disabled
+		_interaction.input_pickable = true
 
 
 func _motion_float(field: StringName, fallback: float) -> float:
@@ -327,57 +321,7 @@ func _motion_float(field: StringName, fallback: float) -> float:
 
 
 func _configure_motion() -> void:
-	var shared: AnimationLibrary = _animation_player.get_animation_library("")
-	if shared == null:
-		return
-	var library: AnimationLibrary = shared.duplicate(true) as AnimationLibrary
-	_animation_player.remove_animation_library("")
-	_animation_player.add_animation_library("", library)
-	var idle: Animation = library.get_animation("Idle")
-	var hover: Animation = library.get_animation("Hover")
-	if idle == null or hover == null:
-		return
-	var idle_duration: float = _motion_float("IdleDuration", 1.8)
-	var idle_amplitude: float = _motion_float("IdleScaleAmplitude", 0.03)
-	var idle_tint: Color = MotionConfig.get("IdleTint") if MotionConfig != null else Color.WHITE
-	var base_scale: Vector2 = _base_visual_scale
-	_set_track(
-		idle,
-		0,
-		[0.0, idle_duration / 2.0, idle_duration],
-		[base_scale, base_scale * (1.0 + idle_amplitude), base_scale]
-	)
-	_set_track(
-		idle, 1, [0.0, idle_duration / 2.0, idle_duration], [Color.WHITE, idle_tint, Color.WHITE]
-	)
-	idle.length = idle_duration
-	var hover_duration: float = _motion_float("HoverDuration", 0.25)
-	var squash: Vector2 = (
-		MotionConfig.get("HoverSquash") if MotionConfig != null else Vector2(0.92, 1.08)
-	)
-	var stretch: Vector2 = (
-		MotionConfig.get("HoverStretch") if MotionConfig != null else Vector2(1.08, 0.95)
-	)
-	var rest: Vector2 = (
-		MotionConfig.get("HoverRest") if MotionConfig != null else Vector2(1.04, 1.04)
-	)
-	var tint: Color = MotionConfig.get("HoverTint") if MotionConfig != null else Color.WHITE
-	_set_track(
-		hover,
-		0,
-		[0.0, hover_duration * 0.28, hover_duration * 0.64, hover_duration],
-		[base_scale, base_scale * squash, base_scale * stretch, base_scale * rest]
-	)
-	_set_track(
-		hover,
-		1,
-		[0.0, hover_duration * 0.28, hover_duration * 0.64, hover_duration],
-		[Color.WHITE, tint, Color.WHITE, tint]
-	)
-	hover.length = hover_duration
-
-
-func _set_track(animation: Animation, track_index: int, times: Array, values: Array) -> void:
-	for key_index in range(times.size()):
-		animation.track_set_key_time(track_index, key_index, float(times[key_index]))
-		animation.track_set_key_value(track_index, key_index, values[key_index])
+	# 不启动Idle；悬停进入时由公共排版脚本播放一次Hover，结束后精确复位。
+	_animation_player.stop()
+	_animation_player.active = false
+	_visuals.modulate = Color.WHITE

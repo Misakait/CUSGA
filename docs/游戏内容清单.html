@@ -504,57 +504,61 @@
 <tr><td>木</td><td>长棍子</td><td>韧木板×2 + 树皮纤维×1 + 麻绳×1</td><td>1</td><td>工作台</td><td>4</td><td>resources/content/recipes/Truncheon.tres</td></tr>
 </table></div>
 <h2>资源点与掉落物外观</h2>
-<p>沿用 `res/UI/卡牌模板.png` 和原有物品图标，只调整模板颜色与尺寸。资源点用材料本色，掉落物用浅金色 `#ddc995`。模板换色保留原图的明暗和像素边框，不重画卡面。</p>
-<p>资源点原始卡面100×140，场景根倍率0.4，再乘 `WorldVisualScale`；下表尺寸为房间坐标像素，不含相机缩放。掉落卡倍率0.26，尺寸26×36.4，鼠标区域24.18×35.62；正常资源点倍率0.88～1.24，宽35.2～49.6、高49.28～69.44。两者均保留原模板比例。</p>
-<p>可再生点耗尽后模板变为灰色 `#777d79`，整体缩到正常的72%，图标再缩到65%并变暗，停止待机及悬停动画。在原数量标签显示“再生 剩余行动值”，禁止再次采集；实体阻挡与房间位置保留。行动时间到期后恢复原色、原尺寸和交互，现实等待不恢复。一次性资源点仍在采集后移除。</p>
-<p>颜色与尺寸源为 `TerrainCardData.WorldTint/WorldVisualScale`，生成维护在 `tools/content/resource_node_appearance.py`；旧模板缺少显式颜色时，按木材`#b69262`、矿物`#b6a18b`、水域`#63c6de`、植物`#83b86d`选择。图标适配到资源点62像素、掉落卡52像素的卡内范围，之后随整卡缩放。</p>
+<p>资源点与掉落物共用已认可的圆角模板 `res/content/resource_cards/resource_frame.png`，保留原物品图标。模板为124×170透明PNG，具有大字标题、中央插画区和底栏；连续圆角、单条上沿亮边，无破损缺角或零碎高光。名称、状态与数量都实时显示，不画入模板。</p>
+<p>资源点场景根倍率0.4，再乘 `WorldVisualScale`；下表尺寸为房间坐标像素，不含相机缩放。掉落卡倍率0.26，卡面与鼠标区域均32.24×44.2；正常资源点倍率0.88～1.24，宽43.65～61.50、高59.84～84.32。资源点鼠标区域随正常尺寸变化，实体阻挡保持原尺寸；掉落物物理层和掩码仍为0，不阻挡玩家。</p>
+<p>可采集时底栏右侧显示“可采集”，左侧显示剩余次数/最大次数，例如3/3、2/3。耗尽后右侧切为“恢复中”，左侧显示剩余行动值；整体缩到正常的72%，图标缩到65%并变暗，禁止采集，但保留悬停查看详情。恢复配色为主题色向RGB(0.62,0.68,0.60)混合68%；中央保留浅色底。游戏行动时间到期后自动恢复原色、原尺寸、完整次数及交互；现实等待不会恢复。一次性采集仍完成后移除，其他地形显示“可交互”。</p>
+<p>颜色与尺寸源为 `TerrainCardData.WorldTint/WorldVisualScale`，生成维护在 `tools/content/resource_node_appearance.py`。显示时保持材质色的色相，将饱和度至少提高到0.68、亮度至少提高到0.92；下表记录显示主题色。缺少显式颜色时，木材/矿物/水域/植物仍分别回退到#b69262/#b6a18b/#63c6de/#83b86d后应用同一公式。换色由 `card_template_tint.gdshader` 完成，中央底色为RGB(1,0.99,0.87)向主题色混合12%，边框保留原稿明暗。</p>
+<p>掉落物按 `ItemTags` 中第一个匹配的生态标签显示木#65ce25、土/stone#ffae22、水/fishing#1dbef8、火#f57342、金#edc52d，未匹配时回退#ffae22。底栏显示“可拾取”；旧多件堆叠在左侧显示真实数量，单件不显示数字。靠近自动入包、满包不拾取、生成散射与拾取飞入规则不变。</p>
+<p>资源点和掉落物保持静止，不播放Idle呼吸。鼠标每次进入时播放一次Hover挤压回弹：默认0.25秒，0.07秒时缩放为静止大小×(0.92,1.08)，0.16秒时为×(1.08,0.95)，0.25秒精确回到静止大小，随后持续悬停也不再运动；不附加染色或残留放大。恢复态以自身72%大小为基准弹跳。快速离开会终止回弹并复位，鼠标命中与物理位置不变。时长及两段倍率继续读取 `item_motion_config.tres` 的 `HoverDuration/HoverSquash/HoverStretch`，结束倍率固定为1，不使用 `HoverRest`。恢复完成、散射落地后不启动呼吸；采集抖动、生成散射与拾取飞入保留，人物动画未调整。</p>
+<p>鼠标在同一资源上停留0.8秒后，复用已有 `TooltipPanel` 显示完整名称与说明；资源点还显示剩余采集次数、当前装备下的实际行动消耗，恢复中显示剩余恢复行动值，掉落物显示数量和自动拾取说明。移开、切换目标、拾取、移除、暂停或进入战斗会取消当前世界提示；切换目标重新等待，其他界面接管的提示不会被世界退出事件关闭。延迟与渐变沿用 `TooltipPanel.hover_delay=0.8`、`fade_duration=0.15`；接入脚本为 `core/ui/world_resource_tooltip.gd`，面板样式和字体不变。</p>
+<p>标题区域为x=8～114、y=5～62，名称默认28号字，超出106像素宽度时优先分成两行；四字名称若26号能单行放下则使用26号，超长名称最低24号，保留完整名称。“矿脉”作为完整词放在第二行。状态和次数从11号提高到22号，并加1像素深色描边；底栏加高到y=132～163。中央图标中心为(61,97)，适配到52像素后随整卡缩放。模板外框尺寸124×170、配色、物品原图和世界尺寸不变。公共排版与一次回弹实现位于 `scripts/item_scripts/resource_card_style.gd`；可用 `art_sources/resource_cards/build_assets.py` 重建模板，原稿及实机预览说明见 `art_sources/resource_cards/README.md`。</p>
 <div class="table-wrap"><table>
 <tr><th>材料</th><th>模板色</th><th>资源点倍率</th><th>正常卡面尺寸（像素）</th><th>示例配置与子资源</th></tr>
-<tr><td>浆果</td><td>#ce77a5</td><td>0.94</td><td>37.60×52.64</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain3</td></tr>
-<tr><td>树枝</td><td>#b89963</td><td>1.2</td><td>48.00×67.20</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain0</td></tr>
-<tr><td>鱼</td><td>#66bfd3</td><td>1.08</td><td>43.20×60.48</td><td>resources/content/terrain/wood/vine_swamp.tres / terrain7</td></tr>
-<tr><td>树叶</td><td>#8ac26c</td><td>0.9</td><td>36.00×50.40</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain4</td></tr>
-<tr><td>小石块</td><td>#b3b4ae</td><td>1.08</td><td>43.20×60.48</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain1</td></tr>
-<tr><td>韧竹</td><td>#87bf55</td><td>1.24</td><td>49.60×69.44</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain7</td></tr>
-<tr><td>古树皮</td><td>#b58b69</td><td>1.22</td><td>48.80×68.32</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain5</td></tr>
-<tr><td>粗麻</td><td>#c9bd7a</td><td>0.98</td><td>39.20×54.88</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain2</td></tr>
-<tr><td>灵草</td><td>#66c59a</td><td>0.9</td><td>36.00×50.40</td><td>resources/content/terrain/wood/deep_forest.tres / terrain5</td></tr>
-<tr><td>野蜂蜜</td><td>#efc35b</td><td>1.02</td><td>40.80×57.12</td><td>resources/content/terrain/wood/sea_of_flowers.tres / terrain5</td></tr>
-<tr><td>青伞菇</td><td>#b6a0cd</td><td>0.9</td><td>36.00×50.40</td><td>resources/content/terrain/wood/deep_forest.tres / terrain6</td></tr>
-<tr><td>树脂</td><td>#dfa54b</td><td>1.16</td><td>46.40×64.96</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain6</td></tr>
-<tr><td>草籽</td><td>#abc867</td><td>0.88</td><td>35.20×49.28</td><td>resources/content/terrain/wood/sea_of_flowers.tres / terrain6</td></tr>
-<tr><td>化石骨</td><td>#d8c7a0</td><td>1.14</td><td>45.60×63.84</td><td>resources/content/terrain/earth/fossil_cliff.tres / terrain3</td></tr>
-<tr><td>黏土</td><td>#c18c73</td><td>1.04</td><td>41.60×58.24</td><td>resources/content/terrain/earth/fossil_cliff.tres / terrain2</td></tr>
-<tr><td>煤块</td><td>#929aa7</td><td>1.1</td><td>44.00×61.60</td><td>resources/content/terrain/earth/gem_vein.tres / terrain6</td></tr>
-<tr><td>燧石</td><td>#a4a8ae</td><td>1.08</td><td>43.20×60.48</td><td>resources/content/terrain/earth/gem_vein.tres / terrain4</td></tr>
-<tr><td>赭石</td><td>#c88051</td><td>1.06</td><td>42.40×59.36</td><td>resources/content/terrain/earth/fossil_cliff.tres / terrain4</td></tr>
-<tr><td>粗铁矿</td><td>#bf8d79</td><td>1.16</td><td>46.40×64.96</td><td>resources/content/terrain/earth/karst_cave.tres / terrain4</td></tr>
-<tr><td>石英</td><td>#c4b9e5</td><td>1.1</td><td>44.00×61.60</td><td>resources/content/terrain/earth/gem_vein.tres / terrain3</td></tr>
-<tr><td>岩盐</td><td>#dfdcd1</td><td>1.02</td><td>40.80×57.12</td><td>resources/content/terrain/earth/fossil_cliff.tres / terrain5</td></tr>
-<tr><td>珊瑚</td><td>#e99f9c</td><td>1.0</td><td>40.00×56.00</td><td>resources/content/terrain/water/coral_shoal.tres / terrain2</td></tr>
-<tr><td>沉木</td><td>#9aaf9d</td><td>1.2</td><td>48.00×67.20</td><td>resources/content/terrain/water/crystal_shoal.tres / terrain4</td></tr>
-<tr><td>蚌胶</td><td>#d7c59b</td><td>0.96</td><td>38.40×53.76</td><td>resources/content/terrain/water/coral_shoal.tres / terrain5</td></tr>
-<tr><td>寒玉</td><td>#8bdcdd</td><td>1.14</td><td>45.60×63.84</td><td>resources/content/terrain/water/crystal_river.tres / terrain3</td></tr>
-<tr><td>海带</td><td>#64ad92</td><td>1.12</td><td>44.80×62.72</td><td>resources/content/terrain/water/crystal_river.tres / terrain4</td></tr>
-<tr><td>珍珠</td><td>#e4dce7</td><td>0.96</td><td>38.40×53.76</td><td>resources/content/terrain/water/coral_shoal.tres / terrain3</td></tr>
-<tr><td>鲛绡</td><td>#aab6e0</td><td>1.0</td><td>40.00×56.00</td><td>resources/content/terrain/water/deep_sea_rift.tres / terrain3</td></tr>
-<tr><td>银鳞鱼</td><td>#a3d6e3</td><td>1.1</td><td>44.00×61.60</td><td>resources/content/terrain/water/deep_sea_rift.tres / terrain6</td></tr>
-<tr><td>火山灰</td><td>#b3aaa5</td><td>1.0</td><td>40.00×56.00</td><td>resources/content/terrain/fire/ash_plain.tres / terrain4</td></tr>
-<tr><td>炽晶</td><td>#f2b076</td><td>1.14</td><td>45.60×63.84</td><td>resources/content/terrain/fire/lava_riverside.tres / terrain4</td></tr>
-<tr><td>余烬</td><td>#ef965c</td><td>1.04</td><td>41.60×58.24</td><td>resources/content/terrain/fire/lava_riverside.tres / terrain3</td></tr>
-<tr><td>焰花</td><td>#ed7f78</td><td>0.94</td><td>37.60×52.64</td><td>resources/content/terrain/fire/ash_plain.tres / terrain3</td></tr>
-<tr><td>黑曜石</td><td>#a18dbb</td><td>1.18</td><td>47.20×66.08</td><td>resources/content/terrain/fire/ash_plain.tres / terrain2</td></tr>
-<tr><td>赤铁矿</td><td>#cb7964</td><td>1.16</td><td>46.40×64.96</td><td>resources/content/terrain/fire/lava_riverside.tres / terrain5</td></tr>
-<tr><td>熔甲片</td><td>#be8d75</td><td>1.1</td><td>44.00×61.60</td><td>resources/content/terrain/fire/obsidian_cliff.tres / terrain5</td></tr>
-<tr><td>硫磺</td><td>#ddd36a</td><td>1.06</td><td>42.40×59.36</td><td>resources/content/terrain/fire/obsidian_cliff.tres / terrain3</td></tr>
-<tr><td>赤铜矿</td><td>#d79569</td><td>1.14</td><td>45.60×63.84</td><td>resources/content/terrain/gold/copper_rust_forest.tres / terrain3</td></tr>
-<tr><td>晶核碎片</td><td>#a6c7ed</td><td>1.12</td><td>44.80×62.72</td><td>resources/content/terrain/gold/gear_wasteland.tres / terrain4</td></tr>
-<tr><td>旧齿轮</td><td>#c0a180</td><td>1.1</td><td>44.00×61.60</td><td>resources/content/terrain/gold/gear_wasteland.tres / terrain3</td></tr>
-<tr><td>精铁矿</td><td>#adb7c8</td><td>1.18</td><td>47.20×66.08</td><td>resources/content/terrain/gold/copper_rust_forest.tres / terrain2</td></tr>
-<tr><td>磁石</td><td>#939fb9</td><td>1.16</td><td>46.40×64.96</td><td>resources/content/terrain/gold/copper_rust_forest.tres / terrain5</td></tr>
-<tr><td>金砂</td><td>#e6c96f</td><td>1.04</td><td>41.60×58.24</td><td>resources/content/terrain/gold/golden_sand_plain.tres / terrain3</td></tr>
-<tr><td>银矿</td><td>#d3dce5</td><td>1.14</td><td>45.60×63.84</td><td>resources/content/terrain/gold/copper_rust_forest.tres / terrain4</td></tr>
-<tr><td>精金丝</td><td>#ead081</td><td>1.0</td><td>40.00×56.00</td><td>resources/content/terrain/gold/gear_wasteland.tres / terrain6</td></tr>
+<tr><td>浆果</td><td>#eb4b9f</td><td>0.94</td><td>46.62×63.92</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain3</td></tr>
+<tr><td>树枝</td><td>#ebb04b</td><td>1.2</td><td>59.52×81.60</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain0</td></tr>
+<tr><td>鱼</td><td>#4bcdeb</td><td>1.08</td><td>53.57×73.44</td><td>resources/content/terrain/wood/vine_swamp.tres / terrain7</td></tr>
+<tr><td>树叶</td><td>#83eb4b</td><td>0.9</td><td>44.64×61.20</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain4</td></tr>
+<tr><td>小石块</td><td>#d0eb4b</td><td>1.08</td><td>53.57×73.44</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain1</td></tr>
+<tr><td>韧竹</td><td>#96eb4b</td><td>1.24</td><td>61.50×84.32</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain7</td></tr>
+<tr><td>古树皮</td><td>#eb924b</td><td>1.22</td><td>60.51×82.96</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain5</td></tr>
+<tr><td>粗麻</td><td>#ebd24b</td><td>0.98</td><td>48.61×66.64</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain2</td></tr>
+<tr><td>灵草</td><td>#4beba2</td><td>0.9</td><td>44.64×61.20</td><td>resources/content/terrain/wood/deep_forest.tres / terrain5</td></tr>
+<tr><td>野蜂蜜</td><td>#efbf4c</td><td>1.02</td><td>50.59×69.36</td><td>resources/content/terrain/wood/sea_of_flowers.tres / terrain5</td></tr>
+<tr><td>青伞菇</td><td>#994beb</td><td>0.9</td><td>44.64×61.20</td><td>resources/content/terrain/wood/deep_forest.tres / terrain6</td></tr>
+<tr><td>树脂</td><td>#ebac4b</td><td>1.16</td><td>57.54×78.88</td><td>resources/content/terrain/wood/ancient_tree.tres / terrain6</td></tr>
+<tr><td>草籽</td><td>#bbeb4b</td><td>0.88</td><td>43.65×59.84</td><td>resources/content/terrain/wood/sea_of_flowers.tres / terrain6</td></tr>
+<tr><td>化石骨</td><td>#ebba4b</td><td>1.14</td><td>56.54×77.52</td><td>resources/content/terrain/earth/fossil_cliff.tres / terrain3</td></tr>
+<tr><td>黏土</td><td>#eb7e4b</td><td>1.04</td><td>51.58×70.72</td><td>resources/content/terrain/earth/fossil_cliff.tres / terrain2</td></tr>
+<tr><td>煤块</td><td>#4b88eb</td><td>1.1</td><td>54.56×74.80</td><td>resources/content/terrain/earth/gem_vein.tres / terrain6</td></tr>
+<tr><td>燧石</td><td>#4b8beb</td><td>1.08</td><td>53.57×73.44</td><td>resources/content/terrain/earth/gem_vein.tres / terrain4</td></tr>
+<tr><td>赭石</td><td>#eb8a4b</td><td>1.06</td><td>52.58×72.08</td><td>resources/content/terrain/earth/fossil_cliff.tres / terrain4</td></tr>
+<tr><td>粗铁矿</td><td>#eb794b</td><td>1.16</td><td>57.54×78.88</td><td>resources/content/terrain/earth/karst_cave.tres / terrain4</td></tr>
+<tr><td>石英</td><td>#734beb</td><td>1.1</td><td>54.56×74.80</td><td>resources/content/terrain/earth/gem_vein.tres / terrain3</td></tr>
+<tr><td>岩盐</td><td>#ebc84b</td><td>1.02</td><td>50.59×69.36</td><td>resources/content/terrain/earth/fossil_cliff.tres / terrain5</td></tr>
+<tr><td>珊瑚</td><td>#eb514b</td><td>1.0</td><td>49.60×68.00</td><td>resources/content/terrain/water/coral_shoal.tres / terrain2</td></tr>
+<tr><td>沉木</td><td>#4beb62</td><td>1.2</td><td>59.52×81.60</td><td>resources/content/terrain/water/crystal_shoal.tres / terrain4</td></tr>
+<tr><td>蚌胶</td><td>#ebbb4b</td><td>0.96</td><td>47.62×65.28</td><td>resources/content/terrain/water/coral_shoal.tres / terrain5</td></tr>
+<tr><td>寒玉</td><td>#4be9eb</td><td>1.14</td><td>56.54×77.52</td><td>resources/content/terrain/water/crystal_river.tres / terrain3</td></tr>
+<tr><td>海带</td><td>#4bebb0</td><td>1.12</td><td>55.55×76.16</td><td>resources/content/terrain/water/crystal_river.tres / terrain4</td></tr>
+<tr><td>珍珠</td><td>#bf4beb</td><td>0.96</td><td>47.62×65.28</td><td>resources/content/terrain/water/coral_shoal.tres / terrain3</td></tr>
+<tr><td>鲛绡</td><td>#4b6feb</td><td>1.0</td><td>49.60×68.00</td><td>resources/content/terrain/water/deep_sea_rift.tres / terrain3</td></tr>
+<tr><td>银鳞鱼</td><td>#4bcaeb</td><td>1.1</td><td>54.56×74.80</td><td>resources/content/terrain/water/deep_sea_rift.tres / terrain6</td></tr>
+<tr><td>火山灰</td><td>#eb844b</td><td>1.0</td><td>49.60×68.00</td><td>resources/content/terrain/fire/ash_plain.tres / terrain4</td></tr>
+<tr><td>炽晶</td><td>#f29a4d</td><td>1.14</td><td>56.54×77.52</td><td>resources/content/terrain/fire/lava_riverside.tres / terrain4</td></tr>
+<tr><td>余烬</td><td>#ef8d4c</td><td>1.04</td><td>51.58×70.72</td><td>resources/content/terrain/fire/lava_riverside.tres / terrain3</td></tr>
+<tr><td>焰花</td><td>#ed554c</td><td>0.94</td><td>46.62×63.92</td><td>resources/content/terrain/fire/ash_plain.tres / terrain3</td></tr>
+<tr><td>黑曜石</td><td>#904beb</td><td>1.18</td><td>58.53×80.24</td><td>resources/content/terrain/fire/ash_plain.tres / terrain2</td></tr>
+<tr><td>赤铁矿</td><td>#eb6c4b</td><td>1.16</td><td>57.54×78.88</td><td>resources/content/terrain/fire/lava_riverside.tres / terrain5</td></tr>
+<tr><td>熔甲片</td><td>#eb804b</td><td>1.1</td><td>54.56×74.80</td><td>resources/content/terrain/fire/obsidian_cliff.tres / terrain5</td></tr>
+<tr><td>硫磺</td><td>#ebdd4b</td><td>1.06</td><td>52.58×72.08</td><td>resources/content/terrain/fire/obsidian_cliff.tres / terrain3</td></tr>
+<tr><td>赤铜矿</td><td>#eb8b4b</td><td>1.14</td><td>56.54×77.52</td><td>resources/content/terrain/gold/copper_rust_forest.tres / terrain3</td></tr>
+<tr><td>晶核碎片</td><td>#4c97ed</td><td>1.12</td><td>55.55×76.16</td><td>resources/content/terrain/gold/gear_wasteland.tres / terrain4</td></tr>
+<tr><td>旧齿轮</td><td>#eb9d4b</td><td>1.1</td><td>54.56×74.80</td><td>resources/content/terrain/gold/gear_wasteland.tres / terrain3</td></tr>
+<tr><td>精铁矿</td><td>#4b86eb</td><td>1.18</td><td>58.53×80.24</td><td>resources/content/terrain/gold/copper_rust_forest.tres / terrain2</td></tr>
+<tr><td>磁石</td><td>#4b7deb</td><td>1.16</td><td>57.54×78.88</td><td>resources/content/terrain/gold/copper_rust_forest.tres / terrain5</td></tr>
+<tr><td>金砂</td><td>#ebc44b</td><td>1.04</td><td>51.58×70.72</td><td>resources/content/terrain/gold/golden_sand_plain.tres / terrain3</td></tr>
+<tr><td>银矿</td><td>#4b9beb</td><td>1.14</td><td>56.54×77.52</td><td>resources/content/terrain/gold/copper_rust_forest.tres / terrain4</td></tr>
+<tr><td>精金丝</td><td>#ebc34b</td><td>1.0</td><td>49.60×68.00</td><td>resources/content/terrain/gold/gear_wasteland.tres / terrain6</td></tr>
 </table></div>
 <h2>地图与物资</h2>
 <p>每张地图的下列资源种类在初次生成时各保证至少一个点，其余点按权重补充；场景沿用既有地图。</p>

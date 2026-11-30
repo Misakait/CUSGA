@@ -44,8 +44,10 @@ func test_loot_and_node_footprints_are_distinct() -> void:
 	assert_true(loot_size.x < node_size.x and loot_size.y < node_size.y, "掉落卡的宽高必须均小于最小资源点。")
 	for card: Node2D in [loot, terrain]:
 		var style: StyleBoxTexture = card.get_node("Visuals/PlayerView").get_theme_stylebox("normal")
-		assert_eq(style.texture.resource_path, "res://res/UI/卡牌模板.png", "两种视图均必须保留原卡牌模板。")
+		assert_eq(style.texture.resource_path, "res://res/content/resource_cards/resource_frame.png", "两种视图共用用户认可的圆角模板。")
+		assert_eq(style.texture.get_size(), Vector2(124, 170), "模板保持已认可的原稿尺寸。")
+		assert_true(card.has_node("Visuals/PlayerView/StateLabel"), "状态必须独立于图像和数量显示。")
 	assert_eq(loot.get("collision_layer"), 0, "掉落物不应产生实体阻挡。")
 	assert_eq(loot.get("collision_mask"), 0, "掉落物不应检测实体碰撞。")
 	var hit: Vector2 = loot.get_node("Interaction/CollisionShape2D").shape.size
-	assert_true(hit.is_equal_approx(Vector2(93, 137) * 0.26), "命中区域按原模板同步缩小。")
+	assert_true(hit.is_equal_approx(Vector2(124, 170) * 0.26), "命中区域按新模板同步缩小。")

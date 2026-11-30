@@ -37,6 +37,7 @@
 [ext_resource type="Script" uid="uid://cftmlmpl83akc" path="res://core/building/building_controller.gd" id="39_building_controller"]
 [ext_resource type="Script" uid="uid://cutc6r3yse8o2" path="res://core/map/room_loot_store.gd" id="40_loot_store"]
 [ext_resource type="Script" uid="uid://b4rqfaefga4gv" path="res://core/gameflow/run_snapshot.gd" id="41_run_snapshot"]
+[ext_resource type="Script" path="res://core/ui/world_resource_tooltip.gd" id="42_resource_tooltip"]
 
 [ext_resource type="Resource" path="res://resources/monster/berrybush_ducongyao.tres" id="content_wood_monster0"]
 [ext_resource type="Resource" path="res://resources/monster/berrybush_mantengdushou.tres" id="content_wood_monster1"]
@@ -234,6 +235,10 @@ EncounterManagerPath = NodePath("../EncounterManager")
 
 [node name="WorldHoldInteractionController" type="Node" parent="Gameplay/WorldInteractionCoordinator" unique_id=2034664232]
 script = ExtResource("19_world_hold")
+
+[node name="WorldResourceTooltip" type="Node" parent="Gameplay"]
+process_mode = 3
+script = ExtResource("42_resource_tooltip")
 
 [node name="EncounterManager" type="Node" parent="Gameplay" unique_id=2003392084]
 script = ExtResource("8_ft6cd")

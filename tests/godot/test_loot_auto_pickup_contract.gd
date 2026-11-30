@@ -52,8 +52,7 @@ func test_loot_visual_scale_and_hit_area() -> void:
 	]:
 		assert_true(view.contains(literal), "掉落视图必须保留缩放与可拾取协议：%s" % literal)
 
-	# 待机、悬停、散射与飞入四种表现全部由 _base_visual_scale 派生，
-	# 漏接任何一处都会出现「待机变小但悬停弹回 100%」的基准不一致。
+	# 常驻显示、进入一次回弹、散射与飞入使用同一基准，不能悬停后弹回场景原始大小。
 	assert_true(
 		view.contains("_visuals.scale = _base_visual_scale"),
 		"掉落物待机缩放必须来自视觉基准 _base_visual_scale。"
@@ -61,8 +60,8 @@ func test_loot_visual_scale_and_hit_area() -> void:
 
 	var scene_text: String = FileAccess.get_file_as_string(LOOT_SCENE)
 	assert_true(
-		scene_text.contains("size = Vector2(24.18, 35.62)"),
-		"掉落物命中区域必须按原模板缩到26%（93×137→24.18×35.62）。"
+		scene_text.contains("size = Vector2(32.24, 44.2)"),
+		"掉落物命中区域必须按圆角模板缩到26%（124×170→32.24×44.2）。"
 	)
 	assert_true(
 		scene_text.contains("RectangleShape2D_interaction"),
