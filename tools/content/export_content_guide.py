@@ -134,7 +134,7 @@ sections.append('''## 资源点与掉落物外观
 
 '''+table(['材料','模板色','资源点倍率','正常卡面尺寸（像素）','示例配置与子资源'],[appearance_rows[k] for k in sorted(appearance_rows,key=lambda k:(I[k]['tier'],k))]))
 map_rows=[(NAMES[d['tier']-1],Path(d['scene']).stem,'、'.join(name(k) for k in d['resources']),d['scene'],d['profile']) for d in MAPS]
-sections.append('## 地图与物资\n\n每张地图的下列资源种类在初次生成时各保证至少一个点，其余点按权重补充；场景沿用既有地图。\n\n'+table(['生态','地点标识','保证出现的资源','场景路径','物资配置'],map_rows))
+sections.append('## 地图与物资\n\n每张地图初次生成时，每种保证资源至少出现一处，其余点按权重补充。五生态60个地点均使用专用16×16地面瓦片和独立像素景物：木31种，土、水、火、金各16种，共95种。内部道路按地点使用环路、双弯岔路、斜叉、回环、长弧、尽头支路等10种路网，固定出口衔接原桥口；道路避开原坑洞和实体障碍，保持连通。每件贴图都有自己的场景，植物由AnimationPlayer轻摆、底部固定，靠近整件在0.18秒内淡为35%不透明度，离开恢复。资源按对应树林、矿脉、池塘或机械残件区域生成，原物资种类、数量、采集和怪物数值保留。原地图轮廓、边界、障碍与桥口连接保留，新增地面仍为原生瓦片，原图集没有覆盖。打开 scenes/map_scenes/previews/all_biomes_walk.tscn 按F6，选卡后F1～F5切换五生态、[ / ]切换60个地点、V切换全景与正式1.5倍率；五生态共用一个试玩入口。素材逐项尺寸、场景路径和动画数值见art_sources/room_landscapes/README.md，实机验收见docs/五生态地图美术验收.md。\n\n'+table(['生态','地点标识','保证出现的资源','场景路径','物资配置'],map_rows))
 def monster_base_stats(data):
     # 只读取原怪物数值，不用生态档位推算；省略字段时采用资源脚本的现有默认值。
     text=read(data['path'])
@@ -205,7 +205,7 @@ def to_html(text):
 
 page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CUSGA 游戏内容清单</title>
 <style>body{margin:0;background:#f4f1e9;color:#29332d;font:16px/1.7 "Microsoft YaHei",sans-serif}main{max-width:1500px;margin:auto;padding:32px}h1{font-size:38px;margin:10px 0}h2{margin-top:55px;border-bottom:2px solid #b6c3b1;padding-bottom:8px}p{max-width:1100px}header{position:sticky;top:0;background:#173a2e;color:white;padding:15px 32px;z-index:2;display:flex;align-items:center;gap:20px}header input{border:0;border-radius:6px;padding:11px;width:min(500px,65vw);font:inherit}.table-wrap{overflow:auto;background:white;border:1px solid #c9d1c7;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #dce3d9;min-width:80px}th{background:#e1eadf;color:#173a2e}td:last-child{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}tr:nth-child(even){background:#f8faf6}tr:hover{background:#edf4e9}.note{color:#c3dec8;font-size:14px}footer{padding:40px;text-align:center;color:#657061}@media print{header{position:static}input{display:none}main{padding:0}table{font-size:10px}}</style>
-<header><strong>CUSGA · 内容清单</strong><input id="search" placeholder="搜索物品、材料、配方或地图名称"><span class="note">筛选所有表格 · 清空恢复全部</span></header><main>'''+to_html(markdown)+'''</main><footer>本文件与已接入游戏配置同步生成 · 2026-11-29</footer><script>document.querySelector('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('table').forEach(t=>{t.querySelectorAll('tr').forEach((r,i)=>{r.hidden=i>0&&q&&!r.textContent.toLowerCase().includes(q)})})});</script></html>'''
+<header><strong>CUSGA · 内容清单</strong><input id="search" placeholder="搜索物品、材料、配方或地图名称"><span class="note">筛选所有表格 · 清空恢复全部</span></header><main>'''+to_html(markdown)+'''</main><footer>本文件与已接入游戏配置同步生成 · 2026-11-30</footer><script>document.querySelector('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('table').forEach(t=>{t.querySelectorAll('tr').forEach((r,i)=>{r.hidden=i>0&&q&&!r.textContent.toLowerCase().includes(q)})})});</script></html>'''
 write('docs/游戏内容清单.html',page)
 
 # 权威汇总与玩家清单由同一输入生成，数值与路径不会各自漂移。

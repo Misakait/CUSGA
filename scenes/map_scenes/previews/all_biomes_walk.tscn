@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Main.tscn" id="1_main"]
+[ext_resource type="Script" path="res://scenes/map_scenes/previews/landscape_walk_route.gd" id="2_route"]
+[ext_resource type="Script" path="res://scenes/map_scenes/previews/landscape_preview_controls.gd" id="3_controls"]
+[ext_resource type="FontFile" path="res://res/font/Uranus_Pixel_11Px.ttf" id="4_font"]
+
+[node name="Main" instance=ExtResource("1_main")]
+
+[node name="MapPositionCreate" parent="MapSystem" index="1"]
+script = ExtResource("2_route")
+include_other_biomes = true
+
+[node name="LandscapePreviewControls" type="Node" parent="."]
+script = ExtResource("3_controls")
+location_count = 60
+
+[node name="PreviewHint" type="Label" parent="UI/HUDLayer/HUDRoot"]
+offset_left = 200.0
+offset_top = 678.0
+offset_right = 1080.0
+offset_bottom = 710.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.20, 0.15, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 20
+text = "F1～F5 木·土·水·火·金　[ / ] 切换60处地点　V 全景 / 游戏倍率"
+horizontal_alignment = 1
+
+[editable path="MapSystem"]
+[editable path="PlayerChar"]

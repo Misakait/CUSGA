@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fire_arch.tscn" id="fire_arch"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/charred_log.tscn" id="charred_log"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/basalt_stack.tscn" id="basalt_stack"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/obsidian_spires.tscn" id="obsidian_spires"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fire_bloom.tscn" id="fire_bloom"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fire_ore.tscn" id="fire_ore"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/cinder_grass.tscn" id="cinder_grass"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/lava_basin.tscn" id="lava_basin"]
+
+[node name="PixelScenery" type="Node2D"]
+texture_filter = 1
+
+[node name="Prop1" parent="." instance=ExtResource("fire_arch")]
+position = Vector2(720, 280)
+scale = Vector2(2, 2)
+
+[node name="Prop2" parent="." instance=ExtResource("charred_log")]
+position = Vector2(260, 266)
+scale = Vector2(2, 2)
+
+[node name="Prop3" parent="." instance=ExtResource("charred_log")]
+position = Vector2(350, 302)
+scale = Vector2(-2, 2)
+
+[node name="Prop4" parent="." instance=ExtResource("basalt_stack")]
+position = Vector2(926, 268)
+scale = Vector2(2, 2)
+
+[node name="Prop5" parent="." instance=ExtResource("basalt_stack")]
+position = Vector2(1016, 304)
+scale = Vector2(-2, 2)
+
+[node name="Prop6" parent="." instance=ExtResource("obsidian_spires")]
+position = Vector2(440, 255)
+scale = Vector2(2, 2)
+
+[node name="Prop7" parent="." instance=ExtResource("obsidian_spires")]
+position = Vector2(530, 307)
+scale = Vector2(-2, 2)
+
+[node name="Prop8" parent="." instance=ExtResource("fire_bloom")]
+position = Vector2(716, 254)
+scale = Vector2(2, 2)
+
+[node name="Prop9" parent="." instance=ExtResource("fire_bloom")]
+position = Vector2(806, 306)
+scale = Vector2(-2, 2)
+
+[node name="Prop10" parent="." instance=ExtResource("fire_ore")]
+position = Vector2(228, 481)
+scale = Vector2(2, 2)
+
+[node name="Prop11" parent="." instance=ExtResource("fire_ore")]
+position = Vector2(350, 533)
+scale = Vector2(-2, 2)
+
+[node name="Prop12" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(527, 288)
+scale = Vector2(2, 2)
+
+[node name="Prop13" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(367, 588)
+scale = Vector2(2, 2)
+
+[node name="Prop14" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(544, 464)
+scale = Vector2(-2, 2)
+
+[node name="Prop15" parent="." instance=ExtResource("lava_basin")]
+position = Vector2(903, 300)
+scale = Vector2(-2, 2)
+
+[node name="Prop16" parent="." instance=ExtResource("lava_basin")]
+position = Vector2(914, 572)
+scale = Vector2(2, 2)
+
+[node name="ResourceAreas" type="Node2D" parent="."]
+visible = false
+
+[node name="Material1" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(195, 185, 393, 185, 414, 222, 408, 336, 207, 343, 190, 298)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["branch"]
+
+[node name="Material2" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(861, 187, 1059, 187, 1080, 224, 1074, 338, 873, 345, 856, 300)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["stone"]
+
+[node name="Material3" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(375, 190, 573, 190, 594, 227, 588, 341, 387, 348, 370, 303)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["fire_obsidian"]
+
+[node name="Material4" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(651, 189, 849, 189, 870, 226, 864, 340, 663, 347, 646, 302)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["fire_flower"]
+
+[node name="Material5" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(195, 416, 393, 416, 414, 453, 408, 567, 207, 574, 190, 529)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["fire_ore"]

@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/cave_stalagmites.tscn" id="cave_stalagmites"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/dry_shrub.tscn" id="dry_shrub"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/sandstone_stack.tscn" id="sandstone_stack"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/clay_bank.tscn" id="clay_bank"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/coal_outcrop.tscn" id="coal_outcrop"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/iron_seam.tscn" id="iron_seam"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/quartz_cluster.tscn" id="quartz_cluster"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/tumble_grass.tscn" id="tumble_grass"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/broken_column.tscn" id="broken_column"]
+
+[node name="PixelScenery" type="Node2D"]
+texture_filter = 1
+
+[node name="Prop1" parent="." instance=ExtResource("cave_stalagmites")]
+position = Vector2(675, 280)
+scale = Vector2(2, 2)
+
+[node name="Prop2" parent="." instance=ExtResource("dry_shrub")]
+position = Vector2(740, 528)
+scale = Vector2(2, 2)
+
+[node name="Prop3" parent="." instance=ExtResource("dry_shrub")]
+position = Vector2(830, 580)
+scale = Vector2(-2, 2)
+
+[node name="Prop4" parent="." instance=ExtResource("sandstone_stack")]
+position = Vector2(910, 272)
+scale = Vector2(2, 2)
+
+[node name="Prop5" parent="." instance=ExtResource("sandstone_stack")]
+position = Vector2(1000, 324)
+scale = Vector2(-2, 2)
+
+[node name="Prop6" parent="." instance=ExtResource("clay_bank")]
+position = Vector2(392, 251)
+scale = Vector2(2, 2)
+
+[node name="Prop7" parent="." instance=ExtResource("clay_bank")]
+position = Vector2(482, 303)
+scale = Vector2(-2, 2)
+
+[node name="Prop8" parent="." instance=ExtResource("coal_outcrop")]
+position = Vector2(732, 250)
+scale = Vector2(2, 2)
+
+[node name="Prop9" parent="." instance=ExtResource("coal_outcrop")]
+position = Vector2(822, 302)
+scale = Vector2(-2, 2)
+
+[node name="Prop10" parent="." instance=ExtResource("iron_seam")]
+position = Vector2(260, 501)
+scale = Vector2(2, 2)
+
+[node name="Prop11" parent="." instance=ExtResource("iron_seam")]
+position = Vector2(334, 553)
+scale = Vector2(-2, 2)
+
+[node name="Prop12" parent="." instance=ExtResource("quartz_cluster")]
+position = Vector2(422, 535)
+scale = Vector2(2, 2)
+
+[node name="Prop13" parent="." instance=ExtResource("quartz_cluster")]
+position = Vector2(512, 587)
+scale = Vector2(-2, 2)
+
+[node name="Prop14" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(368, 180)
+scale = Vector2(-2, 2)
+
+[node name="Prop15" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(511, 288)
+scale = Vector2(2, 2)
+
+[node name="Prop16" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(833, 183)
+scale = Vector2(-2, 2)
+
+[node name="Prop17" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(1084, 301)
+scale = Vector2(2, 2)
+
+[node name="Prop18" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(351, 588)
+scale = Vector2(2, 2)
+
+[node name="Prop19" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(528, 464)
+scale = Vector2(-2, 2)
+
+[node name="Prop20" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(725, 589)
+scale = Vector2(2, 2)
+
+[node name="Prop21" parent="." instance=ExtResource("broken_column")]
+position = Vector2(420, 204)
+scale = Vector2(2, 2)
+
+[node name="Prop22" parent="." instance=ExtResource("broken_column")]
+position = Vector2(903, 300)
+scale = Vector2(-2, 2)
+
+[node name="Prop23" parent="." instance=ExtResource("broken_column")]
+position = Vector2(914, 572)
+scale = Vector2(2, 2)
+
+[node name="ResourceAreas" type="Node2D" parent="."]
+visible = false
+
+[node name="Material1" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(675, 463, 873, 463, 894, 500, 888, 614, 687, 621, 670, 576)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["branch"]
+
+[node name="Material2" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(845, 207, 1043, 207, 1064, 244, 1058, 358, 857, 365, 840, 320)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["stone"]
+
+[node name="Material3" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(327, 186, 525, 186, 546, 223, 540, 337, 339, 344, 322, 299)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["earth_clay"]
+
+[node name="Material4" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(667, 185, 865, 185, 886, 222, 880, 336, 679, 343, 662, 298)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["earth_coal"]
+
+[node name="Material5" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(179, 436, 377, 436, 398, 473, 392, 587, 191, 594, 174, 549)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["earth_ore"]
+
+[node name="Material6" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(357, 470, 555, 470, 576, 507, 570, 621, 369, 628, 352, 583)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["earth_quartz"]

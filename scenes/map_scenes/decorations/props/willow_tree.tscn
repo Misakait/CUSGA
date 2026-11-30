@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://res/content/scenery/wood/willow_tree.png" id="texture"]
+[ext_resource type="Script" path="res://scripts/map_scripts/scenery_prop.gd" id="behavior"]
+
+[sub_resource type="RectangleShape2D" id="nearby_shape"]
+size = Vector2(144, 150)
+
+[sub_resource type="Animation" id="sway"]
+resource_name = "sway"
+length = 3.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9, 1.8, 2.7, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.007853981633974483, 0.0, -0.007853981633974483, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="animations"]
+_data = {
+&"sway": SubResource("sway")
+}
+
+[node name="WillowTree" type="Node2D"]
+texture_filter = 1
+script = ExtResource("behavior")
+z_index = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("texture")
+centered = false
+texture_filter = 2
+position = Vector2(0, -35)
+offset = Vector2(-60.0, -91)
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 91)
+region_filter_clip_enabled = true
+
+[node name="Base" type="Sprite2D" parent="."]
+texture = ExtResource("texture")
+centered = false
+offset = Vector2(-60.0, -35)
+region_enabled = true
+region_rect = Rect2(0, 91, 120, 35)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("animations")
+}
+autoplay = "sway"
+
+[node name="Proximity" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Proximity"]
+position = Vector2(0, -63.0)
+shape = SubResource("nearby_shape")
+
+[connection signal="body_entered" from="Proximity" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Proximity" to="." method="_on_body_exited"]

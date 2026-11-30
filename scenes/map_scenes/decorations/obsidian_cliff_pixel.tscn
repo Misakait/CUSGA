@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/obsidian_spires.tscn" id="obsidian_spires"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/charred_log.tscn" id="charred_log"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/basalt_stack.tscn" id="basalt_stack"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/sulfur_vent.tscn" id="sulfur_vent"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/ash_drift.tscn" id="ash_drift"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/scale_nest.tscn" id="scale_nest"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/cinder_grass.tscn" id="cinder_grass"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/lava_basin.tscn" id="lava_basin"]
+
+[node name="PixelScenery" type="Node2D"]
+texture_filter = 1
+
+[node name="Prop1" parent="." instance=ExtResource("obsidian_spires")]
+position = Vector2(720, 280)
+scale = Vector2(2, 2)
+
+[node name="Prop2" parent="." instance=ExtResource("charred_log")]
+position = Vector2(334, 312)
+scale = Vector2(-2, 2)
+
+[node name="Prop3" parent="." instance=ExtResource("basalt_stack")]
+position = Vector2(910, 262)
+scale = Vector2(2, 2)
+
+[node name="Prop4" parent="." instance=ExtResource("basalt_stack")]
+position = Vector2(1000, 314)
+scale = Vector2(-2, 2)
+
+[node name="Prop5" parent="." instance=ExtResource("obsidian_spires")]
+position = Vector2(424, 265)
+scale = Vector2(2, 2)
+
+[node name="Prop6" parent="." instance=ExtResource("obsidian_spires")]
+position = Vector2(514, 317)
+scale = Vector2(-2, 2)
+
+[node name="Prop7" parent="." instance=ExtResource("sulfur_vent")]
+position = Vector2(732, 240)
+scale = Vector2(2, 2)
+
+[node name="Prop8" parent="." instance=ExtResource("sulfur_vent")]
+position = Vector2(822, 292)
+scale = Vector2(-2, 2)
+
+[node name="Prop9" parent="." instance=ExtResource("ash_drift")]
+position = Vector2(244, 491)
+scale = Vector2(2, 2)
+
+[node name="Prop10" parent="." instance=ExtResource("ash_drift")]
+position = Vector2(334, 543)
+scale = Vector2(-2, 2)
+
+[node name="Prop11" parent="." instance=ExtResource("scale_nest")]
+position = Vector2(422, 501)
+scale = Vector2(2, 2)
+
+[node name="Prop12" parent="." instance=ExtResource("scale_nest")]
+position = Vector2(512, 553)
+scale = Vector2(-2, 2)
+
+[node name="Prop13" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(511, 288)
+scale = Vector2(2, 2)
+
+[node name="Prop14" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(833, 183)
+scale = Vector2(-2, 2)
+
+[node name="Prop15" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(1084, 301)
+scale = Vector2(2, 2)
+
+[node name="Prop16" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(528, 464)
+scale = Vector2(-2, 2)
+
+[node name="Prop17" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(725, 589)
+scale = Vector2(2, 2)
+
+[node name="Prop18" parent="." instance=ExtResource("lava_basin")]
+position = Vector2(420, 204)
+scale = Vector2(2, 2)
+
+[node name="Prop19" parent="." instance=ExtResource("lava_basin")]
+position = Vector2(903, 300)
+scale = Vector2(-2, 2)
+
+[node name="ResourceAreas" type="Node2D" parent="."]
+visible = false
+
+[node name="Material1" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(179, 195, 377, 195, 398, 232, 392, 346, 191, 353, 174, 308)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["branch"]
+
+[node name="Material2" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(845, 197, 1043, 197, 1064, 234, 1058, 348, 857, 355, 840, 310)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["stone"]
+
+[node name="Material3" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(359, 200, 557, 200, 578, 237, 572, 351, 371, 358, 354, 313)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["fire_obsidian"]
+
+[node name="Material4" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(667, 175, 865, 175, 886, 212, 880, 326, 679, 333, 662, 288)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["fire_sulfur"]
+
+[node name="Material5" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(179, 426, 377, 426, 398, 463, 392, 577, 191, 584, 174, 539)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["fire_ash"]
+
+[node name="Material6" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(357, 436, 555, 436, 576, 473, 570, 587, 369, 594, 352, 549)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["fire_scale"]

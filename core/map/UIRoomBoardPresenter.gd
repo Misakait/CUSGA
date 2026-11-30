@@ -10,6 +10,7 @@ extends Node
 const ON_ENTERED_ROOM_SIGNAL: StringName = &"on_entered_room"
 ## 已迁移的 GDScript 房间地形布局生成器脚本路径。
 const LAYOUT_GENERATOR_SCRIPT_PATH: String = "res://core/map/room_terrain_layout_generator.gd"
+const RESOURCE_AREAS := preload("res://scripts/map_scripts/painted_resource_areas.gd")
 ## 时间 Autoload 的固定挂载路径。
 const TIME_SYSTEM_PATH: NodePath = ^"/root/TimeSystem"
 
@@ -135,11 +136,16 @@ func _on_room_activated(room_pos: Vector2i, room_scene: Node2D) -> void:
 		return
 	root = Node2D.new()
 	root.name = "RoomContentRoot"
+	# 样板的景物会盖住角色；卡面属于交互提示，必须始终高于叶片才能读清名称。
+	if room_scene.has_node("MapContainer/PixelScenery"):
+		root.z_index = 2
 	room_scene.add_child(root)
 	print("[RoomBoardPresenter] Enter room %s, scene=%s" % [str(room_pos), str(room_scene.name)])
 
 	if not bool(_terrain_store.call("HasRoom", room_pos)):
-		_create_initial_room_layout(room_pos, room_scene)
+		if not _create_initial_room_layout(room_pos, room_scene):
+			root.queue_free()
+			return
 
 	var room_terrains_value: Variant = _terrain_store.call("GetRoomTerrainsOrEmpty", room_pos)
 	if typeof(room_terrains_value) != TYPE_DICTIONARY:
@@ -229,15 +235,18 @@ func _read_total_time() -> int:
 ##
 ## @param room_pos 房间坐标。
 ## @param room_scene 房间场景根节点。
-## @return 无返回值。
-func _create_initial_room_layout(room_pos: Vector2i, room_scene: Node2D) -> void:
+## @return 已生成并写入完整布局返回 true；配置不足时返回 false。
+func _create_initial_room_layout(room_pos: Vector2i, room_scene: Node2D) -> bool:
 	var profile_value: Variant = room_scene.get("terrain_profile")
 	if not (profile_value is Resource):
-		_terrain_store.call("CreateRoomLayout", room_pos, [])
-		return
+		return bool(_terrain_store.call("CreateRoomLayout", room_pos, []))
 
 	var profile: Resource = profile_value
-	_terrain_store.call("CreateRoomLayout", room_pos, _layout_generator.call("Generate", profile))
+	var placements: Array = _layout_generator.call("Generate", profile)
+	if room_scene.has_node("MapContainer/PixelScenery/ResourceAreas") and not RESOURCE_AREAS.arrange(room_scene, placements):
+		push_error("房间 %s 的景物区域不足以放置资源，请调整 ResourceAreas。" % room_scene.name)
+		return false
+	return bool(_terrain_store.call("CreateRoomLayout", room_pos, placements))
 
 
 ## 加载并实例化 GDScript 房间地形布局生成器。

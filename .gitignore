@@ -24,3 +24,13 @@ tests/CUSGA.Tests/obj/
 
 # 内容生成工具的Python缓存
 tools/content/__pycache__/
+
+# 地图美术验收的逐图截图、旧样片与绘图缓存；汇总图和绘图源仍提交
+art_sources/room_landscapes/__pycache__/
+art_sources/room_landscapes/wood_previews/
+art_sources/room_landscapes/other_previews/
+art_sources/room_landscapes/*_game_scale.png
+art_sources/room_landscapes/*_ingame_preview.png
+art_sources/room_landscapes/occlusion_*_preview.png
+art_sources/room_landscapes/ambient_motion_preview.gif
+art_sources/room_landscapes/roads_draft.png

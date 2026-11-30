@@ -1,0 +1,376 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/ancient_tree.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/young_tree.tscn" id="young"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/grass_tuft.tscn" id="grass"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/berry_bush.tscn" id="berry"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/bamboo.tscn" id="bamboo"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/moss_rock.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fiber_grass.tscn" id="fiber"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/tree_roots.tscn" id="roots"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fallen_branch.tscn" id="branch"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fallen_leaves.tscn" id="leaves"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/small_flower.tscn" id="flower"]
+
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fern.tscn" id="extra_fern"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/blue_mushrooms.tscn" id="extra_blue_mushrooms"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/herb_patch.tscn" id="extra_herb_patch"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fallen_log.tscn" id="extra_fallen_log"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/violet_flowers.tscn" id="extra_violet_flowers"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/leaf_bush.tscn" id="extra_leaf_bush"]
+
+[node name="PixelScenery" type="Node2D"]
+texture_filter = 1
+
+[node name="Bamboo1" parent="." instance=ExtResource("bamboo")]
+position = Vector2(230, 276)
+scale = Vector2(2, 2)
+
+[node name="Bamboo2" parent="." instance=ExtResource("bamboo")]
+position = Vector2(303, 261)
+scale = Vector2(-2, 2)
+
+[node name="Bamboo3" parent="." instance=ExtResource("bamboo")]
+position = Vector2(375, 293)
+scale = Vector2(2, 2)
+
+[node name="Bamboo4" parent="." instance=ExtResource("bamboo")]
+position = Vector2(453, 213)
+scale = Vector2(2, 2)
+
+[node name="Bamboo5" parent="." instance=ExtResource("bamboo")]
+position = Vector2(528, 198)
+scale = Vector2(-2, 2)
+
+[node name="Bamboo6" parent="." instance=ExtResource("bamboo")]
+position = Vector2(595, 227)
+scale = Vector2(2, 2)
+
+[node name="Bamboo7" parent="." instance=ExtResource("bamboo")]
+position = Vector2(810, 273)
+scale = Vector2(-2, 2)
+
+[node name="Bamboo8" parent="." instance=ExtResource("bamboo")]
+position = Vector2(879, 256)
+scale = Vector2(2, 2)
+
+[node name="Bamboo9" parent="." instance=ExtResource("bamboo")]
+position = Vector2(963, 289)
+scale = Vector2(2, 2)
+
+[node name="Bamboo10" parent="." instance=ExtResource("bamboo")]
+position = Vector2(385, 559)
+scale = Vector2(-2, 2)
+
+[node name="Bamboo11" parent="." instance=ExtResource("bamboo")]
+position = Vector2(470, 535)
+scale = Vector2(2, 2)
+
+[node name="Bamboo12" parent="." instance=ExtResource("bamboo")]
+position = Vector2(535, 576)
+scale = Vector2(-2, 2)
+
+[node name="Bamboo13" parent="." instance=ExtResource("bamboo")]
+position = Vector2(848, 538)
+scale = Vector2(2, 2)
+
+[node name="Bamboo14" parent="." instance=ExtResource("bamboo")]
+position = Vector2(933, 557)
+scale = Vector2(-2, 2)
+
+[node name="Bamboo15" parent="." instance=ExtResource("bamboo")]
+position = Vector2(1006, 525)
+scale = Vector2(2, 2)
+
+[node name="YoungTree16" parent="." instance=ExtResource("young")]
+position = Vector2(331, 330)
+scale = Vector2(2, 2)
+
+[node name="YoungTree17" parent="." instance=ExtResource("young")]
+position = Vector2(1092, 423)
+scale = Vector2(-2, 2)
+
+[node name="MossRock18" parent="." instance=ExtResource("rock")]
+position = Vector2(752, 186)
+scale = Vector2(2, 2)
+
+[node name="MossRock19" parent="." instance=ExtResource("rock")]
+position = Vector2(1040, 458)
+scale = Vector2(-2, 2)
+
+[node name="MossRock20" parent="." instance=ExtResource("rock")]
+position = Vector2(1073, 492)
+scale = Vector2(-2, 2)
+
+[node name="BerryBush21" parent="." instance=ExtResource("berry")]
+position = Vector2(212, 499)
+scale = Vector2(2, 2)
+
+[node name="BerryBush22" parent="." instance=ExtResource("berry")]
+position = Vector2(282, 526)
+scale = Vector2(-2, 2)
+
+[node name="FiberGrass23" parent="." instance=ExtResource("fiber")]
+position = Vector2(1009, 331)
+scale = Vector2(2, 2)
+
+[node name="FiberGrass24" parent="." instance=ExtResource("fiber")]
+position = Vector2(1066, 314)
+scale = Vector2(-2, 2)
+
+[node name="FiberGrass25" parent="." instance=ExtResource("fiber")]
+position = Vector2(713, 539)
+scale = Vector2(2, 2)
+
+[node name="FiberGrass26" parent="." instance=ExtResource("fiber")]
+position = Vector2(759, 566)
+scale = Vector2(2, 2)
+
+[node name="FallenBranch27" parent="." instance=ExtResource("branch")]
+position = Vector2(387, 326)
+scale = Vector2(2, 2)
+
+[node name="FallenBranch28" parent="." instance=ExtResource("branch")]
+position = Vector2(427, 305)
+scale = Vector2(2, 2)
+
+[node name="FallenBranch29" parent="." instance=ExtResource("branch")]
+position = Vector2(1040, 421)
+scale = Vector2(2, 2)
+
+[node name="FallenLeaves30" parent="." instance=ExtResource("leaves")]
+position = Vector2(285, 302)
+scale = Vector2(-2, 2)
+
+[node name="FallenLeaves31" parent="." instance=ExtResource("leaves")]
+position = Vector2(521, 241)
+scale = Vector2(2, 2)
+
+[node name="FallenLeaves32" parent="." instance=ExtResource("leaves")]
+position = Vector2(913, 298)
+scale = Vector2(2, 2)
+
+[node name="FallenLeaves33" parent="." instance=ExtResource("leaves")]
+position = Vector2(907, 477)
+scale = Vector2(2, 2)
+
+[node name="FallenLeaves34" parent="." instance=ExtResource("leaves")]
+position = Vector2(454, 526)
+scale = Vector2(2, 2)
+
+[node name="FallenLeaves35" parent="." instance=ExtResource("leaves")]
+position = Vector2(1012, 542)
+scale = Vector2(2, 2)
+
+[node name="FallenLeaves36" parent="." instance=ExtResource("leaves")]
+position = Vector2(578, 222)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft37" parent="." instance=ExtResource("grass")]
+position = Vector2(202, 246)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft38" parent="." instance=ExtResource("grass")]
+position = Vector2(284, 220)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft39" parent="." instance=ExtResource("grass")]
+position = Vector2(405, 286)
+scale = Vector2(-2, 2)
+
+[node name="GrassTuft40" parent="." instance=ExtResource("grass")]
+position = Vector2(474, 173)
+scale = Vector2(-2, 2)
+
+[node name="GrassTuft41" parent="." instance=ExtResource("grass")]
+position = Vector2(583, 173)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft42" parent="." instance=ExtResource("grass")]
+position = Vector2(617, 234)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft43" parent="." instance=ExtResource("grass")]
+position = Vector2(791, 223)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft44" parent="." instance=ExtResource("grass")]
+position = Vector2(878, 209)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft45" parent="." instance=ExtResource("grass")]
+position = Vector2(985, 255)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft46" parent="." instance=ExtResource("grass")]
+position = Vector2(1012, 301)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft47" parent="." instance=ExtResource("grass")]
+position = Vector2(1096, 326)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft48" parent="." instance=ExtResource("grass")]
+position = Vector2(1087, 462)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft49" parent="." instance=ExtResource("grass")]
+position = Vector2(1047, 520)
+scale = Vector2(-2, 2)
+
+[node name="GrassTuft50" parent="." instance=ExtResource("grass")]
+position = Vector2(814, 519)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft51" parent="." instance=ExtResource("grass")]
+position = Vector2(866, 570)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft52" parent="." instance=ExtResource("grass")]
+position = Vector2(763, 583)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft53" parent="." instance=ExtResource("grass")]
+position = Vector2(696, 568)
+scale = Vector2(-2, 2)
+
+[node name="GrassTuft54" parent="." instance=ExtResource("grass")]
+position = Vector2(514, 594)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft55" parent="." instance=ExtResource("grass")]
+position = Vector2(435, 588)
+scale = Vector2(-2, 2)
+
+[node name="GrassTuft56" parent="." instance=ExtResource("grass")]
+position = Vector2(358, 546)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft57" parent="." instance=ExtResource("grass")]
+position = Vector2(315, 514)
+scale = Vector2(-2, 2)
+
+[node name="GrassTuft58" parent="." instance=ExtResource("grass")]
+position = Vector2(193, 527)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft59" parent="." instance=ExtResource("grass")]
+position = Vector2(203, 461)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft60" parent="." instance=ExtResource("grass")]
+position = Vector2(790, 448)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft61" parent="." instance=ExtResource("grass")]
+position = Vector2(433, 267)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft62" parent="." instance=ExtResource("grass")]
+position = Vector2(836, 452)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft63" parent="." instance=ExtResource("grass")]
+position = Vector2(980, 570)
+scale = Vector2(2, 2)
+
+[node name="SmallFlower64" parent="." instance=ExtResource("flower")]
+position = Vector2(194, 488)
+scale = Vector2(2, 2)
+
+[node name="SmallFlower65" parent="." instance=ExtResource("flower")]
+position = Vector2(309, 537)
+scale = Vector2(2, 2)
+
+[node name="SmallFlower66" parent="." instance=ExtResource("flower")]
+position = Vector2(723, 586)
+scale = Vector2(2, 2)
+
+[node name="SmallFlower67" parent="." instance=ExtResource("flower")]
+position = Vector2(1053, 346)
+scale = Vector2(2, 2)
+
+[node name="SmallFlower68" parent="." instance=ExtResource("flower")]
+position = Vector2(780, 192)
+scale = Vector2(2, 2)
+
+[node name="SmallFlower69" parent="." instance=ExtResource("flower")]
+position = Vector2(410, 543)
+scale = Vector2(2, 2)
+
+
+[node name="Extra1" parent="." instance=ExtResource("extra_fern")]
+position = Vector2(720, 280)
+scale = Vector2(2, 2)
+
+[node name="Extra2" parent="." instance=ExtResource("extra_blue_mushrooms")]
+position = Vector2(410, 289)
+scale = Vector2(2, 2)
+
+[node name="Extra3" parent="." instance=ExtResource("extra_herb_patch")]
+position = Vector2(1050, 346)
+scale = Vector2(2, 2)
+
+[node name="Extra4" parent="." instance=ExtResource("extra_fallen_log")]
+position = Vector2(688, 572)
+scale = Vector2(2, 2)
+
+[node name="Extra5" parent="." instance=ExtResource("extra_violet_flowers")]
+position = Vector2(338, 571)
+scale = Vector2(2, 2)
+
+[node name="Extra6" parent="." instance=ExtResource("extra_leaf_bush")]
+position = Vector2(186, 424)
+scale = Vector2(2, 2)
+
+[node name="ResourceAreas" type="Node2D" parent="."]
+visible = false
+
+[node name="TreeRoots" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(261, 265, 408, 263, 463, 303, 450, 354, 265, 355)
+color = Color(0.9, 0.75, 0.3, 0.3)
+metadata/materials = ["branch", "wood_bark"]
+
+[node name="TreeRight" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(992, 378, 1118, 375, 1145, 423, 1122, 471, 988, 472)
+color = Color(0.9, 0.75, 0.3, 0.3)
+metadata/materials = ["branch", "wood_bark"]
+
+[node name="RockBand" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(688, 143, 826, 143, 841, 219, 682, 226)
+color = Color(0.9, 0.75, 0.3, 0.3)
+metadata/materials = ["stone"]
+
+[node name="RockLower" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(987, 432, 1125, 432, 1135, 510, 986, 518)
+color = Color(0.9, 0.75, 0.3, 0.3)
+metadata/materials = ["stone"]
+
+[node name="BerryBushes" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(177, 438, 302, 438, 337, 484, 323, 562, 181, 562)
+color = Color(0.9, 0.75, 0.3, 0.3)
+metadata/materials = ["berry", "leaf"]
+
+[node name="FiberGrass" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(942, 268, 1107, 268, 1115, 342, 943, 345)
+color = Color(0.9, 0.75, 0.3, 0.3)
+metadata/materials = ["wood_fiber"]
+
+[node name="FiberLower" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(659, 498, 789, 496, 811, 587, 665, 593)
+color = Color(0.9, 0.75, 0.3, 0.3)
+metadata/materials = ["wood_fiber"]
+
+[node name="BambooGrove" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(423, 143, 601, 143, 645, 202, 637, 262, 445, 273, 411, 230)
+color = Color(0.9, 0.75, 0.3, 0.3)
+metadata/materials = ["wood_bamboo"]
+
+[node name="BambooLower" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(787, 462, 1020, 463, 1042, 514, 1022, 581, 786, 581)
+color = Color(0.9, 0.75, 0.3, 0.3)
+metadata/materials = ["wood_bamboo"]
+
+[node name="ArtSolids" type="StaticBody2D" parent="."]
+collision_layer = 32
+collision_mask = 16

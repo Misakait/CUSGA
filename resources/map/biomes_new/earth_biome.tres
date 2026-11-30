@@ -3,35 +3,12 @@
 [ext_resource type="Script" uid="uid://u4nusf1kaw5a" path="res://resources/map/map_attribute.gd" id="1_orxvf"]
 [ext_resource type="Script" uid="uid://cnpalblcgm1ee" path="res://resources/map/biome_definition_new.gd" id="3_ws1ti"]
 
-[ext_resource type="Script" path="res://resources/map/passage_guard_encounter_data.gd" id="content_encounter_script"]
-[ext_resource type="Resource" path="res://resources/monster/anvil_cuihuotiewei.tres" id="content_monster0"]
-[ext_resource type="Resource" path="res://resources/monster/anvil_duantiezhano.tres" id="content_monster1"]
-[ext_resource type="Resource" path="res://resources/monster/golddeposit_jingjinyanguai.tres" id="content_monster2"]
-[ext_resource type="Resource" path="res://resources/monster/golddeposit_liujinhuanshou.tres" id="content_monster3"]
-
-[sub_resource type="Resource" id="content_encounter0"]
-script = ExtResource("content_encounter_script")
-Monsters = Array[Resource]([ExtResource("content_monster0")])
-
-[sub_resource type="Resource" id="content_encounter1"]
-script = ExtResource("content_encounter_script")
-Monsters = Array[Resource]([ExtResource("content_monster1")])
-
-[sub_resource type="Resource" id="content_encounter2"]
-script = ExtResource("content_encounter_script")
-Monsters = Array[Resource]([ExtResource("content_monster2")])
-
-[sub_resource type="Resource" id="content_encounter3"]
-script = ExtResource("content_encounter_script")
-Monsters = Array[Resource]([ExtResource("content_monster3")])
-
 [sub_resource type="Resource" id="Resource_vav3q"]
 script = ExtResource("1_orxvf")
 scene_name = "fossil_cliff"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/earth/main/fossil_cliff.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_r5h8e"]
 script = ExtResource("1_orxvf")
@@ -39,7 +16,6 @@ scene_name = "gem_vein"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/earth/main/gem_vein.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_nyrkm"]
 script = ExtResource("1_orxvf")
@@ -47,7 +23,6 @@ scene_name = "karst_cave"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/earth/main/karst_cave.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_ldsk6"]
 script = ExtResource("1_orxvf")
@@ -55,7 +30,6 @@ scene_name = "meteor_crater"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/earth/main/meteor_crater.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_fxy0o"]
 script = ExtResource("1_orxvf")
@@ -63,37 +37,31 @@ scene_name = "rocky_plain"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/earth/main/rocky_plain.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_cxkhe"]
 script = ExtResource("1_orxvf")
 scene_name = "boulder_maze_t1"
 scene_dir = "res://scenes/map_scenes/map_env/earth/secondary/boulder_maze.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_p1a7s"]
 script = ExtResource("1_orxvf")
 scene_name = "crystal_cave_t1"
 scene_dir = "res://scenes/map_scenes/map_env/earth/secondary/crystal_cave.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_by6h6"]
 script = ExtResource("1_orxvf")
 scene_name = "gravel_highland_t1"
 scene_dir = "res://scenes/map_scenes/map_env/earth/secondary/gravel_highland.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_hrnk6"]
 script = ExtResource("1_orxvf")
 scene_name = "quicksand_vortex_t1"
 scene_dir = "res://scenes/map_scenes/map_env/earth/secondary/quicksand_vortex.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_so8sb"]
 script = ExtResource("1_orxvf")
 scene_name = "sandstone_canyon_t1"
 scene_dir = "res://scenes/map_scenes/map_env/earth/secondary/sandstone_canyon.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_e0pc7"]
 script = ExtResource("1_orxvf")
@@ -101,7 +69,6 @@ scene_name = "gate_of_stone"
 category = 2
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/earth/transmitting/gate_of_stone.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_ukd8o"]
 script = ExtResource("1_orxvf")
@@ -109,7 +76,6 @@ scene_name = "stone_market"
 category = 3
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/earth/market/stone_market.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [resource]
 script = ExtResource("3_ws1ti")

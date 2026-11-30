@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://res/content/scenery/gold/furnace.png" id="texture"]
+[ext_resource type="Script" path="res://scripts/map_scripts/scenery_prop.gd" id="behavior"]
+
+[sub_resource type="RectangleShape2D" id="nearby_shape"]
+size = Vector2(100, 118)
+
+[node name="Furnace" type="Node2D"]
+texture_filter = 1
+script = ExtResource("behavior")
+z_index = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("texture")
+centered = false
+offset = Vector2(-38.0, -94)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="Proximity" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Proximity"]
+position = Vector2(0, -47.0)
+shape = SubResource("nearby_shape")
+
+[connection signal="body_entered" from="Proximity" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Proximity" to="." method="_on_body_exited"]

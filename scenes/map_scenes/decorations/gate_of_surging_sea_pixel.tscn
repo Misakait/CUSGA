@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/sea_arch.tscn" id="sea_arch"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/driftwood.tscn" id="driftwood"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/reef_pillar.tscn" id="reef_pillar"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fan_coral.tscn" id="fan_coral"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/tube_coral.tscn" id="tube_coral"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/sea_grass.tscn" id="sea_grass"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/blue_shells.tscn" id="blue_shells"]
+
+[node name="PixelScenery" type="Node2D"]
+texture_filter = 1
+
+[node name="Prop1" parent="." instance=ExtResource("sea_arch")]
+position = Vector2(720, 280)
+scale = Vector2(2, 2)
+
+[node name="Prop2" parent="." instance=ExtResource("driftwood")]
+position = Vector2(244, 250)
+scale = Vector2(2, 2)
+
+[node name="Prop3" parent="." instance=ExtResource("driftwood")]
+position = Vector2(334, 302)
+scale = Vector2(-2, 2)
+
+[node name="Prop4" parent="." instance=ExtResource("reef_pillar")]
+position = Vector2(910, 228)
+scale = Vector2(2, 2)
+
+[node name="Prop5" parent="." instance=ExtResource("reef_pillar")]
+position = Vector2(1000, 280)
+scale = Vector2(-2, 2)
+
+[node name="Prop6" parent="." instance=ExtResource("fan_coral")]
+position = Vector2(424, 255)
+scale = Vector2(2, 2)
+
+[node name="Prop7" parent="." instance=ExtResource("fan_coral")]
+position = Vector2(514, 307)
+scale = Vector2(-2, 2)
+
+[node name="Prop8" parent="." instance=ExtResource("tube_coral")]
+position = Vector2(732, 230)
+scale = Vector2(2, 2)
+
+[node name="Prop9" parent="." instance=ExtResource("tube_coral")]
+position = Vector2(822, 282)
+scale = Vector2(-2, 2)
+
+[node name="Prop10" parent="." instance=ExtResource("driftwood")]
+position = Vector2(244, 481)
+scale = Vector2(2, 2)
+
+[node name="Prop11" parent="." instance=ExtResource("driftwood")]
+position = Vector2(334, 533)
+scale = Vector2(-2, 2)
+
+[node name="Prop12" parent="." instance=ExtResource("sea_grass")]
+position = Vector2(511, 288)
+scale = Vector2(2, 2)
+
+[node name="Prop13" parent="." instance=ExtResource("sea_grass")]
+position = Vector2(833, 183)
+scale = Vector2(-2, 2)
+
+[node name="Prop14" parent="." instance=ExtResource("sea_grass")]
+position = Vector2(528, 464)
+scale = Vector2(-2, 2)
+
+[node name="Prop15" parent="." instance=ExtResource("blue_shells")]
+position = Vector2(420, 204)
+scale = Vector2(2, 2)
+
+[node name="Prop16" parent="." instance=ExtResource("blue_shells")]
+position = Vector2(903, 300)
+scale = Vector2(-2, 2)
+
+[node name="ResourceAreas" type="Node2D" parent="."]
+visible = false
+
+[node name="Material1" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(179, 185, 377, 185, 398, 222, 392, 336, 191, 343, 174, 298)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["branch"]
+
+[node name="Material2" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(845, 163, 1043, 163, 1064, 200, 1058, 314, 857, 321, 840, 276)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["stone"]
+
+[node name="Material3" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(359, 190, 557, 190, 578, 227, 572, 341, 371, 348, 354, 303)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["water_coral"]
+
+[node name="Material4" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(667, 165, 865, 165, 886, 202, 880, 316, 679, 323, 662, 278)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["water_glue"]
+
+[node name="Material5" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(179, 416, 377, 416, 398, 453, 392, 567, 191, 574, 174, 529)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["water_driftwood"]

@@ -3,35 +3,12 @@
 [ext_resource type="Script" uid="uid://u4nusf1kaw5a" path="res://resources/map/map_attribute.gd" id="1_titrg"]
 [ext_resource type="Script" uid="uid://cnpalblcgm1ee" path="res://resources/map/biome_definition_new.gd" id="3_f5sdu"]
 
-[ext_resource type="Script" path="res://resources/map/passage_guard_encounter_data.gd" id="content_encounter_script"]
-[ext_resource type="Resource" path="res://resources/monster/anvil_rongduanmobing.tres" id="content_monster0"]
-[ext_resource type="Resource" path="res://resources/monster/lavalake_chiyanrongshou.tres" id="content_monster1"]
-[ext_resource type="Resource" path="res://resources/monster/lavalake_ronghuoyanxi.tres" id="content_monster2"]
-[ext_resource type="Resource" path="res://resources/monster/lavalake_yanliumohun.tres" id="content_monster3"]
-
-[sub_resource type="Resource" id="content_encounter0"]
-script = ExtResource("content_encounter_script")
-Monsters = Array[Resource]([ExtResource("content_monster0")])
-
-[sub_resource type="Resource" id="content_encounter1"]
-script = ExtResource("content_encounter_script")
-Monsters = Array[Resource]([ExtResource("content_monster1")])
-
-[sub_resource type="Resource" id="content_encounter2"]
-script = ExtResource("content_encounter_script")
-Monsters = Array[Resource]([ExtResource("content_monster2")])
-
-[sub_resource type="Resource" id="content_encounter3"]
-script = ExtResource("content_encounter_script")
-Monsters = Array[Resource]([ExtResource("content_monster3")])
-
 [sub_resource type="Resource" id="Resource_qtjxu"]
 script = ExtResource("1_titrg")
 scene_name = "ash_plain"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/fire/main/ash_plain.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_vgaip"]
 script = ExtResource("1_titrg")
@@ -39,7 +16,6 @@ scene_name = "lava_riverside"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/fire/main/lava_riverside.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_nwa21"]
 script = ExtResource("1_titrg")
@@ -47,7 +23,6 @@ scene_name = "obsidian_cliff"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/fire/main/obsidian_cliff.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_khq1t"]
 script = ExtResource("1_titrg")
@@ -55,7 +30,6 @@ scene_name = "sulfur_rift"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/fire/main/sulfur_rift.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_fec6u"]
 script = ExtResource("1_titrg")
@@ -63,37 +37,31 @@ scene_name = "volcanic_foothills"
 category = 0
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/fire/main/volcanic_foothills.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_l6odk"]
 script = ExtResource("1_titrg")
 scene_name = "ash_hill_t1"
 scene_dir = "res://scenes/map_scenes/map_env/fire/secondary/ash_hill.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_sd477"]
 script = ExtResource("1_titrg")
 scene_name = "geothermal_valley_t1"
 scene_dir = "res://scenes/map_scenes/map_env/fire/secondary/geothermal_valley.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_ig0jg"]
 script = ExtResource("1_titrg")
 scene_name = "igneous_cliff_t1"
 scene_dir = "res://scenes/map_scenes/map_env/fire/secondary/igneous_cliff.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_7icx5"]
 script = ExtResource("1_titrg")
 scene_name = "lava_plateau_t1"
 scene_dir = "res://scenes/map_scenes/map_env/fire/secondary/lava_plateau.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_x2dwi"]
 script = ExtResource("1_titrg")
 scene_name = "sulfur_passage_t1"
 scene_dir = "res://scenes/map_scenes/map_env/fire/secondary/sulfur_passage.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_elpim"]
 script = ExtResource("1_titrg")
@@ -101,7 +69,6 @@ scene_name = "gate_of_scorched_wilds"
 category = 2
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/fire/transmitting/gate_of_scorched_wilds.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [sub_resource type="Resource" id="Resource_754pp"]
 script = ExtResource("1_titrg")
@@ -109,7 +76,6 @@ scene_name = "scorched_wilds_exchange"
 category = 3
 min_connections = 3
 scene_dir = "res://scenes/map_scenes/map_env/fire/market/scorched_wilds_exchange.tscn"
-guard_encounter_pool = Array[Resource]([SubResource("content_encounter0"), SubResource("content_encounter1"), SubResource("content_encounter2"), SubResource("content_encounter3")])
 
 [resource]
 script = ExtResource("3_f5sdu")

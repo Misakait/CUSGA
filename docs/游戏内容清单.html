@@ -561,7 +561,7 @@
 <tr><td>精金丝</td><td>#ebc34b</td><td>1.0</td><td>49.60×68.00</td><td>resources/content/terrain/gold/gear_wasteland.tres / terrain6</td></tr>
 </table></div>
 <h2>地图与物资</h2>
-<p>每张地图的下列资源种类在初次生成时各保证至少一个点，其余点按权重补充；场景沿用既有地图。</p>
+<p>每张地图初次生成时，每种保证资源至少出现一处，其余点按权重补充。五生态60个地点均使用专用16×16地面瓦片和独立像素景物：木31种，土、水、火、金各16种，共95种。内部道路按地点使用环路、双弯岔路、斜叉、回环、长弧、尽头支路等10种路网，固定出口衔接原桥口；道路避开原坑洞和实体障碍，保持连通。每件贴图都有自己的场景，植物由AnimationPlayer轻摆、底部固定，靠近整件在0.18秒内淡为35%不透明度，离开恢复。资源按对应树林、矿脉、池塘或机械残件区域生成，原物资种类、数量、采集和怪物数值保留。原地图轮廓、边界、障碍与桥口连接保留，新增地面仍为原生瓦片，原图集没有覆盖。打开 scenes/map_scenes/previews/all_biomes_walk.tscn 按F6，选卡后F1～F5切换五生态、[ / ]切换60个地点、V切换全景与正式1.5倍率；五生态共用一个试玩入口。素材逐项尺寸、场景路径和动画数值见art_sources/room_landscapes/README.md，实机验收见docs/五生态地图美术验收.md。</p>
 <div class="table-wrap"><table>
 <tr><th>生态</th><th>地点标识</th><th>保证出现的资源</th><th>场景路径</th><th>物资配置</th></tr>
 <tr><td>木</td><td>ancient_tree</td><td>树枝、小石块、粗麻、浆果、树叶、古树皮、树脂、韧竹</td><td>scenes/map_scenes/map_env/wood/main/ancient_tree.tscn</td><td>resources/content/terrain/wood/ancient_tree.tres</td></tr>
@@ -862,4 +862,4 @@
 <p>没有将自动化测试等同于长时间人工游玩。完整通关所需时长、难度曲线及重复游玩体验，需要最终游玩验收。当前稀有目标由稳定合成和随机掉落共同提供，避免必需物资只靠低概率掉落。</p>
 <h2>配置维护</h2>
 <p>内容生成：先运行 `tools/content/build_five_biomes.py`，再运行 `tools/content/integrate_five_biomes.py`，最后运行 `tools/content/export_content_guide.py`。生成后必须用已连接的Godot4.7.1编辑器扫描并运行测试。</p>
-<p>逐项字段来源：物品 `CardName/CardId/BuyPrice/SellPrice/AttributeBonuses/TargetGatheringTag/GatheringTimeReduction/YieldGrowth/HealAmount/EnergyAmount/SatietyAmount/InventoryCapacity`；配方 `Inputs[].Amount/OutputAmount/RequiredStation/ActionCost`；房间 `GuaranteedEntries/TerrainPool/MinCount/MaxCount`；采集 `TimeCost/MinimumTimeCost/MaxHarvestCount/RefreshTimeCost/DropTable`；套装 `Tiers[].RequiredPieces/AttributeBonuses`；怪物 `InitialAttributes/drop_pool`。资源中的显式配置覆盖脚本默认值。</p></main><footer>本文件与已接入游戏配置同步生成 · 2026-11-29</footer><script>document.querySelector('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('table').forEach(t=>{t.querySelectorAll('tr').forEach((r,i)=>{r.hidden=i>0&&q&&!r.textContent.toLowerCase().includes(q)})})});</script></html>
+<p>逐项字段来源：物品 `CardName/CardId/BuyPrice/SellPrice/AttributeBonuses/TargetGatheringTag/GatheringTimeReduction/YieldGrowth/HealAmount/EnergyAmount/SatietyAmount/InventoryCapacity`；配方 `Inputs[].Amount/OutputAmount/RequiredStation/ActionCost`；房间 `GuaranteedEntries/TerrainPool/MinCount/MaxCount`；采集 `TimeCost/MinimumTimeCost/MaxHarvestCount/RefreshTimeCost/DropTable`；套装 `Tiers[].RequiredPieces/AttributeBonuses`；怪物 `InitialAttributes/drop_pool`。资源中的显式配置覆盖脚本默认值。</p></main><footer>本文件与已接入游戏配置同步生成 · 2026-11-30</footer><script>document.querySelector('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('table').forEach(t=>{t.querySelectorAll('tr').forEach((r,i)=>{r.hidden=i>0&&q&&!r.textContent.toLowerCase().includes(q)})})});</script></html>

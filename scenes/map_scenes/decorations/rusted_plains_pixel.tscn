@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/rusty_barrel.tscn" id="rusty_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/copper_tree.tscn" id="copper_tree"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/iron_pillar.tscn" id="iron_pillar"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/iron_outcrop.tscn" id="iron_outcrop"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/copper_boulders.tscn" id="copper_boulders"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/gear_heap.tscn" id="gear_heap"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/wire_coil.tscn" id="wire_coil"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/cable_reeds.tscn" id="cable_reeds"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/broken_pipe.tscn" id="broken_pipe"]
+
+[node name="PixelScenery" type="Node2D"]
+texture_filter = 1
+
+[node name="Prop1" parent="." instance=ExtResource("rusty_barrel")]
+position = Vector2(720, 280)
+scale = Vector2(2, 2)
+
+[node name="Prop2" parent="." instance=ExtResource("copper_tree")]
+position = Vector2(228, 250)
+scale = Vector2(2, 2)
+
+[node name="Prop3" parent="." instance=ExtResource("copper_tree")]
+position = Vector2(318, 302)
+scale = Vector2(-2, 2)
+
+[node name="Prop4" parent="." instance=ExtResource("iron_pillar")]
+position = Vector2(926, 228)
+scale = Vector2(2, 2)
+
+[node name="Prop5" parent="." instance=ExtResource("iron_pillar")]
+position = Vector2(1016, 280)
+scale = Vector2(-2, 2)
+
+[node name="Prop6" parent="." instance=ExtResource("iron_outcrop")]
+position = Vector2(440, 231)
+scale = Vector2(2, 2)
+
+[node name="Prop7" parent="." instance=ExtResource("iron_outcrop")]
+position = Vector2(530, 283)
+scale = Vector2(-2, 2)
+
+[node name="Prop8" parent="." instance=ExtResource("copper_boulders")]
+position = Vector2(748, 230)
+scale = Vector2(2, 2)
+
+[node name="Prop9" parent="." instance=ExtResource("copper_boulders")]
+position = Vector2(838, 282)
+scale = Vector2(-2, 2)
+
+[node name="Prop10" parent="." instance=ExtResource("gear_heap")]
+position = Vector2(260, 481)
+scale = Vector2(2, 2)
+
+[node name="Prop11" parent="." instance=ExtResource("gear_heap")]
+position = Vector2(350, 533)
+scale = Vector2(-2, 2)
+
+[node name="Prop12" parent="." instance=ExtResource("wire_coil")]
+position = Vector2(438, 491)
+scale = Vector2(2, 2)
+
+[node name="Prop13" parent="." instance=ExtResource("wire_coil")]
+position = Vector2(528, 543)
+scale = Vector2(-2, 2)
+
+[node name="Prop14" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(527, 288)
+scale = Vector2(2, 2)
+
+[node name="Prop15" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(849, 183)
+scale = Vector2(-2, 2)
+
+[node name="Prop16" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(544, 464)
+scale = Vector2(-2, 2)
+
+[node name="Prop17" parent="." instance=ExtResource("broken_pipe")]
+position = Vector2(420, 204)
+scale = Vector2(2, 2)
+
+[node name="Prop18" parent="." instance=ExtResource("broken_pipe")]
+position = Vector2(903, 300)
+scale = Vector2(-2, 2)
+
+[node name="Prop19" parent="." instance=ExtResource("broken_pipe")]
+position = Vector2(914, 572)
+scale = Vector2(2, 2)
+
+[node name="ResourceAreas" type="Node2D" parent="."]
+visible = false
+
+[node name="Material1" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(163, 185, 361, 185, 382, 222, 376, 336, 175, 343, 158, 298)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["branch"]
+
+[node name="Material2" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(861, 163, 1059, 163, 1080, 200, 1074, 314, 873, 321, 856, 276)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["stone"]
+
+[node name="Material3" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(375, 166, 573, 166, 594, 203, 588, 317, 387, 324, 370, 279)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["gold_iron"]
+
+[node name="Material4" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(683, 165, 881, 165, 902, 202, 896, 316, 695, 323, 678, 278)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["gold_copper"]
+
+[node name="Material5" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(195, 416, 393, 416, 414, 453, 408, 567, 207, 574, 190, 529)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["gold_gear"]
+
+[node name="Material6" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(373, 426, 571, 426, 592, 463, 586, 577, 385, 584, 368, 539)
+color = Color(0.6, 0.8, 0.6, 0.3)
+metadata/materials = ["gold_wire"]

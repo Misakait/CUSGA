@@ -1,0 +1,248 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/birch_tree.tscn" id="birch_tree"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/spruce_tree.tscn" id="spruce_tree"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fallen_log.tscn" id="fallen_log"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/hollow_stump.tscn" id="hollow_stump"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/moss_rock.tscn" id="moss_rock"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/berry_bush.tscn" id="berry_bush"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/leaf_bush.tscn" id="leaf_bush"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fiber_grass.tscn" id="fiber_grass"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/blue_mushrooms.tscn" id="blue_mushrooms"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/amber_mushrooms.tscn" id="amber_mushrooms"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/herb_patch.tscn" id="herb_patch"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fern.tscn" id="fern"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/grass_tuft.tscn" id="grass_tuft"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fallen_leaves.tscn" id="fallen_leaves"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/white_flowers.tscn" id="white_flowers"]
+
+[node name="PixelScenery" type="Node2D"]
+texture_filter = 1
+
+[node name="BirchTree1" parent="." instance=ExtResource("birch_tree")]
+position = Vector2(306, 260)
+scale = Vector2(2, 2)
+
+[node name="SpruceTree2" parent="." instance=ExtResource("spruce_tree")]
+position = Vector2(467, 241)
+scale = Vector2(-2, 2)
+
+[node name="FallenLog3" parent="." instance=ExtResource("fallen_log")]
+position = Vector2(453, 312)
+scale = Vector2(2, 2)
+
+[node name="HollowStump4" parent="." instance=ExtResource("hollow_stump")]
+position = Vector2(236, 315)
+scale = Vector2(2, 2)
+
+[node name="MossRock5" parent="." instance=ExtResource("moss_rock")]
+position = Vector2(914, 232)
+scale = Vector2(2, 2)
+
+[node name="MossRock6" parent="." instance=ExtResource("moss_rock")]
+position = Vector2(1021, 285)
+scale = Vector2(-2, 2)
+
+[node name="BerryBush7" parent="." instance=ExtResource("berry_bush")]
+position = Vector2(253, 488)
+scale = Vector2(2, 2)
+
+[node name="BerryBush8" parent="." instance=ExtResource("berry_bush")]
+position = Vector2(361, 532)
+scale = Vector2(-2, 2)
+
+[node name="LeafBush9" parent="." instance=ExtResource("leaf_bush")]
+position = Vector2(238, 570)
+scale = Vector2(2, 2)
+
+[node name="FiberGrass10" parent="." instance=ExtResource("fiber_grass")]
+position = Vector2(473, 535)
+scale = Vector2(2, 2)
+
+[node name="FiberGrass11" parent="." instance=ExtResource("fiber_grass")]
+position = Vector2(554, 565)
+scale = Vector2(-2, 2)
+
+[node name="BlueMushrooms12" parent="." instance=ExtResource("blue_mushrooms")]
+position = Vector2(758, 491)
+scale = Vector2(2, 2)
+
+[node name="AmberMushrooms13" parent="." instance=ExtResource("amber_mushrooms")]
+position = Vector2(948, 491)
+scale = Vector2(-2, 2)
+
+[node name="HerbPatch14" parent="." instance=ExtResource("herb_patch")]
+position = Vector2(758, 559)
+scale = Vector2(2, 2)
+
+[node name="Fern15" parent="." instance=ExtResource("fern")]
+position = Vector2(948, 559)
+scale = Vector2(-2, 2)
+
+[node name="BirchTree16" parent="." instance=ExtResource("birch_tree")]
+position = Vector2(1033, 450)
+scale = Vector2(-2, 2)
+
+[node name="Fern17" parent="." instance=ExtResource("fern")]
+position = Vector2(872, 321)
+scale = Vector2(2, 2)
+
+[node name="BlueMushrooms18" parent="." instance=ExtResource("blue_mushrooms")]
+position = Vector2(356, 301)
+scale = Vector2(2, 2)
+
+[node name="FallenLog19" parent="." instance=ExtResource("fallen_log")]
+position = Vector2(722, 562)
+scale = Vector2(-2, 2)
+
+[node name="LeafBush20" parent="." instance=ExtResource("leaf_bush")]
+position = Vector2(212, 273)
+scale = Vector2(-2, 2)
+
+[node name="Fern21" parent="." instance=ExtResource("fern")]
+position = Vector2(391, 203)
+scale = Vector2(2, 2)
+
+[node name="Fern22" parent="." instance=ExtResource("fern")]
+position = Vector2(538, 275)
+scale = Vector2(-2, 2)
+
+[node name="LeafBush23" parent="." instance=ExtResource("leaf_bush")]
+position = Vector2(287, 324)
+scale = Vector2(2, 2)
+
+[node name="Fern24" parent="." instance=ExtResource("fern")]
+position = Vector2(865, 206)
+scale = Vector2(-2, 2)
+
+[node name="Fern25" parent="." instance=ExtResource("fern")]
+position = Vector2(1060, 281)
+scale = Vector2(2, 2)
+
+[node name="LeafBush26" parent="." instance=ExtResource("leaf_bush")]
+position = Vector2(192, 497)
+scale = Vector2(-2, 2)
+
+[node name="Fern27" parent="." instance=ExtResource("fern")]
+position = Vector2(401, 574)
+scale = Vector2(2, 2)
+
+[node name="Fern28" parent="." instance=ExtResource("fern")]
+position = Vector2(427, 502)
+scale = Vector2(-2, 2)
+
+[node name="LeafBush29" parent="." instance=ExtResource("leaf_bush")]
+position = Vector2(590, 557)
+scale = Vector2(2, 2)
+
+[node name="Fern30" parent="." instance=ExtResource("fern")]
+position = Vector2(697, 483)
+scale = Vector2(-2, 2)
+
+[node name="Fern31" parent="." instance=ExtResource("fern")]
+position = Vector2(1045, 560)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft32" parent="." instance=ExtResource("grass_tuft")]
+position = Vector2(240, 217)
+scale = Vector2(-2, 2)
+
+[node name="GrassTuft33" parent="." instance=ExtResource("grass_tuft")]
+position = Vector2(376, 288)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft34" parent="." instance=ExtResource("grass_tuft")]
+position = Vector2(533, 231)
+scale = Vector2(-2, 2)
+
+[node name="GrassTuft35" parent="." instance=ExtResource("grass_tuft")]
+position = Vector2(826, 279)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft36" parent="." instance=ExtResource("grass_tuft")]
+position = Vector2(977, 328)
+scale = Vector2(-2, 2)
+
+[node name="GrassTuft37" parent="." instance=ExtResource("grass_tuft")]
+position = Vector2(201, 456)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft38" parent="." instance=ExtResource("grass_tuft")]
+position = Vector2(344, 583)
+scale = Vector2(-2, 2)
+
+[node name="GrassTuft39" parent="." instance=ExtResource("grass_tuft")]
+position = Vector2(602, 513)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft40" parent="." instance=ExtResource("grass_tuft")]
+position = Vector2(714, 568)
+scale = Vector2(-2, 2)
+
+[node name="GrassTuft41" parent="." instance=ExtResource("grass_tuft")]
+position = Vector2(1031, 449)
+scale = Vector2(2, 2)
+
+[node name="GrassTuft42" parent="." instance=ExtResource("grass_tuft")]
+position = Vector2(861, 582)
+scale = Vector2(-2, 2)
+
+[node name="GrassTuft43" parent="." instance=ExtResource("grass_tuft")]
+position = Vector2(1065, 513)
+scale = Vector2(2, 2)
+
+[node name="FallenLeaves44" parent="." instance=ExtResource("fallen_leaves")]
+position = Vector2(336, 322)
+scale = Vector2(2, 2)
+
+[node name="FallenLeaves45" parent="." instance=ExtResource("fallen_leaves")]
+position = Vector2(494, 292)
+scale = Vector2(2, 2)
+
+[node name="FallenLeaves46" parent="." instance=ExtResource("fallen_leaves")]
+position = Vector2(848, 565)
+scale = Vector2(2, 2)
+
+[node name="WhiteFlowers47" parent="." instance=ExtResource("white_flowers")]
+position = Vector2(212, 531)
+scale = Vector2(2, 2)
+
+[node name="WhiteFlowers48" parent="." instance=ExtResource("white_flowers")]
+position = Vector2(564, 587)
+scale = Vector2(2, 2)
+
+[node name="WhiteFlowers49" parent="." instance=ExtResource("white_flowers")]
+position = Vector2(1046, 314)
+scale = Vector2(2, 2)
+
+[node name="ResourceAreas" type="Node2D" parent="."]
+visible = false
+
+[node name="TreeGrove" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(200, 192, 534, 192, 569, 245, 552, 331, 202, 331)
+color = Color(0.5, 0.9, 0.55, 0.3)
+metadata/materials = ["branch", "wood_bark", "wood_resin"]
+
+[node name="RockBank" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(824, 173, 1048, 188, 1077, 265, 1048, 329, 824, 322)
+color = Color(0.5, 0.9, 0.55, 0.3)
+metadata/materials = ["stone"]
+
+[node name="BerryPatch" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(188, 428, 380, 422, 423, 471, 416, 588, 198, 592)
+color = Color(0.5, 0.9, 0.55, 0.3)
+metadata/materials = ["berry", "leaf"]
+
+[node name="FiberPatch" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(430, 451, 589, 448, 626, 510, 606, 593, 433, 592)
+color = Color(0.5, 0.9, 0.55, 0.3)
+metadata/materials = ["wood_fiber"]
+
+[node name="ForestFloor" type="Polygon2D" parent="ResourceAreas"]
+polygon = PackedVector2Array(701, 427, 1032, 427, 1062, 488, 1042, 596, 711, 596)
+color = Color(0.5, 0.9, 0.55, 0.3)
+metadata/materials = ["wood_herb", "wood_mushroom", "wood_seed", "wood_honey"]
+
+[node name="ArtSolids" type="StaticBody2D" parent="."]
+collision_layer = 32
+collision_mask = 16
