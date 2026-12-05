@@ -42,7 +42,7 @@ def scene_text(placements,areas):
                 'polygon = PackedVector2Array('+', '.join(str(v) for p in points for v in p)+')',
                 'color = Color(0.5, 0.9, 0.55, 0.3)',
                 'metadata/materials = ['+', '.join('"'+m+'"' for m in materials)+']']
-    lines+=['','[node name="ArtSolids" type="StaticBody2D" parent="."]','collision_layer = 32','collision_mask = 16','']
+    lines.append('')
     return '\n'.join(lines)
 
 
@@ -98,7 +98,9 @@ def layout(kind):
             [(701,427),(1032,427),(1062,488),(1042,596),(711,596)])]
     if kind=='vine_swamp':
         # 鱼点只对应浅池与荷叶，菌菇与灵草留在池畔植物中。
-        areas.append(('Ponds',['fish'],[(787,474),(1017,474),(1029,565),(789,576)]))
+        # 两个池心都有实体，完整沿岸区域要容得下多处鱼点，并给玩家留下靠岸的位置。
+        areas.append(('Ponds',['fish'],[(738,465),(810,441),(976,434),(1057,467),
+                                       (1069,533),(998,591),(785,601),(734,562)]))
         areas.append(('MushroomBank',['wood_herb','wood_mushroom','wood_seed'],
                       [(683,414),(1030,414),(1062,461),(1042,500),(686,500)]))
         put('blue_mushrooms',756,456);put('herb_patch',963,445)

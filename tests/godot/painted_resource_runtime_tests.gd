@@ -4,6 +4,9 @@ extends Node
 
 const AREAS := preload("res://scripts/map_scripts/painted_resource_areas.gd")
 const GENERATOR := preload("res://core/map/room_terrain_layout_generator.gd")
+const PLAYER := preload("res://scenes/player_scenes/PlayerChar.tscn")
+const ITEM := preload("res://scenes/ItemTerrian/Item.tscn")
+const INTERACTION := preload("res://core/gameflow/world_interaction_coordinator.gd")
 const ROOMS: Array[PackedScene] = [
 	preload("res://scenes/map_scenes/map_env/wood/main/ancient_tree.tscn"),
 	preload("res://scenes/map_scenes/map_env/wood/main/spirit_bamboo_path.tscn"),
@@ -20,9 +23,17 @@ const ROOMS: Array[PackedScene] = [
 ]
 var _checks: int = 0
 var _failed: int = 0
+var _player_foot: Rect2
+var _item_foot: Rect2
+var _interaction_range: float
 
 
 func _ready() -> void:
+	_player_foot = _shape_bounds(PLAYER, ^"CollisionShape2D")
+	_item_foot = _shape_bounds(ITEM, ^"Collision")
+	var interaction := INTERACTION.new()
+	_interaction_range = interaction.InteractionRange
+	interaction.free()
 	var rooms: Array[PackedScene] = ROOMS.duplicate()
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://resources/content/content_manifest.json"))
 	for data: Dictionary in manifest.maps:
@@ -65,6 +76,14 @@ func _check_room(packed: PackedScene) -> void:
 	var scenery: Node2D = room.get_node("MapContainer/PixelScenery")
 	_check(scenery.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "像素景物必须使用最近邻采样")
 	_check_road_layout(room)
+	var geometry := AREAS.RoomGeometry.new(room)
+	var navigation := _walk_graph(room)
+	var static_reach := _flood(navigation, [])
+	_check(not static_reach.is_empty(), "%s 没有可供玩家站立的道路" % room_id)
+	var landings := _bridge_landings(room, navigation)
+	_check_landings(room_id, landings, static_reach, 0)
+	if room_id == "ancient_tree":
+		_check_mirrored_footprint(room, navigation)
 	for seed_value in range(1, 257):
 		var placements: Array = GENERATOR.new(seed_value).Generate(profile)
 		var old := placements.duplicate(true)
@@ -73,6 +92,14 @@ func _check_room(packed: PackedScene) -> void:
 		if not arranged:
 			print("PAINTED_BAD_SEED ", seed_value, " ", placements.map(func(p: Dictionary) -> String: return p.TerrainData.CardId))
 			continue
+		var reach := static_reach
+		if seed_value in [1, 128, 256]:
+			# 用三组完整摆放额外遮住资源实体，验证靠近目标时其他卡也不会封死通道。
+			var blockers: Array[Rect2] = []
+			for data: Dictionary in placements:
+				blockers.append(Rect2(data.BoardPosition + _item_foot.position, _item_foot.size))
+			reach = _flood(navigation, blockers)
+			_check_landings(room_id, landings, reach, seed_value)
 		for index in range(placements.size()):
 			var placement: Dictionary = placements[index]
 			var material_id := String(placement.TerrainData.CardId).trim_prefix(room_id + "_")
@@ -81,7 +108,10 @@ func _check_room(packed: PackedScene) -> void:
 				if area.get_meta("materials").has(material_id):
 					matched = matched or Geometry2D.is_point_in_polygon(placement.BoardPosition, area.polygon)
 			_check(matched, "%s 落在对应区域之外" % material_id)
-			_check(AREAS.is_clear(room, placement.BoardPosition), "资源落在阻挡或没有地面的地方")
+			var site: Vector2 = placement.BoardPosition
+			_check(geometry.fits(Rect2(site + AREAS.CARD_FOOT.position, AREAS.CARD_FOOT.size)), "资源落在阻挡或没有地面的地方")
+			_check(_can_gather_from(site, navigation, reach),
+				"%s 的 %s 无法从道路步行到采集范围，种子 %d" % [room_id, material_id, seed_value])
 			_check(placement.LocalGridPos == old[index].LocalGridPos, "原有格子身份被改写")
 			_check(placement.TerrainData == old[index].TerrainData, "资源种类被改写")
 			_check(placement.Variance == old[index].Variance, "原有遭遇数据被改写")
@@ -99,6 +129,201 @@ func _check_room(packed: PackedScene) -> void:
 	_check(not AREAS.arrange(room, bad, 27), "缺少匹配区域时应报告失败")
 	_check(bad == original, "布局失败后不应留下部分改写的坐标")
 	room.queue_free()
+
+
+func _shape_bounds(scene: PackedScene, path: NodePath) -> Rect2:
+	var instance := scene.instantiate() as Node2D
+	var shape := instance.get_node(path) as CollisionShape2D
+	# 正式角色和资源都有根节点缩放、碰撞节点偏移和旋转，包住胶囊的矩形给出保守通行空间。
+	var bounds := (instance.transform * shape.transform) * shape.shape.get_rect()
+	instance.free()
+	return bounds
+
+
+func _check_mirrored_footprint(room: Node2D, navigation: Dictionary) -> void:
+	var scenery := room.get_node("MapContainer/PixelScenery") as Node2D
+	for cell: Vector2i in navigation.road:
+		var site: Vector2 = navigation.points[cell]
+		if not AREAS.is_clear(room, site):
+			continue
+		# 选一块本来能放卡的路面，加入镜像放大的门柱，能区分漏读单件场景和原地图碰撞。
+		var prop := Node2D.new()
+		scenery.add_child(prop)
+		prop.global_position = room.to_global(site + Vector2(40, 0))
+		prop.scale = Vector2(-2, 2)
+		var solid := StaticBody2D.new()
+		solid.name = "Footprint"
+		solid.collision_layer = 32
+		prop.add_child(solid)
+		var shape := CollisionPolygon2D.new()
+		shape.polygon = PackedVector2Array([Vector2(17,-3), Vector2(23,-3), Vector2(23,3), Vector2(17,3)])
+		solid.add_child(shape)
+		_check(not AREAS.is_clear(room, site), "卡脚应避开独立景物镜像缩放后的实体")
+		shape.disabled = true
+		_check(AREAS.is_clear(room, site), "停用的景物碰撞不应挡住选址")
+		prop.free()
+		return
+	_check(false, "找不到可验证镜像景物占地的道路位置")
+
+
+func _walk_graph(room: Node2D) -> Dictionary:
+	var ground := room.get_node("MapContainer/Ground/TileMapLayer") as TileMapLayer
+	var roads := room.get_node("MapContainer/Ground/TileMapLayer2") as TileMapLayer
+	var decks := _bridge_cells(room.get_node("MapContainer/BridgeContainer"), ground)
+	var rails := _bridge_cells(room.get_node("MapContainer/BridgeBoundary"), ground)
+	var geometry := AREAS.RoomGeometry.new(room, decks, rails)
+	var points: Dictionary[Vector2i, Vector2] = {}
+	var edges: Dictionary = {}
+	var road_cells: Array[Vector2i] = []
+	var spawn_cells: Array[Vector2i] = []
+	var spawn := Vector2(640, 360)
+	var spawn_foot := Rect2(spawn + _player_foot.position, _player_foot.size)
+	var available := decks.duplicate()
+	for cell in ground.get_used_cells():
+		available[cell] = true
+	for cell: Vector2i in available:
+		var site := room.to_local(ground.to_global(ground.map_to_local(cell)))
+		if not geometry.fits(Rect2(site + _player_foot.position, _player_foot.size)):
+			continue
+		points[cell] = site
+		edges[cell] = []
+		if site.distance_squared_to(spawn) <= 16.0 * 16.0:
+			if geometry.fits(spawn_foot.merge(Rect2(site + _player_foot.position, _player_foot.size))):
+				spawn_cells.append(cell)
+		if roads.get_cell_source_id(cell) >= 0 and roads.get_cell_atlas_coords(cell).y < 16:
+			road_cells.append(cell)
+	for cell: Vector2i in points:
+		for step: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN]:
+			var next := cell + step
+			if not points.has(next):
+				continue
+			# 对相邻两点之间的整段平移作检查，小石柱不能从网格点间的缝隙漏过去。
+			var swept := Rect2(points[cell] + _player_foot.position, _player_foot.size)
+			swept = swept.merge(Rect2(points[next] + _player_foot.position, _player_foot.size))
+			if geometry.fits(swept):
+				edges[cell].append(next)
+				edges[next].append(cell)
+	road_cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		return points[a].distance_squared_to(spawn) < points[b].distance_squared_to(spawn))
+	# 正式出生点能落脚时，从它能直接走到的格子出发。中心原本是水洞的房间采用最近一段主路。
+	return {"points": points, "edges": edges, "road": spawn_cells if not spawn_cells.is_empty() else road_cells,
+		"layer": ground, "room": room}
+
+
+func _bridge_cells(container: Node, ground: TileMapLayer) -> Dictionary:
+	var cells := {}
+	for layer: TileMapLayer in container.get_children():
+		if not layer.visible:
+			continue
+		for cell in layer.get_used_cells():
+			cells[ground.local_to_map(ground.to_local(layer.to_global(layer.map_to_local(cell))))] = true
+	return cells
+
+
+func _bridge_landings(room: Node2D, graph: Dictionary) -> Dictionary:
+	var landings := {}
+	var ground := graph.layer as TileMapLayer
+	# 同一格用脚部中心定位，角色原点在脚上方约17像素，直接拿原点会错开一排。
+	var feet_to_actor: Dictionary = {}
+	for cell: Vector2i in graph.points:
+		var feet: Vector2 = graph.points[cell] + _player_foot.get_center()
+		var feet_cell := ground.local_to_map(ground.to_local(room.to_global(feet)))
+		feet_to_actor[feet_cell] = cell
+	for side: String in ["Up", "Right", "Down", "Left"]:
+		var bridge := room.get_node("MapContainer/BridgeContainer/%sBridge" % side) as TileMapLayer
+		var inward: Vector2i = {"Up": Vector2i.DOWN, "Right": Vector2i.LEFT,
+			"Down": Vector2i.UP, "Left": Vector2i.RIGHT}[side]
+		var outer_depth := 2147483647
+		var shore_depth := 2147483647
+		var deck_rows: Dictionary = {}
+		var shore_rows: Dictionary = {}
+		for cell in bridge.get_used_cells():
+			var at := cell.x * inward.x + cell.y * inward.y
+			outer_depth = mini(at, outer_depth)
+			var tile := ground.local_to_map(ground.to_local(bridge.to_global(bridge.map_to_local(cell))))
+			if not feet_to_actor.has(tile):
+				continue
+			if not deck_rows.has(at):
+				deck_rows[at] = []
+			deck_rows[at].append(feet_to_actor[tile])
+			if ground.get_cell_source_id(tile) >= 0:
+				shore_depth = mini(at, shore_depth)
+				if not shore_rows.has(at):
+					shore_rows[at] = []
+				shore_rows[at].append(feet_to_actor[tile])
+		# 取桥实际越过岸线处的整个可站横断面，以及距地图边界一格的实际桥面。
+		# 桥的内段常继续作为彩色路纹伸进房内，其尖部不代表玩家要经过的桥口。
+		landings[side + "靠岸"] = shore_rows.get(shore_depth, [])
+		landings[side + "外侧"] = deck_rows.get(outer_depth + 1, [])
+	return landings
+
+
+func _check_landings(room_id: String, landings: Dictionary, reached: Dictionary, seed_value: int) -> void:
+	for side: String in landings:
+		var arrived := false
+		for cell: Vector2i in landings[side]:
+			if reached.has(cell):
+				arrived = true
+				break
+		_check(arrived, "%s 的 %s 桥面无法从房间内抵达，种子 %d" % [room_id, side, seed_value])
+
+
+func _flood(graph: Dictionary, blockers: Array[Rect2]) -> Dictionary:
+	var blocked_edges: Dictionary = {}
+	var blocked: Dictionary = {}
+	var ground := graph.layer as TileMapLayer
+	var room := graph.room as Node2D
+	for obstacle in blockers:
+		# 只检查卡脚周围的格子和步长；房间中其余通路复用已算好的连接。
+		var search := obstacle.grow(_player_foot.position.length() + _player_foot.size.length() + 32.0)
+		var first := ground.local_to_map(ground.to_local(room.to_global(search.position)))
+		var last := ground.local_to_map(ground.to_local(room.to_global(search.end)))
+		for y in range(first.y, last.y + 1):
+			for x in range(first.x, last.x + 1):
+				var cell := Vector2i(x, y)
+				if not graph.points.has(cell):
+					continue
+				var from := Rect2(graph.points[cell] + _player_foot.position, _player_foot.size)
+				if from.intersects(obstacle, true):
+					blocked[cell] = true
+				for next: Vector2i in graph.edges[cell]:
+					var to := Rect2(graph.points[next] + _player_foot.position, _player_foot.size)
+					if from.merge(to).intersects(obstacle, true):
+						blocked_edges[Vector4i(cell.x, cell.y, next.x, next.y)] = true
+	var pending: Array[Vector2i] = []
+	var reached: Dictionary = {}
+	for entry: Vector2i in graph.road:
+		if not blocked.has(entry):
+			pending.append(entry)
+			reached[entry] = true
+			break
+	while not pending.is_empty():
+		var cell: Vector2i = pending.pop_back()
+		for next: Vector2i in graph.edges[cell]:
+			if reached.has(next) or blocked.has(next):
+				continue
+			if not blocked_edges.is_empty() and blocked_edges.has(Vector4i(cell.x, cell.y, next.x, next.y)):
+				continue
+			reached[next] = true
+			pending.append(next)
+	return reached
+
+
+func _can_gather_from(site: Vector2, graph: Dictionary, reached: Dictionary) -> bool:
+	var layer := graph.layer as TileMapLayer
+	var room := graph.room as Node2D
+	var center := layer.local_to_map(layer.to_local(room.to_global(site)))
+	var step := layer.tile_set.tile_size.x
+	# 先试最近的格子，只有被景物围住时才向外交替扩大搜索半径。
+	for radius in range(ceili(_interaction_range / step) + 2):
+		for dy in range(-radius, radius + 1):
+			for dx in range(-radius, radius + 1):
+				if maxi(absi(dx), absi(dy)) != radius:
+					continue
+				var cell := center + Vector2i(dx, dy)
+				if reached.has(cell) and site.distance_squared_to(graph.points[cell]) <= _interaction_range * _interaction_range:
+					return true
+	return false
 
 
 func _check_road_layout(room: Node2D) -> void:

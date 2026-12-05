@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fossil_slab.tscn" id="fossil_slab"]
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/coal_outcrop.tscn" id="coal_outcrop"]
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/tumble_grass.tscn" id="tumble_grass"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/salt_crust.tscn" id="salt_crust"]
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/broken_column.tscn" id="broken_column"]
 
 [node name="PixelScenery" type="Node2D"]
@@ -18,99 +19,107 @@ position = Vector2(675, 280)
 scale = Vector2(2, 2)
 
 [node name="Prop2" parent="." instance=ExtResource("dry_shrub")]
-position = Vector2(244, 236)
+position = Vector2(337, 255)
 scale = Vector2(2, 2)
 
 [node name="Prop3" parent="." instance=ExtResource("dry_shrub")]
-position = Vector2(334, 288)
+position = Vector2(248, 262)
 scale = Vector2(-2, 2)
 
 [node name="Prop4" parent="." instance=ExtResource("sandstone_stack")]
-position = Vector2(942, 262)
-scale = Vector2(2, 2)
-
-[node name="Prop5" parent="." instance=ExtResource("sandstone_stack")]
-position = Vector2(1032, 314)
+position = Vector2(925, 295)
 scale = Vector2(-2, 2)
 
-[node name="Prop6" parent="." instance=ExtResource("clay_bank")]
-position = Vector2(424, 241)
+[node name="Prop5" parent="." instance=ExtResource("clay_bank")]
+position = Vector2(513, 253)
 scale = Vector2(2, 2)
 
-[node name="Prop7" parent="." instance=ExtResource("clay_bank")]
-position = Vector2(514, 293)
+[node name="Prop6" parent="." instance=ExtResource("quartz_cluster")]
+position = Vector2(759, 266)
 scale = Vector2(-2, 2)
 
-[node name="Prop8" parent="." instance=ExtResource("quartz_cluster")]
-position = Vector2(764, 240)
+[node name="Prop7" parent="." instance=ExtResource("flint_boulder")]
+position = Vector2(361, 496)
 scale = Vector2(2, 2)
 
-[node name="Prop9" parent="." instance=ExtResource("quartz_cluster")]
-position = Vector2(854, 292)
+[node name="Prop8" parent="." instance=ExtResource("fossil_slab")]
+position = Vector2(445, 544)
 scale = Vector2(-2, 2)
 
-[node name="Prop10" parent="." instance=ExtResource("flint_boulder")]
-position = Vector2(276, 491)
+[node name="Prop9" parent="." instance=ExtResource("coal_outcrop")]
+position = Vector2(873, 527)
 scale = Vector2(2, 2)
 
-[node name="Prop11" parent="." instance=ExtResource("flint_boulder")]
-position = Vector2(366, 543)
-scale = Vector2(-2, 2)
-
-[node name="Prop12" parent="." instance=ExtResource("fossil_slab")]
-position = Vector2(454, 525)
+[node name="Prop10" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(391, 263)
 scale = Vector2(2, 2)
 
-[node name="Prop13" parent="." instance=ExtResource("fossil_slab")]
-position = Vector2(544, 577)
+[node name="Prop11" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(360, 284)
 scale = Vector2(-2, 2)
 
-[node name="Prop14" parent="." instance=ExtResource("coal_outcrop")]
-position = Vector2(772, 494)
+[node name="Prop12" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(859, 289)
 scale = Vector2(2, 2)
 
-[node name="Prop15" parent="." instance=ExtResource("coal_outcrop")]
-position = Vector2(862, 546)
+[node name="Prop13" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(890, 310)
 scale = Vector2(-2, 2)
+
+[node name="Prop14" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(867, 269)
+scale = Vector2(2, 2)
+
+[node name="Prop15" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(561, 268)
+scale = Vector2(2, 2)
 
 [node name="Prop16" parent="." instance=ExtResource("tumble_grass")]
-position = Vector2(192, 253)
-scale = Vector2(2, 2)
+position = Vector2(530, 289)
+scale = Vector2(-2, 2)
 
 [node name="Prop17" parent="." instance=ExtResource("tumble_grass")]
-position = Vector2(400, 180)
-scale = Vector2(-2, 2)
+position = Vector2(691, 267)
+scale = Vector2(2, 2)
 
 [node name="Prop18" parent="." instance=ExtResource("tumble_grass")]
-position = Vector2(543, 288)
-scale = Vector2(2, 2)
-
-[node name="Prop19" parent="." instance=ExtResource("tumble_grass")]
-position = Vector2(865, 183)
+position = Vector2(722, 288)
 scale = Vector2(-2, 2)
 
-[node name="Prop20" parent="." instance=ExtResource("tumble_grass")]
-position = Vector2(1116, 301)
+[node name="Prop19" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(403, 518)
 scale = Vector2(2, 2)
 
+[node name="Prop20" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(372, 539)
+scale = Vector2(-2, 2)
+
 [node name="Prop21" parent="." instance=ExtResource("tumble_grass")]
-position = Vector2(383, 588)
+position = Vector2(395, 498)
 scale = Vector2(2, 2)
 
 [node name="Prop22" parent="." instance=ExtResource("tumble_grass")]
-position = Vector2(560, 464)
-scale = Vector2(-2, 2)
+position = Vector2(391, 552)
+scale = Vector2(2, 2)
 
 [node name="Prop23" parent="." instance=ExtResource("tumble_grass")]
-position = Vector2(757, 589)
+position = Vector2(422, 573)
+scale = Vector2(-2, 2)
+
+[node name="Prop24" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(939, 521)
 scale = Vector2(2, 2)
 
-[node name="Prop24" parent="." instance=ExtResource("broken_column")]
-position = Vector2(420, 204)
+[node name="Prop25" parent="." instance=ExtResource("tumble_grass")]
+position = Vector2(908, 542)
+scale = Vector2(-2, 2)
+
+[node name="Prop26" parent="." instance=ExtResource("salt_crust")]
+position = Vector2(436, 204)
 scale = Vector2(2, 2)
 
-[node name="Prop25" parent="." instance=ExtResource("broken_column")]
-position = Vector2(903, 300)
+[node name="Prop27" parent="." instance=ExtResource("broken_column")]
+position = Vector2(898, 572)
 scale = Vector2(-2, 2)
 
 [node name="ResourceAreas" type="Node2D" parent="."]

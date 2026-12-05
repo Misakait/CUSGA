@@ -780,6 +780,14 @@ texture = ExtResource("texture")
 5:48/0 = 0
 6:48/0 = 0
 7:48/0 = 0
+0:49/0 = 0
+1:49/0 = 0
+2:49/0 = 0
+3:49/0 = 0
+4:49/0 = 0
+5:49/0 = 0
+6:49/0 = 0
+7:49/0 = 0
 
 [resource]
 sources/0 = SubResource("atlas")

@@ -23,96 +23,96 @@ position = Vector2(671, 290)
 scale = Vector2(2, 2)
 
 [node name="Prop3" parent="." instance=ExtResource("driftwood")]
-position = Vector2(244, 260)
+position = Vector2(337, 279)
 scale = Vector2(2, 2)
 
-[node name="Prop4" parent="." instance=ExtResource("driftwood")]
-position = Vector2(334, 312)
+[node name="Prop4" parent="." instance=ExtResource("reef_pillar")]
+position = Vector2(925, 247)
 scale = Vector2(-2, 2)
 
-[node name="Prop5" parent="." instance=ExtResource("reef_pillar")]
-position = Vector2(942, 214)
+[node name="Prop5" parent="." instance=ExtResource("fan_coral")]
+position = Vector2(513, 253)
 scale = Vector2(2, 2)
 
-[node name="Prop6" parent="." instance=ExtResource("fan_coral")]
-position = Vector2(424, 241)
-scale = Vector2(2, 2)
-
-[node name="Prop7" parent="." instance=ExtResource("fan_coral")]
-position = Vector2(514, 293)
+[node name="Prop6" parent="." instance=ExtResource("kelp_tuft")]
+position = Vector2(751, 266)
 scale = Vector2(-2, 2)
 
-[node name="Prop8" parent="." instance=ExtResource("kelp_tuft")]
-position = Vector2(764, 240)
+[node name="Prop7" parent="." instance=ExtResource("kelp_tuft")]
+position = Vector2(844, 258)
 scale = Vector2(2, 2)
 
-[node name="Prop9" parent="." instance=ExtResource("kelp_tuft")]
-position = Vector2(854, 292)
+[node name="Prop8" parent="." instance=ExtResource("silverfish_pool")]
+position = Vector2(361, 520)
+scale = Vector2(2, 2)
+
+[node name="Prop9" parent="." instance=ExtResource("pearl_clam")]
+position = Vector2(445, 544)
 scale = Vector2(-2, 2)
 
-[node name="Prop10" parent="." instance=ExtResource("silverfish_pool")]
-position = Vector2(276, 515)
+[node name="Prop10" parent="." instance=ExtResource("sea_grass")]
+position = Vector2(391, 287)
 scale = Vector2(2, 2)
 
-[node name="Prop11" parent="." instance=ExtResource("silverfish_pool")]
-position = Vector2(366, 567)
+[node name="Prop11" parent="." instance=ExtResource("sea_grass")]
+position = Vector2(360, 308)
 scale = Vector2(-2, 2)
 
-[node name="Prop12" parent="." instance=ExtResource("pearl_clam")]
-position = Vector2(454, 525)
+[node name="Prop12" parent="." instance=ExtResource("sea_grass")]
+position = Vector2(859, 241)
 scale = Vector2(2, 2)
 
-[node name="Prop13" parent="." instance=ExtResource("pearl_clam")]
-position = Vector2(544, 577)
+[node name="Prop13" parent="." instance=ExtResource("sea_grass")]
+position = Vector2(890, 262)
 scale = Vector2(-2, 2)
 
 [node name="Prop14" parent="." instance=ExtResource("sea_grass")]
-position = Vector2(192, 253)
+position = Vector2(867, 221)
 scale = Vector2(2, 2)
 
 [node name="Prop15" parent="." instance=ExtResource("sea_grass")]
-position = Vector2(400, 180)
-scale = Vector2(-2, 2)
+position = Vector2(561, 268)
+scale = Vector2(2, 2)
 
 [node name="Prop16" parent="." instance=ExtResource("sea_grass")]
-position = Vector2(543, 288)
-scale = Vector2(2, 2)
+position = Vector2(530, 289)
+scale = Vector2(-2, 2)
 
 [node name="Prop17" parent="." instance=ExtResource("sea_grass")]
-position = Vector2(865, 183)
-scale = Vector2(-2, 2)
+position = Vector2(691, 267)
+scale = Vector2(2, 2)
 
 [node name="Prop18" parent="." instance=ExtResource("sea_grass")]
-position = Vector2(1116, 301)
-scale = Vector2(2, 2)
+position = Vector2(722, 288)
+scale = Vector2(-2, 2)
 
 [node name="Prop19" parent="." instance=ExtResource("sea_grass")]
-position = Vector2(198, 492)
-scale = Vector2(-2, 2)
+position = Vector2(403, 542)
+scale = Vector2(2, 2)
 
 [node name="Prop20" parent="." instance=ExtResource("sea_grass")]
-position = Vector2(383, 588)
-scale = Vector2(2, 2)
+position = Vector2(372, 563)
+scale = Vector2(-2, 2)
 
 [node name="Prop21" parent="." instance=ExtResource("sea_grass")]
-position = Vector2(560, 464)
-scale = Vector2(-2, 2)
+position = Vector2(395, 522)
+scale = Vector2(2, 2)
 
 [node name="Prop22" parent="." instance=ExtResource("sea_grass")]
-position = Vector2(757, 589)
+position = Vector2(391, 552)
 scale = Vector2(2, 2)
 
-[node name="Prop23" parent="." instance=ExtResource("blue_shells")]
-position = Vector2(420, 204)
-scale = Vector2(2, 2)
-
-[node name="Prop24" parent="." instance=ExtResource("blue_shells")]
-position = Vector2(903, 300)
+[node name="Prop23" parent="." instance=ExtResource("sea_grass")]
+position = Vector2(422, 573)
 scale = Vector2(-2, 2)
 
-[node name="Prop25" parent="." instance=ExtResource("blue_shells")]
-position = Vector2(914, 572)
+[node name="Prop24" parent="." instance=ExtResource("blue_shells")]
+position = Vector2(436, 204)
 scale = Vector2(2, 2)
+
+[node name="Prop25" parent="." instance=ExtResource("sea_grass")]
+position = Vector2(898, 572)
+scale = Vector2(-2, 2)
 
 [node name="ResourceAreas" type="Node2D" parent="."]
 visible = false

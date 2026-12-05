@@ -337,10 +337,3 @@ metadata/materials = ["wood_fiber"]
 polygon = PackedVector2Array(805, 400, 1017, 400, 1054, 451, 1037, 555, 819, 555, 788, 486)
 color = Color(0.9, 0.75, 0.3, 0.3)
 metadata/materials = ["wood_bamboo"]
-
-[node name="ArtSolids" type="StaticBody2D" parent="."]
-collision_layer = 32
-collision_mask = 16
-
-[node name="AncientTrunk" type="CollisionPolygon2D" parent="ArtSolids"]
-polygon = PackedVector2Array(414, 242, 449, 242, 456, 284, 478, 310, 443, 318, 424, 305, 403, 313, 410, 285)

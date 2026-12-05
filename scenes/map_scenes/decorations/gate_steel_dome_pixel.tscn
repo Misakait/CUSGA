@@ -5,9 +5,8 @@
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/iron_pillar.tscn" id="iron_pillar"]
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/iron_outcrop.tscn" id="iron_outcrop"]
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/magnet_spires.tscn" id="magnet_spires"]
-[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/wire_coil.tscn" id="wire_coil"]
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/cable_reeds.tscn" id="cable_reeds"]
-[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/broken_pipe.tscn" id="broken_pipe"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/gold_sand.tscn" id="gold_sand"]
 
 [node name="PixelScenery" type="Node2D"]
 texture_filter = 1
@@ -17,68 +16,56 @@ position = Vector2(720, 280)
 scale = Vector2(2, 2)
 
 [node name="Prop2" parent="." instance=ExtResource("copper_tree")]
-position = Vector2(244, 270)
-scale = Vector2(2, 2)
-
-[node name="Prop3" parent="." instance=ExtResource("copper_tree")]
-position = Vector2(334, 322)
+position = Vector2(227, 303)
 scale = Vector2(-2, 2)
 
-[node name="Prop4" parent="." instance=ExtResource("iron_pillar")]
-position = Vector2(942, 272)
+[node name="Prop3" parent="." instance=ExtResource("iron_pillar")]
+position = Vector2(1031, 284)
 scale = Vector2(2, 2)
 
-[node name="Prop5" parent="." instance=ExtResource("iron_pillar")]
-position = Vector2(1032, 324)
+[node name="Prop4" parent="." instance=ExtResource("iron_outcrop")]
+position = Vector2(379, 301)
 scale = Vector2(-2, 2)
 
-[node name="Prop6" parent="." instance=ExtResource("iron_outcrop")]
-position = Vector2(392, 275)
+[node name="Prop5" parent="." instance=ExtResource("magnet_spires")]
+position = Vector2(817, 255)
 scale = Vector2(2, 2)
 
-[node name="Prop7" parent="." instance=ExtResource("iron_outcrop")]
-position = Vector2(482, 327)
+[node name="Prop6" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(192, 318)
 scale = Vector2(-2, 2)
 
-[node name="Prop8" parent="." instance=ExtResource("magnet_spires")]
-position = Vector2(732, 250)
+[node name="Prop7" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(1079, 299)
 scale = Vector2(2, 2)
 
-[node name="Prop9" parent="." instance=ExtResource("magnet_spires")]
-position = Vector2(822, 302)
+[node name="Prop8" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(1048, 320)
 scale = Vector2(-2, 2)
 
-[node name="Prop10" parent="." instance=ExtResource("wire_coil")]
-position = Vector2(244, 485)
+[node name="Prop9" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(1071, 279)
 scale = Vector2(2, 2)
 
-[node name="Prop11" parent="." instance=ExtResource("wire_coil")]
-position = Vector2(334, 553)
+[node name="Prop10" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(319, 302)
+scale = Vector2(2, 2)
+
+[node name="Prop11" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(350, 323)
 scale = Vector2(-2, 2)
 
 [node name="Prop12" parent="." instance=ExtResource("cable_reeds")]
-position = Vector2(511, 288)
+position = Vector2(859, 277)
 scale = Vector2(2, 2)
 
 [node name="Prop13" parent="." instance=ExtResource("cable_reeds")]
-position = Vector2(833, 183)
+position = Vector2(828, 298)
 scale = Vector2(-2, 2)
 
-[node name="Prop14" parent="." instance=ExtResource("cable_reeds")]
-position = Vector2(1084, 301)
+[node name="Prop14" parent="." instance=ExtResource("gold_sand")]
+position = Vector2(404, 204)
 scale = Vector2(2, 2)
-
-[node name="Prop15" parent="." instance=ExtResource("cable_reeds")]
-position = Vector2(528, 464)
-scale = Vector2(-2, 2)
-
-[node name="Prop16" parent="." instance=ExtResource("broken_pipe")]
-position = Vector2(420, 204)
-scale = Vector2(2, 2)
-
-[node name="Prop17" parent="." instance=ExtResource("broken_pipe")]
-position = Vector2(903, 300)
-scale = Vector2(-2, 2)
 
 [node name="ResourceAreas" type="Node2D" parent="."]
 visible = false

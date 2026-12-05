@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/ember_crystal.tscn" id="ember_crystal"]
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/fire_ore.tscn" id="fire_ore"]
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/cinder_grass.tscn" id="cinder_grass"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/ash_drift.tscn" id="ash_drift"]
 
 [node name="PixelScenery" type="Node2D"]
 texture_filter = 1
@@ -17,76 +18,84 @@ position = Vector2(720, 280)
 scale = Vector2(2, 2)
 
 [node name="Prop2" parent="." instance=ExtResource("charred_log")]
-position = Vector2(244, 265)
+position = Vector2(349, 307)
 scale = Vector2(2, 2)
 
-[node name="Prop3" parent="." instance=ExtResource("charred_log")]
-position = Vector2(334, 317)
+[node name="Prop3" parent="." instance=ExtResource("basalt_stack")]
+position = Vector2(909, 248)
 scale = Vector2(-2, 2)
 
-[node name="Prop4" parent="." instance=ExtResource("basalt_stack")]
-position = Vector2(910, 243)
+[node name="Prop4" parent="." instance=ExtResource("obsidian_spires")]
+position = Vector2(517, 289)
 scale = Vector2(2, 2)
 
-[node name="Prop5" parent="." instance=ExtResource("basalt_stack")]
-position = Vector2(1000, 295)
+[node name="Prop5" parent="." instance=ExtResource("ember_tree")]
+position = Vector2(715, 310)
 scale = Vector2(-2, 2)
 
-[node name="Prop6" parent="." instance=ExtResource("obsidian_spires")]
-position = Vector2(424, 270)
+[node name="Prop6" parent="." instance=ExtResource("ember_crystal")]
+position = Vector2(829, 535)
 scale = Vector2(2, 2)
 
-[node name="Prop7" parent="." instance=ExtResource("obsidian_spires")]
-position = Vector2(514, 322)
+[node name="Prop7" parent="." instance=ExtResource("fire_ore")]
+position = Vector2(441, 532)
 scale = Vector2(-2, 2)
 
-[node name="Prop8" parent="." instance=ExtResource("ember_tree")]
-position = Vector2(732, 245)
+[node name="Prop8" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(401, 292)
 scale = Vector2(2, 2)
 
-[node name="Prop9" parent="." instance=ExtResource("ember_tree")]
-position = Vector2(822, 297)
+[node name="Prop9" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(370, 313)
 scale = Vector2(-2, 2)
 
-[node name="Prop10" parent="." instance=ExtResource("ember_crystal")]
-position = Vector2(740, 523)
+[node name="Prop10" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(867, 270)
 scale = Vector2(2, 2)
 
-[node name="Prop11" parent="." instance=ExtResource("ember_crystal")]
-position = Vector2(830, 575)
+[node name="Prop11" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(898, 291)
 scale = Vector2(-2, 2)
 
-[node name="Prop12" parent="." instance=ExtResource("fire_ore")]
-position = Vector2(454, 506)
+[node name="Prop12" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(875, 250)
 scale = Vector2(2, 2)
 
-[node name="Prop13" parent="." instance=ExtResource("fire_ore")]
-position = Vector2(544, 558)
-scale = Vector2(-2, 2)
+[node name="Prop13" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(571, 297)
+scale = Vector2(2, 2)
 
 [node name="Prop14" parent="." instance=ExtResource("cinder_grass")]
-position = Vector2(511, 288)
-scale = Vector2(2, 2)
-
-[node name="Prop15" parent="." instance=ExtResource("cinder_grass")]
-position = Vector2(833, 183)
+position = Vector2(540, 318)
 scale = Vector2(-2, 2)
 
+[node name="Prop15" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(649, 272)
+scale = Vector2(2, 2)
+
 [node name="Prop16" parent="." instance=ExtResource("cinder_grass")]
-position = Vector2(528, 464)
+position = Vector2(680, 293)
 scale = Vector2(-2, 2)
 
 [node name="Prop17" parent="." instance=ExtResource("cinder_grass")]
-position = Vector2(725, 589)
+position = Vector2(877, 550)
 scale = Vector2(2, 2)
 
-[node name="Prop18" parent="." instance=ExtResource("lava_basin")]
-position = Vector2(420, 204)
-scale = Vector2(2, 2)
-
-[node name="Prop19" parent="." instance=ExtResource("lava_basin")]
-position = Vector2(903, 300)
+[node name="Prop18" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(846, 571)
 scale = Vector2(-2, 2)
+
+[node name="Prop19" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(869, 530)
+scale = Vector2(2, 2)
+
+[node name="Prop20" parent="." instance=ExtResource("cinder_grass")]
+position = Vector2(381, 533)
+scale = Vector2(2, 2)
+
+[node name="Prop21" parent="." instance=ExtResource("ash_drift")]
+position = Vector2(404, 204)
+scale = Vector2(2, 2)
 
 [node name="ResourceAreas" type="Node2D" parent="."]
 visible = false

@@ -16,6 +16,16 @@ texture = ExtResource("texture")
 centered = false
 offset = Vector2(-56.0, -100)
 
+[node name="Footprint" type="StaticBody2D" parent="."]
+collision_layer = 32
+collision_mask = 16
+
+[node name="Base1" type="CollisionPolygon2D" parent="Footprint"]
+polygon = PackedVector2Array(-40, -22, -27, -22, -23, -18, -23, -11, -27, -7, -40, -7, -44, -11, -44, -18)
+
+[node name="Base2" type="CollisionPolygon2D" parent="Footprint"]
+polygon = PackedVector2Array(28, -22, 41, -22, 45, -18, 45, -11, 41, -7, 28, -7, 24, -11, 24, -18)
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
 [node name="Proximity" type="Area2D" parent="."]

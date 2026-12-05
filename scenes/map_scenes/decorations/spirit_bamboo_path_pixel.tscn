@@ -199,7 +199,7 @@ position = Vector2(878, 209)
 scale = Vector2(2, 2)
 
 [node name="GrassTuft45" parent="." instance=ExtResource("grass")]
-position = Vector2(985, 255)
+position = Vector2(969, 255)
 scale = Vector2(2, 2)
 
 [node name="GrassTuft46" parent="." instance=ExtResource("grass")]
@@ -370,7 +370,3 @@ metadata/materials = ["wood_bamboo"]
 polygon = PackedVector2Array(787, 462, 1020, 463, 1042, 514, 1022, 581, 786, 581)
 color = Color(0.9, 0.75, 0.3, 0.3)
 metadata/materials = ["wood_bamboo"]
-
-[node name="ArtSolids" type="StaticBody2D" parent="."]
-collision_layer = 32
-collision_mask = 16

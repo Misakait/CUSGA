@@ -86,7 +86,7 @@ position = Vector2(836, 228)
 scale = Vector2(-2, 2)
 
 [node name="Bamboo18" parent="." instance=ExtResource("bamboo")]
-position = Vector2(1010, 285)
+position = Vector2(1010, 309)
 scale = Vector2(-2, 2)
 
 [node name="Bamboo19" parent="." instance=ExtResource("bamboo")]
@@ -138,7 +138,7 @@ position = Vector2(697, 483)
 scale = Vector2(-2, 2)
 
 [node name="Fern31" parent="." instance=ExtResource("fern")]
-position = Vector2(1045, 560)
+position = Vector2(1029, 560)
 scale = Vector2(2, 2)
 
 [node name="GrassTuft32" parent="." instance=ExtResource("grass_tuft")]
@@ -186,7 +186,7 @@ position = Vector2(861, 582)
 scale = Vector2(-2, 2)
 
 [node name="GrassTuft43" parent="." instance=ExtResource("grass_tuft")]
-position = Vector2(1065, 513)
+position = Vector2(1049, 497)
 scale = Vector2(2, 2)
 
 [node name="FallenLeaves44" parent="." instance=ExtResource("fallen_leaves")]
@@ -240,7 +240,3 @@ metadata/materials = ["wood_fiber"]
 polygon = PackedVector2Array(701, 427, 1032, 427, 1062, 488, 1042, 596, 711, 596)
 color = Color(0.5, 0.9, 0.55, 0.3)
 metadata/materials = ["wood_herb", "wood_mushroom", "wood_seed", "wood_honey"]
-
-[node name="ArtSolids" type="StaticBody2D" parent="."]
-collision_layer = 32
-collision_mask = 16

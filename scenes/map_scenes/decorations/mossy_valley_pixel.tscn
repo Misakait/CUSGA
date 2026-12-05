@@ -32,7 +32,7 @@ position = Vector2(453, 312)
 scale = Vector2(2, 2)
 
 [node name="HollowStump4" parent="." instance=ExtResource("hollow_stump")]
-position = Vector2(236, 315)
+position = Vector2(236, 259)
 scale = Vector2(2, 2)
 
 [node name="MossRock5" parent="." instance=ExtResource("moss_rock")]
@@ -40,7 +40,7 @@ position = Vector2(914, 232)
 scale = Vector2(2, 2)
 
 [node name="MossRock6" parent="." instance=ExtResource("moss_rock")]
-position = Vector2(1021, 285)
+position = Vector2(1029, 285)
 scale = Vector2(-2, 2)
 
 [node name="SpiritStone7" parent="." instance=ExtResource("spirit_stone")]
@@ -48,7 +48,7 @@ position = Vector2(863, 280)
 scale = Vector2(2, 2)
 
 [node name="BerryBush8" parent="." instance=ExtResource("berry_bush")]
-position = Vector2(253, 488)
+position = Vector2(261, 504)
 scale = Vector2(2, 2)
 
 [node name="BerryBush9" parent="." instance=ExtResource("berry_bush")]
@@ -112,7 +112,7 @@ position = Vector2(538, 275)
 scale = Vector2(-2, 2)
 
 [node name="LeafBush24" parent="." instance=ExtResource("leaf_bush")]
-position = Vector2(287, 324)
+position = Vector2(311, 300)
 scale = Vector2(2, 2)
 
 [node name="Fern25" parent="." instance=ExtResource("fern")]
@@ -124,7 +124,7 @@ position = Vector2(1060, 281)
 scale = Vector2(2, 2)
 
 [node name="LeafBush27" parent="." instance=ExtResource("leaf_bush")]
-position = Vector2(192, 497)
+position = Vector2(200, 505)
 scale = Vector2(-2, 2)
 
 [node name="Fern28" parent="." instance=ExtResource("fern")]
@@ -168,7 +168,7 @@ position = Vector2(977, 328)
 scale = Vector2(-2, 2)
 
 [node name="GrassTuft38" parent="." instance=ExtResource("grass_tuft")]
-position = Vector2(201, 456)
+position = Vector2(201, 504)
 scale = Vector2(2, 2)
 
 [node name="GrassTuft39" parent="." instance=ExtResource("grass_tuft")]
@@ -246,7 +246,3 @@ metadata/materials = ["wood_fiber"]
 polygon = PackedVector2Array(701, 427, 1032, 427, 1062, 488, 1042, 596, 711, 596)
 color = Color(0.5, 0.9, 0.55, 0.3)
 metadata/materials = ["wood_herb", "wood_mushroom", "wood_seed", "wood_honey"]
-
-[node name="ArtSolids" type="StaticBody2D" parent="."]
-collision_layer = 32
-collision_mask = 16

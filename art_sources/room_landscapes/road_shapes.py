@@ -5,6 +5,8 @@ import json
 import math
 from pathlib import Path
 import re
+from PIL import Image, ImageDraw
+from prop_footprints import FOOTPRINTS
 
 ROOT = Path(__file__).resolve().parents[2]
 MAPS = json.loads((ROOT / 'resources/content/content_manifest.json').read_text(encoding='utf8'))['maps']
@@ -74,25 +76,59 @@ def design(kind, vertical, horizontal):
     return STYLES[mode], chains
 
 
+def solid_cells(scenery_text, ground):
+    """用单件景物实际采用的多边形裁出占地；镜像只改变左右，拱门两柱分别计算。"""
+    references = {ref: name for name, ref in re.findall(
+        r'path="res://scenes/map_scenes/decorations/props/([^"/]+)\.tscn" id="([^"]+)"', scenery_text)}
+    x0 = min(x for x, y in ground)
+    y0 = min(y for x, y in ground)
+    size = ((max(x for x, y in ground) - x0 + 1) * 16, (max(y for x, y in ground) - y0 + 1) * 16)
+    mask = Image.new('1', size)
+    brush = ImageDraw.Draw(mask)
+    props = re.findall(r'parent="\." instance=ExtResource\("([^"]+)"\)\][^\[]*?'
+                       r'position = Vector2\(([-\d.]+), ([-\d.]+)\)\n'
+                       r'scale = Vector2\(([-\d.]+), ([-\d.]+)\)', scenery_text)
+    for ref, x, y, sx, sy in props:
+        for poly in FOOTPRINTS.get(references[ref], []):
+            brush.polygon([(round(float(x) + px * float(sx)) - x0 * 16,
+                            round(float(y) + py * float(sy)) - y0 * 16) for px, py in poly], fill=1)
+    occupied = set()
+    for cell in ground:
+        x, y = (cell[0] - x0) * 16, (cell[1] - y0) * 16
+        if mask.crop((x, y, x + 16, y + 16)).getbbox():
+            occupied.add(cell)
+    return occupied
+
+
 def build(kind, ground, layers, scenery_text):
     """在真实地面上布路，遇水洞、障碍与大景物脚下时绕行。"""
-    blocked = set()
+    blocked = solid_cells(scenery_text, ground)
     for name,cells in layers.items():
         if '/Boundary/' in name or '/Obstack/' in name:
             blocked |= {(c[0],c[1]) for c in cells}
-    if '[node name="ArtSolids"' in scenery_text:
-        # 古树有真实树干碰撞，路面避开其外接矩形，不能只避开贴图脚点。
-        solids=scenery_text.split('[node name="ArtSolids"',1)[1]
-        for serialized in re.findall(r'polygon = PackedVector2Array\(([^)]+)\)',solids):
-            numbers=[float(v.strip()) for v in serialized.split(',')]
-            xs,ys=numbers[::2],numbers[1::2]
-            blocked |= {(x,y) for x in range(math.floor(min(xs)/16),math.ceil(max(xs)/16)+1)
-                        for y in range(math.floor(min(ys)/16),math.ceil(max(ys)/16)+1)}
     available = ground - blocked
     # 图集里整片障碍包含装饰边缘，路心还留一格余量，让角色能走。
     safe = {p for p in available if all((p[0]+dx,p[1]+dy) in available for dx,dy in DIRS[:4])}
     if not safe:
         raise ValueError(kind+'没有可布路地面')
+    # 池岸与石壁之间偶尔有只能容下一格的夹缝。控制点应吸附到能连续行走的主区域。
+    remaining = safe.copy()
+    largest = set()
+    while remaining:
+        first = remaining.pop()
+        pocket = {first}
+        pending = [first]
+        while pending:
+            x, y = pending.pop()
+            for dx, dy in DIRS[:4]:
+                point = (x + dx, y + dy)
+                if point in remaining:
+                    remaining.remove(point)
+                    pocket.add(point)
+                    pending.append(point)
+        if len(pocket) > len(largest):
+            largest = pocket
+    safe = largest
     up = layers['MapContainer/BridgeContainer/UpBridge']
     left = layers['MapContainer/BridgeContainer/LeftBridge']
     vertical = (min(c[0] for c in up)+max(c[0] for c in up)+1)*8

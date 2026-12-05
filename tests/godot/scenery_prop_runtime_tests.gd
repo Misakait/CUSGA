@@ -1,6 +1,6 @@
 extends Node
 
-## 用真实物理进出检测区，验证独立景物的淡化、动画、暂停和快速折返。
+## 使用正式玩家的脚部碰撞体，验证景物淡化、动画、实体阻挡和可通行区域。
 
 var _checks: int = 0
 var _failed: int = 0
@@ -13,15 +13,10 @@ func _ready() -> void:
 	viewport.world_2d = World2D.new()
 	viewport.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(viewport)
-	var player := CharacterBody2D.new()
-	player.collision_layer = 16
-	player.collision_mask = 0
-	player.add_to_group(&"Player")
-	var collider := CollisionShape2D.new()
-	var circle := CircleShape2D.new()
-	circle.radius = 6
-	collider.shape = circle
-	player.add_child(collider)
+	# 直接使用正式玩家的横向胶囊、偏移和缩放，只让测试驱动移动。
+	var player_scene := preload("res://scenes/player_scenes/PlayerChar.tscn")
+	var player := player_scene.instantiate() as CharacterBody2D
+	player.get_node("PlayerState").process_mode = Node.PROCESS_MODE_DISABLED
 	player.position = Vector2(1100, 650)
 	viewport.add_child(player)
 	var names: Array[String] = []
@@ -66,10 +61,52 @@ func _ready() -> void:
 			await get_tree().create_timer(0.3).timeout
 			_check(is_equal_approx(prop.modulate.a, 0.35), "快速折返不能残留错误透明度")
 			player.position = Vector2(1100, 650)
+		await _check_walkable_space(player, prop, prop_name)
 		prop.queue_free()
 		await get_tree().process_frame
 	viewport.queue_free()
 	print("SCENERY_PROP_RESULT checks=%d failed=%d scenes=%d" % [_checks, _failed, names.size()])
+
+
+func _check_walkable_space(player: CharacterBody2D, prop: Node2D, prop_name: String) -> void:
+	var solid := prop.get_node_or_null("Footprint") as StaticBody2D
+	var feet := player.get_node("CollisionShape2D") as CollisionShape2D
+	var foot_offset := feet.global_position - player.global_position
+	if prop_name in ["ancient_tree", "moss_rock", "market_stall", "root_arch",
+			"sandstone_stack", "reef_pillar", "basalt_stack", "iron_pillar"]:
+		_check(solid != null, "%s 应在根脚处提供实体" % prop_name)
+		if solid == null:
+			return
+		_check(solid.collision_layer == 32 and solid.collision_mask == 16, "%s 实体的物理层应与正式玩家配对" % prop_name)
+		for facing: int in [1, -1]:
+			prop.transform = Transform2D(0.0, Vector2(2 * facing, 2), 0.0, prop.position)
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			# 从图上看得见的脚部向北走；拱门测左门柱，翻面后还要命中同一根柱。
+			var local_foot_x := -40.0 if prop_name == "root_arch" else 0.0
+			var center := prop.to_global(Vector2(local_foot_x, 0))
+			player.global_position = center + Vector2(0, 70) - foot_offset
+			var hit := player.move_and_collide(Vector2(0, -150))
+			_check(hit != null and hit.get_collider() == solid, "%s 朝向%d正面行走应被脚部挡住" % [prop_name, facing])
+			# 从命中位置稍退一步，沿外侧真正走完三段绕行路线。
+			player.move_and_collide(Vector2(0, 18))
+			var texture := (prop.get_node("Sprite2D") as Sprite2D).texture
+			var side := Vector2(texture.get_width() * 2 + 36, 0)
+			var around := player.move_and_collide(side)
+			var beyond := player.move_and_collide(Vector2(0, -110))
+			var behind := player.move_and_collide(-side)
+			_check(around == null and beyond == null and behind == null, "%s 朝向%d应能从侧面绕至背后" % [prop_name, facing])
+		prop.transform = Transform2D(0.0, Vector2(2, 2), 0.0, prop.position)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+	if prop_name == "root_arch" or prop_name == "grass_tuft":
+		player.global_position = prop.global_position + Vector2(0, 65) - foot_offset
+		_check(player.move_and_collide(Vector2(0, -140)) == null, "%s 中央应允许角色穿行" % prop_name)
+	if prop_name == "ancient_tree":
+		# 在树冠高度水平穿过，即使淡化区域已触发也允许从树后横穿。
+		player.global_position = prop.global_position + Vector2(-108, -128) - foot_offset
+		_check(player.move_and_collide(Vector2(216, 0)) == null, "树冠下应能横穿")
+	player.position = Vector2(1100, 650)
 
 
 func _check(ok: bool, message: String) -> void:

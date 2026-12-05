@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/magnet_spires.tscn" id="magnet_spires"]
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/cable_reeds.tscn" id="cable_reeds"]
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/broken_pipe.tscn" id="broken_pipe"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/props/gold_sand.tscn" id="gold_sand"]
 
 [node name="PixelScenery" type="Node2D"]
 texture_filter = 1
@@ -21,88 +22,96 @@ position = Vector2(1072, 285)
 scale = Vector2(-2, 2)
 
 [node name="Prop3" parent="." instance=ExtResource("copper_tree")]
-position = Vector2(195, 471)
+position = Vector2(195, 455)
 scale = Vector2(2, 2)
 
 [node name="Prop4" parent="." instance=ExtResource("copper_tree")]
-position = Vector2(260, 250)
+position = Vector2(345, 255)
 scale = Vector2(2, 2)
 
-[node name="Prop5" parent="." instance=ExtResource("copper_tree")]
-position = Vector2(350, 302)
+[node name="Prop5" parent="." instance=ExtResource("iron_pillar")]
+position = Vector2(917, 247)
 scale = Vector2(-2, 2)
 
-[node name="Prop6" parent="." instance=ExtResource("iron_pillar")]
-position = Vector2(926, 228)
+[node name="Prop6" parent="." instance=ExtResource("iron_outcrop")]
+position = Vector2(509, 264)
 scale = Vector2(2, 2)
 
-[node name="Prop7" parent="." instance=ExtResource("iron_pillar")]
-position = Vector2(1016, 280)
+[node name="Prop7" parent="." instance=ExtResource("copper_boulders")]
+position = Vector2(743, 242)
 scale = Vector2(-2, 2)
 
-[node name="Prop8" parent="." instance=ExtResource("iron_outcrop")]
-position = Vector2(408, 231)
+[node name="Prop8" parent="." instance=ExtResource("silver_crystal")]
+position = Vector2(357, 507)
 scale = Vector2(2, 2)
 
-[node name="Prop9" parent="." instance=ExtResource("iron_outcrop")]
-position = Vector2(498, 283)
+[node name="Prop9" parent="." instance=ExtResource("magnet_spires")]
+position = Vector2(437, 496)
 scale = Vector2(-2, 2)
 
-[node name="Prop10" parent="." instance=ExtResource("copper_boulders")]
-position = Vector2(748, 230)
+[node name="Prop10" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(387, 277)
 scale = Vector2(2, 2)
 
-[node name="Prop11" parent="." instance=ExtResource("copper_boulders")]
-position = Vector2(838, 282)
+[node name="Prop11" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(356, 298)
 scale = Vector2(-2, 2)
 
-[node name="Prop12" parent="." instance=ExtResource("silver_crystal")]
-position = Vector2(260, 481)
+[node name="Prop12" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(863, 255)
 scale = Vector2(2, 2)
 
-[node name="Prop13" parent="." instance=ExtResource("silver_crystal")]
-position = Vector2(350, 533)
+[node name="Prop13" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(894, 276)
 scale = Vector2(-2, 2)
 
-[node name="Prop14" parent="." instance=ExtResource("magnet_spires")]
-position = Vector2(438, 491)
+[node name="Prop14" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(871, 235)
 scale = Vector2(2, 2)
 
-[node name="Prop15" parent="." instance=ExtResource("magnet_spires")]
-position = Vector2(528, 543)
-scale = Vector2(-2, 2)
+[node name="Prop15" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(575, 258)
+scale = Vector2(2, 2)
 
 [node name="Prop16" parent="." instance=ExtResource("cable_reeds")]
-position = Vector2(384, 180)
+position = Vector2(544, 279)
 scale = Vector2(-2, 2)
 
 [node name="Prop17" parent="." instance=ExtResource("cable_reeds")]
-position = Vector2(527, 288)
+position = Vector2(695, 257)
 scale = Vector2(2, 2)
 
 [node name="Prop18" parent="." instance=ExtResource("cable_reeds")]
-position = Vector2(849, 183)
+position = Vector2(726, 278)
 scale = Vector2(-2, 2)
 
 [node name="Prop19" parent="." instance=ExtResource("cable_reeds")]
-position = Vector2(367, 588)
+position = Vector2(417, 508)
 scale = Vector2(2, 2)
 
 [node name="Prop20" parent="." instance=ExtResource("cable_reeds")]
-position = Vector2(544, 464)
+position = Vector2(386, 529)
 scale = Vector2(-2, 2)
 
-[node name="Prop21" parent="." instance=ExtResource("broken_pipe")]
-position = Vector2(420, 204)
+[node name="Prop21" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(409, 488)
 scale = Vector2(2, 2)
 
-[node name="Prop22" parent="." instance=ExtResource("broken_pipe")]
-position = Vector2(903, 300)
+[node name="Prop22" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(395, 518)
+scale = Vector2(2, 2)
+
+[node name="Prop23" parent="." instance=ExtResource("cable_reeds")]
+position = Vector2(426, 539)
 scale = Vector2(-2, 2)
 
-[node name="Prop23" parent="." instance=ExtResource("broken_pipe")]
+[node name="Prop24" parent="." instance=ExtResource("broken_pipe")]
+position = Vector2(420, 212)
+scale = Vector2(2, 2)
+
+[node name="Prop25" parent="." instance=ExtResource("gold_sand")]
 position = Vector2(914, 572)
-scale = Vector2(2, 2)
+scale = Vector2(-2, 2)
 
 [node name="ResourceAreas" type="Node2D" parent="."]
 visible = false

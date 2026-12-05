@@ -45,7 +45,7 @@ position = Vector2(1021, 285)
 scale = Vector2(-2, 2)
 
 [node name="BerryBush7" parent="." instance=ExtResource("berry_bush")]
-position = Vector2(253, 488)
+position = Vector2(325, 480)
 scale = Vector2(2, 2)
 
 [node name="BerryBush8" parent="." instance=ExtResource("berry_bush")]
@@ -53,7 +53,7 @@ position = Vector2(361, 532)
 scale = Vector2(-2, 2)
 
 [node name="LeafBush9" parent="." instance=ExtResource("leaf_bush")]
-position = Vector2(238, 570)
+position = Vector2(214, 586)
 scale = Vector2(2, 2)
 
 [node name="FiberGrass10" parent="." instance=ExtResource("fiber_grass")]
@@ -85,11 +85,11 @@ position = Vector2(631, 262)
 scale = Vector2(2, 2)
 
 [node name="SpiritStone17" parent="." instance=ExtResource("spirit_stone")]
-position = Vector2(535, 275)
+position = Vector2(535, 235)
 scale = Vector2(2, 2)
 
 [node name="SpiritStone18" parent="." instance=ExtResource("spirit_stone")]
-position = Vector2(735, 275)
+position = Vector2(751, 291)
 scale = Vector2(-2, 2)
 
 [node name="LeafBush19" parent="." instance=ExtResource("leaf_bush")]
@@ -117,7 +117,7 @@ position = Vector2(1060, 281)
 scale = Vector2(2, 2)
 
 [node name="LeafBush25" parent="." instance=ExtResource("leaf_bush")]
-position = Vector2(192, 497)
+position = Vector2(200, 585)
 scale = Vector2(-2, 2)
 
 [node name="Fern26" parent="." instance=ExtResource("fern")]
@@ -161,7 +161,7 @@ position = Vector2(977, 328)
 scale = Vector2(-2, 2)
 
 [node name="GrassTuft36" parent="." instance=ExtResource("grass_tuft")]
-position = Vector2(201, 456)
+position = Vector2(313, 432)
 scale = Vector2(2, 2)
 
 [node name="GrassTuft37" parent="." instance=ExtResource("grass_tuft")]
@@ -201,7 +201,7 @@ position = Vector2(848, 565)
 scale = Vector2(2, 2)
 
 [node name="WhiteFlowers46" parent="." instance=ExtResource("white_flowers")]
-position = Vector2(212, 531)
+position = Vector2(212, 587)
 scale = Vector2(2, 2)
 
 [node name="WhiteFlowers47" parent="." instance=ExtResource("white_flowers")]
@@ -213,11 +213,11 @@ position = Vector2(1046, 314)
 scale = Vector2(2, 2)
 
 [node name="Bamboo49" parent="." instance=ExtResource("bamboo")]
-position = Vector2(718, 271)
+position = Vector2(702, 279)
 scale = Vector2(2, 2)
 
 [node name="Bamboo50" parent="." instance=ExtResource("bamboo")]
-position = Vector2(788, 285)
+position = Vector2(804, 285)
 scale = Vector2(-2, 2)
 
 [node name="ResourceAreas" type="Node2D" parent="."]
@@ -252,7 +252,3 @@ metadata/materials = ["wood_herb", "wood_mushroom", "wood_seed", "wood_honey"]
 polygon = PackedVector2Array(657, 179, 811, 179, 827, 313, 659, 319)
 color = Color(0.5, 0.9, 0.55, 0.3)
 metadata/materials = ["wood_bamboo"]
-
-[node name="ArtSolids" type="StaticBody2D" parent="."]
-collision_layer = 32
-collision_mask = 16

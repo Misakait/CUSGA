@@ -3,17 +3,20 @@ from pathlib import Path
 import base64
 import colorsys
 import math
-import random
 import re
 import struct
 import sys
-from PIL import Image, ImageDraw
+from PIL import Image, ImageColor
 
 # 源稿目录交付可编辑素材，避免重建时混入本机的Python缓存。
 sys.dont_write_bytecode = True
 import draw_pixel_scenery as sprites
 import draw_wood_expansion as expansion
 import road_shapes
+from scenery_layout import settle_props
+from prop_footprints import scene_nodes
+from ground_art import ground_atlas, ground_variant
+from island_faces import add_island_face, make_face_tiles
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "res/content/scenery/wood"
@@ -23,64 +26,18 @@ NEIGHBORS = [(0,-1),(1,0),(0,1),(-1,0),(-1,-1),(1,-1),(1,1),(-1,1)]
 
 def make_tiles():
     """只画可复用的16像素小块，不生成整张地图贴图。"""
-    sheet = Image.new("RGBA", (256, 800))
-    palettes = [("#c4a16b", "#b18d5e", "#ddbd83"),
-                ("#558b43", "#4e8340", "#609649"),
-                ("#8c9951", "#7b8949", "#b0b162")]
-    for terrain, (base, shade, light) in enumerate(palettes):
-        for mask in range(256):
-            tile = Image.new("RGBA", (16,16), "#629746" if terrain == 0 else (0,0,0,0))
-            d = ImageDraw.Draw(tile)
-            north,east,south,west,nw,ne,se,sw = [bool(mask & (1<<i)) for i in range(8)]
-            inside = set()
-            for y in range(16):
-                for x in range(16):
-                    if not north and y < 2 + (1 if x in (0,1,14,15) else 0): continue
-                    if not south and y > 13 - (1 if x in (0,1,14,15) else 0): continue
-                    if not west and x < 2 + (1 if y in (0,1,14,15) else 0): continue
-                    if not east and x > 13 - (1 if y in (0,1,14,15) else 0): continue
-                    if not nw and x+y < 4: continue
-                    if not ne and (15-x)+y < 4: continue
-                    if not se and (15-x)+(15-y) < 4: continue
-                    if not sw and x+(15-y) < 4: continue
-                    inside.add((x,y))
-            for x,y in inside:
-                tile.putpixel((x,y), tuple(int(base[i:i+2],16) for i in (1,3,5))+(255,))
-                if (x,y-1) not in inside and y > 0: d.point((x,y), fill=shade)
-                if (x,y+1) not in inside and y < 15: d.point((x,y), fill=light)
-            rng = random.Random(117+terrain*300+mask)
-            for k in range(4 if terrain == 0 else 7):
-                x,y=rng.randint(2,12),rng.randint(2,13)
-                if all((x+dx,y) in inside for dx in (0,1,2)):
-                    d.line((x,y,x+1,y), fill=light if k%3 else shade)
-                    if terrain == 2: d.point((x+1,y-1), fill=light)
-            sheet.alpha_composite(tile, ((mask%16)*16, (terrain*16+mask//16)*16))
-    for v in range(8):
-        tile=Image.new("RGBA", (16,16), "#629746")
-        d=ImageDraw.Draw(tile)
-        rng=random.Random(150+v)
-        for k in range(2):
-            x,y=rng.randint(1,13),rng.randint(1,13)
-            d.line((x,y,x+1,y), fill="#69a04b" if k%2 else "#5b9043")
-        if v%3 == 0:
-            d.line((9,11,9,9), fill="#79ab50")
-            d.point((8,10),fill="#79ab50")
-        sheet.alpha_composite(tile,(v*16,768))
-        water=Image.new("RGBA",(16,16),'#4b9685')
-        wd=ImageDraw.Draw(water)
-        if v in [0,3,7]:
-            wd.line((3,7,8,7),fill='#76b6a1')
-            wd.point((9,6),fill='#76b6a1')
-        sheet.alpha_composite(water,(v*16,784))
-    sheet.save(ART/"wood_ground_tiles.png")
-    lines=['[gd_resource type="TileSet" format=3]', '',
-           '[ext_resource type="Texture2D" path="res://res/content/scenery/wood/wood_ground_tiles.png" id="texture"]', '',
+    colors = ("#669852", "#c3a26d", "#54875a", "#839554", "#459783")
+    make_face_tiles(ROOT)
+    ground_atlas("wood", colors).save(ART / "wood_ground_tiles.png")
+    grass_rgb, path_rgb = map(ImageColor.getrgb, colors[:2])
+    lines=['[gd_resource type="TileSet" format=3 uid="uid://c4qqn5orxqcms"]', '',
+           '[ext_resource type="Texture2D" uid="uid://ds0lgjkxhcdje" path="res://res/content/scenery/wood/wood_ground_tiles.png" id="texture"]', '',
            '[sub_resource type="TileSetAtlasSource" id="atlas"]', 'texture = ExtResource("texture")']
     for y in range(50):
         for x in range(8 if y >= 48 else 16):
             lines.append(f'{x}:{y}/0 = 0')
     lines += ['', '[resource]', 'sources/0 = SubResource("atlas")', '']
-    (ART/"wood_ground_tiles.tres").write_text('\n'.join(lines), encoding='utf8')
+    (ART/"wood_ground_tiles.tres").write_text('\n'.join(lines), encoding='utf8', newline='\n')
     # 桥口和外轮廓沿用既有图集的形状与碰撞，只生成样板专用配色副本。
     legacy=Image.open(ROOT/"res/UI/尘世原.png").convert("RGBA")
     for y in range(legacy.height):
@@ -91,11 +48,11 @@ def make_tiles():
             if .18 < h < .43 and s > .35:
                 # 保留原边缘草叶的明暗，但与新草地的主体色对齐。
                 ratio=(v-.64)*.65
-                rgb=tuple(max(0,min(255,round(c*(1+ratio)))) for c in (98,151,70))
+                rgb=tuple(max(0,min(255,round(c*(1+ratio)))) for c in grass_rgb)
                 legacy.putpixel((x,y),rgb+(a,))
             elif .055 < h < .16 and s > .25 and v > .4:
                 ratio=(v-.85)*.7
-                rgb=tuple(max(0,min(255,round(c*(1+ratio)))) for c in (196,161,107))
+                rgb=tuple(max(0,min(255,round(c*(1+ratio)))) for c in path_rgb)
                 legacy.putpixel((x,y),rgb+(a,))
     legacy.save(ART/"wood_edges_tiles.png")
 
@@ -124,7 +81,10 @@ def distance_to_path(x,y,points):
 
 
 def patch(x,y,ellipses):
-    return any(((x-cx)/rx)**2+((y-cy)/ry)**2 < 1+.07*math.sin(x*.05+y*.03) for cx,cy,rx,ry in ellipses)
+    # 让林下色带有偏斜、凹口和连片，避免每处资源都坐在同样的椭圆垫上。
+    sx = x + 13 * math.sin(y / 51 + x / 97) + 7 * math.sin(x / 36 - y / 63)
+    sy = y + 12 * math.sin(x / 39 + y / 97) + 5 * math.sin(y / 31)
+    return any(((sx-cx)/rx)**2 + ((sy-cy)/ry)**2 < 1 for cx,cy,rx,ry in ellipses)
 
 
 def terrain_cells(ground,kind):
@@ -201,6 +161,7 @@ def make_prop_scenes():
                       f'region_rect = Rect2(0, {cut}, {width}, {height-cut})']
         else:
             lines.append(f'offset = Vector2({-width/2}, {-height})')
+        lines += scene_nodes(name)
         lines += ['', '[node name="AnimationPlayer" type="AnimationPlayer" parent="."]']
         if name in moving:
             lines += ['libraries = {', '&"": SubResource("animations")', '}', 'autoplay = "sway"']
@@ -247,7 +208,6 @@ def place_scenery(kind):
                ('BerryBushes',['berry','leaf'],[(211,430),(356,425),(391,465),(381,563),(218,563),(201,501)]),
                ('FiberGrass',['wood_fiber'],[(388,462),(534,460),(578,511),(560,585),(386,580)]),
                ('BambooGrove',['wood_bamboo'],[(805,400),(1017,400),(1054,451),(1037,555),(819,555),(788,486)])]
-        solids=[('AncientTrunk',[(414,242),(449,242),(456,284),(478,310),(443,318),(424,305),(403,313),(410,285)])]
     else:
         for x,y in [(230,276),(303,261),(375,293),(453,213),(528,198),(595,227),
                     (810,273),(879,256),(963,289),(385,559),(470,535),(535,576),
@@ -272,7 +232,6 @@ def place_scenery(kind):
                ('FiberLower',['wood_fiber'],[(659,498),(789,496),(811,587),(665,593)]),
                ('BambooGrove',['wood_bamboo'],[(423,143),(601,143),(645,202),(637,262),(445,273),(411,230)]),
                ('BambooLower',['wood_bamboo'],[(787,462),(1020,463),(1042,514),(1022,581),(786,581)])]
-        solids=[]
     for x,y in branches:put('branch',x,y)
     for x,y in leaves:put('leaves',x,y,x%3==0)
     for x,y in grasses:put('grass',x,y,x%3==0)
@@ -283,10 +242,6 @@ def place_scenery(kind):
         lines += ['', f'[node name="{name}" type="Polygon2D" parent="ResourceAreas"]',
                   f'polygon = PackedVector2Array({flat})', 'color = Color(0.9, 0.75, 0.3, 0.3)',
                   'metadata/materials = ['+', '.join('"'+m+'"' for m in materials)+']']
-    lines += ['', '[node name="ArtSolids" type="StaticBody2D" parent="."]', 'collision_layer = 32', 'collision_mask = 16']
-    for name,points in solids:
-        lines += ['', f'[node name="{name}" type="CollisionPolygon2D" parent="ArtSolids"]',
-                  'polygon = PackedVector2Array('+', '.join(str(v) for pt in points for v in pt)+')']
     target=ROOT/f'scenes/map_scenes/decorations/{kind}_pixel.tscn'
     target.write_text('\n'.join(lines)+'\n', encoding='utf8')
 
@@ -312,9 +267,11 @@ def build_room(kind, surface_cells=None):
     text=target.read_text(encoding='utf8')
     layers=read_layers(text)
     ground={(c[0],c[1]) for c in layers['MapContainer/Ground/TileMapLayer']}
-    base=[(x,y,0,(x*13+y*7)%8,48,0) for x,y in sorted(ground)]
+    base=[(x,y,0,ground_variant(x, y),48,0) for x,y in sorted(ground)]
     surfaces=terrain_cells(ground,kind) if surface_cells is None else surface_cells
-    scenery=(ROOT/f'scenes/map_scenes/decorations/{kind}_pixel.tscn').read_text(encoding='utf8')
+    scenery_path = ROOT / f'scenes/map_scenes/decorations/{kind}_pixel.tscn'
+    scenery = settle_props(scenery_path.read_text(encoding='utf8'), layers, kind)
+    scenery_path.write_text(scenery, encoding='utf8', newline='\n')
     road,style=road_shapes.build(kind,ground,layers,scenery)
     # 资源地与落叶地继续沿用既有范围，只替换道路覆盖到的瓦片。
     surfaces=[c for c in surfaces if c[4]>=16 and (c[0],c[1]) not in road]+road_shapes.tiles(road)
@@ -326,7 +283,7 @@ def build_room(kind, surface_cells=None):
         text=re.sub(pattern,lambda m:m[1]+body,text,flags=re.S)
     holes=enclosed_holes(ground)
     if holes:
-        water=[(x,y,0,(x*13+y*7)%8,49,0) for x,y in sorted(holes)]
+        water=[(x,y,0,ground_variant(x, y),49,0) for x,y in sorted(holes)]
         body='z_index = -1\ntile_map_data = PackedByteArray("'+encode(water)+'")\ntile_set = ExtResource("wood_tiles")\n'
         pattern=r'(\[node name="WaterBasin"[^\n]*parent="MapContainer/Ground"[^\n]*\]\n)(.*?)(?=\n\[|\Z)'
         if re.search(pattern,text,re.S):text=re.sub(pattern,lambda m:m[1]+body,text,flags=re.S)
@@ -342,11 +299,11 @@ def build_room(kind, surface_cells=None):
         data=[]
         for x,y,*_ in cells:
             if (x,y) in ground:
-                data.append(surface_by_cell.get((x,y),(x,y,0,(x*13+y*7)%8,48,0)))
+                data.append(surface_by_cell.get((x,y),(x,y,0,ground_variant(x, y),48,0)))
             elif (x,y) in road:
                 mask=sum(1<<i for i,(dx,dy) in enumerate(NEIGHBORS) if (x+dx,y+dy) in combined)
                 data.append((x,y,0,mask%16,mask//16,0))
-            else:data.append((x,y,0,(x*13+y*7)%8,48,0))
+            else:data.append((x,y,0,ground_variant(x, y),48,0))
         name=path.rsplit('/',1)[1]
         pattern=r'(\[node name="'+name+r'"[^\n]*parent="MapContainer/BridgeContainer"[^\n]*\]\n)(.*?)(?=\n\[|\Z)'
         text=re.sub(pattern,lambda m:m[1]+'tile_map_data = PackedByteArray("'+encode(data)+'")\ntile_set = ExtResource("wood_tiles")\n',text,flags=re.S)
@@ -360,6 +317,7 @@ def build_room(kind, surface_cells=None):
     if '[node name="PixelScenery"' not in text:
         text+='\n[node name="PixelScenery" parent="MapContainer" instance=ExtResource("pixel_scenery")]\n'
     # 所有原有碰撞瓦片、地面格子和四向桥口均保留；只替换专用地面美术。
+    text = add_island_face(text, 'wood', kind, layers, ground, holes, encode)
     target.write_text(text,encoding='utf8',newline='\n')
     print(kind,'ground',len(base),'surface',len(surfaces))
 

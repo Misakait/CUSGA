@@ -3,24 +3,33 @@ from pathlib import Path
 import colorsys
 import json
 import math
-import random
 import re
 import sys
-from PIL import Image, ImageDraw
+from PIL import Image, ImageColor
 
 sys.dont_write_bytecode = True
 import build_wood_samples as base
 import draw_other_biomes as art
 import road_shapes
+from scenery_layout import settle_props
+from prop_footprints import scene_nodes
+from ground_art import ground_atlas, ground_variant, paint_edge_tiles
+from island_faces import add_island_face, make_face_tiles
 
 ROOT = base.ROOT
 MANIFEST = json.loads((ROOT / 'resources/content/content_manifest.json').read_text(encoding='utf8'))
 MAPS = [m for m in MANIFEST['maps'] if m['tier'] > 1]
 PALETTES = {
-    'earth': ('#baa171', '#d6bb85', '#ae9062', '#ac8062', '#85765f'),
-    'water': ('#7ba6a0', '#d4ceb0', '#5a9394', '#9ab9b2', '#3f7d8c'),
-    'fire': ('#71646b', '#b39b83', '#5d5967', '#967064', '#b05e4e'),
-    'gold': ('#7d8b78', '#c1b38b', '#657c70', '#9a9570', '#4e716c'),
+    'earth': ('#c29d70', '#d9b781', '#b58e61', '#ae7e62', '#88745a'),
+    'water': ('#6da7a2', '#c4c6a9', '#57969a', '#8db3a7', '#377e90'),
+    'fire': ('#726470', '#af9483', '#605a6b', '#926f68', '#b95d49'),
+    'gold': ('#788d7f', '#bfac84', '#637f77', '#99936f', '#4a766f'),
+}
+ORIGINAL_EDGES = {
+    'earth': 'res://res/UI/生态图集/土-生态/土-生态-地形瓦片.png',
+    'water': 'res://res/UI/生态图集/水-生态/水-生态.png',
+    'fire': 'res://res/UI/生态图集/火-生态/火-生态.png',
+    'gold': 'res://res/UI/生态图集/金-生态/金-生态.png',
 }
 MATERIAL_PROPS = {
     'earth': {'branch': 'dry_shrub', 'stone': 'sandstone_stack', 'earth_clay': 'clay_bank',
@@ -106,6 +115,7 @@ def make_prop_scenes():
                       f'region_rect = Rect2(0, {cut}, {width}, {height-cut})']
         else:
             lines.append(f'offset = Vector2({-width/2}, {-height})')
+        lines += scene_nodes(name)
         lines += ['', '[node name="AnimationPlayer" type="AnimationPlayer" parent="."]']
         if cut:
             lines += ['libraries = {', '&"": SubResource("animations")', '}', 'autoplay = "sway"']
@@ -118,63 +128,20 @@ def make_prop_scenes():
         (destination / f'{name}.tscn').write_text('\n'.join(lines), encoding='utf8')
 
 
-def rgb(value):
-    return tuple(bytes.fromhex(value.lstrip('#')))
-
-
-def mix(a, b, t):
-    return tuple(round(x + (y-x)*t) for x, y in zip(rgb(a), rgb(b)))
-
-
 def make_tiles(biome, texture_path):
     """生成16像素过渡块，边界图仅调色副本，旧图集和碰撞定义保留。"""
     dest = ROOT / f'res/content/scenery/{biome}'
-    ground, path, patch, mineral, basin = PALETTES[biome]
-    sheet = Image.new('RGBA', (256, 800))
-    for terrain, color in enumerate((path, patch, mineral)):
-        for mask in range(256):
-            tile = Image.new('RGBA', (16, 16), ground if terrain == 0 else (0, 0, 0, 0))
-            d = ImageDraw.Draw(tile)
-            n, e, s, w, nw, ne, se, sw = [bool(mask & (1 << i)) for i in range(8)]
-            inside = set()
-            for y in range(16):
-                for x in range(16):
-                    if not n and y < 2 + int(x in (0, 1, 14, 15)): continue
-                    if not s and y > 13 - int(x in (0, 1, 14, 15)): continue
-                    if not w and x < 2 + int(y in (0, 1, 14, 15)): continue
-                    if not e and x > 13 - int(y in (0, 1, 14, 15)): continue
-                    if not nw and x+y < 4: continue
-                    if not ne and 15-x+y < 4: continue
-                    if not se and 30-x-y < 4: continue
-                    if not sw and x+15-y < 4: continue
-                    inside.add((x, y))
-            for x, y in inside:
-                tile.putpixel((x, y), rgb(color) + (255,))
-                if (x, y-1) not in inside and y > 0: d.point((x, y), fill=mix(color, '#353d46', .12))
-                if (x, y+1) not in inside and y < 15: d.point((x, y), fill=mix(color, '#eee5c2', .18))
-            rng = random.Random(terrain*1000 + mask + 43)
-            for k in range(4):
-                x, y = rng.randint(2, 12), rng.randint(2, 13)
-                if all((x+dx, y) in inside for dx in (0, 1, 2)):
-                    d.line((x, y, x+1, y), fill=mix(color, '#e8deba' if k%2 else '#41484d', .12))
-            sheet.alpha_composite(tile, (mask%16*16, (terrain*16+mask//16)*16))
-    for row, color in ((48, ground), (49, basin)):
-        for variant in range(8):
-            tile = Image.new('RGBA', (16, 16), color)
-            d = ImageDraw.Draw(tile)
-            rng = random.Random(241+variant)
-            for k in range(2):
-                x, y = rng.randint(1, 12), rng.randint(2, 13)
-                d.line((x, y, x+(3 if row == 49 else 1), y), fill=mix(color, '#f3e7c2', .16))
-            sheet.alpha_composite(tile, (variant*16, row*16))
-    sheet.save(dest / f'{biome}_ground_tiles.png')
+    colors = PALETTES[biome]
+    ground, path = map(ImageColor.getrgb, colors[:2])
+    make_face_tiles(ROOT)
+    ground_atlas(biome, colors).save(dest / f'{biome}_ground_tiles.png')
     lines = ['[gd_resource type="TileSet" format=3]', '',
              f'[ext_resource type="Texture2D" path="res://res/content/scenery/{biome}/{biome}_ground_tiles.png" id="texture"]', '',
              '[sub_resource type="TileSetAtlasSource" id="atlas"]', 'texture = ExtResource("texture")']
     for y in range(50):
         for x in range(8 if y >= 48 else 16): lines.append(f'{x}:{y}/0 = 0')
     lines += ['', '[resource]', 'sources/0 = SubResource("atlas")', '']
-    (dest / f'{biome}_ground_tiles.tres').write_text('\n'.join(lines), encoding='utf8')
+    (dest / f'{biome}_ground_tiles.tres').write_text('\n'.join(lines), encoding='utf8', newline='\n')
     legacy = Image.open(ROOT / texture_path.removeprefix('res://')).convert('RGBA')
     # 依据原有明度保留像素边缘轮廓，只把底色统一到新地面。
     for y in range(legacy.height):
@@ -184,8 +151,32 @@ def make_tiles(biome, texture_path):
             _, sat, value = colorsys.rgb_to_hsv(r/255, g/255, b/255)
             target = path if sat < .12 and value > .75 else ground
             factor = .57 + value*.62
-            legacy.putpixel((x, y), tuple(min(255, round(c*factor)) for c in rgb(target)) + (a,))
+            legacy.putpixel((x, y), tuple(min(255, round(c*factor)) for c in target) + (a,))
+    paint_edge_tiles(legacy, biome, ground)
     legacy.save(dest / f'{biome}_edges_tiles.png')
+
+
+def bind_edges(text, biome):
+    """将同一原图的外部与内嵌纹理引用统一切到手绘版；保留各图集源的坐标与碰撞。"""
+    source = ORIGINAL_EDGES[biome]
+    texture = f'res://res/content/scenery/{biome}/{biome}_edges_tiles.png'
+    text = re.sub(r'\[ext_resource type="Texture2D"[^\n]*path="'+re.escape(source)+r'"[^\n]*id="([^"]+)"\]',
+                  lambda m: f'[ext_resource type="Texture2D" path="{texture}" id="{m[1]}"]', text)
+    edge = re.search(r'\[ext_resource type="Texture2D"[^\n]*path="'+re.escape(texture)+r'"[^\n]*id="([^"]+)"', text)
+    if not edge:
+        raise ValueError(f'{biome}房间缺少边界图集纹理')
+    # 一部分旧桥将原 PNG 的导入路径直接序列化进场景。逐字匹配原图导入文件，
+    # 避免误替换火山独立障碍图或其他碰巧同名的图集。
+    remap = (ROOT / (source.removeprefix('res://')+'.import')).read_text(encoding='utf8')
+    imported = re.search(r'^path="([^"]+)"', remap, re.M)[1]
+    blocks = list(re.finditer(r'\[sub_resource type="CompressedTexture2D" id="([^"]+)"\]\n'
+                              r'load_path = "'+re.escape(imported)+r'"\n\n', text))
+    for block in blocks:
+        old = f'SubResource("{block[1]}")'
+        text = text.replace('texture = '+old+'\n', f'texture = ExtResource("{edge[1]}")\n')
+        if old not in text:
+            text = text.replace(block[0], '', 1)
+    return text
 
 
 def clear_site(layers, x, y):
@@ -200,7 +191,7 @@ def clear_site(layers, x, y):
 def layout(d, layers):
     biome, kind = Path(d['scene']).parts[-3], Path(d['scene']).stem
     salt = sum(map(ord, kind))
-    # 八片采集地围绕十字通路，局部位置随地点变化；每片只绑定相应材料。
+    # 各片采集地给主景和旁边的可走空地一同留位，入口中央留给行走。
     slots = [(270, 251), (1000, 253), (450, 256), (790, 255),
              (270, 530), (480, 540), (798, 533), (1010, 524)]
     shift = (salt%3-1)*16
@@ -235,22 +226,33 @@ def layout(d, layers):
             cx, cy = 342, 248
             points = [(174, 171), (493, 171), (541, 214), (527, 324), (177, 324)]
         areas.append(('Material'+str(i+1), [material], points))
-        patches.append((cx, cy, 116, 83))
         prop = MATERIAL_PROPS[biome][material]
-        for offset, flip in (((-42, -15), False), ((48, 37), True)):
+        variation = (salt + i * 7) % 5
+        side = -1 if (salt + i) % 2 else 1
+        patches.append((cx + 12 * side, cy, 83 + variation * 10, 46 + variation * 5))
+        # 大件本身就是地点标志。将其靠在资源带一侧，小丛才安排第二株，给采集留出前景。
+        positions = [((side * (43 + variation * 4), -10 + variation * 7), side < 0)]
+        if prop in ('dry_shrub', 'silk_anemone', 'fire_bloom', 'kelp_tuft', 'gold_sand', 'salt_crust'):
+            positions.append(((-side * 38, 27 - variation * 8), side > 0))
+        for offset, flip in positions:
             x, y = cx+offset[0], cy+offset[1]
             # 景物的脚也落在原地面上，避免半块岩石漂到岛外或空洞里。
             choices = [(x+dx, y+dy) for dx in (0, -16, 16, -32, 32) for dy in (0, -16, 16)]
             valid = [p for p in choices if clear_site(layers, *p)]
             if valid: props.append((prop, *valid[0], flip))
     filler = {'earth': 'tumble_grass', 'water': 'sea_grass', 'fire': 'cinder_grass', 'gold': 'cable_reeds'}[biome]
-    accent = {'earth': 'broken_column', 'water': 'blue_shells', 'fire': 'lava_basin', 'gold': 'broken_pipe'}[biome]
-    for i, (x, y) in enumerate([(176, 253), (384, 180), (527, 288), (849, 183), (1100, 301),
-                                (182, 492), (367, 588), (544, 464), (741, 589), (1081, 577)]):
-        x += shift
-        if clear_site(layers, x, y): props.append((filler, x, y, bool(i%2)))
-    for x, y in ((420, 204), (903, 300), (914, 572)):
-        if clear_site(layers, x, y): props.append((accent, x, y, bool(x%2)))
+    accents = {'earth': ('salt_crust', 'broken_column'), 'water': ('blue_shells', 'sea_grass'),
+               'fire': ('ash_drift', 'cinder_grass'), 'gold': ('broken_pipe', 'gold_sand')}
+    # 低植被跟着有地表颜色的边缘生长。每处留一侧开阔地，让主物件有清晰的外轮廓。
+    for i, (cx, cy, rx, ry) in enumerate(patches):
+        side = -1 if (salt + i) % 2 else 1
+        for dx, dy in ((rx - 10, 12), (rx - 41, 33), (rx - 18, -8)):
+            x, y = cx + side * dx, cy + dy
+            if clear_site(layers, x, y) and (dy != -8 or i % 3 == 1):
+                props.append((filler, x, y, dy == 33))
+    for i, (x, y) in enumerate(((420 + shift, 204), (914 - shift, 572))):
+        if clear_site(layers, x, y):
+            props.append((accents[biome][(salt + i) % 2], x, y, bool(i)))
     # 每生态16件素材都在相应主题地点使用，保持池、石、草分别独立。
     return props, areas, patches
 
@@ -281,12 +283,13 @@ def build_room(d):
     grid = {p: {(c[0], c[1]) for c in cells} for p, cells in layers.items()}
     ground = grid['MapContainer/Ground/TileMapLayer']
     props, areas, patches = layout(d, grid)
-    (ROOT / f'scenes/map_scenes/decorations/{kind}_pixel.tscn').write_text(scenery_text(props, areas), encoding='utf8')
+    scenery = settle_props(scenery_text(props, areas), layers, kind)
+    (ROOT / f'scenes/map_scenes/decorations/{kind}_pixel.tscn').write_text(scenery, encoding='utf8', newline='\n')
     up = grid['MapContainer/BridgeContainer/UpBridge']
     left = grid['MapContainer/BridgeContainer/LeftBridge']
     vertical = round((min(x for x,y in up)+max(x for x,y in up)+1)*8)
     horizontal = round((min(y for x,y in left)+max(y for x,y in left)+1)*8)
-    road_cells,road_style=road_shapes.build(kind,ground,layers,scenery_text(props,areas))
+    road_cells,road_style=road_shapes.build(kind,ground,layers,scenery)
     groups = [set(), set(), set()]
     for x, y in ground:
         wx, wy = x*16+8, y*16+8
@@ -306,7 +309,7 @@ def build_room(d):
         pattern = r'(\[node name="'+name+r'"[^\n]*parent="'+parent+r'"[^\n]*\]\n)(.*?)(?=\n\[|\Z)'
         text = re.sub(pattern, lambda m: m[1]+extra+'tile_map_data = PackedByteArray("'+base.encode(cells)+'")\n'
                       'tile_set = ExtResource("biome_tiles")\n', text, flags=re.S)
-    replace_layer('TileMapLayer', 'MapContainer/Ground', [(x,y,0,(x*13+y*7)%8,48,0) for x,y in sorted(ground)])
+    replace_layer('TileMapLayer', 'MapContainer/Ground', [(x,y,0,ground_variant(x, y),48,0) for x,y in sorted(ground)])
     replace_layer('TileMapLayer2', 'MapContainer/Ground', surface, 'metadata/road_style = "'+road_style+'"\n')
     surface_by_cell={(c[0],c[1]):c for c in surface}
     for path in layers:
@@ -322,16 +325,19 @@ def build_room(d):
         data = []
         for x,y,*_ in cells:
             if (x,y) in ground:
-                data.append(surface_by_cell.get((x,y),(x,y,0,(x*13+y*7)%8,48,0)))
+                data.append(surface_by_cell.get((x,y),(x,y,0,ground_variant(x, y),48,0)))
             elif (x,y) in road:
                 mask = sum(1 << i for i,(dx,dy) in enumerate(base.NEIGHBORS) if (x+dx,y+dy) in joined)
                 data.append((x,y,0,mask%16,mask//16,0))
-            else: data.append((x,y,0,(x*13+y*7)%8,48,0))
+            else: data.append((x,y,0,ground_variant(x, y),48,0))
         replace_layer(path.rsplit('/',1)[1], 'MapContainer/BridgeContainer', data)
     holes = base.enclosed_holes(ground)
-    if holes and '[node name="WaterBasin"' not in text:
+    if holes and '[node name="WaterBasin"' in text:
+        replace_layer('WaterBasin', 'MapContainer/Ground',
+                      [(x,y,0,ground_variant(x, y),49,0) for x,y in sorted(holes)], 'z_index = -1\n')
+    elif holes:
         node = '[node name="WaterBasin" type="TileMapLayer" parent="MapContainer/Ground"]\nz_index = -1\n'
-        node += 'tile_map_data = PackedByteArray("'+base.encode([(x,y,0,(x*13+y*7)%8,49,0) for x,y in sorted(holes)])+'")\n'
+        node += 'tile_map_data = PackedByteArray("'+base.encode([(x,y,0,ground_variant(x, y),49,0) for x,y in sorted(holes)])+'")\n'
         node += 'tile_set = ExtResource("biome_tiles")\n\n'
         text = text.replace('[node name="Obstack"', node+'[node name="Obstack"',1)
     # 原装饰停显，避免新旧两批物件重叠；原文件、瓦片和实体碰撞均保留。
@@ -339,12 +345,7 @@ def build_room(d):
     # 地点名已有正式入场提示，停显旧地图中央的调试文字，保持与木生态一致。
     text = re.sub(r'(\[node name="Label" type="Label" parent="\."[^\n]*\]\n)(?!visible = false)',
                   r'\1visible = false\n', text)
-    source = {'earth':'res://res/UI/生态图集/土-生态/土-生态-地形瓦片.png',
-              'water':'res://res/UI/生态图集/水-生态/水-生态.png',
-              'fire':'res://res/UI/生态图集/火-生态/火-生态.png',
-              'gold':'res://res/UI/生态图集/金-生态/金-生态.png'}[biome]
-    text = re.sub(r'\[ext_resource type="Texture2D"[^\n]*path="'+re.escape(source)+r'"[^\n]*id="([^"]+)"\]',
-                  lambda m: f'[ext_resource type="Texture2D" path="res://res/content/scenery/{biome}/{biome}_edges_tiles.png" id="{m[1]}"]', text)
+    text = bind_edges(text, biome)
     if 'id="biome_tiles"' not in text:
         refs = f'[ext_resource type="TileSet" path="res://res/content/scenery/{biome}/{biome}_ground_tiles.tres" id="biome_tiles"]\n\n'
         refs += f'[ext_resource type="PackedScene" path="res://scenes/map_scenes/decorations/{kind}_pixel.tscn" id="pixel_scenery"]\n\n'
@@ -358,6 +359,7 @@ def build_room(d):
             assert after[path] == cells, (kind, path)
         if '/BridgeContainer/' in path:
             assert {(c[0],c[1]) for c in after[path]} == grid[path], (kind,path)
+    text = add_island_face(text, biome, kind, layers, ground, holes, base.encode)
     target.write_text(text, encoding='utf8', newline='\n')
     return {p[0] for p in props}
 
@@ -366,14 +368,7 @@ def main():
     art.main()
     make_prop_scenes()
     for biome in PALETTES:
-        sample = next(m for m in MAPS if Path(m['scene']).parts[-3] == biome)
-        text = (ROOT / sample['scene']).read_text(encoding='utf8')
-        # 重复重建仍从原始生态图集取色，避免调色副本被反复处理。
-        original = {'earth':'res://res/UI/生态图集/土-生态/土-生态-地形瓦片.png',
-                    'water':'res://res/UI/生态图集/水-生态/水-生态.png',
-                    'fire':'res://res/UI/生态图集/火-生态/火-生态.png',
-                    'gold':'res://res/UI/生态图集/金-生态/金-生态.png'}[biome]
-        make_tiles(biome, original)
+        make_tiles(biome, ORIGINAL_EDGES[biome])
     used = set()
     for d in MAPS:
         used |= build_room(d)

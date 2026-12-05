@@ -48,6 +48,13 @@ offset = Vector2(-39.0, -10)
 region_enabled = true
 region_rect = Rect2(0, 60, 78, 10)
 
+[node name="Footprint" type="StaticBody2D" parent="."]
+collision_layer = 32
+collision_mask = 16
+
+[node name="Base1" type="CollisionPolygon2D" parent="Footprint"]
+polygon = PackedVector2Array(-5, -15, 5, -15, 9, -12, 9, -8, 5, -5, -5, -5, -9, -8, -9, -12)
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("animations")
