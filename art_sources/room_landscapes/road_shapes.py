@@ -7,12 +7,25 @@ from pathlib import Path
 import re
 from PIL import Image, ImageDraw
 from prop_footprints import FOOTPRINTS
+from ground_art import ground_variant
 
 ROOT = Path(__file__).resolve().parents[2]
 MAPS = json.loads((ROOT / 'resources/content/content_manifest.json').read_text(encoding='utf8'))['maps']
 STYLES = ['林间环路', '双弯岔路', '斜向双叉', '偏心回环', '长弧支路',
           '遗迹尽头', '曲折峡路', '月牙弯路', '支环小径', '双环连廊']
 DIRS = [(0,-1),(1,0),(0,1),(-1,0),(-1,-1),(1,-1),(1,1),(-1,1)]
+# 两代原桥栏之间共同可走的格子。每个生态和两个相向的房间共用同一截面。
+PORTALS = (
+    ('Up', (38, 0), (0, 1)), ('Right', (79, 21), (-1, 0)),
+    ('Down', (38, 44), (0, -1)), ('Left', (0, 21), (1, 0)),
+)
+
+
+def bridge_lanes(center, inward):
+    x, y = center
+    if inward[0]:
+        return {(x, y + shift) for shift in (-1, 0, 1, 2)}
+    return {(x + shift, y) for shift in (-1, 0, 1)}
 
 
 def design(kind, vertical, horizontal):
@@ -129,11 +142,8 @@ def build(kind, ground, layers, scenery_text):
         if len(pocket) > len(largest):
             largest = pocket
     safe = largest
-    up = layers['MapContainer/BridgeContainer/UpBridge']
-    left = layers['MapContainer/BridgeContainer/LeftBridge']
-    vertical = (min(c[0] for c in up)+max(c[0] for c in up)+1)*8
-    horizontal = (min(c[1] for c in left)+max(c[1] for c in left)+1)*8
-    style, chains = design(kind,vertical,horizontal)
+    # 长桥在房内可能转弯或分岔，其包围盒中心不能用作地图边界的出口位置。
+    style, chains = design(kind, 616, 352)
     feet = [(float(x),float(y)) for x,y in re.findall(r'position = Vector2\(([-\d.]+), ([-\d.]+)\)',scenery_text)]
     penalty = {}
     for x,y in safe:
@@ -173,20 +183,42 @@ def build(kind, ground, layers, scenery_text):
         for dx,dy in [(0,0)]+DIRS:
             p=(x+dx,y+dy)
             if p in available:road.add(p)
-    # 出口窄段允许贴近房间边缘，连接桥面与内部安全路心。
-    for point in [(48,horizontal),(1232,horizontal),(vertical,48),(vertical,672)]:
-        portal=min(available,key=lambda c:(c[0]*16+8-point[0])**2+(c[1]*16+8-point[1])**2)
-        a=portal
-        pending=deque([a]);previous={a:None};end=None
+    # 在每座真实桥面上从边界接回主路。外侧两行保留标准截面，入岛后可自然转弯。
+    interior = road.copy()
+    for side, seam, inward in PORTALS:
+        deck = {cell[:2] for cell in layers[f'MapContainer/BridgeContainer/{side}Bridge']}
+        rails = {cell[:2] for cell in layers[f'MapContainer/BridgeBoundary/{side}BridgeBoundary']}
+        walkable = (available | deck) - blocked - rails
+        apron = (seam[0] + inward[0], seam[1] + inward[1])
+        entrance = bridge_lanes(seam, inward) | bridge_lanes(apron, inward)
+        if not entrance <= (deck & walkable):
+            raise ValueError(f'{kind} {side} 的标准道路截面超出实际可走桥面')
+        pending = deque([apron])
+        previous = {apron: None}
         while pending:
-            p=pending.popleft()
-            if p in road:end=p;break
-            for dx,dy in DIRS[:4]:
-                nxt=(p[0]+dx,p[1]+dy)
-                if nxt in available and nxt not in previous:previous[nxt]=p;pending.append(nxt)
-        if end is None:raise ValueError(kind+'出口无法接入道路')
-        while end is not None:
-            road.add(end);end=previous[end]
+            point = pending.popleft()
+            if point in interior:
+                break
+            # 同等距离时先朝房内前进，防止路径沿着地图拼接缝横走。
+            for dx, dy in (inward, (-inward[1], inward[0]), (inward[1], -inward[0]), (-inward[0], -inward[1])):
+                nxt = (point[0] + dx, point[1] + dy)
+                depth = (nxt[0] - seam[0]) * inward[0] + (nxt[1] - seam[1]) * inward[1]
+                if depth > 1 and nxt in walkable and nxt not in previous:
+                    previous[nxt] = point
+                    pending.append(nxt)
+        else:
+            raise ValueError(f'{kind} 的 {side} 桥面无法接入主路')
+        road.update(entrance)
+        # 横桥的中心落在两行之间。靠岸的前后排也沿用四格宽，避免中央凭空多出一截路肩。
+        width_offsets = [(dx, dy) for dx in (-1, 0, 1)
+                         for dy in ((-1, 0, 1, 2) if inward[0] else (-1, 0, 1))]
+        while point != apron:
+            for dx, dy in width_offsets:
+                tile = (point[0] + dx, point[1] + dy)
+                depth = (tile[0] - seam[0]) * inward[0] + (tile[1] - seam[1]) * inward[1]
+                if depth > 1 and tile in walkable:
+                    road.add(tile)
+            point = previous[point]
     # 一次生成即可证明整张路网连通，避免漂亮的弯路在水洞两岸断开。
     reached={next(iter(road))};pending=list(reached)
     while pending:
@@ -199,9 +231,21 @@ def build(kind, ground, layers, scenery_text):
 
 
 def tiles(points,terrain=0):
-    """按八邻居生成同一套16像素过渡瓦片。"""
+    """根据真实邻路加上隔壁桥的首行，避免两个房间各自把路画成尽头。"""
+    adjacent = set(points)
+    for _, seam, inward in PORTALS:
+        adjacent.update((x - inward[0], y - inward[1]) for x, y in bridge_lanes(seam, inward))
     result=[]
     for x,y in sorted(points):
-        mask=sum(1<<i for i,(dx,dy) in enumerate(DIRS) if (x+dx,y+dy) in points)
+        mask=sum(1<<i for i,(dx,dy) in enumerate(DIRS) if (x+dx,y+dy) in adjacent)
         result.append((x,y,0,mask%16,terrain*16+mask//16,0))
+    return result
+
+
+def bridge_tiles(cells, road_tiles, surface_tiles):
+    """桥盖在岛面上方，两层必须复用同一张路肩瓦片，防止靠岸处被草肩截断。"""
+    result = []
+    for x, y, *_ in cells:
+        tile = road_tiles.get((x, y)) or surface_tiles.get((x, y))
+        result.append(tile or (x, y, 0, ground_variant(x, y), 48, 0))
     return result

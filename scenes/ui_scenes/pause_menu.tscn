@@ -3,13 +3,44 @@
 [ext_resource type="Script" uid="uid://b0mn2f28qu6lh" path="res://core/ui/hud/pause_menu.gd" id="1_pause"]
 [ext_resource type="PackedScene" uid="uid://ci6rxhew02s7e" path="res://scenes/ui_scenes/option_panel.tscn" id="2_option_panel"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pause_button"]
+[ext_resource type="Theme" path="res://res/theme/pause_menu.tres" id="3_theme"]
+[ext_resource type="Texture2D" path="res://res/Nine-grid-template/面板2.png" id="4_frame"]
+[ext_resource type="Texture2D" path="res://res/UI/标题栏2.png" id="5_header"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_continue_button"]
+[sub_resource type="Gradient" id="PauseBars"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.375, 0.625)
+colors = PackedColorArray(1, 0.96, 0.82, 1, 0, 0, 0, 0, 1, 0.96, 0.82, 1)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_options_button"]
+[sub_resource type="GradientTexture2D" id="PauseIcon"]
+gradient = SubResource("PauseBars")
+width = 16
+height = 18
+fill_to = Vector2(1, 0)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_exit_button"]
+[sub_resource type="StyleBoxTexture" id="Frame"]
+texture = ExtResource("4_frame")
+region_rect = Rect2(3, 2, 58, 44)
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="TitleBoard"]
+texture = ExtResource("5_header")
+region_rect = Rect2(0, 0, 237, 28)
+texture_margin_left = 54.0
+texture_margin_right = 52.0
+texture_margin_top = 4.0
+texture_margin_bottom = 5.0
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 4.0
+content_margin_bottom = 5.0
 
 [node name="PauseMenu" type="Control" unique_id=1024444119]
 process_mode = 3
@@ -20,6 +51,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("3_theme")
+texture_filter = 1
 script = ExtResource("1_pause")
 
 [node name="PauseButton" type="Button" parent="." unique_id=198737908]
@@ -28,12 +61,15 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -104.0
-offset_top = 12.0
-offset_right = -16.0
-offset_bottom = 52.0
+offset_left = -372.0
+offset_top = 16.0
+offset_right = -262.0
+offset_bottom = 64.0
 grow_horizontal = 0
-theme_override_styles/focus = SubResource("StyleBoxEmpty_pause_button")
+mouse_default_cursor_shape = 2
+icon = SubResource("PauseIcon")
+theme_override_colors/icon_pressed_color = Color(0.19, 0.15, 0.14, 1)
+texture_filter = 1
 text = "暂停"
 
 [node name="PauseOverlay" type="Control" parent="." unique_id=167868708]
@@ -53,7 +89,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.55)
+color = Color(0, 0, 0, 0.65)
 
 [node name="MainMenuPage" type="Control" parent="PauseOverlay" unique_id=528651189]
 unique_name_in_owner = true
@@ -73,48 +109,96 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MenuPanel" type="PanelContainer" parent="PauseOverlay/MainMenuPage/MenuCenter" unique_id=1741679936]
-layout_mode = 2
+custom_minimum_size = Vector2(352, 308)
+theme_override_styles/panel = SubResource("Frame")
 
-[node name="MarginContainer" type="MarginContainer" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel" unique_id=1604364464]
-layout_mode = 2
-theme_override_constants/margin_left = 36
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 36
-theme_override_constants/margin_bottom = 24
+[node name="MenuColumn" type="VBoxContainer" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel"]
+theme_override_constants/separation = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MarginContainer" unique_id=1896376883]
-layout_mode = 2
-theme_override_constants/separation = 18
+[node name="Header" type="PanelContainer" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MenuColumn"]
+custom_minimum_size = Vector2(0, 52)
+theme_override_styles/panel = SubResource("TitleBoard")
 
-[node name="TitleLabel" type="Label" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MarginContainer/VBoxContainer" unique_id=575092640]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "已暂停"
+[node name="TitleLabel" type="Label" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MenuColumn/Header" unique_id=575092640]
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_shadow_color = Color(0.28, 0.14, 0.13, 1)
+theme_override_constants/shadow_offset_y = 2
+text = "游戏暂停"
 horizontal_alignment = 1
 
-[node name="ContinueButton" type="Button" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MarginContainer/VBoxContainer" unique_id=1284376192]
+[node name="ActionMargins" type="MarginContainer" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MenuColumn"]
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_right = 18
+
+[node name="Actions" type="VBoxContainer" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MenuColumn/ActionMargins"]
+theme_override_constants/separation = 8
+
+[node name="DateRow" type="HBoxContainer" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MenuColumn/ActionMargins/Actions"]
+custom_minimum_size = Vector2(0, 28)
+theme_override_constants/separation = 12
+
+[node name="LeftRule" type="HSeparator" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MenuColumn/ActionMargins/Actions/DateRow"]
+size_flags_horizontal = 3
+
+[node name="DayLabel" type="Label" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MenuColumn/ActionMargins/Actions/DateRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 48)
-layout_mode = 2
-theme_override_styles/focus = SubResource("StyleBoxEmpty_continue_button")
+theme_override_colors/font_color = Color(0.98, 0.85, 0.62, 1)
+theme_override_font_sizes/font_size = 18
+text = "第 1 天 · 白天"
+
+[node name="RightRule" type="HSeparator" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MenuColumn/ActionMargins/Actions/DateRow"]
+size_flags_horizontal = 3
+
+[node name="ContinueButton" type="Button" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MenuColumn/ActionMargins/Actions" unique_id=1284376192]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+theme_type_variation = &"PausePrimary"
+theme_override_font_sizes/font_size = 22
 text = "继续游戏"
+mouse_default_cursor_shape = 2
 
-[node name="OptionsButton" type="Button" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MarginContainer/VBoxContainer" unique_id=718653831]
+[node name="OptionsButton" type="Button" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MenuColumn/ActionMargins/Actions" unique_id=718653831]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 48)
-layout_mode = 2
-theme_override_styles/focus = SubResource("StyleBoxEmpty_options_button")
+custom_minimum_size = Vector2(0, 44)
 text = "参数设置"
+mouse_default_cursor_shape = 2
 
-[node name="ExitButton" type="Button" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MarginContainer/VBoxContainer" unique_id=694765966]
+[node name="ExitButton" type="Button" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MenuColumn/ActionMargins/Actions" unique_id=694765966]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 48)
-layout_mode = 2
-theme_override_styles/focus = SubResource("StyleBoxEmpty_exit_button")
+custom_minimum_size = Vector2(0, 40)
+theme_type_variation = &"PauseQuiet"
 text = "退出游戏"
+mouse_default_cursor_shape = 2
+
+[node name="ExitEffect" type="Label" parent="PauseOverlay/MainMenuPage/MenuCenter/MenuPanel/MenuColumn/ActionMargins/Actions"]
+theme_override_colors/font_color = Color(0.91, 0.80, 0.66, 1)
+theme_override_font_sizes/font_size = 17
+text = "退出后将结算本次探索"
+horizontal_alignment = 1
 
 [node name="OptionPanel" parent="PauseOverlay" unique_id=812773634 instance=ExtResource("2_option_panel")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
 show_death_button = true
+
+[node name="Panel" parent="PauseOverlay/OptionPanel/Center" index="0"]
+custom_minimum_size = Vector2(808, 544)
+theme_override_styles/panel = SubResource("Frame")
+
+[node name="Title" parent="PauseOverlay/OptionPanel/Center/Panel/Margin/RootVBox/Header" index="0"]
+theme_override_colors/font_color = Color(0.98, 0.89, 0.71, 1)
+theme_override_font_sizes/font_size = 32
+
+[node name="Categories" parent="PauseOverlay/OptionPanel/Center/Panel/Margin/RootVBox/Body" index="0"]
+theme_override_constants/separation = 8
+
+[node name="Description" parent="PauseOverlay/OptionPanel/Center/Panel/Margin/RootVBox/Body/MapSettings" index="1"]
+theme_override_colors/font_color = Color(0.90, 0.85, 0.75, 1)
+
+[node name="DeathButton" parent="PauseOverlay/OptionPanel/Center/Panel/Margin/RootVBox" index="3"]
+theme_type_variation = &"PauseQuiet"
+custom_minimum_size = Vector2(140, 38)
+tooltip_text = "触发角色死亡，进入本局结算。"
+
+[editable path="PauseOverlay/OptionPanel"]

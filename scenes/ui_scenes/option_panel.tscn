@@ -112,7 +112,7 @@ text = "小地图"
 
 [node name="Description" type="Label" parent="Center/Panel/Margin/RootVBox/Body/MapSettings" unique_id=1729151868]
 layout_mode = 2
-text = "调整左上角小地图的显示倍率。修改会立即生效并自动保存。"
+text = "调整右上角小地图的缩放倍率，修改后自动保存。"
 autowrap_mode = 2
 
 [node name="ZoomRow" type="HBoxContainer" parent="Center/Panel/Margin/RootVBox/Body/MapSettings" unique_id=56507380]

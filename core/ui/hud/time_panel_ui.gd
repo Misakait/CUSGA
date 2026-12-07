@@ -4,8 +4,7 @@ extends Control
 ##
 ## 视图只读取 TimeSystem 的稳定属性与信号，不参与时间流逝或昼夜切换规则。
 
-## TimeSystem 的阶段长度固定契约；视图保留同值用于首次快照刷新。
-const PHASE_LENGTH: int = 100
+const TIME_SYSTEM_RULES := preload("res://core/autoloads/time_system.gd")
 
 ## 当前项目的 TimeSystem Autoload；兼容生产 GDScript 与旧 C# 实现。
 var _time_system: Node = null
@@ -13,9 +12,9 @@ var _time_system: Node = null
 var _day_label: Label = null
 ## 展示白天或夜晚阶段的标签。
 var _phase_label: Label = null
-## 展示当前阶段进度文本的标签。
+## 展示当日行动值与全天总量的标签。
 var _time_label: Label = null
-## 展示当前阶段进度的进度条。
+## 展示全天进度，中央刻度为入夜时刻。
 var _phase_progress: ProgressBar = null
 
 
@@ -40,7 +39,7 @@ func _ready() -> void:
 		int(_time_system.get("CurrentDay")),
 		bool(_time_system.get("IsNight")),
 		int(_time_system.get("PhaseProgress")),
-		PHASE_LENGTH
+		TIME_SYSTEM_RULES.PhaseLength
 	)
 
 
@@ -72,7 +71,7 @@ func _on_time_changed(
 	_refresh(current_day, is_night, phase_progress, phase_length)
 
 
-## 把当前时间快照写入天数、阶段、进度文本和进度条。
+## 把当前时间快照换算为整日进度，并同步时段文字。
 ## 参数 current_day：当前天数。
 ## 参数 is_night：当前是否为夜晚。
 ## 参数 phase_progress：当前阶段进度。
@@ -81,7 +80,10 @@ func _on_time_changed(
 func _refresh(current_day: int, is_night: bool, phase_progress: int, phase_length: int) -> void:
 	_day_label.text = "第 %d 天" % current_day
 	_phase_label.text = "夜晚" if is_night else "白天"
-	_time_label.text = "%d / %d" % [phase_progress, phase_length]
+	# 权威时钟在入夜时将时段进度归零，全天进度应从白天的终点继续。
+	var day_progress := phase_progress + (phase_length if is_night else 0)
+	var day_length := phase_length * 2
+	_time_label.text = "%d / %d" % [day_progress, day_length]
 	_phase_progress.min_value = 0
-	_phase_progress.max_value = phase_length
-	_phase_progress.value = phase_progress
+	_phase_progress.max_value = day_length
+	_phase_progress.value = day_progress

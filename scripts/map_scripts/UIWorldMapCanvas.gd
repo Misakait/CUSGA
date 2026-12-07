@@ -8,6 +8,9 @@ extends Control
 
 const ROOM_DISCOVERED_SIGNAL: StringName = &"room_discovered"
 const CURRENT_ROOM_CHANGED_SIGNAL: StringName = &"current_room_changed"
+## 房间模板与连接桥刷新完毕时发出，供地图视图读取同一份桥掩码。
+signal rooms_refreshed
+
 var _map_model: Node = null
 var _current_room: Vector2i = Vector2i.ZERO
 
@@ -69,7 +72,8 @@ func refresh_discovered_rooms() -> void:
 	if not rooms_container.has_method(&"refresh_rooms"):
 		push_error("UIWorldMapCanvas 的 RoomsContainer 缺少 refresh_rooms 接口。")
 		return
-	rooms_container.call(&"refresh_rooms", _map_model, discovered_value, _current_room)
+	if rooms_container.call(&"refresh_rooms", _map_model, discovered_value, _current_room):
+		rooms_refreshed.emit()
 
 
 ## 增量显示一个新探索房间，并重新分配相邻连接桥的模板所有权。

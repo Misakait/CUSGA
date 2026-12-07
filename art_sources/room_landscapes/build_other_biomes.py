@@ -285,22 +285,19 @@ def build_room(d):
     props, areas, patches = layout(d, grid)
     scenery = settle_props(scenery_text(props, areas), layers, kind)
     (ROOT / f'scenes/map_scenes/decorations/{kind}_pixel.tscn').write_text(scenery, encoding='utf8', newline='\n')
-    up = grid['MapContainer/BridgeContainer/UpBridge']
-    left = grid['MapContainer/BridgeContainer/LeftBridge']
-    vertical = round((min(x for x,y in up)+max(x for x,y in up)+1)*8)
-    horizontal = round((min(y for x,y in left)+max(y for x,y in left)+1)*8)
     road_cells,road_style=road_shapes.build(kind,ground,layers,scenery)
-    groups = [set(), set(), set()]
+    road_tiles = {c[:2]: c for c in road_shapes.tiles(road_cells)}
+    groups = [set(), set()]
     for x, y in ground:
         wx, wy = x*16+8, y*16+8
-        if (x,y) in road_cells: groups[0].add((x,y))
-        else:
-            for index, patch in enumerate(patches):
-                if base.patch(wx, wy, [patch]):
-                    groups[2 if index%3 == 2 else 1].add((x,y))
-                    break
-    surface = []
-    for terrain, points in enumerate(groups):
+        if (x,y) in road_cells:
+            continue
+        for index, patch in enumerate(patches):
+            if base.patch(wx, wy, [patch]):
+                groups[1 if index%3 == 2 else 0].add((x,y))
+                break
+    surface = [c for pos, c in road_tiles.items() if pos in ground]
+    for terrain, points in enumerate(groups, start=1):
         for x,y in sorted(points):
             mask = sum(1 << i for i,(dx,dy) in enumerate(base.NEIGHBORS) if (x+dx,y+dy) in points)
             surface.append((x,y,0,mask%16,terrain*16+mask//16,0))
@@ -318,18 +315,7 @@ def build_room(d):
             text = re.sub(pattern, r'\1visible = false\n', text)
     for path, cells in layers.items():
         if not path.startswith('MapContainer/BridgeContainer/'): continue
-        is_vertical = path.endswith(('UpBridge', 'DownBridge'))
-        center = vertical if is_vertical else horizontal
-        road = {(x,y) for x,y,*_ in cells if abs((x*16+8 if is_vertical else y*16+8)-center) <= 27}
-        joined = road | groups[0]
-        data = []
-        for x,y,*_ in cells:
-            if (x,y) in ground:
-                data.append(surface_by_cell.get((x,y),(x,y,0,ground_variant(x, y),48,0)))
-            elif (x,y) in road:
-                mask = sum(1 << i for i,(dx,dy) in enumerate(base.NEIGHBORS) if (x+dx,y+dy) in joined)
-                data.append((x,y,0,mask%16,mask//16,0))
-            else: data.append((x,y,0,ground_variant(x, y),48,0))
+        data = road_shapes.bridge_tiles(cells, road_tiles, surface_by_cell)
         replace_layer(path.rsplit('/',1)[1], 'MapContainer/BridgeContainer', data)
     holes = base.enclosed_holes(ground)
     if holes and '[node name="WaterBasin"' in text:

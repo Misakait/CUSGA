@@ -337,31 +337,57 @@ func _check_road_layout(room: Node2D) -> void:
 	if road.is_empty():
 		return
 	var first: Vector2i = road.keys()[0]
-	var pending: Array[Vector2i] = [first]
-	var reached: Dictionary = {first: true}
-	while not pending.is_empty():
-		var cell: Vector2i = pending.pop_back()
-		for direction: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			var next := cell + direction
-			if road.has(next) and not reached.has(next):
-				reached[next] = true
-				pending.append(next)
-	_check(reached.size() == road.size(), "道路不能被原水洞或障碍截断")
+	_check(_connected_road(road, first).size() == road.size(), "道路不能被原水洞或障碍截断")
 	var ground := room.get_node("MapContainer/Ground/TileMapLayer") as TileMapLayer
 	var boundary := room.get_node("MapContainer/Boundary/TileMapLayer") as TileMapLayer
 	var obstacle := room.get_node("MapContainer/Obstack/TileMapLayer") as TileMapLayer
 	for cell: Vector2i in road:
 		_check(ground.get_cell_source_id(cell) >= 0, "道路不能填到原地面之外")
 		_check(boundary.get_cell_source_id(cell) < 0 and obstacle.get_cell_source_id(cell) < 0, "道路不能画在原实体障碍下")
+	# 桥图层盖在室内地面上，按实际绘制顺序计算玩家看到的道路。
 	for bridge: TileMapLayer in room.get_node("MapContainer/BridgeContainer").get_children():
-		var connected := false
 		for cell: Vector2i in bridge.get_used_cells():
-			if bridge.get_cell_atlas_coords(cell).y >= 16:
-				continue
-			connected = connected or road.has(cell)
-			for direction: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-				connected = connected or road.has(cell + direction)
-		_check(connected, "弯路必须衔接原四向桥口")
+			if bridge.get_cell_atlas_coords(cell).y < 16:
+				road[cell] = true
+			else:
+				road.erase(cell)
+	for rail: TileMapLayer in room.get_node("MapContainer/BridgeBoundary").get_children():
+		for cell in rail.get_used_cells():
+			road.erase(cell)
+	# 从离地图中心最近的一段路出发，只沿画出来的路走；即使草地能走也不能掩盖画面断开。
+	var center := Vector2i(40, 22)
+	first = road.keys()[0]
+	for cell: Vector2i in road:
+		if cell.distance_squared_to(center) < first.distance_squared_to(center):
+			first = cell
+	var reached := _connected_road(road, first)
+	var sides := ["Up", "Right", "Down", "Left"]
+	var outer: Array[int] = [0, 79, 44, 0]
+	for direction in range(4):
+		var layer := room.get_node("MapContainer/BridgeContainer/%sBridge" % sides[direction]) as TileMapLayer
+		var vertical := direction % 2 == 0
+		for lane in range(80 if vertical else 45):
+			var cell := Vector2i(lane, outer[direction]) if vertical else Vector2i(outer[direction], lane)
+			var on_road := (lane >= 37 and lane <= 39) if vertical else (lane >= 20 and lane <= 23)
+			var tile := layer.get_cell_atlas_coords(cell)
+			_check((layer.get_cell_source_id(cell) >= 0 and tile.y < 16) == on_road,
+				"%s/%s 拼接缝两侧的路面宽度不匹配" % [room.name, sides[direction]])
+			if on_road:
+				_check(reached.has(cell), "%s/%s 桥端路面没有连到房内" % [room.name, sides[direction]])
+				_check((tile.x & (1 << direction)) != 0, "%s/%s 桥端错误地画了封头" % [room.name, sides[direction]])
+
+
+func _connected_road(road: Dictionary, first: Vector2i) -> Dictionary:
+	var pending: Array[Vector2i] = [first]
+	var reached: Dictionary = {first: true}
+	while not pending.is_empty():
+		var cell: Vector2i = pending.pop_back()
+		for step: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
+			var next := cell + step
+			if road.has(next) and not reached.has(next):
+				reached[next] = true
+				pending.append(next)
+	return reached
 
 
 func _check(ok: bool, message: String) -> void:

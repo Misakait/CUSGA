@@ -36,6 +36,8 @@ var map_road_in_map: Dictionary = {}
 var scene_resource_cache: Dictionary = {}
 ## 场景路径到 PackedScene 的缓存，避免相同完整场景被重复加载。
 var packed_scene_cache: Dictionary = {}
+## 按场景路径记录进行中或失败的请求，同一场景可以用于多个地图坐标。
+var _room_load_states: Dictionary = {}
 ## 当前玩家所在的有效地图坐标。
 var current_position: Vector2i = Vector2i.ZERO
 ## 本局已经成功进入过的房间集合；键为地图坐标，值固定为 true。
@@ -83,7 +85,9 @@ func _refresh_from_generator() -> void:
 	# 旧存档没有探索字段时，至少保留玩家当前房间，避免继续本局后地图为空。
 	discovered_rooms[current_position] = true
 	scene_resource_cache.clear()
-	packed_scene_cache.clear()
+	# 旧地图的后台读取仍会自行收尾；新的地图使用独立字典，避免旧结果写入新地图。
+	packed_scene_cache = {}
+	_room_load_states = {}
 	map_markers.clear()
 	_next_player_marker_id = 1
 
@@ -244,7 +248,59 @@ func has_room(position: Vector2i) -> bool:
 	return String(column[position.y]) != "void"
 
 
+## 为房间排入后台读取，同一路径的进行中请求会被复用；失败后可重新请求。
+## @param position 目标房间的地图坐标。
+## @return 无返回值；通过 get_room_load_status 查询进度。
+func request_room_scene(position: Vector2i) -> void:
+	if not has_room(position):
+		return
+	var path := String(map_road_in_map.get(position, ""))
+	if path.is_empty() or packed_scene_cache.has(path):
+		return
+	if _room_load_states.get(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		return
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null or ResourceLoader.load_threaded_request(path, "PackedScene") != OK:
+		_room_load_states[path] = ResourceLoader.THREAD_LOAD_FAILED
+		return
+	_room_load_states[path] = ResourceLoader.THREAD_LOAD_IN_PROGRESS
+	_collect_room_scene(tree, path, _room_load_states, packed_scene_cache, get_script())
+
+
+## 查询房间场景是否已可立即实例化，不等待后台任务。
+## @param position 目标房间的地图坐标。
+## @return ResourceLoader 线程加载状态；无效坐标或尚未请求时返回 THREAD_LOAD_INVALID_RESOURCE。
+func get_room_load_status(position: Vector2i) -> int:
+	if not has_room(position):
+		return ResourceLoader.THREAD_LOAD_INVALID_RESOURCE
+	var path := String(map_road_in_map.get(position, ""))
+	if packed_scene_cache.has(path):
+		return ResourceLoader.THREAD_LOAD_LOADED
+	return int(_room_load_states.get(path, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE))
+
+
+# 场景树在换地图时仍存在。保留脚本资源，避免最后一个地图节点销毁时连同等待中的
+# 静态函数一起卸载。收尾过程只写入该局的字典，在任何房间窗口之外也能领取结果。
+static func _collect_room_scene(
+	tree: SceneTree, path: String, states: Dictionary, cache: Dictionary, _script_owner: Script
+) -> void:
+	var status := ResourceLoader.load_threaded_get_status(path)
+	while status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await tree.process_frame
+		status = ResourceLoader.load_threaded_get_status(path)
+	# 已结束的失败请求也要归还引擎的请求引用，才能对同一路径重新读取。
+	var scene: PackedScene = null
+	if status == ResourceLoader.THREAD_LOAD_LOADED or status == ResourceLoader.THREAD_LOAD_FAILED:
+		scene = ResourceLoader.load_threaded_get(path) as PackedScene
+	if scene == null:
+		states[path] = ResourceLoader.THREAD_LOAD_FAILED
+		return
+	cache[path] = scene
+	states.erase(path)
+
+
 ## 返回指定地图坐标的资源配置；第一次访问时创建并缓存。
+## 出生房和显式同步调用可以等待磁盘，流式邻房应先查询后台状态。
 ##
 ## @param position 要查询的地图坐标。
 ## @return 坐标有效且资源加载成功时返回 MapSceneResource，否则返回 null。

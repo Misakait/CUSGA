@@ -1,0 +1,225 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://res/font/Uranus_Pixel_11Px.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://res/UI/按钮/按钮3.png" id="wood"]
+[ext_resource type="Texture2D" path="res://res/UI/按钮/按钮2.png" id="green"]
+[ext_resource type="Texture2D" path="res://res/UI/图标ui/面板/小面板.png" id="small"]
+[ext_resource type="Texture2D" path="res://res/UI/图标ui/面板/面板组件2.png" id="stud"]
+[ext_resource type="Texture2D" path="res://res/UI/UI.png" id="icons"]
+[ext_resource type="Texture2D" path="res://res/Nine-grid-template/面板2.png" id="deep"]
+
+[sub_resource type="StyleBoxTexture" id="Normal"]
+texture = ExtResource("wood")
+modulate_color = Color(0.9, 0.9, 0.91, 1)
+region_rect = Rect2(0,0,135,39)
+texture_margin_left = 11.0
+texture_margin_top = 7.0
+texture_margin_right = 11.0
+texture_margin_bottom = 8.0
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="Hover"]
+texture = ExtResource("wood")
+region_rect = Rect2(0,0,135,39)
+texture_margin_left = 11.0
+texture_margin_top = 7.0
+texture_margin_right = 11.0
+texture_margin_bottom = 8.0
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+modulate_color = Color(1, 0.99, 0.96, 1)
+
+[sub_resource type="StyleBoxTexture" id="Pressed"]
+texture = ExtResource("green")
+region_rect = Rect2(0,0,135,39)
+texture_margin_left = 11.0
+texture_margin_top = 7.0
+texture_margin_right = 11.0
+texture_margin_bottom = 8.0
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="PrimaryHover"]
+texture = ExtResource("green")
+region_rect = Rect2(0,0,135,39)
+texture_margin_left = 11.0
+texture_margin_top = 7.0
+texture_margin_right = 11.0
+texture_margin_bottom = 8.0
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+modulate_color = Color(1.1, 1.07, 1.0, 1)
+
+[sub_resource type="StyleBoxTexture" id="Disabled"]
+texture = ExtResource("wood")
+region_rect = Rect2(0,0,135,39)
+texture_margin_left = 11.0
+texture_margin_top = 7.0
+texture_margin_right = 11.0
+texture_margin_bottom = 8.0
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+modulate_color = Color(0.62, 0.59, 0.58, 1)
+
+[sub_resource type="StyleBoxTexture" id="Focus"]
+texture = ExtResource("green")
+region_rect = Rect2(0,0,135,39)
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+draw_center = false
+
+[sub_resource type="StyleBoxTexture" id="Small"]
+texture = ExtResource("small")
+region_rect = Rect2(0,16,64,32)
+texture_margin_left = 5.0
+texture_margin_top = 6.0
+texture_margin_right = 5.0
+texture_margin_bottom = 6.0
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="SmallHover"]
+texture = ExtResource("small")
+region_rect = Rect2(0,16,64,32)
+texture_margin_left = 5.0
+texture_margin_top = 6.0
+texture_margin_right = 5.0
+texture_margin_bottom = 6.0
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+modulate_color = Color(1.18, 1.15, 1.1, 1)
+
+[sub_resource type="StyleBoxTexture" id="Track"]
+texture = ExtResource("deep")
+region_rect = Rect2(3,2,58,44)
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="Thumb"]
+texture = ExtResource("small")
+region_rect = Rect2(0,16,64,32)
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+
+[sub_resource type="AtlasTexture" id="Stud"]
+atlas = ExtResource("stud")
+region = Rect2(3,3,11,11)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="On"]
+atlas = ExtResource("icons")
+region = Rect2(16,0,16,16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Off"]
+atlas = ExtResource("icons")
+region = Rect2(0,0,16,16)
+filter_clip = true
+
+[sub_resource type="StyleBoxLine" id="Rule"]
+color = Color(0.59, 0.44, 0.30, 1)
+thickness = 1
+
+[sub_resource type="StyleBoxLine" id="VerticalRule"]
+color = Color(0.59, 0.44, 0.30, 1)
+vertical = true
+thickness = 1
+
+[sub_resource type="StyleBoxTexture" id="Tooltip"]
+texture = ExtResource("deep")
+region_rect = Rect2(3, 2, 58, 44)
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 20
+Button/styles/normal = SubResource("Normal")
+Button/styles/hover = SubResource("Hover")
+Button/styles/pressed = SubResource("Pressed")
+Button/styles/hover_pressed = SubResource("Pressed")
+Button/styles/disabled = SubResource("Disabled")
+Button/styles/focus = SubResource("Focus")
+Button/colors/font_color = Color(1, 0.97, 0.83, 1)
+Button/colors/font_hover_color = Color(1, 0.99, 0.92, 1)
+Button/colors/font_pressed_color = Color(0.17, 0.12, 0.11, 1)
+Button/colors/font_hover_pressed_color = Color(0.17, 0.12, 0.11, 1)
+Button/colors/font_focus_color = Color(1, 0.97, 0.83, 1)
+Button/colors/font_disabled_color = Color(0.88, 0.84, 0.77, 1)
+Button/constants/icon_max_width = 24
+Button/constants/h_separation = 12
+Label/colors/font_color = Color(1, 0.97, 0.83, 1)
+PausePrimary/base_type = &"Button"
+PauseQuiet/base_type = &"Button"
+PausePrimary/colors/font_color = Color(0.17, 0.12, 0.11, 1)
+PausePrimary/colors/font_hover_color = Color(0.17, 0.12, 0.11, 1)
+PausePrimary/colors/font_pressed_color = Color(0.17, 0.12, 0.11, 1)
+PausePrimary/colors/font_hover_pressed_color = Color(0.17, 0.12, 0.11, 1)
+PausePrimary/colors/font_focus_color = Color(0.17, 0.12, 0.11, 1)
+PauseQuiet/colors/font_color = Color(0.17, 0.12, 0.11, 1)
+PauseQuiet/colors/font_hover_color = Color(0.17, 0.12, 0.11, 1)
+PauseQuiet/colors/font_pressed_color = Color(0.17, 0.12, 0.11, 1)
+PauseQuiet/colors/font_hover_pressed_color = Color(0.17, 0.12, 0.11, 1)
+PauseQuiet/colors/font_focus_color = Color(0.17, 0.12, 0.11, 1)
+PausePrimary/styles/normal = SubResource("Pressed")
+PausePrimary/styles/hover = SubResource("PrimaryHover")
+PausePrimary/styles/pressed = SubResource("Small")
+PausePrimary/styles/hover_pressed = SubResource("Small")
+PauseQuiet/styles/normal = SubResource("Small")
+PauseQuiet/styles/hover = SubResource("SmallHover")
+PauseQuiet/styles/pressed = SubResource("Pressed")
+VScrollBar/styles/scroll = SubResource("Track")
+VScrollBar/styles/grabber = SubResource("Thumb")
+VScrollBar/styles/grabber_highlight = SubResource("Thumb")
+VScrollBar/styles/grabber_pressed = SubResource("Pressed")
+HSlider/styles/slider = SubResource("Track")
+HSlider/styles/grabber_area = SubResource("Thumb")
+HSlider/styles/grabber_area_highlight = SubResource("Thumb")
+HSlider/icons/grabber = SubResource("Stud")
+HSlider/icons/grabber_highlight = SubResource("Stud")
+CheckButton/icons/checked = SubResource("On")
+CheckButton/icons/unchecked = SubResource("Off")
+HSeparator/styles/separator = SubResource("Rule")
+VSeparator/styles/separator = SubResource("VerticalRule")
+TooltipPanel/styles/panel = SubResource("Tooltip")
+TooltipLabel/colors/font_color = Color(1, 0.97, 0.83, 1)
+TooltipLabel/font_sizes/font_size = 17

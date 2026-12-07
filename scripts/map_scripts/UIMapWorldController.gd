@@ -13,8 +13,11 @@ var _map_world_view: Node = null
 var _player: Node2D = null
 var _time_system: Node = null
 var _is_transition_in_progress: bool = false
-var _last_valid_position: Vector2i = Vector2i(-999999, -999999)
 var _last_observed_position: Vector2i = Vector2i(-999999, -999999)
+var _waiting_at_edge := false
+var _waiting_room: Vector2i
+var _edge_position: Vector2
+var _attempted_position: Vector2
 
 func _ready() -> void:
 	_time_system = get_node_or_null("/root/TimeSystem")
@@ -25,8 +28,7 @@ func _ready() -> void:
 		_map_world_view = get_node_or_null("../UIMapWorldView")
 	_resolve_player()
 	if _map_world_model != null:
-		_last_valid_position = _map_world_model.get(&"current_position")
-		_last_observed_position = _last_valid_position
+		_last_observed_position = _map_world_model.get(&"current_position")
 
 func _process(_delta: float) -> void:
 	if _player == null or not is_instance_valid(_player):
@@ -39,15 +41,40 @@ func _process(_delta: float) -> void:
 	var map_world_position := _player.global_position
 	if _map_world_view is Node2D:
 		map_world_position = (_map_world_view as Node2D).to_local(_player.global_position)
+	if _waiting_at_edge:
+		if map_world_position.is_equal_approx(_edge_position):
+			# 松开移动键后仍能完成最后一步；玩家已经走开则丢弃旧的跨界意图。
+			if _map_world_view.call(&"is_room_active", _waiting_room):
+				_waiting_at_edge = false
+				_player.global_position = (_map_world_view as Node2D).to_global(_attempted_position)
+				if not request_room_transition(_waiting_room):
+					_player.global_position = (_map_world_view as Node2D).to_global(_edge_position)
+			elif not _map_world_view.call(&"prioritize_room", _waiting_room):
+				_waiting_at_edge = false
+			return
+		_waiting_at_edge = false
 	var candidate: Vector2i = _map_world_model.call(&"map_position_for_world", map_world_position)
 	if candidate == _last_observed_position:
 		return
 	# 无效坐标也记录观察结果，避免玩家停在边界时每帧重复加载和校验。
-	_last_observed_position = candidate
 	if not bool(_map_world_model.call(&"has_room", candidate)):
 		# 物理阻挡由场景瓦片负责；非法坐标不能改变当前房间，也不能触发传送修正。
+		_last_observed_position = candidate
 		return
-
+	var current: Vector2i = _map_world_model.get(&"current_position")
+	if _map_world_view is Node2D and candidate != current and _map_world_model.call(&"are_rooms_connected", current, candidate):
+		if not _map_world_view.call(&"is_room_active", candidate):
+			# 只有真实相连、尚未挂载碰撞的邻房需要短暂停在接缝内侧。
+			var origin: Vector2 = _map_world_model.call(&"world_origin_for", current)
+			var size: Vector2 = _map_world_model.get(&"room_size")
+			_edge_position = map_world_position.clamp(origin, origin + size - Vector2.ONE)
+			_player.global_position = (_map_world_view as Node2D).to_global(_edge_position)
+			_attempted_position = map_world_position
+			_waiting_room = candidate
+			_waiting_at_edge = bool(_map_world_view.call(&"prioritize_room", candidate))
+			_last_observed_position = current
+			return
+	_last_observed_position = candidate
 	request_room_transition(candidate)
 
 ## 将一个进入房间意图交给 Model；View 通过 Model 信号更新显示。
@@ -58,11 +85,15 @@ func request_room_transition(position: Vector2i) -> bool:
 	if _map_world_model == null or _is_transition_in_progress:
 		return false
 	var previous_position: Vector2i = _map_world_model.get(&"current_position")
-	# Model 信号会同步更新窗口与内容；阻止这些回调重入并产生重复收费。
+	# 显式门传送仍需要同步结果；步行到这里时，邻房的资源和节点已经就绪。
 	_is_transition_in_progress = true
+	if _map_world_view != null and previous_position != position:
+		if not _map_world_model.call(&"are_rooms_connected", previous_position, position) or _map_world_view.call(&"ensure_scene_at", position) == null:
+			_is_transition_in_progress = false
+			return false
 	var accepted := bool(_map_world_model.call(&"try_enter_room", position))
 	if accepted:
-		_last_valid_position = position
+		_waiting_at_edge = false
 		_last_observed_position = position
 		if previous_position != position:
 			if _time_system != null and _time_system.has_method(&"PassMapMoveTime"):

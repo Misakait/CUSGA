@@ -9,6 +9,15 @@ const CURRENT_ROOM_CHANGED_SIGNAL: StringName = &"current_room_changed"
 const JELLY_MOTION: GDScript = preload("res://core/ui/transitions/ui_transition.gd")
 const PAUSE_OWNERS_GROUP: StringName = &"ui_pause_owners"
 const PAUSE_HANDOFF_METHOD: StringName = &"take_pause_release_ownership"
+const ROOM_DETAILS := preload("res://scripts/map_scripts/large_map_room_details.gd")
+const BIOME_STAMPS := preload("res://res/content/scenery/world_map/biome_stamps.png")
+const BIOME_VIGNETTES := preload("res://res/content/scenery/world_map/biome_vignettes.png")
+const RESOURCE_ROW := preload("res://scenes/map_scenes/map_view/AtlasResourceRow.tscn")
+const STAMP_ORDER := ["wood", "earth", "water", "fire", "gold"]
+const BIOME_TITLES := ["木境", "土境", "水境", "火境", "金境"]
+
+## 打开与关闭大地图的输入动作，键位由项目设置控制。
+@export var open_map_action: StringName = &"open_map"
 
 ## 右键删除玩家标记时允许命中的逻辑地图半径。
 @export_range(0.01, 2.0, 0.01) var marker_delete_radius: float = 0.35
@@ -18,10 +27,19 @@ var _map_model: Node = null
 var _was_paused_before_open: bool = false
 var _owns_open_state: bool = false
 var _motion: JELLY_MOTION = null
+var _rooms: Dictionary = {}
+var _hovered: Dictionary = {}
+var _sidebar_room: Variant = null
+var _framed_first_open := false
+var _biome_targets: Dictionary = {}
 
 @onready var viewport_control: Control = $ViewportControl
 @onready var map_canvas: Control = $ViewportControl/WorldMapCanvas
 @onready var legend_ui: Control = $LegendUI
+@onready var _overlay := $ViewportControl/WorldMapCanvas/RoomDetails
+@onready var _tooltip: TooltipPanel = $MapTooltip
+@onready var _resource_list: VBoxContainer = %ResourceList
+@onready var _terrain_store: Node = get_node_or_null("../../RuntimeState/RoomTerrainStore")
 
 
 func _ready() -> void:
@@ -41,6 +59,75 @@ func _ready() -> void:
 		viewport_control.connect(&"canvas_left_clicked", _on_canvas_left_clicked)
 	if viewport_control.has_signal(&"canvas_right_clicked"):
 		viewport_control.connect(&"canvas_right_clicked", _on_canvas_right_clicked)
+	viewport_control.connect(&"canvas_hovered", _on_canvas_hovered)
+	viewport_control.connect(&"hover_ended", _clear_hover)
+	viewport_control.connect(&"zoom_changed", _overlay.set_zoom)
+	viewport_control.connect(&"zoom_changed", _update_zoom_controls)
+	%ZoomOut.pressed.connect(_step_zoom.bind(-1))
+	%ZoomIn.pressed.connect(_step_zoom.bind(1))
+	%Recenter.pressed.connect(focus_current_room)
+	%CloseMap.pressed.connect(hide_map)
+	for index in STAMP_ORDER.size():
+		var bookmark := Button.new()
+		bookmark.name = STAMP_ORDER[index]
+		bookmark.text = BIOME_TITLES[index]
+		bookmark.icon = _biome_stamp(index)
+		bookmark.expand_icon = true
+		bookmark.toggle_mode = true
+		bookmark.custom_minimum_size = Vector2(88, 38)
+		bookmark.add_theme_font_size_override(&"font_size", 18)
+		bookmark.add_theme_constant_override(&"icon_max_width", 20)
+		bookmark.add_theme_constant_override(&"h_separation", 4)
+		bookmark.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		bookmark.pressed.connect(_focus_biome.bind(STAMP_ORDER[index]))
+		%BiomeIndex.add_child(bookmark)
+	_update_zoom_controls(viewport_control.get_zoom())
+	# 此提示只服务大地图，世界卡牌继续使用自己的提示面板。
+	_tooltip.remove_from_group(&"tooltip_panel")
+
+
+func _step_zoom(direction: int) -> void:
+	viewport_control.set_zoom(viewport_control.get_zoom() + direction * viewport_control.zoom_step, viewport_control.size * 0.5)
+
+
+func _biome_stamp(index: int) -> AtlasTexture:
+	var stamp := AtlasTexture.new()
+	stamp.atlas = BIOME_STAMPS
+	stamp.region = Rect2(index * 64, 0, 64, 64)
+	stamp.filter_clip = true
+	return stamp
+
+
+func _refresh_biome_index(current: Vector2i) -> void:
+	_biome_targets.clear()
+	# 索引优先带到离玩家最近的已探索地点，同距离按行列稳定选择。
+	for pos: Vector2i in _rooms:
+		var biome: String = _rooms[pos].biome_id
+		var previous: Vector2i = _biome_targets.get(biome, pos)
+		var distance := current.distance_squared_to(pos)
+		var best := current.distance_squared_to(previous)
+		if distance < best or (distance == best and pos <= previous):
+			_biome_targets[biome] = pos
+	for button: Button in %BiomeIndex.get_children():
+		button.disabled = not _biome_targets.has(String(button.name))
+		button.set_pressed_no_signal(false)
+
+
+func _focus_biome(biome: String) -> void:
+	if not _biome_targets.has(biome):
+		return
+	var target: Vector2i = _biome_targets[biome]
+	_clear_hover()
+	viewport_control.focus_canvas_position(map_canvas.get_room_canvas_position(target))
+	_show_room_summary(target)
+	# 反复按当前书签时仍停在这一页。
+	%BiomeIndex.get_node(biome).set_pressed_no_signal(true)
+
+
+func _update_zoom_controls(zoom: float) -> void:
+	%ScaleReadout.text = "%d%%" % roundi(zoom * 100.0)
+	%ZoomOut.disabled = zoom <= viewport_control.minimum_zoom
+	%ZoomIn.disabled = zoom >= viewport_control.maximum_zoom
 
 
 func _exit_tree() -> void:
@@ -54,7 +141,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key_event := event as InputEventKey
 	if key_event != null and key_event.echo:
 		return
-	if not event.is_action_pressed("open_map"):
+	if not event.is_action_pressed(open_map_action):
 		return
 	var map_owner := get_parent() as CanvasItem
 	if map_owner != null and not map_owner.visible:
@@ -69,6 +156,8 @@ func _unhandled_input(event: InputEvent) -> void:
 ## @return 画布与信号都绑定成功时返回 true。
 func bind_model(model: Node) -> bool:
 	if model == _map_model:
+		if visible:
+			_refresh_details()
 		focus_current_room()
 		return model != null
 	_disconnect_model()
@@ -87,6 +176,8 @@ func bind_model(model: Node) -> bool:
 	var callable := Callable(self, "_on_current_room_changed")
 	if not _map_model.is_connected(CURRENT_ROOM_CHANGED_SIGNAL, callable):
 		_map_model.connect(CURRENT_ROOM_CHANGED_SIGNAL, callable)
+	if visible:
+		_refresh_details()
 	return true
 
 
@@ -103,8 +194,14 @@ func show_map() -> void:
 		_owns_open_state = true
 	tree.paused = true
 	visible = true
+	_refresh_details()
+	if not _framed_first_open and not _rooms.is_empty():
+		_framed_first_open = true
+		# 出生岛独占整张图纸时，以能看清采集点的倍率开场。后续保留玩家自行调整的比例。
+		if _rooms.size() == 1:
+			viewport_control.set_zoom(3.0, viewport_control.size * 0.5)
 	call_deferred("focus_current_room")
-	_motion.play_open()
+	_motion.play_open(_refresh_hover_after_open)
 
 
 ## 开始收起大地图；动画完成后才隐藏并归还本次打开造成的暂停。
@@ -113,6 +210,7 @@ func show_map() -> void:
 func hide_map() -> void:
 	if not _owns_open_state or not _motion.is_open_requested():
 		return
+	_clear_hover()
 	_motion.play_close(_finish_map_close)
 
 
@@ -143,6 +241,8 @@ func focus_current_room() -> void:
 		return
 	var room_position: Vector2 = map_canvas.call(&"get_room_canvas_position", current_value)
 	if viewport_control.has_method(&"focus_canvas_position"):
+		if visible and _rooms.has(current_value):
+			_show_room_summary(current_value)
 		viewport_control.call(&"focus_canvas_position", room_position)
 
 
@@ -171,7 +271,120 @@ func _on_canvas_right_clicked(canvas_position: Vector2) -> void:
 
 func _on_current_room_changed(_position: Vector2i) -> void:
 	if visible:
+		_refresh_details()
 		focus_current_room()
+
+
+func _refresh_details() -> void:
+	_clear_hover()
+	_rooms = {}
+	if not is_instance_valid(_map_model):
+		return
+	# 世界在打开地图时暂停，一次读取实际地形仓库即可覆盖缩放、拖拽和查看远处房间。
+	for pos: Vector2i in _map_model.call(&"get_discovered_positions"):
+		var detail := ROOM_DETAILS.describe(_map_model, _terrain_store, pos)
+		if not detail.is_empty():
+			detail.bridge_mask = map_canvas.call(&"get_room_bridge_mask", pos)
+			_rooms[pos] = detail
+	var current: Vector2i = _map_model.get(&"current_position")
+	_refresh_biome_index(current)
+	%ExplorationCount.text = "已探索　%d 处" % _rooms.size()
+	_overlay.set_rooms(_rooms, current, map_canvas.call(&"get_room_step"))
+	_overlay.set_zoom(viewport_control.call(&"get_zoom"))
+	_sidebar_room = null
+	_show_room_summary(current)
+
+
+func _refresh_hover_after_open() -> void:
+	if get_viewport().gui_get_hovered_control() == viewport_control:
+		_on_canvas_hovered(viewport_control.call(&"viewport_to_canvas", viewport_control.get_local_mouse_position()))
+
+
+func _on_canvas_hovered(canvas_position: Vector2) -> void:
+	if not _motion.is_open_requested() or _motion.is_animating():
+		return
+	var hit: Dictionary = _overlay.hit_test(canvas_position)
+	var pointer: Vector2 = map_canvas.get_global_transform_with_canvas() * canvas_position
+	if hit == _hovered:
+		if not hit.is_empty():
+			_tooltip.set_fixed_anchor(pointer)
+		return
+	if hit.is_empty():
+		_clear_hover()
+		return
+	_hovered = hit
+	_overlay.set_hovered(hit)
+	var position: Vector2i = hit.room
+	var room: Dictionary = _rooms[position]
+	_show_room_summary(position)
+	if hit.resource >= 0:
+		var point: Dictionary = room.resources[hit.resource]
+		_tooltip.show_tooltip(point.name, "%s\n%s" % [point.status, room.name])
+	else:
+		_tooltip.show_tooltip(room.name, "%s · %d 处采集点" % [room.biome, room.resources.size()])
+	_tooltip.set_fixed_anchor(pointer)
+
+
+func _clear_hover() -> void:
+	if _hovered.is_empty():
+		return
+	_hovered = {}
+	_overlay.set_hovered({})
+	_tooltip.hide_tooltip()
+
+
+func _show_room_summary(position: Vector2i) -> void:
+	if _sidebar_room == position:
+		return
+	_sidebar_room = position
+	var room: Dictionary = _rooms.get(position, {})
+	for child in _resource_list.get_children():
+		_resource_list.remove_child(child)
+		child.queue_free()
+	%ResourceScroll.scroll_vertical = 0
+	%BiomeStamp.hide()
+	%Vignette.hide()
+	%Available.text = ""
+	if room.is_empty():
+		%PlaceName.text = ""
+		%Region.text = ""
+		%ResourceCount.text = ""
+		return
+	%PlaceName.text = room.name
+	%Region.text = "%s　·　%s" % [room.biome, "当前位置" if position == _map_model.get(&"current_position") else "已探索"]
+	var stamp_index := STAMP_ORDER.find(room.biome_id)
+	for button: Button in %BiomeIndex.get_children():
+		button.set_pressed_no_signal(String(button.name) == room.biome_id)
+	if stamp_index >= 0:
+		%BiomeStamp.texture = %BiomeIndex.get_child(stamp_index).icon
+		%BiomeStamp.show()
+		var landscape := AtlasTexture.new()
+		landscape.atlas = BIOME_VIGNETTES
+		landscape.region = Rect2(0, stamp_index * 76, 272, 76)
+		landscape.filter_clip = true
+		%Vignette.texture = landscape
+		%Vignette.show()
+	%ResourceCount.text = "采集点 · %d 处" % room.resources.size()
+	var available := 0
+	var groups := {}
+	for point: Dictionary in room.resources:
+		if point.available:
+			available += 1
+		if not groups.has(point.name):
+			groups[point.name] = {"icon": point.icon, "count": 0}
+		groups[point.name].count += 1
+	if groups.is_empty():
+		%Available.text = "暂无采集点"
+		return
+	%Available.text = "%d 处可用" % available
+	# 同名资源只占一行，保留数量列的对齐；图上仍可逐一查询每个落点。
+	for point_name: String in groups:
+		var entry: Dictionary = groups[point_name]
+		var row := RESOURCE_ROW.instantiate()
+		row.get_node("Slot/Icon").texture = _overlay.get_resource_icon(entry.icon)
+		row.get_node("ResourceName").text = point_name
+		row.get_node("Count").text = "× %d" % entry.count
+		_resource_list.add_child(row)
 
 
 ## 接过最后一个界面关闭时恢复游戏的责任，保留其它暂停界面的展开状态。

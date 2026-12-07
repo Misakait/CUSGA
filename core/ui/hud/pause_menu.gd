@@ -156,6 +156,15 @@ func open_pause_menu() -> void:
 		return
 
 	_is_menu_open = true
+	# 游戏在菜单展开后暂停；页眉只需在打开这一刻读取本局日期。
+	var clock := get_node_or_null("/root/TimeSystem")
+	var day_label: Label = %DayLabel
+	day_label.visible = clock != null
+	if clock != null:
+		var is_night := bool(clock.get("IsNight"))
+		day_label.text = "第 %d 天 · %s" % [
+			int(clock.get("CurrentDay")), "夜晚" if is_night else "白天"
+		]
 	# 先记录原状态再接管暂停，关闭时才能只归还自己造成的改变。
 	var reopening: bool = _owns_pause_state
 	if not _owns_pause_state:

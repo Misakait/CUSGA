@@ -18,6 +18,30 @@ class FakeTime extends Node:
 		points += 10
 
 
+## 由测试控制邻房何时就绪，让连续两帧观察到不同状态。
+class WaitingRoomView extends Node2D:
+	var neighbor_ready: bool = false
+	var requested: Array[Vector2i] = []
+	var synchronous_requests: int = 0
+
+	## @param _position 正在查询的地图坐标。
+	## @return 测试邻房是否已可进入。
+	func is_room_active(_position: Vector2i) -> bool:
+		return neighbor_ready
+
+	## @param position 玩家等待的邻房坐标。
+	## @return 测试房间始终可以排队。
+	func prioritize_room(position: Vector2i) -> bool:
+		requested.append(position)
+		return true
+
+	## @param _position 控制器要求同步取得的坐标。
+	## @return 就绪时返回模拟房间，否则返回空。
+	func ensure_scene_at(_position: Vector2i) -> Node2D:
+		synchronous_requests += 1
+		return self if neighbor_ready else null
+
+
 ## 返回编辑器测试器识别的套件名；参数：无。
 ## @return 房间切换套件名称。
 func suite_name() -> String:
@@ -68,6 +92,49 @@ func test_failed_room_requests_do_not_advance_time() -> void:
 	assert_false(controller.call("request_room_transition", Vector2i(0, 1)))
 	assert_eq(time.get("charges"), 0)
 	assert_eq(model.get("current_position"), Vector2i.ZERO)
+
+
+## 冷房未就绪时可以撤回；在桥口松手等待则在完成后只结算一次。
+## @return 无返回值；参数：无。
+func test_walking_into_cold_room_can_cancel_or_finish_without_moving_again() -> void:
+	var controller := _controller()
+	var model: Node = controller.get("_map_world_model")
+	var time: Node = controller.get("_time_system")
+	var view := track(WaitingRoomView.new()) as WaitingRoomView
+	view.position = Vector2(40, 30)
+	view.scale = Vector2(2, 2)
+	var player := track(Node2D.new()) as Node2D
+	controller.set("_map_world_view", view)
+	controller.set("_player", player)
+	var east := Vector2i(0, 1)
+	var crossing := view.to_global(Vector2(1282, 352))
+	player.global_position = crossing
+	controller.call("_process", 0.016)
+	assert_eq(view.requested, [east], "步行只应优先准备正在跨入的房间。")
+	assert_eq(view.synchronous_requests, 0, "冷房不能在步行跨界帧同步装入。")
+	assert_eq(model.call("map_position_for_world", view.to_local(player.global_position)), Vector2i.ZERO)
+	assert_eq(time.get("charges"), 0)
+
+	var retreat := view.to_global(Vector2(1210, 352))
+	player.global_position = retreat
+	controller.call("_process", 0.016)
+	view.neighbor_ready = true
+	controller.call("_process", 0.016)
+	assert_eq(model.get("current_position"), Vector2i.ZERO, "撤回的请求不能在就绪后生效。")
+	assert_eq(player.global_position, retreat)
+	assert_eq(time.get("charges"), 0)
+
+	view.neighbor_ready = false
+	player.global_position = crossing
+	controller.call("_process", 0.016)
+	controller.call("_process", 0.016)
+	assert_eq(time.get("charges"), 0)
+	view.neighbor_ready = true
+	controller.call("_process", 0.016)
+	assert_eq(model.get("current_position"), east)
+	assert_eq(player.global_position, crossing, "松手停在桥口也要还原实际跨越的位置。")
+	controller.call("_process", 0.016)
+	assert_eq(time.get("charges"), 1)
 
 
 ## 同步房间信号内发出的第二个请求必须被拒绝，防止内容回调重复收费。

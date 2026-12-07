@@ -1,8 +1,29 @@
-[gd_scene load_steps=4 format=3 uid="uid://cdpnmp4syanoa"]
+[gd_scene format=3 uid="uid://cdpnmp4syanoa"]
 
-[ext_resource type="Texture2D" uid="uid://c4ri77xeojhnq" path="res://res/Nine-grid-template/九宫格.png" id="1_3y033"]
 [ext_resource type="Script" path="res://scripts/map_scripts/UIMiniMap.gd" id="2_minimap"]
 [ext_resource type="PackedScene" uid="uid://dkxe1il4862fp" path="res://scenes/map_scenes/map_view/WorldMapCanvas.tscn" id="3_canvas"]
+[ext_resource type="Texture2D" path="res://res/Nine-grid-template/面板2.png" id="4_frame"]
+[ext_resource type="Texture2D" path="res://res/UI/标题栏2.png" id="5_heading"]
+[ext_resource type="FontFile" path="res://res/font/Uranus_Pixel_11Px.ttf" id="6_font"]
+[ext_resource type="Script" path="res://scripts/map_scripts/large_map_room_overlay.gd" id="7_rooms"]
+
+[sub_resource type="StyleBoxTexture" id="Case"]
+texture = ExtResource("4_frame")
+region_rect = Rect2(3, 2, 58, 44)
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxEmpty" id="MapViewport"]
+
+[sub_resource type="StyleBoxTexture" id="LocationHeading"]
+texture = ExtResource("5_heading")
+region_rect = Rect2(0, 0, 237, 28)
+texture_margin_left = 54.0
+texture_margin_right = 52.0
+texture_margin_top = 3.0
+texture_margin_bottom = 4.0
 
 [node name="MiniMap" type="Control" unique_id=1121433739]
 layout_mode = 3
@@ -13,15 +34,14 @@ grow_horizontal = 0
 mouse_filter = 2
 script = ExtResource("2_minimap")
 
-[node name="FrameBackground" type="NinePatchRect" parent="." unique_id=2115668018]
+[node name="FrameBackground" type="Panel" parent="." unique_id=2115668018]
+texture_filter = 1
 layout_mode = 0
 offset_left = -250.0
-offset_bottom = 200.0
-texture = ExtResource("1_3y033")
-patch_margin_left = 32
-patch_margin_top = 32
-patch_margin_right = 32
-patch_margin_bottom = 48
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = 182.0
+theme_override_styles/panel = SubResource("Case")
 mouse_filter = 2
 
 [node name="MaskContainer" type="PanelContainer" parent="." unique_id=1915853292]
@@ -32,10 +52,11 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -234.0
-offset_top = 16.0
-offset_right = -16.0
-offset_bottom = 168.0
+offset_left = -243.0
+offset_top = 54.0
+offset_right = -25.0
+offset_bottom = 175.0
+theme_override_styles/panel = SubResource("MapViewport")
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -46,3 +67,45 @@ mouse_filter = 2
 
 [node name="WorldMapCanvas" parent="MaskContainer/CanvasViewport" instance=ExtResource("3_canvas")]
 layout_mode = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+
+[node name="RoomsContainer" parent="MaskContainer/CanvasViewport/WorldMapCanvas" index="0"]
+visible = false
+room_step = Vector2(48, 36)
+
+[node name="RoomArt" type="Node2D" parent="MaskContainer/CanvasViewport/WorldMapCanvas"]
+z_index = 2
+scale = Vector2(0.5, 0.5)
+script = ExtResource("7_rooms")
+compact_mode = true
+
+[node name="Heading" type="Panel" parent="."]
+texture_filter = 1
+offset_left = -243.0
+offset_top = 23.0
+offset_right = -25.0
+offset_bottom = 51.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("LocationHeading")
+
+[node name="PlaceName" type="Label" parent="Heading"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_right = -50.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.97, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.22, 0.08, 0.03, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "当前位置"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[editable path="MaskContainer/CanvasViewport/WorldMapCanvas"]

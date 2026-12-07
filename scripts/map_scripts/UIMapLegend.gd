@@ -12,7 +12,7 @@ signal marker_config_selected(config: Resource)
 var _selected_config: Resource = null
 var _button_group: ButtonGroup = ButtonGroup.new()
 
-@onready var _options_list: VBoxContainer = %OptionsList
+@onready var _options_list: Container = %OptionsList
 @onready var _status_label: Label = %StatusLabel
 
 
@@ -37,6 +37,7 @@ func refresh_options() -> void:
 
 func _build_options() -> void:
 	for child: Node in _options_list.get_children():
+		_options_list.remove_child(child)
 		child.queue_free()
 	_button_group = ButtonGroup.new()
 	_selected_config = null
@@ -44,15 +45,18 @@ func _build_options() -> void:
 		if not _is_player_option(config):
 			continue
 		var button := Button.new()
-		button.custom_minimum_size = Vector2(0.0, 42.0)
+		button.custom_minimum_size = Vector2(124, 36)
+		button.add_theme_font_size_override(&"font_size", 18)
+		button.add_theme_constant_override(&"h_separation", 5)
+		button.add_theme_constant_override(&"icon_max_width", 20)
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		button.toggle_mode = true
 		button.button_group = _button_group
 		button.text = str(config.get("display_name"))
 		button.icon = config.get("icon") as Texture2D
 		button.expand_icon = true
-		# icon_max_width 是 Button 的主题常量，不是可直接赋值的节点属性。
-		button.add_theme_constant_override(&"icon_max_width", 28)
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.clip_text = true
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		button.pressed.connect(_on_option_pressed.bind(config))
 		_options_list.add_child(button)
 		if _selected_config == null:
@@ -60,6 +64,7 @@ func _build_options() -> void:
 			_select_config(config)
 	if _selected_config == null:
 		_status_label.text = "当前没有可放置标记"
+		_status_label.show()
 
 
 func _on_option_pressed(config: Resource) -> void:
@@ -68,7 +73,8 @@ func _on_option_pressed(config: Resource) -> void:
 
 func _select_config(config: Resource) -> void:
 	_selected_config = config
-	_status_label.text = "已选择：%s" % str(config.get("display_name"))
+	# 原生按钮负责显示选中状态，说明栏只在没有可选标记时占用空间。
+	_status_label.hide()
 	marker_config_selected.emit(config)
 
 

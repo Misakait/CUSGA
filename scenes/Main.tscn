@@ -15,10 +15,19 @@
 [ext_resource type="PackedScene" uid="uid://dsd1o2wuaxalx" path="res://scenes/inventory/OpenBackpack.tscn" id="9_q8u5g"]
 [ext_resource type="Script" uid="uid://dqoldwp4dbtdj" path="res://core/ui/hud/hud_controller.gd" id="9_wp0k4"]
 [ext_resource type="Script" uid="uid://q5ptdn5vi5u8" path="res://core/ui/hud/backpack_button.gd" id="10_lhr70"]
+[ext_resource type="Texture2D" path="res://res/UI/图标ui/other/书卷-背包.png" id="backpack_icon"]
+[ext_resource type="Texture2D" path="res://res/Nine-grid-template/面板2.png" id="backpack_key_panel"]
+[ext_resource type="Theme" path="res://res/theme/pause_menu.tres" id="hud_actions"]
 [ext_resource type="Resource" uid="uid://cs11m2jpfad1e" path="res://resources/monster/rockwall_yankeshou.tres" id="10_yxlcp"]
 [ext_resource type="Resource" uid="uid://ina1t5oexech" path="res://resources/monster/berrybush_ducongyao.tres" id="11_ebg2g"]
 [ext_resource type="Script" uid="uid://dnnbun11elbgk" path="res://core/ui/hud/time_panel_ui.gd" id="11_qmy6f"]
 [ext_resource type="Script" uid="uid://b2cjlfygx2goy" path="res://core/ui/hud/health_bar_ui.gd" id="12_mwfav"]
+[ext_resource type="FontFile" uid="uid://bsn23eohydwu7" path="res://res/font/Uranus_Pixel_11Px.ttf" id="status_font"]
+[ext_resource type="Texture2D" uid="uid://ctnhdw2bkfoik" path="res://res/Nine-grid-template/面板1.png" id="status_panel"]
+[ext_resource type="Texture2D" uid="uid://d1worqlnqana0" path="res://res/UI/标题栏2.png" id="status_heading"]
+[ext_resource type="StyleBoxTexture" path="res://res/battle_ui/vital_track.tres" id="status_track"]
+[ext_resource type="StyleBoxTexture" path="res://res/battle_ui/energy_fill.tres" id="status_time_fill"]
+[ext_resource type="StyleBoxTexture" path="res://res/battle_ui/health_fill.tres" id="status_health_fill"]
 [ext_resource type="Script" uid="uid://bshlhmrbxfyv2" path="res://core/debug/debug_loadout_seeder.gd" id="13_debug"]
 [ext_resource type="Script" uid="uid://k13qj2wv8e41" path="res://core/gameflow/run_start_initializer.gd" id="14_e2s0e"]
 [ext_resource type="Resource" uid="uid://dr7cyh83nt2jg" path="res://resources/debug/default_inventory_loadout.tres" id="14_loadout"]
@@ -54,6 +63,52 @@
 [ext_resource type="Resource" path="res://resources/monster/fishingspot_shenshuijuao.tres" id="content_gold_monster0"]
 [ext_resource type="Resource" path="res://resources/monster/fishingspot_shenyuanyumo.tres" id="content_gold_monster1"]
 [ext_resource type="Resource" path="res://resources/monster/fishingspot_shiyuyao.tres" id="content_gold_monster2"]
+
+[sub_resource type="Theme" id="HudStatusTheme"]
+default_font = ExtResource("status_font")
+default_font_size = 18
+Label/colors/font_color = Color(0.16, 0.08, 0.05, 1)
+
+[sub_resource type="StyleBoxTexture" id="HudStatusPanel"]
+texture = ExtResource("status_panel")
+region_rect = Rect2(2, 27, 232, 122)
+texture_margin_left = 12.0
+texture_margin_top = 4.0
+texture_margin_right = 9.0
+texture_margin_bottom = 13.0
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="HudTitleBand"]
+texture = ExtResource("status_heading")
+region_rect = Rect2(0, 0, 237, 28)
+texture_margin_left = 54.0
+texture_margin_top = 3.0
+texture_margin_right = 52.0
+texture_margin_bottom = 4.0
+content_margin_left = 58.0
+content_margin_top = 2.0
+content_margin_right = 56.0
+content_margin_bottom = 3.0
+
+[sub_resource type="AtlasTexture" id="BackpackScroll"]
+atlas = ExtResource("backpack_icon")
+region = Rect2(8, 5, 112, 113)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="BackpackKeycap"]
+texture = ExtResource("backpack_key_panel")
+region_rect = Rect2(3, 2, 58, 44)
+texture_margin_left = 5.0
+texture_margin_top = 4.0
+texture_margin_right = 5.0
+texture_margin_bottom = 4.0
+content_margin_left = 5.0
+content_margin_right = 5.0
+content_margin_top = 1.0
+content_margin_bottom = 1.0
 
 [sub_resource type="Resource" id="content_wood_encounter0"]
 script = ExtResource("9_bb450")
@@ -309,82 +364,173 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -40.0
-offset_top = -32.0
+offset_left = -162.0
+offset_top = -66.0
+offset_right = -18.0
+offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
+theme = ExtResource("hud_actions")
+texture_filter = 1
+theme_override_constants/icon_max_width = 38
+theme_override_constants/h_separation = 8
+theme_override_font_sizes/font_size = 22
+mouse_default_cursor_shape = 2
 text = "背包"
+icon = SubResource("BackpackScroll")
+alignment = 0
 script = ExtResource("10_lhr70")
 GameplayPortPath = NodePath("../../../../Gameplay/GameplayPort")
 
+[node name="Keycap" type="Label" parent="UI/HUDLayer/HUDRoot/BackpackButton"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_right = -12.0
+offset_top = -13.0
+offset_bottom = 13.0
+mouse_filter = 2
+texture_filter = 1
+theme_override_styles/normal = SubResource("BackpackKeycap")
+theme_override_colors/font_color = Color(1.0, 0.95, 0.78, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="BackpackFlyTarget" type="Control" parent="UI/HUDLayer/HUDRoot/BackpackButton" unique_id=1421347355]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -5.5
+offset_left = 25.5
 offset_top = -5.5
-offset_right = 5.5
+offset_right = 36.5
 offset_bottom = 5.5
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TopLeftPanel" type="VBoxContainer" parent="UI/HUDLayer/HUDRoot" unique_id=1984711158]
+[node name="TopLeftPanel" type="PanelContainer" parent="UI/HUDLayer/HUDRoot" unique_id=1984711158]
+texture_filter = 1
+custom_minimum_size = Vector2(276, 0)
 layout_mode = 0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = 294.0
 mouse_filter = 2
+theme = SubResource("HudStatusTheme")
+theme_override_styles/panel = SubResource("HudStatusPanel")
 
-[node name="TimePanelUI" type="PanelContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel" unique_id=1783376434]
-custom_minimum_size = Vector2(280, 96)
+[node name="Readings" type="VBoxContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel"]
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="TimePanelUI" type="VBoxContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings" unique_id=1783376434]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
 script = ExtResource("11_qmy6f")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/TimePanelUI" unique_id=1830178582]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/TimePanelUI/MarginContainer" unique_id=922364102]
-layout_mode = 2
-
-[node name="DayLabel" type="Label" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/TimePanelUI/MarginContainer/VBoxContainer" unique_id=766907349]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="PhaseLabel" type="Label" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/TimePanelUI/MarginContainer/VBoxContainer" unique_id=54528953]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="PhaseProgress" type="ProgressBar" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/TimePanelUI/MarginContainer/VBoxContainer" unique_id=644887522]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 18)
-layout_mode = 2
-
-[node name="TimeLabel" type="Label" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/TimePanelUI/MarginContainer/VBoxContainer" unique_id=1793527818]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="HealthBarUI" type="PanelContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel" unique_id=62041132]
+[node name="Heading" type="PanelContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/TimePanelUI"]
 layout_mode = 2
 mouse_filter = 2
+theme_override_styles/panel = SubResource("HudTitleBand")
+
+[node name="Row" type="HBoxContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/TimePanelUI/Heading"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="DayLabel" type="Label" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/TimePanelUI/Heading/Row" unique_id=766907349]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.22, 0.08, 0.03, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 22
+text = "第 1 天"
+
+[node name="PhaseLabel" type="Label" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/TimePanelUI/Heading/Row" unique_id=54528953]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.73, 1)
+theme_override_colors/font_shadow_color = Color(0.22, 0.08, 0.03, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "白天"
+
+[node name="ProgressReadout" type="HBoxContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/TimePanelUI"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/TimePanelUI/ProgressReadout"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "当日进度"
+
+[node name="TimeLabel" type="Label" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/TimePanelUI/ProgressReadout" unique_id=1793527818]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "0 / 200"
+
+[node name="PhaseProgress" type="ProgressBar" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/TimePanelUI" unique_id=644887522]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = ExtResource("status_track")
+theme_override_styles/fill = ExtResource("status_time_fill")
+max_value = 200.0
+show_percentage = false
+
+[node name="NightfallMark" type="ColorRect" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/TimePanelUI/PhaseProgress"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+color = Color(1, 0.93, 0.76, 0.9)
+
+[node name="HealthBarUI" type="VBoxContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings" unique_id=62041132]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
 script = ExtResource("12_mwfav")
-GameplayPortPath = NodePath("../../../../../Gameplay/GameplayPort")
+GameplayPortPath = NodePath("../../../../../../Gameplay/GameplayPort")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/HealthBarUI" unique_id=424861848]
+[node name="HealthReadout" type="HBoxContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/HealthBarUI"]
 layout_mode = 2
+mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/HealthBarUI/MarginContainer" unique_id=612003786]
+[node name="Caption" type="Label" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/HealthBarUI/HealthReadout"]
 layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "生命"
 
-[node name="HealthBar" type="ProgressBar" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/HealthBarUI/MarginContainer/VBoxContainer" unique_id=1625863580]
+[node name="HealthLabel" type="Label" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/HealthBarUI/HealthReadout" unique_id=1422392845]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 20)
 layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "—"
 
-[node name="HealthLabel" type="Label" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/HealthBarUI/MarginContainer/VBoxContainer" unique_id=1422392845]
+[node name="HealthBar" type="ProgressBar" parent="UI/HUDLayer/HUDRoot/TopLeftPanel/Readings/HealthBarUI" unique_id=1625863580]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = ExtResource("status_track")
+theme_override_styles/fill = ExtResource("status_health_fill")
+show_percentage = false
 
 [node name="CenterOverlay" type="CenterContainer" parent="UI/HUDLayer/HUDRoot" unique_id=1952359426]
 layout_mode = 1

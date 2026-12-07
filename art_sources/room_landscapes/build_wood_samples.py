@@ -274,7 +274,9 @@ def build_room(kind, surface_cells=None):
     scenery_path.write_text(scenery, encoding='utf8', newline='\n')
     road,style=road_shapes.build(kind,ground,layers,scenery)
     # 资源地与落叶地继续沿用既有范围，只替换道路覆盖到的瓦片。
-    surfaces=[c for c in surfaces if c[4]>=16 and (c[0],c[1]) not in road]+road_shapes.tiles(road)
+    road_tiles={c[:2]:c for c in road_shapes.tiles(road)}
+    surfaces=[c for c in surfaces if c[4]>=16 and c[:2] not in road]
+    surfaces += [c for pos,c in road_tiles.items() if pos in ground]
     surface_by_cell={(c[0],c[1]):c for c in surfaces}
     for name,data in [('TileMapLayer',base),('TileMapLayer2',surfaces)]:
         pattern=r'(\[node name="'+name+r'"[^\n]*parent="MapContainer/Ground"[^\n]*\]\n)(.*?)(?=\n\[|\Z)'
@@ -293,17 +295,7 @@ def build_room(kind, surface_cells=None):
     # 桥的结构与方向开关不变，将宽路重铺为与室内一致的小路和草肩。
     for path,cells in layers.items():
         if not path.startswith('MapContainer/BridgeContainer/'): continue
-        vertical=path.endswith(('UpBridge','DownBridge'))
-        road={(x,y) for x,y,*_ in cells if abs((x*16+8 if vertical else y*16+8)-(592 if vertical else 352))<=28}
-        combined=road|{(x,y) for x,y,_,_,ay,_ in surfaces if ay<16}
-        data=[]
-        for x,y,*_ in cells:
-            if (x,y) in ground:
-                data.append(surface_by_cell.get((x,y),(x,y,0,ground_variant(x, y),48,0)))
-            elif (x,y) in road:
-                mask=sum(1<<i for i,(dx,dy) in enumerate(NEIGHBORS) if (x+dx,y+dy) in combined)
-                data.append((x,y,0,mask%16,mask//16,0))
-            else:data.append((x,y,0,ground_variant(x, y),48,0))
+        data=road_shapes.bridge_tiles(cells,road_tiles,surface_by_cell)
         name=path.rsplit('/',1)[1]
         pattern=r'(\[node name="'+name+r'"[^\n]*parent="MapContainer/BridgeContainer"[^\n]*\]\n)(.*?)(?=\n\[|\Z)'
         text=re.sub(pattern,lambda m:m[1]+'tile_map_data = PackedByteArray("'+encode(data)+'")\ntile_set = ExtResource("wood_tiles")\n',text,flags=re.S)

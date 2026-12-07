@@ -5,6 +5,8 @@ extends McpTestSuite
 
 const MAP_LITTLE_SCRIPT: GDScript = preload("res://scripts/map_scripts/UIMapLittle.gd")
 const RUN_SNAPSHOT_SCRIPT: GDScript = preload("res://core/gameflow/run_snapshot.gd")
+const ROOM_DETAILS := preload("res://scripts/map_scripts/large_map_room_details.gd")
+const ROOM_OVERLAY := preload("res://scripts/map_scripts/large_map_room_overlay.gd")
 const ROOM_TEXTURE_PATH: String = "res://res/room_icon/Room.png"
 const CURRENT_ROOM_TEXTURE_PATH: String = "res://res/room_icon/Room-With-Me.png"
 const VERTICAL_BRIDGE_TEXTURE_PATH: String = "res://res/room_icon/Room_Bridge_V.png"
@@ -433,6 +435,154 @@ func test_run_snapshot_round_trips_discovered_rooms() -> void:
 	assert_eq(
 		snapshot.call("GetDiscoveredRooms"), [Vector2i(2, 3), Vector2i(1, 3)], "恢复时必须保留首次出现顺序并去重。"
 	)
+
+
+## 仓库中的未探索邻居、已采完的一次性资源均不能被大地图显示。
+## @return 无返回值。
+func test_large_map_details_read_only_discovered_room_and_terrain() -> void:
+	var model := preload("res://core/map/map_world_model.gd").new()
+	var store := preload("res://core/map/room_terrain_store.gd").new()
+	track(model)
+	track(store)
+	var room := Vector2i.ZERO
+	var hidden := Vector2i(0, 1)
+	model.map = [["ancient_root_tunnel_t2", "deep_forest"]]
+	model.map_road_in_map = {
+		room: "res://scenes/map_scenes/map_env/wood/secondary/ancient_root_tunnel.tscn",
+		hidden: "res://scenes/map_scenes/map_env/wood/main/deep_forest.tscn",
+	}
+	model.discover_room(room)
+	var card := TerrainCardData.new()
+	card.CardName = "试验树脂"
+	card.CardIcon = preload("res://res/content/icons/wood_resin.svg")
+	var gather := ReusableGatheringInteraction.new()
+	gather.MaxHarvestCount = 4
+	card.InteractionBehavior = gather
+	var point := store.GetOrCreate(room, Vector2i.ZERO, card, Vector2(320, 540))
+	store.GetOrCreate(hidden, Vector2i.ZERO, card, Vector2(100, 100))
+	var old_card := TerrainCardData.new()
+	old_card.InteractionBehavior = GatheringInteraction.new()
+	var old := store.GetOrCreate(room, Vector2i(1, 0), old_card, Vector2(50, 40))
+	old.set("IsHarvested", true)
+
+	assert_true(ROOM_DETAILS.describe(model, store, hidden).is_empty())
+	var description := ROOM_DETAILS.describe(model, store, room)
+	assert_eq(description.get("name"), "古根隧道", "旧房间别名仍应显示原地点的中文名。")
+	assert_eq(description.get("atlas_id"), "ancient_root_tunnel")
+	assert_eq(description.get("biome"), "木之生态")
+	var resources: Array = description.get("resources", [])
+	assert_eq(resources.size(), 1)
+	if resources.size() != 1:
+		return
+	var item: Dictionary = resources[0]
+	assert_eq(item.get("uv"), Vector2(0.25, 0.75))
+	assert_eq(item.get("icon"), card.CardIcon)
+	assert_eq(item.get("name"), "试验树脂")
+	assert_eq(item.get("status"), "可采集 · 4/4 次")
+	assert_eq(point.get("RemainingGatheringCount"), -1, "查看地图不能初始化资源。")
+	assert_true(model.scene_resource_cache.is_empty() and model.packed_scene_cache.is_empty())
+	assert_eq(model.get_room_load_status(room), ResourceLoader.THREAD_LOAD_INVALID_RESOURCE)
+	assert_eq(model.get_discovered_positions(), [room])
+
+
+## 在冷却到期前后检查同一份实例，证明地图推算使用精确的行动值而且不会回写。
+## @return 无返回值。
+func test_large_map_expired_resource_is_previewed_without_mutating_the_store() -> void:
+	var point := preload("res://resources/interaction/terrain_instance.gd").new()
+	var card := TerrainCardData.new()
+	var gather := ReusableGatheringInteraction.new()
+	gather.MaxHarvestCount = 3
+	card.InteractionBehavior = gather
+	point.RemainingGatheringCount = 0
+	point.RefreshReadyTotalTime = 100
+	# 传入同一时钟的两个相邻刻度，无需修改游戏时间单例或暂停状态。
+	var before := ROOM_DETAILS._resource_point(point, card, Vector2(1280, 720), 99)
+	var due := ROOM_DETAILS._resource_point(point, card, Vector2(1280, 720), 100)
+	assert_false(before.available)
+	assert_eq(before.status, "恢复中 · 还需 1 行动值")
+	assert_true(due.available)
+	assert_eq(due.status, "可采集 · 3/3 次")
+	assert_eq(point.RemainingGatheringCount, 0)
+	assert_eq(point.RefreshReadyTotalTime, 100)
+
+
+## 用与鼠标相同的接口逐点命中，验证密集资源在放大后可逐一查看、缩小时恢复整房悬停。
+## @return 无返回值。
+func test_large_map_zoom_and_hover_make_every_crowded_resource_reachable() -> void:
+	var overlay := ROOM_OVERLAY.new()
+	track(overlay)
+	var room := Vector2i(2, 3)
+	var step := Vector2(96, 72)
+	var center := Vector2(room.y, room.x) * step
+	var resources: Array[Dictionary] = []
+	for i in range(25):
+		resources.append({"name": "材料%d" % i, "uv": Vector2(0.5, 0.5)})
+	var rooms := {room: {"name": "远古巨树", "resources": resources}}
+	overlay.set_rooms(rooms, room, step)
+	overlay.set_zoom(1.5)
+	assert_eq(overlay.hit_test(center), {"room": room, "resource": -1})
+	assert_true(overlay.hit_test(center + Vector2(step.x, 0)).is_empty(), "空白房间不能暴露资源。")
+	overlay.set_zoom(2.0)
+	var hits := {}
+	# 样本遍历卡面实际像素，不读取内部布局即可发现两个图标相互遮住的回归。
+	for y in range(-23, 24):
+		for x in range(-40, 41):
+			var hit := overlay.hit_test(center + Vector2(x, y))
+			var index: int = hit.get("resource", -1)
+			if index >= 0:
+				hits[index] = center + Vector2(x, y)
+	assert_eq(hits.size(), resources.size(), "每个图标都应存在能单独命中的位置。")
+	overlay.set_zoom(1.5)
+	for position: Vector2 in hits.values():
+		assert_eq(overlay.hit_test(position), {"room": room, "resource": -1})
+	overlay.set_rooms({}, room, step)
+	assert_true(overlay.hit_test(center).is_empty())
+
+
+## 在真实岛屿的画面上悬停，核对陆地、镂空海面及随倍率出现的地名牌。
+## @return 无返回值。
+func test_large_map_island_and_nameplate_have_distinct_hover_areas() -> void:
+	var overlay := ROOM_OVERLAY.new()
+	track(overlay)
+	var room := Vector2i(1, 3)
+	var step := Vector2(96, 72)
+	var center := Vector2(room.y, room.x) * step
+	var summary := {"room": room, "resource": -1}
+	overlay.set_rooms({room: {"atlas_id": "ancient_tree", "name": "远古巨树"}}, room, step)
+	overlay.set_zoom(1.0)
+	assert_eq(overlay.hit_test(center), summary, "低倍率也能悬停整座岛查看名称。")
+	var sea := center + Vector2(30, -16)
+	assert_true(overlay.hit_test(sea).is_empty(), "同一张缩略图里的透明海面不属于岛屿。")
+	var nameplate := center + Vector2(0, 27)
+	assert_true(overlay.hit_test(nameplate).is_empty(), "地名牌尚未出现时，岛下方是海面。")
+	overlay.set_zoom(1.25)
+	assert_eq(overlay.hit_test(nameplate), summary, "玩家可直接指向已经显示的地名。")
+	assert_true(overlay.hit_test(sea).is_empty())
+
+
+## 图钉按房间本地横纵坐标显示，放大后能分别选中西北侧和东南侧的真实落点。
+## @return 无返回值。
+func test_large_map_pins_follow_each_resource_world_position() -> void:
+	var overlay := ROOM_OVERLAY.new()
+	track(overlay)
+	var room := Vector2i(3, 1)
+	var resources := [
+		{"name": "嫩枝", "uv": Vector2(0.25, 0.35)},
+		{"name": "树脂", "uv": Vector2(0.75, 0.70)},
+	]
+	var step := Vector2(96, 72)
+	var center := Vector2(room.y, room.x) * step
+	overlay.set_rooms({room: {"atlas_id": "ancient_tree", "name": "远古巨树", "resources": resources}}, room, step)
+	# 图钉盘比针尖高，检查落点正上方，避免把只碰到引线误当作命中图标。
+	var west := center + Vector2(-20, -12)
+	var east := center + Vector2(20, 6)
+	for zoom: float in [2.0, 4.0]:
+		overlay.set_zoom(zoom)
+		assert_eq(overlay.hit_test(west), {"room": room, "resource": 0})
+		assert_eq(overlay.hit_test(east), {"room": room, "resource": 1})
+	overlay.set_zoom(1.75)
+	assert_eq(overlay.hit_test(west), {"room": room, "resource": -1})
+	assert_eq(overlay.hit_test(east), {"room": room, "resource": -1})
 
 
 func _create_canvas(model: FakeMapModel) -> Control:

@@ -1,125 +1,304 @@
 [gd_scene format=3 uid="uid://bj57s3cu8kobp"]
 
-[ext_resource type="Texture2D" uid="uid://c4ri77xeojhnq" path="res://res/Nine-grid-template/九宫格.png" id="1_t6o3n"]
-[ext_resource type="Script" uid="uid://c1ciohl63s1rv" path="res://scripts/map_scripts/UILargeMap.gd" id="2_largemap"]
-[ext_resource type="PackedScene" uid="uid://dkxe1il4862fp" path="res://scenes/map_scenes/map_view/WorldMapCanvas.tscn" id="3_canvas"]
-[ext_resource type="Script" uid="uid://jpc7dhes6r6i" path="res://scripts/map_scripts/UIMapPanZoomController.gd" id="4_pan_zoom"]
-[ext_resource type="Script" uid="uid://cmqmdt4q2voyt" path="res://scripts/map_scripts/UIMapLegend.gd" id="5_legend"]
-[ext_resource type="Resource" path="res://resources/map/markers/room_marker_green.tres" id="6_marker_green"]
-[ext_resource type="Resource" path="res://resources/map/markers/room_marker_blue.tres" id="7_marker_blue"]
+[ext_resource type="Script" path="res://scripts/map_scripts/UILargeMap.gd" id="1_map"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/map_view/WorldMapCanvas.tscn" id="2_canvas"]
+[ext_resource type="Script" path="res://scripts/map_scripts/UIMapPanZoomController.gd" id="3_pan"]
+[ext_resource type="Script" path="res://scripts/map_scripts/UIMapLegend.gd" id="4_legend"]
+[ext_resource type="Resource" path="res://resources/map/markers/room_marker_green.tres" id="5_green"]
+[ext_resource type="Resource" path="res://resources/map/markers/room_marker_blue.tres" id="6_blue"]
+[ext_resource type="Script" path="res://scripts/map_scripts/large_map_room_overlay.gd" id="7_rooms"]
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/map_view/AtlasTooltip.tscn" id="8_tip"]
+[ext_resource type="Theme" path="res://res/theme/pause_menu.tres" id="9_ui"]
+[ext_resource type="Texture2D" path="res://res/Nine-grid-template/面板2.png" id="10_panel"]
+[ext_resource type="Texture2D" path="res://res/UI/标题栏2.png" id="11_title"]
+[ext_resource type="Texture2D" path="res://res/Nine-grid-template/背包九宫格.png" id="12_leather"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_legend"]
-bg_color = Color(0.055, 0.075, 0.09, 0.94)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.35, 0.48, 0.52, 0.9)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxTexture" id="Leather"]
+texture = ExtResource("12_leather")
+region_rect = Rect2(2, 8, 187, 178)
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.72, 0.73, 0.76, 1)
+
+[sub_resource type="StyleBoxTexture" id="Inset"]
+texture = ExtResource("10_panel")
+region_rect = Rect2(3, 2, 58, 44)
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxTexture" id="TitleBoard"]
+texture = ExtResource("11_title")
+region_rect = Rect2(0, 0, 237, 28)
+texture_margin_left = 54.0
+texture_margin_top = 4.0
+texture_margin_right = 52.0
+texture_margin_bottom = 5.0
+content_margin_left = 54.0
+content_margin_top = 4.0
+content_margin_right = 52.0
+content_margin_bottom = 5.0
 
 [node name="LargeMap" type="CanvasLayer" unique_id=1998329483]
 layer = 3
-script = ExtResource("2_largemap")
+script = ExtResource("1_map")
 
-[node name="FrameBackground" type="NinePatchRect" parent="." unique_id=1098757123]
-anchors_preset = 15
+[node name="FrameBackground" type="ColorRect" parent="." unique_id=1098757123]
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = 32.0
-offset_right = -840.0
-offset_bottom = -456.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(3, 3)
-texture = ExtResource("1_t6o3n")
-patch_margin_left = 32
-patch_margin_top = 32
-patch_margin_right = 32
-patch_margin_bottom = 48
+mouse_filter = 0
+texture_filter = 1
+theme = ExtResource("9_ui")
+color = Color(0, 0, 0, 0.65)
+
+[node name="Cover" type="Panel" parent="FrameBackground"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Leather")
+
+[node name="MapWell" type="Panel" parent="FrameBackground"]
+anchor_right = 0.72
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = 83.0
+offset_right = -6.0
+offset_bottom = -76.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Inset")
+
+[node name="Header" type="HBoxContainer" parent="FrameBackground"]
+anchor_right = 1.0
+offset_left = 26.0
+offset_top = 25.0
+offset_right = -26.0
+offset_bottom = 74.0
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="FrameBackground/Header"]
+custom_minimum_size = Vector2(238, 46)
+theme_override_styles/normal = SubResource("TitleBoard")
+theme_override_colors/font_shadow_color = Color(0.28, 0.14, 0.13, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = "五境舆图"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExplorationCount" type="Label" parent="FrameBackground/Header"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.89, 0.71, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="BiomeIndex" type="HBoxContainer" parent="FrameBackground/Header"]
+unique_name_in_owner = true
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+
+[node name="CloseMap" type="Button" parent="FrameBackground/Header"]
+unique_name_in_owner = true
+size_flags_vertical = 4
+custom_minimum_size = Vector2(114, 40)
+text = "收起地图"
+mouse_default_cursor_shape = 2
+
+[node name="Footer" type="HBoxContainer" parent="FrameBackground"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_right = -30.0
+offset_top = -65.0
+offset_bottom = -23.0
+theme_override_constants/separation = 8
+
+[node name="Guide" type="Label" parent="FrameBackground/Footer"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "拖动平移　·　滚轮缩放　·　悬停查看详情"
+text_overrun_behavior = 3
+
+[node name="ZoomOut" type="Button" parent="FrameBackground/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 38)
+size_flags_vertical = 4
+tooltip_text = "缩小地图"
+text = "−"
+mouse_default_cursor_shape = 2
+
+[node name="ScaleReadout" type="Label" parent="FrameBackground/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(68, 0)
+theme_override_colors/font_color = Color(1, 0.89, 0.71, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="ZoomIn" type="Button" parent="FrameBackground/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 38)
+size_flags_vertical = 4
+tooltip_text = "放大地图"
+text = "+"
+mouse_default_cursor_shape = 2
+
+[node name="Recenter" type="Button" parent="FrameBackground/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(142, 38)
+size_flags_vertical = 4
+text = "回到当前位置"
+mouse_default_cursor_shape = 2
 
 [node name="ViewportControl" type="Control" parent="." unique_id=1324088621]
 clip_contents = true
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
+anchor_right = 0.72
 anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = 32.0
-offset_right = -336.0
-offset_bottom = -32.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-script = ExtResource("4_pan_zoom")
+offset_left = 33.0
+offset_top = 90.0
+offset_right = -13.0
+offset_bottom = -83.0
+texture_filter = 1
+theme = ExtResource("9_ui")
+script = ExtResource("3_pan")
+initial_zoom = 1.75
 
-[node name="WorldMapCanvas" parent="ViewportControl" unique_id=1570104851 instance=ExtResource("3_canvas")]
+[node name="WorldMapCanvas" parent="ViewportControl" unique_id=1570104851 instance=ExtResource("2_canvas")]
 layout_mode = 0
-anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 grow_horizontal = 1
 grow_vertical = 1
 
+[node name="RoomsContainer" parent="ViewportControl/WorldMapCanvas" index="0"]
+visible = false
+room_step = Vector2(96, 72)
+
+[node name="RoomDetails" type="Node2D" parent="ViewportControl/WorldMapCanvas"]
+z_index = 2
+texture_filter = 1
+script = ExtResource("7_rooms")
+
 [node name="LegendUI" type="PanelContainer" parent="." unique_id=1989857418]
 process_mode = 3
-anchors_preset = -1
-anchor_left = 1.0
-anchor_top = 0.5
+anchor_left = 0.72
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -379.0
-offset_top = 25.0
-offset_right = -40.0
-offset_bottom = -25.0
-grow_horizontal = 0
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_legend")
-script = ExtResource("5_legend")
-marker_configs = Array[Resource]([ExtResource("6_marker_green"), ExtResource("7_marker_blue")])
+offset_left = 4.0
+offset_top = 83.0
+offset_right = -26.0
+offset_bottom = -76.0
+texture_filter = 1
+theme = ExtResource("9_ui")
+theme_override_styles/panel = SubResource("Inset")
+script = ExtResource("4_legend")
+marker_configs = Array[Resource]([ExtResource("5_green"), ExtResource("6_blue")])
 
 [node name="Margin" type="MarginContainer" parent="LegendUI" unique_id=2111010388]
-layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 18
+theme_override_constants/margin_left = 19
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 19
+theme_override_constants/margin_bottom = 16
 
 [node name="Content" type="VBoxContainer" parent="LegendUI/Margin" unique_id=1765319229]
-layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 7
 
-[node name="Title" type="Label" parent="LegendUI/Margin/Content" unique_id=1296916078]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "地图标记"
+[node name="RoomHeader" type="HBoxContainer" parent="LegendUI/Margin/Content"]
+theme_override_constants/separation = 8
 
-[node name="Guide" type="Label" parent="LegendUI/Margin/Content" unique_id=659876378]
-layout_mode = 2
-text = "左键放置 · 右键删除
-拖拽移动 · 滚轮缩放"
-autowrap_mode = 2
+[node name="Names" type="VBoxContainer" parent="LegendUI/Margin/Content/RoomHeader"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
 
-[node name="Separator" type="HSeparator" parent="LegendUI/Margin/Content" unique_id=990139375]
-layout_mode = 2
+[node name="Region" type="Label" parent="LegendUI/Margin/Content/RoomHeader/Names"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.99, 0.81, 0.59, 1)
+theme_override_font_sizes/font_size = 18
 
-[node name="OptionsScroll" type="ScrollContainer" parent="LegendUI/Margin/Content" unique_id=706749169]
-custom_minimum_size = Vector2(0, 120)
-layout_mode = 2
+[node name="PlaceName" type="Label" parent="LegendUI/Margin/Content/RoomHeader/Names"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 28
+text_overrun_behavior = 3
+
+[node name="BiomeStamp" type="TextureRect" parent="LegendUI/Margin/Content/RoomHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RoomRule" type="HSeparator" parent="LegendUI/Margin/Content"]
+
+[node name="Vignette" type="TextureRect" parent="LegendUI/Margin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResourceHeading" type="HBoxContainer" parent="LegendUI/Margin/Content"]
+
+[node name="ResourceCount" type="Label" parent="LegendUI/Margin/Content/ResourceHeading"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+
+[node name="Available" type="Label" parent="LegendUI/Margin/Content/ResourceHeading"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.76, 0.91, 0.56, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="ResourceScroll" type="ScrollContainer" parent="LegendUI/Margin/Content"]
+unique_name_in_owner = true
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="OptionsList" type="VBoxContainer" parent="LegendUI/Margin/Content/OptionsScroll" unique_id=1827177187]
+[node name="ResourceList" type="VBoxContainer" parent="LegendUI/Margin/Content/ResourceScroll"]
 unique_name_in_owner = true
-layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 8
+size_flags_vertical = 0
+theme_override_constants/separation = 3
+
+[node name="MarkerRule" type="HSeparator" parent="LegendUI/Margin/Content"]
+
+[node name="Title" type="Label" parent="LegendUI/Margin/Content" unique_id=1296916078]
+theme_override_font_sizes/font_size = 22
+text = "地图标记"
+
+[node name="OptionsScroll" type="ScrollContainer" parent="LegendUI/Margin/Content" unique_id=706749169]
+custom_minimum_size = Vector2(0, 42)
+horizontal_scroll_mode = 0
+
+[node name="OptionsList" type="HFlowContainer" parent="LegendUI/Margin/Content/OptionsScroll" unique_id=1827177187]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 5
+
+[node name="Guide" type="Label" parent="LegendUI/Margin/Content"]
+theme_override_colors/font_color = Color(0.9, 0.81, 0.68, 1)
+theme_override_font_sizes/font_size = 17
+text = "左键放置　·　右键移除"
 
 [node name="StatusLabel" type="Label" parent="LegendUI/Margin/Content" unique_id=146683506]
 unique_name_in_owner = true
-layout_mode = 2
-text = "请选择一个标记"
+theme_override_colors/font_color = Color(0.99, 0.81, 0.59, 1)
 autowrap_mode = 2
+
+[node name="MapTooltip" parent="." instance=ExtResource("8_tip")]
+hover_delay = 0.25
+
+[editable path="ViewportControl/WorldMapCanvas"]
