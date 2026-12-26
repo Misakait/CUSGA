@@ -1,0 +1,37 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r4"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 40
+HitCount = 3
+HitTargetMode = 0
+Type = 0
+Element = 2
+TargetScope = 1
+SecondaryDamageMultiplier = 0.5
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Operation = 2
+Amount = 2
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r3")
+Condition = 0
+StatusId = &"wx_rush"
+Consume = false
+Bonus = SubResource("e2")
+
+[resource]
+script = ExtResource("r4")
+Element = 2
+TargetingType = 6
+Effects = Array[Resource]([SubResource("e1"), SubResource("e3")])
+CardId = "wx_metal_gold_15"
+CardName = "银龙穿云"
+Description = "扩散（邻位半伤，减益仅主目标） · 物伤40×3 → 【自身有急流时抽2张牌】。"

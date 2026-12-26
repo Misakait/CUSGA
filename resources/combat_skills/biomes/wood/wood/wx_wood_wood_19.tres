@@ -1,0 +1,48 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/earth_icon.svg" id="r2"]
+[ext_resource type="Script" path="res://core/combat/buffs/shield_status_data.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_shield_card_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r6"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+Operation = 0
+Amount = 40
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Id = &"wx_shield"
+DisplayName = "护盾"
+Description = "下回合开始时消失。"
+Icon = ExtResource("r2")
+DefaultShieldAmount = 18
+InitOwnerTurnDuration = 1
+DurationTickTiming = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+ShieldStatus = SubResource("e2")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r1")
+Operation = 2
+Amount = 2
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("r5")
+Condition = 2
+Threshold = 50
+Bonus = SubResource("e4")
+
+[resource]
+script = ExtResource("r6")
+Element = 1
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e3"), SubResource("e5")])
+CardId = "wx_wood_wood_19"
+CardName = "百草回春"
+Description = "自身 · 回复40生命 → 获得18护盾 → 【自身生命≤50%时抽2张牌】。\n护盾 下回合开始时消失。"

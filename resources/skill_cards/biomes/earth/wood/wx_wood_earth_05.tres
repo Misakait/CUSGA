@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/wood_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_05.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 3
+Skill = ExtResource("r3")
+cost = 20
+CardTags = Array[String](["有盾愈15", "护盾28"])
+CardCategory = 2
+CardIcon = ExtResource("r2")
+CardId = "wx_wood_earth_05"
+CardName = "枯木衣"
+Description = "自身 · 【自身有护盾时回复15生命】 → 获得28护盾。\n护盾 下回合开始时消失。"

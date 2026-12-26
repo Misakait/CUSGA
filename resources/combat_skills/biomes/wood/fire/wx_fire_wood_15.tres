@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/focus.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r5"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Operation = 2
+Amount = 2
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+Condition = 6
+Threshold = 30
+Bonus = SubResource("e2")
+
+[resource]
+script = ExtResource("r5")
+Element = 5
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e3")])
+CardId = "wx_fire_wood_15"
+CardName = "火折子"
+Description = "自身 · 获得灵息 → 【剩余能量≤30时抽2张牌】。\n灵息 法强+60，2回合。"

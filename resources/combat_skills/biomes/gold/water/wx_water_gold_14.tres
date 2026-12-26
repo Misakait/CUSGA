@@ -1,0 +1,51 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r4"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 46
+HitCount = 1
+HitTargetMode = 0
+Type = 0
+Element = 3
+TargetScope = 2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Condition = 1
+StatusId = &"wx_chill"
+Consume = false
+Bonus = SubResource("e1")
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r1")
+BaseDamage = 99
+HitCount = 1
+HitTargetMode = 0
+Type = 0
+Element = 3
+TargetScope = 2
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r3")
+Operation = 2
+Amount = 2
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("r2")
+Condition = 3
+Threshold = 50
+Bonus = SubResource("e4")
+
+[resource]
+script = ExtResource("r4")
+Element = 3
+TargetingType = 1
+Effects = Array[Resource]([SubResource("e2"), SubResource("e3"), SubResource("e5")])
+CardId = "wx_water_gold_14"
+CardName = "雪线之上"
+Description = "单体 · 【主目标有寒意时造成物伤46】 → 物伤99 → 【目标存活且生命≤50%时抽2张牌】。"

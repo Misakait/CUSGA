@@ -1,0 +1,41 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/earth_icon.svg" id="r1"]
+[ext_resource type="Script" path="res://core/combat/buffs/shield_status_data.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_shield_card_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r5"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Id = &"wx_shield"
+DisplayName = "护盾"
+Description = "下回合开始时消失。"
+Icon = ExtResource("r1")
+DefaultShieldAmount = 58
+InitOwnerTurnDuration = 1
+DurationTickTiming = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+ShieldStatus = SubResource("e1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+Operation = 0
+Amount = 32
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r4")
+Operation = 2
+Amount = 1
+
+[resource]
+script = ExtResource("r5")
+Element = 1
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e2"), SubResource("e3"), SubResource("e4")])
+CardId = "wx_wood_earth_20"
+CardName = "长生桩"
+Description = "自身 · 获得58护盾 → 回复32生命 → 抽1张牌。\n护盾 下回合开始时消失。"

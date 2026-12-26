@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/wood_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_17.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 4
+Skill = ExtResource("r3")
+cost = 35
+CardTags = Array[String](["物伤85", "耗孢毒+54"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_wood_fire_17"
+CardName = "朱槿裂"
+Description = "单体 · 【若主目标有孢毒，耗尽后造成物伤54】 → 物伤85。"

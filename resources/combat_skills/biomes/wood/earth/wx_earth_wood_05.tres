@@ -1,0 +1,44 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r2"]
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/earth_icon.svg" id="r3"]
+[ext_resource type="Script" path="res://core/combat/buffs/shield_status_data.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_shield_card_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r6"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+Operation = 1
+Amount = 10
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Condition = 0
+StatusId = &"wx_shield"
+Consume = false
+Bonus = SubResource("e1")
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+Id = &"wx_shield"
+DisplayName = "护盾"
+Description = "下回合开始时消失。"
+Icon = ExtResource("r3")
+DefaultShieldAmount = 30
+InitOwnerTurnDuration = 1
+DurationTickTiming = 0
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r5")
+ShieldStatus = SubResource("e3")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r6")
+Element = 4
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e2"), SubResource("e4")])
+CardId = "wx_earth_wood_05"
+CardName = "土垒"
+Description = "自身 · 【自身有护盾时返还10能量】 → 获得30护盾。\n护盾 下回合开始时消失。"

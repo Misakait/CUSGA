@@ -24,6 +24,8 @@ var Source: Node = null
 var Targets: Array = []
 ## 技能开始时锁定的随机候选目标池，等价旧 C# CandidateTargets。
 var CandidateTargets: Array[Node] = []
+## 仅玩家实际出牌时绑定本次动作的抽牌入口。默认空回调，怪物与预览不会操作手牌。
+var DrawCards: Callable
 
 
 ## 构造技能执行上下文。

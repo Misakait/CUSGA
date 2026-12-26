@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r3"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 20
+HitCount = 4
+HitTargetMode = 1
+Type = 0
+Element = 1
+TargetScope = 2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Operation = 0
+Amount = 14
+
+[resource]
+script = ExtResource("r3")
+Element = 1
+TargetingType = 5
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2")])
+CardId = "wx_wood_gold_03"
+CardName = "银叶回旋"
+Description = "逐段随机 · 物伤20×4 → 回复14生命。"

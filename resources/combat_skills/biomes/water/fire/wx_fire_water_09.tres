@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r1"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/crit.tres" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r3"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/drain.tres" id="r4"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r5"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+Operation = 3
+Amount = 22
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Status = ExtResource("r2")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r3")
+Status = ExtResource("r4")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r5")
+Element = 5
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e3")])
+CardId = "wx_fire_water_09"
+CardName = "烈酒"
+Description = "自身 · 失去22生命（至少留1） → 获得会心 → 获得汲取。\n会心 暴击率+25个百分点，2回合。汲取 本回合吸血率+15个百分点。"

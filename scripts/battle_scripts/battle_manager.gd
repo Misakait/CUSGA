@@ -477,6 +477,14 @@ func _handle_calculate_turn():
 
 	_notify_turn_started()
 
+	# 孢毒和灼烧会在行动者回合开始时结算。最后一个敌人可能已经离场，
+	# 此时不能继续消费预告或递归进入没有敌人的新回合。
+	if player_manager.hp <= 0 or (monster_manager.active_monsters.is_empty() and monster_manager.upcoming_monsters.is_empty()):
+		change_state(BattleState.COMBAT_END)
+		return
+	if active_entity != player_manager and not monster_manager.active_monsters.has(active_entity):
+		change_state(BattleState.CALCULATE_TURN)
+		return
 	if active_entity == player_manager:
 		change_state(BattleState.PLAYER_TURN)
 	else:
@@ -814,6 +822,8 @@ func _execute_single_action(action: Action):
 						context = ContextClass.Self(real_source, real_enemy_candidates)
 
 			if context != null and action.action_type == "CARD" and action.card_data and action.card_data.has_method("ApplyEffect"):
+				# 只在这次动作中借用牌库。当前卡尚未入弃牌堆，不会被自己的抽牌效果重新抽回。
+				context.DrawCards = Callable(deck_manager, "draw_from_skill")
 				action.card_data.ApplyEffect(context)
 			elif context != null and action.action_type == "SKILL" and combat_skill.has_method("Execute"):
 				combat_skill.Execute(context)
@@ -868,6 +878,8 @@ func _handle_turn_end():
 ## 战斗结束结算（可扩展弹出结算界面或回到大地图）
 func _handle_combat_end():
 	print("--- 战斗结束 ---")
+	# 同一名玩家会回到地图，未消耗的护盾和蓄力不能带进下一场。
+	_clear_encounter_statuses()
 	_battle_intents.Clear(monster_manager.active_monsters)
 	# 战斗结束时先关闭详情面板，避免遮罩残留或继续引用已经退出战斗的怪物。
 	monster_detail_panel.ClosePanel()
@@ -875,6 +887,22 @@ func _handle_combat_end():
 
 	var is_victory = monster_manager.active_monsters.is_empty() and monster_manager.upcoming_monsters.is_empty()
 	battle_ended.emit(is_victory)
+
+
+func _clear_encounter_statuses() -> void:
+	# 只清理由五境技能创建的临时状态，保留其它系统施加的跨战效果。
+	var source: Node = player_manager.get_combat_entity()
+	if not is_instance_valid(source):
+		return
+	# 快照允许移除时同步触发属性重算，不会改变遍历中的集合。
+	var statuses: Node = source.get_node_or_null("Components/StatusComponent")
+	if statuses == null:
+		return
+	for status: RefCounted in statuses.call("GetActiveStatusesSnapshot"):
+		# 以配置编号标识本场状态，不依赖图标或中文显示名。
+		var status_id: StringName = status.get("Id")
+		if String(status_id).begins_with("wx_"):
+			statuses.call("RemoveStatus", status_id)
 
 ## 玩家点击"结束回合"按钮触发
 func _on_turn_end_pressed() -> void:

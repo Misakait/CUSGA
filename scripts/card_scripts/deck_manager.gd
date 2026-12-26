@@ -10,6 +10,9 @@ class_name DeckManager
 var draw_pile_data: Array[Resource] = []     ## 当前战斗的抽牌堆（只存技能卡 Resource，不存节点）
 var discard_pile_data: Array[Resource] = []  ## 当前战斗的弃牌堆
 var min_start_cards_count:int = 20 ## 最少卡牌数量，低于该值会被填充基础卡牌
+## 按数组先后补足出战卡组，数组长度为目标张数。空数组兼容旧场景的随机补牌规则。
+## 只在战斗初始化时读取，不写入玩家背包或出战槽，运行时修改下次初始化生效。
+@export var starter_reserve: Array[Resource] = []
 
 const BASIC_CARD_PATHS := [
 	"res://resources/skill_cards/metal_phys_jinji.tres",
@@ -44,13 +47,30 @@ func initialize_deck(starting_deck_data: Array[Resource]):
 	draw_pile_data = starting_deck_data.duplicate()
 
 	# 规则：卡牌太少，补充低级卡
-	if draw_pile_data.size() < min_start_cards_count:
+	if not starter_reserve.is_empty():
+		# 玩家每多带一张牌便少借一张。把补牌截在固定规模，避免玩家选的牌被稀释。
+		for index in range(starter_reserve.size() - draw_pile_data.size()):
+			draw_pile_data.append(starter_reserve[index])
+	elif draw_pile_data.size() < min_start_cards_count:
 		fill_with_basic_cards(min_start_cards_count - draw_pile_data.size())
 
 	draw_pile_data.shuffle()
 
-func draw_cards(amount: int, need_draw_interval: bool = true):
-	control_lock.lock()
+## 在行动队列内部即时抽牌。动作尚未结束，不能在这里释放整轮行动锁。
+## @param amount 需要抽取的正整数张数，手牌容量和洗牌仍走普通抽牌路径。
+## @return 无，抽到的牌由 PlayerHand 管理。
+func draw_from_skill(amount: int) -> void:
+	draw_cards(amount, false, false)
+
+
+## 从牌库摸牌，牌库耗尽时沿用弃牌堆重洗逻辑。
+## @param amount 目标张数，手牌满时不移除牌库中的卡。
+## @param need_draw_interval 是否按配置间隔播放。
+## @param manage_lock 独立操作自行管理输入锁，技能调用复用行动持有的锁。
+## @return 无。
+func draw_cards(amount: int, need_draw_interval: bool = true, manage_lock: bool = true):
+	if manage_lock:
+		control_lock.lock()
 
 	for i in range(amount):
 		if draw_pile_data.is_empty():
@@ -71,7 +91,8 @@ func draw_cards(amount: int, need_draw_interval: bool = true):
 	print("抽了牌。当前手牌数：", player_hand.player_hand_card.size())
 	#调试打印所有卡牌
 	print_all_card()
-	control_lock.unlock()
+	if manage_lock:
+		control_lock.unlock()
 
 ## 处理从手牌中打出的卡牌（由 CardManager 触发）。
 ## 卡牌节点会先脱离手牌布局、保留给行动队列表现，直到结算完成才写入弃牌堆并渐隐。

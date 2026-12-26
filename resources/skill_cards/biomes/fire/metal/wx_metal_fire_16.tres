@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/gold_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_16.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 4
+Skill = ExtResource("r3")
+cost = 30
+CardTags = Array[String](["失血28", "武势"])
+CardCategory = 3
+CardIcon = ExtResource("r2")
+CardId = "wx_metal_fire_16"
+CardName = "沥血剑"
+Description = "自身 · 失去28生命（至少留1） → 获得武势 → 获得复弦 → 获得汲取。\n武势 物攻+60，2回合。复弦 2回合内下次多段攻击+1段。汲取 本回合吸血率+15个百分点。"

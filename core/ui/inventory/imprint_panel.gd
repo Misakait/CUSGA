@@ -11,6 +11,18 @@ const EMBRYOS: Array[String] = ["wood", "earth", "water", "fire", "metal"]
 const ELEMENT_COLORS: Array[Color] = [Color("#8ee05c"), Color("#ffb850"), Color("#62d1ff"), Color("#ff8371"), Color("#ffe16a")]
 ## 无状态的刻印业务服务。
 const SERVICE: GDScript = preload("res://core/imprint/imprint_service.gd")
+## 刻印与开局共用的资源查询，地图档与选中的五行页独立。
+const POOLS := preload("res://core/imprint/biome_card_pool.gd")
+## 面板由 HUDRoot 创建，默认向上四层到 Main。允许运行时改绑，下次刷新或抽取生效。
+@export var MapWorldModelPath: NodePath = ^"../../../../MapSystem/MapWorldModel"
+## 本批的产出地图，未抽取时随当前房间刷新。待领取期间保留原地图。
+var _draw_biome: String = POOLS.BIOMES[0]
+## 只显示本批所在地图和档位，避免玩家把木境误解为只能抽木系。
+var _biome_label: Label
+## HUDRoot 在同一局只创建一次刻印面板，服务和该局同生共灭，关闭界面不重建。
+var _imprinter: RefCounted = SERVICE.new()
+## 当前待领取的结果是否为免费三选一。领取完成才重置，不从当前房间反推。
+var _first_offer: bool = false
 ## 刻印专用展示组件；业务服务保持独立，不依赖视觉实现。
 const STYLE: GDScript = preload("res://core/ui/inventory/imprint_style.gd")
 ## 直接复用游戏内技能卡场景，五行外观与星级由共享卡面统一负责。
@@ -206,6 +218,9 @@ func _build_header() -> void:
 	var title: Label = _label("五行刻印", Vector2(80, 58), Vector2(320, 52), 40, Color("#fff5bd"))
 	title.add_theme_color_override("font_outline_color", Color("#974620"))
 	title.add_theme_constant_override("outline_size", 6)
+	_biome_label = _label("", Vector2(304, 62), Vector2(300, 44), 24, Color("#fff5bd"))
+	_biome_label.add_theme_color_override("font_outline_color", Color("#974620"))
+	_biome_label.add_theme_constant_override("outline_size", 4)
 	_balance = _build_balance_counter("木卡胚", Vector2(654, 66), true)
 	_universal_balance = _build_balance_counter("通用卡胚", Vector2(862, 66))
 	## 返回按钮在蓄力和收取期间始终可用。
@@ -386,25 +401,54 @@ func _refresh() -> void:
 	_balance.text = str(int(_inventory.call("ItemCnt", _resource(_selected))))
 	_universal_balance.text = str(int(_inventory.call("ItemCnt", _universal())))
 	var pending: bool = not _drawn_cards.is_empty()
+	if not pending:
+		_draw_biome = POOLS.current_biome(get_node_or_null(MapWorldModelPath))
+		_imprinter.biome = _draw_biome
+		# 单抽入口承接首印。十连始终走原扣费逻辑，避免免费机会被十连吞掉。
+		var free_offer: bool = _can_offer()
+		_draw_buttons[0].text = "本境首印 · 免费" if free_offer else "单次刻印 · 1"
+		_draw_buttons[0].tooltip_text = "本境仅一次，任选一系，三选一" if free_offer else "消耗 1 个卡胚，优先使用对应属性卡胚"
+	# 地图名称按生产推进顺序显示，与选中页签互不影响。
+	var stage: int = POOLS.BIOMES.find(_draw_biome)
+	_biome_label.text = "%s境 · 第%d阶" % [NAMES[stage], stage + 1]
 	for index in _tab_buttons.size():
 		_tab_buttons[index].set_pressed_no_signal(index == _selected)
 		_tab_buttons[index].disabled = pending or _settling
 	for button in _draw_buttons:
 		button.disabled = pending or _settling
-	_confirm_button.disabled = not pending or _revealing or _settling
+	_confirm_button.disabled = not pending or _revealing or _settling or (_first_offer and _selected_indices.size() != 1)
 	_presentation.set("result_mode", pending and not _revealing)
 	_skip_button.visible = _revealing
 	_confirm_button.text = "确定获取" if _selected_indices.is_empty() else "确定获取  /  %d" % _selected_indices.size()
 	_confirm_button.tooltip_text = "未选中的卡牌将被放弃" if pending else "完成刻印并选择想要保留的卡牌"
+	if _first_offer:
+		_confirm_button.tooltip_text = "首印可领取一张，点击其他牌即可改选"
+
+
+func _can_offer() -> bool:
+	# 独立面板与缺少地图的工具场景沿用正常刻印，不凭空发放地图奖励。
+	return get_node_or_null(MapWorldModelPath) != null and _imprinter.has_first_offer()
 
 func _perform_draw(count: int) -> void:
 	if _settling or _revealing or not _drawn_cards.is_empty() or not is_instance_valid(_inventory):
 		return
-	var outcome: Dictionary = SERVICE.new().draw(_inventory, ELEMENTS[_selected], _resource(_selected), _universal(), count)
+	# 房间切换或重开界面后，以实际扣料这一刻的房间为准。
+	_draw_biome = POOLS.current_biome(get_node_or_null(MapWorldModelPath))
+	# 一批十张共享一次地图快照，翻牌期间不再访问地图。
+	_imprinter.biome = _draw_biome
+	# 只有明确点击本境首印才享受免费候选，普通批量刻印不改变首印记录。
+	var free_offer: bool = count == 1 and _can_offer()
+	# 两种抽取均先校验卡池，失败时不生成待领取状态。
+	var outcome: Dictionary
+	if free_offer:
+		outcome = _imprinter.draw_first_offer(ELEMENTS[_selected])
+	else:
+		outcome = _imprinter.draw(_inventory, ELEMENTS[_selected], _resource(_selected), _universal(), count)
 	if outcome.cards.is_empty():
 		_result.text = String(outcome.message)
 		_refresh()
 		return
+	_first_offer = free_offer
 	_drawn_cards.assign(outcome.cards)
 	_selected_indices.clear()
 	_revealing = true
@@ -532,7 +576,7 @@ func _on_reveal_finished() -> void:
 	for slot in _slots:
 		slot.disabled = false
 	_stage_label.text = ""
-	_result.text = "已选择%d/%d张" % [_selected_indices.size(), _drawn_cards.size()]
+	_result.text = _selection_text()
 	_refresh()
 	# 鼠标可能在揭晓结束前已经进入卡槽；此时不会再触发新的进入事件。
 	if _hovered_index >= 0 and _hovered_index < _slots.size():
@@ -583,16 +627,26 @@ func _hide_card_tooltip() -> void:
 		_tooltip_panel.call("hide_tooltip")
 	_owns_tooltip = false
 
+func _selection_text() -> String:
+	if _first_offer:
+		return "本境首印 · 请选择一张" if _selected_indices.is_empty() else "本境首印 · 已选择一张"
+	return "已选择%d/%d张" % [_selected_indices.size(), _drawn_cards.size()]
+
+
 func _toggle_card(index: int) -> void:
 	if _revealing or _settling or index < 0 or index >= _drawn_cards.size() or _drawn_cards[index] == null:
 		return
 	if _selected_indices.has(index):
 		_selected_indices.erase(index)
 	else:
+		if _first_offer and not _selected_indices.is_empty():
+			# 三选一允许直接改选，同时放回上一张抬升的卡。
+			_animate_card_lift(_selected_indices[0], false)
+			_selected_indices.clear()
 		_selected_indices.append(index)
 	_animate_card_lift(index, _selected_indices.has(index))
 	_audio.call("play_cue", "select", 1.0 if _selected_indices.has(index) else 0.8)
-	_result.text = "已选择%d/%d张" % [_selected_indices.size(), _drawn_cards.size()]
+	_result.text = _selection_text()
 	_refresh()
 
 ## 按开局选卡的统一距离和时间移动卡面。
@@ -623,6 +677,8 @@ func _animate_card_lift(index: int, lifted: bool) -> void:
 
 func _confirm_selection() -> void:
 	if _revealing or _settling or _drawn_cards.is_empty() or not is_instance_valid(_inventory):
+		return
+	if _first_offer and _selected_indices.size() != 1:
 		return
 	var free_slots: int = 0
 	for stack in _inventory.get("Slots"):
@@ -687,6 +743,7 @@ func _animate_claimed_cards(claimed_indices: Array[int]) -> void:
 ## 返回值：无。
 func _finish_claim_animation() -> void:
 	_drawn_cards.clear()
+	_first_offer = false
 	_selected_indices.clear()
 	for child in _card_grid.get_children():
 		child.queue_free()

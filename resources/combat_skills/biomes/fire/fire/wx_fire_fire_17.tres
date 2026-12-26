@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r1"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/crit.tres" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r3"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/might.tres" id="r4"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/focus.tres" id="r5"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r6"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+Operation = 3
+Amount = 32
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Status = ExtResource("r2")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r3")
+Status = ExtResource("r4")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r3")
+Status = ExtResource("r5")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("r1")
+Operation = 2
+Amount = 1
+
+[resource]
+script = ExtResource("r6")
+Element = 5
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5")])
+CardId = "wx_fire_fire_17"
+CardName = "熔核暴走"
+Description = "自身 · 失去32生命（至少留1） → 获得会心 → 获得武势 → 获得灵息 → 抽1张牌。\n会心 暴击率+25个百分点，2回合。武势 物攻+60，2回合。灵息 法强+60，2回合。"

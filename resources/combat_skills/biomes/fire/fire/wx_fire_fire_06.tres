@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r3"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 26
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 5
+TargetScope = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Condition = 8
+Threshold = 1
+Bonus = SubResource("e1")
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r1")
+BaseDamage = 45
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 5
+TargetScope = 1
+
+[resource]
+script = ExtResource("r3")
+Element = 5
+TargetingType = 2
+Effects = Array[Resource]([SubResource("e2"), SubResource("e3")])
+CardId = "wx_fire_fire_06"
+CardName = "炽风"
+Description = "全体 · 【仅剩1名敌人时造成法伤26】 → 法伤45。"

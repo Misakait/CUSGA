@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/earth_icon.svg" id="r2"]
+[ext_resource type="Script" path="res://core/combat/buffs/shield_status_data.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_shield_card_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r5"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 13
+HitCount = 5
+HitTargetMode = 1
+Type = 0
+Element = 4
+TargetScope = 2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Id = &"wx_shield"
+DisplayName = "护盾"
+Description = "下回合开始时消失。"
+Icon = ExtResource("r2")
+DefaultShieldAmount = 12
+InitOwnerTurnDuration = 1
+DurationTickTiming = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+ShieldStatus = SubResource("e2")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r5")
+Element = 4
+TargetingType = 5
+Effects = Array[Resource]([SubResource("e1"), SubResource("e3")])
+CardId = "wx_earth_gold_01"
+CardName = "金刚砂"
+Description = "逐段随机 · 物伤13×5 → 获得12护盾。\n护盾 下回合开始时消失。"

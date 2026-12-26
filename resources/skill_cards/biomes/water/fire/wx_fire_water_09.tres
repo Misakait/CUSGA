@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/fire_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/water/fire/wx_fire_water_09.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 3
+Skill = ExtResource("r3")
+cost = 20
+CardTags = Array[String](["失血22", "会心"])
+CardCategory = 3
+CardIcon = ExtResource("r2")
+CardId = "wx_fire_water_09"
+CardName = "烈酒"
+Description = "自身 · 失去22生命（至少留1） → 获得会心 → 获得汲取。\n会心 暴击率+25个百分点，2回合。汲取 本回合吸血率+15个百分点。"

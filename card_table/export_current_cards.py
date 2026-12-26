@@ -1046,7 +1046,8 @@ def get_combat_skill_basics(path: str) -> tuple[str, str, str]:
     text = file_path.read_text(encoding="utf-8")
     return (
         parse_scalar(text, "Element"),
-        parse_scalar(text, "TargetingType"),
+        # Godot 会省略等于脚本默认值的属性，此时仍然是单体敌人。
+        parse_scalar(text, "TargetingType", "1"),
         parse_scalar(text, "CardName"),
     )
 
@@ -1057,8 +1058,10 @@ def replace_or_add_resource_property(text: str, key: str, value_literal: str) ->
     replacement = f"{key} = {value_literal}"
     header, resource_block = get_resource_block(text)
     if re.search(pattern, resource_block, flags=re.MULTILINE):
+        # 卡牌效果说明常有多段换行。让正则原样写入已转义的 Godot 字面量，
+        # 否则替换模板会先把换行转义展开，再次导出时只能读到说明的第一行。
         updated_block = re.sub(
-            pattern, replacement, resource_block, count=1, flags=re.MULTILINE
+            pattern, lambda _: replacement, resource_block, count=1, flags=re.MULTILINE
         )
         return header + updated_block
     return header + resource_block.rstrip() + "\n" + replacement + "\n"
@@ -1077,6 +1080,9 @@ def ensure_ext_resource(
     text: str, resource_type: str, path: str, resource_id: str
 ) -> str:
     """确保 `.tres` 中存在指定 ExtResource 声明。"""
+    # 同路径无需重排引用，避免仅刷新表格就改写全部卡面或丢失 Godot 已保存的 UID。
+    if parse_resource_paths(text).get(resource_id) == path:
+        return text
     text = remove_ext_resource_by_id(text, resource_id)
     line = f'[ext_resource type="{resource_type}" path="{path}" id="{resource_id}"]\n'
     insert_at = text.find("[sub_resource")
@@ -1131,7 +1137,8 @@ def collect_monster_skill_map() -> tuple[
 def build_skill_key_map() -> dict[str, str]:
     """建立技能卡路径、战斗技能路径、文件名、卡名到战斗技能路径的索引。"""
     key_map: dict[str, str] = {}
-    for path in sorted(SKILL_CARD_DIR.glob("*.tres")):
+    # 五境牌按地图和属性存放，反查怪物技能时同样要识别子目录内的牌。
+    for path in sorted(SKILL_CARD_DIR.rglob("*.tres")):
         text = path.read_text(encoding="utf-8")
         resources = parse_resource_paths(text)
         card_path = to_res_path(path)
@@ -1140,7 +1147,7 @@ def build_skill_key_map() -> dict[str, str]:
         for key in [card_path, path.stem, card_name, combat_path]:
             if key:
                 key_map[key] = combat_path
-    for path in sorted(COMBAT_SKILL_DIR.glob("*.tres")):
+    for path in sorted(COMBAT_SKILL_DIR.rglob("*.tres")):
         text = path.read_text(encoding="utf-8")
         skill_path = to_res_path(path)
         skill_name = parse_scalar(text, "CardName")
@@ -1497,8 +1504,19 @@ def export_skill_csv(
     owners: dict[str, list[str]], monster_names: dict[str, str]
 ) -> list[dict[str, str]]:
     """导出玩家技能卡表。"""
+    # 先得到全部数据，让新牌谱的定向导出能在写表前做一致性检查。
+    rows = collect_skill_rows(owners, monster_names)
+    write_csv_rows(SKILL_CSV, SKILL_HEADERS, rows)
+    return rows
+
+
+def collect_skill_rows(
+    owners: dict[str, list[str]], monster_names: dict[str, str]
+) -> list[dict[str, str]]:
+    """只读收集所有技能卡。普通导出和五境牌谱共用相同的字段解析。"""
+    # 保持资源路径顺序，保证重复导出的 CSV 没有无关行移动。
     rows: list[dict[str, str]] = []
-    for path in sorted(SKILL_CARD_DIR.glob("*.tres")):
+    for path in sorted(SKILL_CARD_DIR.rglob("*.tres")):
         text = path.read_text(encoding="utf-8")
         resources = parse_resource_paths(text)
         res_path = to_res_path(path)
@@ -1525,7 +1543,6 @@ def export_skill_csv(
                 ),
             }
         )
-    write_csv_rows(SKILL_CSV, SKILL_HEADERS, rows)
     return rows
 
 

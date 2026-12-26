@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r4"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 77
+HitCount = 1
+HitTargetMode = 0
+Type = 0
+Element = 1
+TargetScope = 2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Operation = 1
+Amount = 15
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r3")
+Condition = 1
+StatusId = &"wx_spore"
+Consume = false
+Bonus = SubResource("e2")
+
+[resource]
+script = ExtResource("r4")
+Element = 1
+TargetingType = 1
+Effects = Array[Resource]([SubResource("e1"), SubResource("e3")])
+CardId = "wx_wood_fire_06"
+CardName = "灼木刺"
+Description = "单体 · 物伤77 → 【主目标有孢毒时返还15能量】。"

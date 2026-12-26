@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/water_icon.svg" id="r1"]
+[ext_resource type="Script" path="res://core/combat/status/attribute_modifier_data.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/buffs/attribute_modifier_status_data.gd" id="r3"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Type = 2
+Mode = 0
+ValuePerStack = 60
+
+[resource]
+script = ExtResource("r3")
+Id = &"wx_focus"
+DisplayName = "灵息"
+Description = "法强+60，2回合"
+Icon = ExtResource("r1")
+MaxStacks = 1
+Policy = 0
+DurationTickTiming = 0
+InitOwnerTurnDuration = 2
+Modifiers = Array[Resource]([SubResource("e1")])

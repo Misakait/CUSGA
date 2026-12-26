@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/gold_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_07.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 3
+Skill = ExtResource("r3")
+cost = 30
+CardTags = Array[String](["散射物22×4"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_metal_fire_07"
+CardName = "暗器匣"
+Description = "逐段随机 · 物伤22×4。"

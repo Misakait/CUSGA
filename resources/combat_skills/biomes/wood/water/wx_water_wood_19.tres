@@ -1,0 +1,48 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/soak.tres" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r6"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 32
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 3
+TargetScope = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Status = ExtResource("r2")
+TargetScope = 1
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+Condition = 8
+Threshold = 1
+Bonus = SubResource("e2")
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r5")
+Operation = 1
+Amount = 25
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("r4")
+Condition = 6
+Threshold = 30
+Bonus = SubResource("e4")
+
+[resource]
+script = ExtResource("r6")
+Element = 3
+TargetingType = 2
+Effects = Array[Resource]([SubResource("e1"), SubResource("e3"), SubResource("e5")])
+CardId = "wx_water_wood_19"
+CardName = "惊涛回岸"
+Description = "全体 · 法伤32 → 【仅剩1名敌人时施加浸透】 → 【剩余能量≤30时返还25能量】。\n浸透 法抗−60，2回合。"

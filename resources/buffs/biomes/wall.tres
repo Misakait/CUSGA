@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/earth_icon.svg" id="r1"]
+[ext_resource type="Script" path="res://core/combat/status/attribute_modifier_data.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/buffs/attribute_modifier_status_data.gd" id="r3"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Type = 1
+Mode = 0
+ValuePerStack = 55
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Type = 3
+Mode = 0
+ValuePerStack = 55
+
+[resource]
+script = ExtResource("r3")
+Id = &"wx_wall"
+DisplayName = "石肤"
+Description = "双防+55，2回合"
+Icon = ExtResource("r1")
+MaxStacks = 1
+Policy = 0
+DurationTickTiming = 0
+InitOwnerTurnDuration = 2
+Modifiers = Array[Resource]([SubResource("e1"), SubResource("e2")])

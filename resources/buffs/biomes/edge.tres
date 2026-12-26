@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/metal_icon.svg" id="r1"]
+[ext_resource type="Script" path="res://core/combat/buffs/next_attack_damage_bonus_status_data.gd" id="r2"]
+
+[resource]
+script = ExtResource("r2")
+Id = &"wx_edge"
+DisplayName = "蓄锋"
+Description = "2回合内下次攻击每段威力+8"
+Icon = ExtResource("r1")
+MaxStacks = 1
+Policy = 0
+DurationTickTiming = 0
+InitOwnerTurnDuration = 2
+FlatSegmentDamageBonusPerStack = 8
+AttackSkillUses = 1

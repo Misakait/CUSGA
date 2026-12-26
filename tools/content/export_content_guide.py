@@ -50,15 +50,17 @@ def table(headers,rows):
     def cell(v): return str(v).replace('|','／').replace('\n','<br>')
     return '| '+' | '.join(headers)+' |\n| '+' | '.join('---' for _ in headers)+' |\n'+''.join('| '+' | '.join(cell(v) for v in row)+' |\n' for row in rows)+'\n'
 
+# 单列玩家五境牌，避免把怪物用牌或旧测试牌算进可获得数量。
+player_skill_count = len(list((ROOT/'resources/skill_cards/biomes').glob('*/*/wx_*.tres')))
 intro=f'''# 游戏内容清单
 
-更新日期：2026-11-29。本文列出当前已经接入游戏的五生态内容，覆盖 {len(I)} 项物品配置（包括沿用旧物品）、{len(R)} 个生产配方、{len(SETS)} 套套装、{len(MAPS)} 张地图和 {len(MON)} 种生态怪物。没有把旧稿中的养殖、强化或附魔设想写成已经实现的功能。
+本文列出已接入的 {len(I)} 项物品配置、{len(R)} 个生产配方、{len(SETS)} 套套装、{len(MAPS)} 张地图、{len(MON)} 种生态怪物和 {player_skill_count} 张玩家技能卡。可在[五境技能卡图鉴](五境技能卡图鉴.html)中筛选每一张牌。
 
 本清单由 `resources/content/content_manifest.json` 与实际资源生成；规则和数值的权威汇总仍是《游戏机制与玩法内容》。遗珍、设施、装备、补给都使用实际库存和既有结算流程。
 
 ## 开始游玩
 
-1. 新开一局，选择两张开局技能卡。空行囊仍为空手起步。
+1. 新开一局，从木境五系各一张的候选里选两张，默认直接出战。每到一境可打开背包刻印，任选一系免费三选一。刻印获得的牌需从背包装入卡组。
 2. 在木生态收集树枝、小石块、粗麻；按 Tab 搜索“工作台”，使用树枝6、小石块4、粗麻3制作。
 3. 打开背包，左键工作台选择“放置”；靠近按 F 打开制作。附近有墙体、其它实体阻挡时换到可达的一侧。
 4. 寻找树脂和古树皮，加工韧木板与树皮纤维，制作青藤武器、工具、防具及32格行囊。行囊也要从背包菜单“使用补给”才生效。
@@ -136,7 +138,7 @@ sections.append('''## 资源点与掉落物外观
 
 '''+table(['材料','模板色','资源点倍率','正常卡面尺寸（像素）','示例配置与子资源'],[appearance_rows[k] for k in sorted(appearance_rows,key=lambda k:(I[k]['tier'],k))]))
 map_rows=[(NAMES[d['tier']-1],Path(d['scene']).stem,'、'.join(name(k) for k in d['resources']),d['scene'],d['profile']) for d in MAPS]
-sections.append('## 地图与物资\n\n每张地图初次生成时，每种保证资源至少出现一处，其余点按权重补充。五生态60个地点均使用专用16×16地面瓦片和独立像素景物：木31种，土、水、火、金各16种，共95种。内部道路按地点使用环路、双弯岔路、斜叉、回环、长弧、尽头支路等10种路网，固定出口衔接原桥口；道路避开原坑洞和实体障碍，保持连通。每件贴图都有自己的场景，植物由AnimationPlayer轻摆、底部固定，靠近整件在0.18秒内淡为35%不透明度，离开恢复。资源按对应树林、矿脉、池塘或机械残件区域生成，原物资种类、数量、采集和怪物数值保留。原地图轮廓、边界、障碍与桥口连接保留，新增地面仍为原生瓦片，原图集没有覆盖。打开 scenes/map_scenes/previews/all_biomes_walk.tscn 按F6，选卡后F1～F5切换五生态、[ / ]切换60个地点、V切换全景与正式1.5倍率；五生态共用一个试玩入口。素材逐项尺寸、场景路径和动画数值见art_sources/room_landscapes/README.md，实机验收见docs/五生态地图美术验收.md。\n\n'+table(['生态','地点标识','保证出现的资源','场景路径','物资配置'],map_rows))
+sections.append('## 地图与物资\n\n每张地图初次生成时，每种保证资源至少出现一处，其余点按权重补充。五生态60个地点均使用专用16×16地面瓦片和独立像素景物：木31种，土、水、火、金各16种，共95种。内部道路按地点使用环路、双弯岔路、斜叉、回环、长弧、尽头支路等10种路网，各地点的弯路接回实际桥面，东西出口路宽 64 像素、南北出口路宽 48 像素。道路避开原坑洞和实体障碍，保持连通。每件贴图都有自己的场景，带动画的植物由AnimationPlayer轻摆、底部固定，靠近时整件在0.18秒内淡为35%不透明度，离开恢复。角色可以穿过软草、门洞及树冠下方，石脚、树干、池面和设备底座有实体轮廓。南侧岛体断面位于地图地面后方。资源按对应树林、矿脉、池塘或机械残件区域生成，原物资种类、数量、采集和怪物数值保留。原地图轮廓、边界、障碍与桥口连接保留，新增地面仍为原生瓦片，原图集没有覆盖。打开 scenes/map_scenes/previews/all_biomes_walk.tscn 按F6，选卡后F1～F5切换五生态、[ / ]切换60个地点、V切换全景与正式1.5倍率；五生态共用一个试玩入口。素材逐项尺寸、场景路径和动画数值见art_sources/room_landscapes/README.md，实机验收见docs/五生态地图美术验收.md。\n\n'+table(['生态','地点标识','保证出现的资源','场景路径','物资配置'],map_rows))
 def monster_base_stats(data):
     # 只读取原怪物数值，不用生态档位推算；省略字段时采用资源脚本的现有默认值。
     text=read(data['path'])
@@ -160,7 +162,17 @@ for p in sorted((ROOT/'resources/skill_cards').glob('*.tres')):
     if not skill: continue
     st=read(skill.group(1)); nm=re.search(r'(?:SkillName|CardName|Name) = "([^\"]+)"',st)
     skill_rows.append((p.stem,nm.group(1) if nm else p.stem,field(p.relative_to(ROOT).as_posix(),'StarLevel','1'),p.relative_to(ROOT).as_posix(),skill.group(1)))
-sections.append('## 既有技能卡\n\n属性卡胚和通用卡胚通过既有刻印界面使用，本轮保留正式技能卡规则与星级。下表列出正式五行技能资源，不将测试卡算作新增内容。\n\n'+table(['卡牌标识','技能名称','星级','卡牌资源','战斗技能资源'],skill_rows))
+sections.append('''## 五境技能卡
+
+木境、土境、水境、火境、金境依次提升技能强度。每境可以刻印全部五行，每系在当地有 12 张三星、6 张四星、2 张五星。首印每局每境一次，单抽 1 胚、十连 10 胚，优先使用对应属性胚。普通刻印按 78%、20%、2% 选择星级。开局卡组不足 10 张时战斗会临时补足，借牌随战斗结束归还。
+
+在[五境技能卡图鉴](五境技能卡图鉴.html)里可按地图、属性、能耗、效果、星级与类别选牌。木系擅长孢毒与回复，土系叠盾蓄力，水系抽牌返能，火系点燃引爆，金系裂甲连击。跨系也可连用，例如先用土系泥甲获得护盾，再用金系劈山斧耗盾追击。
+
+## 既有技能卡
+
+下表保留怪物招式与旧资源的对应关系，独立于五境玩家卡池。
+
+'''+table(['卡牌标识','技能名称','星级','卡牌资源','战斗技能资源'],skill_rows))
 
 # 旧资源未接入新流程时明确标记，不能把占位图标当作已经可玩的内容。
 unused=[]; known={d['path'] for d in I.values()}
@@ -201,13 +213,16 @@ def to_html(text):
             if in_table: out.append('</table></div>'); in_table=False
             if line.startswith('## '): out.append('<h2>'+html.escape(line[3:])+'</h2>')
             elif line.startswith('# '): out.append('<h1>'+html.escape(line[2:])+'</h1>')
-            elif line.strip(): out.append('<p>'+html.escape(line)+'</p>')
+            elif line.strip():
+                # 只为受管的离线图鉴生成链接，其他输入仍按纯文本转义。
+                paragraph = html.escape(line).replace('[五境技能卡图鉴](五境技能卡图鉴.html)', '<a href="五境技能卡图鉴.html">五境技能卡图鉴</a>')
+                out.append('<p>'+paragraph+'</p>')
     if in_table: out.append('</table></div>')
     return '\n'.join(out)
 
 page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CUSGA 游戏内容清单</title>
 <style>body{margin:0;background:#f4f1e9;color:#29332d;font:16px/1.7 "Microsoft YaHei",sans-serif}main{max-width:1500px;margin:auto;padding:32px}h1{font-size:38px;margin:10px 0}h2{margin-top:55px;border-bottom:2px solid #b6c3b1;padding-bottom:8px}p{max-width:1100px}header{position:sticky;top:0;background:#173a2e;color:white;padding:15px 32px;z-index:2;display:flex;align-items:center;gap:20px}header input{border:0;border-radius:6px;padding:11px;width:min(500px,65vw);font:inherit}.table-wrap{overflow:auto;background:white;border:1px solid #c9d1c7;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #dce3d9;min-width:80px}th{background:#e1eadf;color:#173a2e}td:last-child{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}tr:nth-child(even){background:#f8faf6}tr:hover{background:#edf4e9}.note{color:#c3dec8;font-size:14px}footer{padding:40px;text-align:center;color:#657061}@media print{header{position:static}input{display:none}main{padding:0}table{font-size:10px}}</style>
-<header><strong>CUSGA · 内容清单</strong><input id="search" placeholder="搜索物品、材料、配方或地图名称"><span class="note">筛选所有表格 · 清空恢复全部</span></header><main>'''+to_html(markdown)+'''</main><footer>本文件与已接入游戏配置同步生成 · 2026-11-30</footer><script>document.querySelector('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('table').forEach(t=>{t.querySelectorAll('tr').forEach((r,i)=>{r.hidden=i>0&&q&&!r.textContent.toLowerCase().includes(q)})})});</script></html>'''
+<header><strong>CUSGA · 内容清单</strong><input id="search" placeholder="搜索物品、材料、配方或地图名称"><span class="note">筛选所有表格 · 清空恢复全部</span></header><main>'''+to_html(markdown)+'''</main><footer>本清单由项目资源与玩法配置生成</footer><script>document.querySelector('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('table').forEach(t=>{t.querySelectorAll('tr').forEach((r,i)=>{r.hidden=i>0&&q&&!r.textContent.toLowerCase().includes(q)})})});</script></html>'''
 write('docs/游戏内容清单.html',page)
 
 # 权威汇总与玩家清单由同一输入生成，数值与路径不会各自漂移。

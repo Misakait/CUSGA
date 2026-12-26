@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/wood_icon.svg" id="r1"]
+[ext_resource type="Script" path="res://core/combat/status/attribute_modifier_data.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/buffs/attribute_modifier_status_data.gd" id="r3"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Type = 14
+Mode = 0
+ValuePerStack = 0.15
+
+[resource]
+script = ExtResource("r3")
+Id = &"wx_drain"
+DisplayName = "汲取"
+Description = "本回合吸血率+15个百分点"
+Icon = ExtResource("r1")
+MaxStacks = 1
+Policy = 0
+DurationTickTiming = 0
+InitOwnerTurnDuration = 1
+Modifiers = Array[Resource]([SubResource("e1")])

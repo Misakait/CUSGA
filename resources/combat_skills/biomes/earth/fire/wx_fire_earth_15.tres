@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r1"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/focus.tres" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r3"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/edge.tres" id="r4"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r5"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+Operation = 3
+Amount = 20
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Status = ExtResource("r2")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r3")
+Status = ExtResource("r4")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r1")
+Operation = 2
+Amount = 1
+
+[resource]
+script = ExtResource("r5")
+Element = 5
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])
+CardId = "wx_fire_earth_15"
+CardName = "烧窑"
+Description = "自身 · 失去20生命（至少留1） → 获得灵息 → 获得蓄锋 → 抽1张牌。\n灵息 法强+60，2回合。蓄锋 2回合内下次攻击每段威力+8。"

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/might.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/rush.tres" id="r3"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r4"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Status = ExtResource("r3")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r4")
+Element = 5
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2")])
+CardId = "wx_fire_earth_06"
+CardName = "烽烟"
+Description = "自身 · 获得武势 → 获得急流。\n武势 物攻+60，2回合。急流 速度+20，2回合。"

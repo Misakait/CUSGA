@@ -1,0 +1,49 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/chill.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/soak.tres" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r6"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r7"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Status = ExtResource("r3")
+TargetScope = 1
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+BaseDamage = 33
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 3
+TargetScope = 1
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r5")
+Operation = 1
+Amount = 15
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("r6")
+Condition = 0
+StatusId = &"wx_focus"
+Consume = false
+Bonus = SubResource("e4")
+
+[resource]
+script = ExtResource("r7")
+Element = 3
+TargetingType = 2
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e5")])
+CardId = "wx_water_water_16"
+CardName = "雾锁群峰"
+Description = "全体 · 施加寒意 → 施加浸透 → 法伤33 → 【自身有灵息时返还15能量】。\n寒意 速度−20，2回合。浸透 法抗−60，2回合。"

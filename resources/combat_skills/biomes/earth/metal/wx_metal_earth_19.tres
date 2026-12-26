@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/split.tres" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r6"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 21
+HitCount = 5
+HitTargetMode = 0
+Type = 0
+Element = 2
+TargetScope = 2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Status = ExtResource("r2")
+TargetScope = 2
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+Operation = 1
+Amount = 24
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r5")
+Condition = 3
+Threshold = 50
+Bonus = SubResource("e3")
+
+[resource]
+script = ExtResource("r6")
+Element = 2
+TargetingType = 1
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e4")])
+CardId = "wx_metal_earth_19"
+CardName = "千锤"
+Description = "单体 · 物伤21×5 → 施加裂甲 → 【目标存活且生命≤50%时返还24能量】。\n裂甲 物防−60，2回合。"

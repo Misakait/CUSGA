@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/fire_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_09.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 3
+Skill = ExtResource("r3")
+cost = 30
+CardTags = Array[String](["法伤63", "敌半血返14"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_fire_earth_09"
+CardName = "地火突涌"
+Description = "单体 · 法伤63 → 【目标存活且生命≤50%时返还14能量】。"

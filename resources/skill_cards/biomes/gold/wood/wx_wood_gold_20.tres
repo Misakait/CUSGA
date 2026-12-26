@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/wood_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_20.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 5
+Skill = ExtResource("r3")
+cost = 45
+CardTags = Array[String](["物伤40×4", "耗孢毒返31"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_wood_gold_20"
+CardName = "青帝点春"
+Description = "单体 · 物伤40×4 → 【若主目标有孢毒，耗尽后返还31能量】 → 回复42生命。"

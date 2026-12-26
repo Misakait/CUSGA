@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/ember.tres" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r4"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 85
+HitCount = 1
+HitTargetMode = 0
+Type = 0
+Element = 5
+TargetScope = 1
+SecondaryDamageMultiplier = 0.5
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Status = ExtResource("r2")
+TargetScope = 2
+
+[resource]
+script = ExtResource("r4")
+Element = 5
+TargetingType = 6
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2")])
+CardId = "wx_fire_fire_10"
+CardName = "火山榴弹"
+Description = "扩散（邻位半伤，减益仅主目标） · 物伤85 → 施加灼烧1层。\n灼烧 每层每回合16火法伤，每回合减1层，最多4层。"

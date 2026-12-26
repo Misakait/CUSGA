@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/metal_icon.svg" id="r1"]
+[ext_resource type="Script" path="res://core/combat/buffs/vulnerable_status_data.gd" id="r2"]
+
+[resource]
+script = ExtResource("r2")
+Id = &"wx_expose"
+DisplayName = "破绽"
+Description = "受到物伤+50%，1回合"
+Icon = ExtResource("r1")
+MaxStacks = 1
+Policy = 0
+DurationTickTiming = 1
+InitOwnerTurnDuration = 1
+TargetDamageType = 0
+DamageMultiplier = 1.5

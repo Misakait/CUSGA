@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/echo.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/edge.tres" id="r3"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/crit.tres" id="r4"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r5"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Status = ExtResource("r3")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r2")
+Status = ExtResource("r4")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r5")
+Element = 2
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e3")])
+CardId = "wx_metal_gold_13"
+CardName = "神机匣"
+Description = "自身 · 获得复弦 → 获得蓄锋 → 获得会心。\n复弦 2回合内下次多段攻击+1段。蓄锋 2回合内下次攻击每段威力+8。会心 暴击率+25个百分点，2回合。"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/earth_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_17.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 4
+Skill = ExtResource("r3")
+cost = 25
+CardTags = Array[String](["物伤21×2", "裂甲"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_earth_wood_17"
+CardName = "铁砂掌"
+Description = "单体 · 施加裂甲 → 物伤21×2。\n裂甲 物防−60，2回合。"

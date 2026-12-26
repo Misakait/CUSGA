@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/edge.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/rush.tres" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r5"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Status = ExtResource("r3")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+Operation = 2
+Amount = 1
+
+[resource]
+script = ExtResource("r5")
+Element = 5
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e3")])
+CardId = "wx_fire_gold_03"
+CardName = "炉前鼓风"
+Description = "自身 · 获得蓄锋 → 获得急流 → 抽1张牌。\n蓄锋 2回合内下次攻击每段威力+8。急流 速度+20，2回合。"

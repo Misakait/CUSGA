@@ -20,6 +20,7 @@ extends Control
 ## 3）**获取落点是背包**。玩家选择经 `InventoryComponent.AddItem` 写入背包，
 ##    而不是出战卡组；战斗牌池只读出战卡组，因此抽到的卡不会自动出现在战斗中
 ##    （这是与用户确认过的决策，详见任务的 prd.md 决策 D1）。
+##    保留背包领取路径。带有“直接编入卡组”选项的界面也可把奖励直接送到出战槽，二者互斥。
 ##
 ## 4）**可测**。所有依赖都通过「导出路径 + 稳定方法协议」访问，脚本里不出现
 ##    任何 autoload 标识符；测试可以只调用 `StartDraft()` 与选择/确认路径来验证行为。
@@ -31,6 +32,8 @@ signal SkillCardDraftCompleted(selected_cards: Array)
 
 ## 每次抽取展示的张数。
 const DRAW_COUNT: int = 5
+## 五境共用卡池入口。自定义目录仍走原有扫描协议。
+const POOLS := preload("res://core/imprint/biome_card_pool.gd")
 
 ## 玩家必须选中的张数。
 const PICK_COUNT: int = 2
@@ -59,9 +62,14 @@ const CARD_VISUALS := preload("res://core/card_visual_config.gd")
 
 ## 玩家背包组件相对玩家节点的路径，与 `player.tscn` 的 `Components` 布局一致。
 @export var InventoryComponentPath: NodePath = NodePath("Components/InventoryComponent")
+## 勾选直接出战时的发放位置。默认与 Player 场景一致，缺失时沿用背包，确认时读取。
+@export var BattleDeckPath: NodePath = ^"Components/BattleDeckComponent"
+## 可选的出战开关路径，允许没有出战区的界面省略，确认时读取勾选状态。
+@export var EquipChoicePath: NodePath = ^"Content/EquipChoice"
 
 ## 技能卡池目录；递归扫描其中的 `.tres`。
-@export var CardPoolDirectory: String = "res://resources/skill_cards"
+## 默认使用木境三星池。设置为其他路径时使用上述递归枚举，只在首次构建缓存时读取。
+@export var CardPoolDirectory: String = POOLS.SKILL_DIRECTORY
 
 ## 单张卡面的生产场景（复用战斗卡面 `SkillCard.tscn`）。
 @export var CardScenePrefab: PackedScene
@@ -298,7 +306,10 @@ func HasDrafted() -> bool:
 ## 返回值：生产技能卡数组；目录为空或不可读时返回空数组并报错。
 func _load_card_pool() -> Array[Resource]:
 	var pool: Array[Resource] = []
-	_collect_card_resources(CardPoolDirectory, pool)
+	if CardPoolDirectory.trim_suffix("/") == POOLS.SKILL_DIRECTORY:
+		pool = POOLS.starter_cards()
+	else:
+		_collect_card_resources(CardPoolDirectory, pool)
 
 	if pool.is_empty():
 		push_error(
@@ -382,6 +393,20 @@ func _draw_cards(pool: Array[Resource]) -> Array[Resource]:
 		shuffled[swap_index] = temporary
 
 	var draw_count: int = mini(DRAW_COUNT, shuffled.size())
+	# 从洗好的序列中取各属性第一张，保留属性内等概率和随机展示顺序。
+	# 自定义池不足五系时仍可按原来的无放回规则开局。
+	var choices: Array[Resource] = []
+	# 局部集合只记录本轮出现过的五行，不修改候选卡或缓存顺序。
+	var seen: Dictionary = {}
+	for candidate: Resource in shuffled:
+		# 读取技能的枚举而不是根据文件名判断属性。
+		var element: Variant = candidate.get("Element")
+		if not POOLS.SCHOOLS.has(element) or seen.has(element):
+			continue
+		choices.append(candidate)
+		seen[element] = true
+		if choices.size() == DRAW_COUNT:
+			return choices
 	return shuffled.slice(0, draw_count)
 
 
@@ -647,12 +672,14 @@ func _hide_card_tooltip() -> void:
 ## 确认按钮回调：选满时发放选择的卡并收起界面。
 ## 返回值：无。
 func _on_confirm_pressed() -> void:
-	if _selected_cards.size() != PICK_COUNT:
+	if not visible or _selected_cards.size() != PICK_COUNT:
 		return
 
+	# 先封住入口，避免 AddItem 或完成信号的同步监听器重复发牌。暂停仍在统一出口归还。
+	hide()
 	var granted: int = _grant_selected_cards()
 	if VerboseLog:
-		print("[RunStartSkillCardDraft] 抽卡完成：选中 %d 张，成功写入背包 %d 张。" % [
+		print("[RunStartSkillCardDraft] 抽卡完成，选中 %d 张，成功发放 %d 张。" % [
 			_selected_cards.size(), granted
 		])
 
@@ -661,6 +688,7 @@ func _on_confirm_pressed() -> void:
 
 
 ## 把选中的卡逐张写入玩家背包。
+## 若已勾选直接出战且具有卡组组件，改用卡组作为唯一写入目标。
 ##
 ## 参数：无（读取 `_selected_cards`）。
 ## 返回值：成功写入背包的张数；放不下的张数不计入并留下警告。
@@ -668,6 +696,13 @@ func _grant_selected_cards() -> int:
 	var inventory: Node = _resolve_inventory()
 	if inventory == null:
 		return 0
+	# 玩家明确选择直接出战时仅写入出战槽，绝不在背包里再发第二份。
+	var choice: BaseButton = get_node_or_null(EquipChoicePath) as BaseButton
+	if choice != null and choice.button_pressed:
+		# 背包组件与卡组采用同一 AddItem 协议，后者负责维护尾部空槽。
+		var deck: Node = get_node_or_null(PlayerPath).get_node_or_null(BattleDeckPath)
+		if deck != null and deck.has_method("AddItem"):
+			inventory = deck
 
 	var granted: int = 0
 	for card: Resource in _selected_cards:

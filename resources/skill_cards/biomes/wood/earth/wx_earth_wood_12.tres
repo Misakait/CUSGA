@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/earth_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_12.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 3
+Skill = ExtResource("r3")
+cost = 25
+CardTags = Array[String](["护盾34", "残血愈12"])
+CardCategory = 2
+CardIcon = ExtResource("r2")
+CardId = "wx_earth_wood_12"
+CardName = "护心土"
+Description = "自身 · 获得34护盾 → 【自身生命≤50%时回复12生命】。\n护盾 下回合开始时消失。"

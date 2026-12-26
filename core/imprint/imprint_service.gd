@@ -5,10 +5,47 @@ extends RefCounted
 
 ## 每次刻印消耗的卡胚数量。
 const COST_PER_DRAW: int = 1
+## 地图选档与星级抽签分开，避免新地图把旧档权重一起稀释。
+const POOLS := preload("res://core/imprint/biome_card_pool.gd")
 ## 技能卡资源目录。
-const CARD_DIRECTORY: String = "res://resources/skill_cards"
+const CARD_DIRECTORY: String = POOLS.SKILL_DIRECTORY
 ## 各星级的基础权重；未配置卡牌的星级不参与当次抽取。
 const STAR_WEIGHTS: Dictionary = {3: 780, 4: 200, 5: 20}
+## 每局每个生态的一次免费选择，三张同属性牌互不重复，给低遭遇率的探索路线保底。
+const FIRST_OFFER_SIZE: int = 3
+## 只对本次服务实例生效。独立测试没有地图时使用首档，不把进度写回卡牌。
+var biome: String = POOLS.BIOMES[0]
+## 一局对应一个服务实例。只记录已揭晓的生态名，切换属性和重开面板都不重置。
+var _offered_biomes: Dictionary = {}
+
+
+## 查询当前地图的免费机会，不读取背包也不消耗卡胚。
+## @return 只有受支持且本局尚未出过首印的地图才返回 true。
+func has_first_offer() -> bool:
+	return biome in POOLS.BIOMES and not _offered_biomes.has(biome)
+
+
+## 抽取本境首印。先按现有星级权重选牌，再从本轮候选中移除该牌。
+## @param element 玩家选中的技能五行，与当前生态相互独立。
+## @return 与付费刻印一致的结果字典，失败时保留免费机会。
+func draw_first_offer(element: int) -> Dictionary:
+	if not has_first_offer():
+		return {"cards": [], "message": "本境首印已领取"}
+	# 副本只用于这一批无放回抽取。正式池和普通刻印始终保留完整候选。
+	var pool: Array[Resource] = _pool_for_element(element)
+	if pool.size() < FIRST_OFFER_SIZE:
+		return {"cards": [], "message": "该属性首印候选不足"}
+	# 揭晓后即锁定三张，关闭、换地图或再次调用都不能刷新候选。
+	var cards: Array[Resource] = []
+	for index in FIRST_OFFER_SIZE:
+		# 已选牌不会在同一批次再次出现。
+		var card: Resource = _pick_card(pool)
+		if card == null:
+			return {"cards": [], "message": "首印星级配置无效"}
+		cards.append(card)
+		pool.erase(card)
+	_offered_biomes[biome] = true
+	return {"cards": cards, "message": "首印成功"}
 
 ## 执行一批刻印；任何预检查失败时均不消耗材料。
 ## 参数 inventory：玩家库存；element：五行枚举值；specific：属性卡胚；universal：通用卡胚；count：抽取次数。
@@ -65,15 +102,7 @@ func _pick_card(pool: Array[Resource]) -> Resource:
 ## 参数 element：五行枚举值；返回值：可抽取的卡牌资源数组。
 func _pool_for_element(element: int) -> Array[Resource]:
 	var result: Array[Resource] = []
-	var directory: DirAccess = DirAccess.open(CARD_DIRECTORY)
-	if directory == null:
-		return result
-	for file_name in directory.get_files():
-		if not file_name.ends_with(".tres") or file_name.begins_with("test_card_"):
-			continue
-		var card: Resource = load(CARD_DIRECTORY.path_join(file_name))
-		if card == null or card.get("Skill") == null:
-			continue
+	for card: Resource in POOLS.cards_for(biome, element):
 		# 目录也可能包含尚未迁移或无星级字段的资源，不能将空值当作整数。
 		var card_element: Variant = card.get("Element")
 		var card_star: Variant = card.get("StarLevel")

@@ -48,6 +48,16 @@
 [ext_resource type="Script" uid="uid://b74g378xtw11y" path="res://scripts/ui_scripts/action_timeline.gd" id="timeline_script"]
 [ext_resource type="PackedScene" uid="uid://uo42yx65gvg6" path="res://scenes/ui_scenes/TooltipPanel.tscn" id="tooltip_panel_scene"]
 [ext_resource type="StyleBox" path="res://res/battle_ui/vital_track.tres" id="vital_track"]
+[ext_resource type="Resource" path="res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_06.tres" id="reserve_1"]
+[ext_resource type="Resource" path="res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_11.tres" id="reserve_2"]
+[ext_resource type="Resource" path="res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_01.tres" id="reserve_3"]
+[ext_resource type="Resource" path="res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_08.tres" id="reserve_4"]
+[ext_resource type="Resource" path="res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_03.tres" id="reserve_5"]
+[ext_resource type="Resource" path="res://resources/skill_cards/biomes/wood/water/wx_water_wood_11.tres" id="reserve_6"]
+[ext_resource type="Resource" path="res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_02.tres" id="reserve_7"]
+[ext_resource type="Resource" path="res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_03.tres" id="reserve_8"]
+[ext_resource type="Resource" path="res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_05.tres" id="reserve_9"]
+[ext_resource type="Resource" path="res://resources/skill_cards/biomes/wood/water/wx_water_wood_03.tres" id="reserve_10"]
 
 [sub_resource type="Resource" id="Resource_lbcxr"]
 script = ExtResource("12_bjehq")
@@ -120,6 +130,7 @@ anchor_mode = 0
 
 [node name="DeckManager" type="Node2D" parent="." unique_id=2026592215]
 script = ExtResource("2_ychmy")
+starter_reserve = Array[Resource]([ExtResource("reserve_1"), ExtResource("reserve_2"), ExtResource("reserve_3"), ExtResource("reserve_4"), ExtResource("reserve_5"), ExtResource("reserve_6"), ExtResource("reserve_7"), ExtResource("reserve_8"), ExtResource("reserve_9"), ExtResource("reserve_10")])
 
 [node name="CardManager" type="Node2D" parent="." unique_id=768530550]
 script = ExtResource("8_ptgcx")

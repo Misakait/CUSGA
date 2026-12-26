@@ -1,0 +1,56 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r3"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/ember.tres" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r6"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+Operation = 3
+Amount = 50
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+BaseDamage = 34
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 5
+TargetScope = 1
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r3")
+Condition = 8
+Threshold = 1
+Bonus = SubResource("e2")
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r2")
+BaseDamage = 104
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 5
+TargetScope = 1
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("r5")
+Status = ExtResource("r4")
+TargetScope = 1
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("r5")
+Status = ExtResource("r4")
+TargetScope = 1
+
+[resource]
+script = ExtResource("r6")
+Element = 5
+TargetingType = 2
+Effects = Array[Resource]([SubResource("e1"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6")])
+CardId = "wx_fire_gold_19"
+CardName = "焚天熔日"
+Description = "全体 · 失去50生命（至少留1） → 【仅剩1名敌人时造成法伤34】 → 法伤104 → 施加灼烧2层。\n灼烧 每层每回合16火法伤，每回合减1层，最多4层。"

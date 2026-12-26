@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/earth_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_01.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 3
+Skill = ExtResource("r3")
+cost = 20
+CardTags = Array[String](["全体物25", "灼烧"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_earth_fire_01"
+CardName = "热砂"
+Description = "全体 · 物伤25 → 施加灼烧1层 → 【剩余能量≤30时获得14护盾】。\n灼烧 每层每回合16火法伤，每回合减1层，最多4层。护盾 下回合开始时消失。"

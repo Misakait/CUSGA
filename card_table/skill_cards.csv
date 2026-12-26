@@ -1,4 +1,824 @@
 ﻿resource_path,id_slug,card_id,card_name,description,icon_path,cost,tags,combat_skill_path,element,targeting_type,monster_owners
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_01.tres,wx_earth_earth_01,wx_earth_earth_01,拍砖,"单体 · 物伤31 → 获得9护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,15,物伤31;护盾9,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_01.tres,土,单体敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_02.tres,wx_earth_earth_02,wx_earth_earth_02,沙包,"自身 · 获得36护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,护盾36,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_02.tres,土,自身,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_03.tres,wx_earth_earth_03,wx_earth_earth_03,砾岩铠,"自身 · 获得40护盾 → 【剩余能量≥50时获得石肤】。
+护盾 下回合开始时消失。石肤 双防+55，2回合。",res://res/skillcard/earth_skill_card.png,25,护盾40;高能量石肤,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_03.tres,土,自身,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_04.tres,wx_earth_earth_04,wx_earth_earth_04,滚石坡,扩散（邻位半伤，减益仅主目标） · 物伤48。,res://res/skillcard/earth_skill_card.png,25,扩散物48,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_04.tres,土,扩散敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_05.tres,wx_earth_earth_05,wx_earth_earth_05,断层,"单体 · 物伤41 → 施加裂甲 → 【目标存活且生命≤50%时抽1张牌】。
+裂甲 物防−60，2回合。",res://res/skillcard/earth_skill_card.png,25,物伤41;裂甲,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_05.tres,土,单体敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_06.tres,wx_earth_earth_06,wx_earth_earth_06,陶罐护符,"自身 · 获得18护盾 → 抽1张牌。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,15,护盾18;抽牌1,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_06.tres,土,自身,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_07.tres,wx_earth_earth_07,wx_earth_earth_07,城门冲槌,单体 · 【自身有护盾时造成物伤22】 → 物伤54。,res://res/skillcard/earth_skill_card.png,30,物伤54;有盾+22,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_07.tres,土,单体敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_08.tres,wx_earth_earth_08,wx_earth_earth_08,石墙反震,"全体 · 【仅剩1名敌人时造成物伤12】 → 物伤26 → 获得24护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,30,全体物26;单挑+12,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_08.tres,土,全体敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_09.tres,wx_earth_earth_09,wx_earth_earth_09,磁砂,"单体 · 法伤36 → 施加寒意。
+寒意 速度−20，2回合。",res://res/skillcard/earth_skill_card.png,20,法伤36;寒意,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_09.tres,土,单体敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_10.tres,wx_earth_earth_10,wx_earth_earth_10,地龙翻身,"全体 · 法伤36 → 施加裂甲 → 【自身有护盾时获得武势】。
+裂甲 物防−60，2回合。武势 物攻+60，2回合。",res://res/skillcard/earth_skill_card.png,35,全体法36;裂甲,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_10.tres,土,全体敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_11.tres,wx_earth_earth_11,wx_earth_earth_11,压舱石,"单体 · 物伤48 → 获得石肤。
+石肤 双防+55，2回合。",res://res/skillcard/earth_skill_card.png,25,物伤48;石肤,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_11.tres,土,单体敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_12.tres,wx_earth_earth_12,wx_earth_earth_12,砂轮,逐段随机 · 物伤16×4。,res://res/skillcard/earth_skill_card.png,30,散射物16×4,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_12.tres,土,随机敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_13.tres,wx_earth_earth_13,wx_earth_earth_13,化石为刃,单体 · 【若自身有护盾，耗尽后造成物伤45】 → 物伤48。,res://res/skillcard/earth_skill_card.png,25,物伤48;耗盾+45,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_13.tres,土,单体敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_14.tres,wx_earth_earth_14,wx_earth_earth_14,岩洞回声,"自身 · 获得32护盾 → 获得复弦。
+护盾 下回合开始时消失。复弦 2回合内下次多段攻击+1段。",res://res/skillcard/earth_skill_card.png,25,护盾32;复弦,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_14.tres,土,自身,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_15.tres,wx_earth_earth_15,wx_earth_earth_15,沉积,"自身 · 获得石肤 → 【自身有护盾时抽2张牌】 → 获得16护盾。
+石肤 双防+55，2回合。护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,石肤;有盾抽2,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_15.tres,土,自身,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_16.tres,wx_earth_earth_16,wx_earth_earth_16,重山叠影,"扩散（邻位半伤，减益仅主目标） · 物伤65 → 获得22护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,35,扩散物65;护盾22,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_16.tres,土,扩散敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_17.tres,wx_earth_earth_17,wx_earth_earth_17,石灰迷眼,"全体 · 法伤20 → 施加破绽 → 【剩余能量≥50时抽1张牌】。
+破绽 受到物伤+50%，1回合。",res://res/skillcard/earth_skill_card.png,25,全体法20;破绽,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_17.tres,土,全体敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_18.tres,wx_earth_earth_18,wx_earth_earth_18,落石封路,"单体 · 物伤85 → 施加缠藤 → 获得20护盾。
+缠藤 双攻−25，2回合。护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,40,物伤85;缠藤,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_18.tres,土,单体敌人,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_19.tres,wx_earth_earth_19,wx_earth_earth_19,山河作盾,"自身 · 获得84护盾 → 【剩余能量≤30时抽2张牌】。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,45,护盾84;低能量抽2,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_19.tres,土,自身,
+res://resources/skill_cards/biomes/earth/earth/wx_earth_earth_20.tres,wx_earth_earth_20,wx_earth_earth_20,裂谷鲸吞,"全体 · 施加裂甲 → 【仅剩1名敌人时造成物伤24】 → 物伤55 → 获得28护盾。
+裂甲 物防−60，2回合。护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,50,全体物55;裂甲,res://resources/combat_skills/biomes/earth/earth/wx_earth_earth_20.tres,土,全体敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_01.tres,wx_fire_earth_01,wx_fire_earth_01,炉钩,"单体 · 物伤31 → 【主目标有灼烧时施加裂甲】。
+裂甲 物防−60，2回合。",res://res/skillcard/fire_skill_card.png,15,物伤31;灼烧裂甲,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_01.tres,火,单体敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_02.tres,wx_fire_earth_02,wx_fire_earth_02,裹火泥,"自身 · 获得30护盾 → 获得蓄锋。
+护盾 下回合开始时消失。蓄锋 2回合内下次攻击每段威力+8。",res://res/skillcard/fire_skill_card.png,20,护盾30;蓄锋,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_02.tres,火,自身,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_03.tres,wx_fire_earth_03,wx_fire_earth_03,煤尘,"全体 · 法伤18 → 施加灼烧1层 → 【剩余能量≤30时抽1张牌】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,20,全体法18;灼烧,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_03.tres,火,全体敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_04.tres,wx_fire_earth_04,wx_fire_earth_04,硝石,"单体 · 法伤22 → 施加灼烧1层 → 抽1张牌。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,15,法伤22;灼烧,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_04.tres,火,单体敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_05.tres,wx_fire_earth_05,wx_fire_earth_05,火砖,"单体 · 物伤51 → 获得14护盾。
+护盾 下回合开始时消失。",res://res/skillcard/fire_skill_card.png,25,物伤51;护盾14,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_05.tres,火,单体敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_06.tres,wx_fire_earth_06,wx_fire_earth_06,烽烟,"自身 · 获得武势 → 获得急流。
+武势 物攻+60，2回合。急流 速度+20，2回合。",res://res/skillcard/fire_skill_card.png,20,武势;急流,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_06.tres,火,自身,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_07.tres,wx_fire_earth_07,wx_fire_earth_07,燧石,"单体 · 物伤22×2 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,25,物伤22×2;灼烧,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_07.tres,火,单体敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_08.tres,wx_fire_earth_08,wx_fire_earth_08,飞火流石,扩散（邻位半伤，减益仅主目标） · 法伤58。,res://res/skillcard/fire_skill_card.png,30,扩散法58,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_08.tres,火,扩散敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_09.tres,wx_fire_earth_09,wx_fire_earth_09,地火突涌,单体 · 法伤63 → 【目标存活且生命≤50%时返还14能量】。,res://res/skillcard/fire_skill_card.png,30,法伤63;敌半血返14,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_09.tres,火,单体敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_10.tres,wx_fire_earth_10,wx_fire_earth_10,烧穿,单体 · 【若主目标有灼烧，耗尽后造成法伤30】 → 法伤53。,res://res/skillcard/fire_skill_card.png,30,法伤53;耗灼烧+30,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_10.tres,火,单体敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_11.tres,wx_fire_earth_11,wx_fire_earth_11,炉底灰,"全体 · 法伤21 → 施加裂甲 → 【仅剩1名敌人时造成物伤14】。
+裂甲 物防−60，2回合。",res://res/skillcard/fire_skill_card.png,25,全体法21;裂甲,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_11.tres,火,全体敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_12.tres,wx_fire_earth_12,wx_fire_earth_12,熔渣,"随机单体 · 物伤85 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,35,随机物85;灼烧,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_12.tres,火,随机敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_13.tres,wx_fire_earth_13,wx_fire_earth_13,炽岩斧,单体 · 【主目标有裂甲时造成物伤36】 → 物伤65。,res://res/skillcard/fire_skill_card.png,35,物伤65;裂甲+36,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_13.tres,火,单体敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_14.tres,wx_fire_earth_14,wx_fire_earth_14,火药罐,"扩散（邻位半伤，减益仅主目标） · 法伤69 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,35,扩散法69;灼烧,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_14.tres,火,扩散敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_15.tres,wx_fire_earth_15,wx_fire_earth_15,烧窑,"自身 · 失去20生命（至少留1） → 获得灵息 → 获得蓄锋 → 抽1张牌。
+灵息 法强+60，2回合。蓄锋 2回合内下次攻击每段威力+8。",res://res/skillcard/fire_skill_card.png,25,失血20;灵息,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_15.tres,火,自身,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_16.tres,wx_fire_earth_16,wx_fire_earth_16,炮垒,"自身 · 获得44护盾 → 获得武势。
+护盾 下回合开始时消失。武势 物攻+60，2回合。",res://res/skillcard/fire_skill_card.png,30,护盾44;武势,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_16.tres,火,自身,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_17.tres,wx_fire_earth_17,wx_fire_earth_17,赤土炼心,单体 · 法伤48 → 【击败主目标时回复36生命】。,res://res/skillcard/fire_skill_card.png,25,法伤48;击败愈36,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_17.tres,火,单体敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_18.tres,wx_fire_earth_18,wx_fire_earth_18,流星雨,逐段随机 · 法伤23×4 → 【剩余能量≤30时抽1张牌】。,res://res/skillcard/fire_skill_card.png,40,散射法23×4;低能量抽1,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_18.tres,火,随机敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_19.tres,wx_fire_earth_19,wx_fire_earth_19,赤龙出山,"全体 · 失去30生命（至少留1） → 法伤58 → 施加灼烧1层 → 【自身生命≤50%时施加灼烧1层】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,45,全体法58;失血30,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_19.tres,火,全体敌人,
+res://resources/skill_cards/biomes/earth/fire/wx_fire_earth_20.tres,wx_fire_earth_20,wx_fire_earth_20,百炼炉心,"自身 · 【若自身有护盾，耗尽后返还28能量】 → 获得灵息 → 抽2张牌。
+灵息 法强+60，2回合。",res://res/skillcard/fire_skill_card.png,30,耗盾返28;灵息,res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_20.tres,火,自身,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_01.tres,wx_metal_earth_01,wx_metal_earth_01,铁铲,"单体 · 物伤31 → 【剩余能量≤30时获得14护盾】。
+护盾 下回合开始时消失。",res://res/skillcard/gold_skill_card.png,15,物伤31;低能量盾14,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_01.tres,金,单体敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_02.tres,wx_metal_earth_02,wx_metal_earth_02,矿灯,"单体 · 法伤24 → 施加浸透 → 抽1张牌。
+浸透 法抗−60，2回合。",res://res/skillcard/gold_skill_card.png,15,法伤24;浸透,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_02.tres,金,单体敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_03.tres,wx_metal_earth_03,wx_metal_earth_03,碎岩凿,"单体 · 施加裂甲 → 物伤34。
+裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,20,物伤34;裂甲,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_03.tres,金,单体敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_04.tres,wx_metal_earth_04,wx_metal_earth_04,铜皮,"自身 · 获得33护盾 → 获得石肤。
+护盾 下回合开始时消失。石肤 双防+55，2回合。",res://res/skillcard/gold_skill_card.png,20,护盾33;石肤,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_04.tres,金,自身,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_05.tres,wx_metal_earth_05,wx_metal_earth_05,锤舞,单体 · 物伤25×2 → 【自身有武势时抽1张牌】。,res://res/skillcard/gold_skill_card.png,25,物伤25×2;武势抽1,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_05.tres,金,单体敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_06.tres,wx_metal_earth_06,wx_metal_earth_06,飞钉,逐段随机 · 物伤14×4。,res://res/skillcard/gold_skill_card.png,25,散射物14×4,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_06.tres,金,随机敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_07.tres,wx_metal_earth_07,wx_metal_earth_07,点石,单体 · 法伤39 → 【自身有护盾时返还14能量】。,res://res/skillcard/gold_skill_card.png,20,法伤39;有盾返14,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_07.tres,金,单体敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_08.tres,wx_metal_earth_08,wx_metal_earth_08,铁犁,"扩散（邻位半伤，减益仅主目标） · 物伤58 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,30,扩散物58;裂甲,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_08.tres,金,扩散敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_09.tres,wx_metal_earth_09,wx_metal_earth_09,剑柄,"自身 · 获得武势 → 获得28护盾。
+武势 物攻+60，2回合。护盾 下回合开始时消失。",res://res/skillcard/gold_skill_card.png,25,武势;护盾28,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_09.tres,金,自身,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_10.tres,wx_metal_earth_10,wx_metal_earth_10,金屑,全体 · 【仅剩1名敌人时造成法伤18】 → 法伤34。,res://res/skillcard/gold_skill_card.png,30,全体法34;单挑+18,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_10.tres,金,全体敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_11.tres,wx_metal_earth_11,wx_metal_earth_11,重铸,"自身 · 【若自身有护盾，耗尽后获得武势】 → 获得蓄锋 → 抽1张牌。
+武势 物攻+60，2回合。蓄锋 2回合内下次攻击每段威力+8。",res://res/skillcard/gold_skill_card.png,25,耗盾武势;蓄锋,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_11.tres,金,自身,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_12.tres,wx_metal_earth_12,wx_metal_earth_12,断碑,单体 · 物伤73 → 【自身有护盾时造成物伤22】。,res://res/skillcard/gold_skill_card.png,35,物伤73;有盾+22,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_12.tres,金,单体敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_13.tres,wx_metal_earth_13,wx_metal_earth_13,地磁刃,单体 · 【主目标有裂甲时造成物伤30】 → 物伤54。,res://res/skillcard/gold_skill_card.png,30,物伤54;裂甲+30,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_13.tres,金,单体敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_14.tres,wx_metal_earth_14,wx_metal_earth_14,踏铁,"单体 · 物伤47 → 获得急流 → 抽1张牌。
+急流 速度+20，2回合。",res://res/skillcard/gold_skill_card.png,25,物伤47;急流,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_14.tres,金,单体敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_15.tres,wx_metal_earth_15,wx_metal_earth_15,石人开眼,"自身 · 获得42护盾 → 获得会心。
+护盾 下回合开始时消失。会心 暴击率+25个百分点，2回合。",res://res/skillcard/gold_skill_card.png,30,护盾42;会心,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_15.tres,金,自身,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_16.tres,wx_metal_earth_16,wx_metal_earth_16,钟磬和鸣,"全体 · 法伤33 → 施加破绽 → 【自身有会心时获得武势】。
+破绽 受到物伤+50%，1回合。武势 物攻+60，2回合。",res://res/skillcard/gold_skill_card.png,35,全体法33;破绽,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_16.tres,金,全体敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_17.tres,wx_metal_earth_17,wx_metal_earth_17,劈山斧,单体 · 【若自身有护盾，耗尽后造成物伤62】 → 物伤79。,res://res/skillcard/gold_skill_card.png,40,物伤79;耗盾+62,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_17.tres,金,单体敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_18.tres,wx_metal_earth_18,wx_metal_earth_18,裂地矛,扩散（邻位半伤，减益仅主目标） · 物伤65 → 【目标存活且生命≤50%时返还24能量】。,res://res/skillcard/gold_skill_card.png,35,扩散物65;敌半血返24,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_18.tres,金,扩散敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_19.tres,wx_metal_earth_19,wx_metal_earth_19,千锤,"单体 · 物伤21×5 → 施加裂甲 → 【目标存活且生命≤50%时返还24能量】。
+裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,45,物伤21×5;裂甲,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_19.tres,金,单体敌人,
+res://resources/skill_cards/biomes/earth/metal/wx_metal_earth_20.tres,wx_metal_earth_20,wx_metal_earth_20,万仞壁,"自身 · 获得72护盾 → 获得复弦 → 抽1张牌。
+护盾 下回合开始时消失。复弦 2回合内下次多段攻击+1段。",res://res/skillcard/gold_skill_card.png,40,护盾72;复弦,res://resources/combat_skills/biomes/earth/metal/wx_metal_earth_20.tres,金,自身,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_01.tres,wx_water_earth_01,wx_water_earth_01,雾岸,"单体 · 法伤24 → 施加缠藤。
+缠藤 双攻−25，2回合。",res://res/skillcard/water_skill_card.png,15,法伤24;缠藤,res://resources/combat_skills/biomes/earth/water/wx_water_earth_01.tres,水,单体敌人,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_02.tres,wx_water_earth_02,wx_water_earth_02,水磨,"单体 · 物伤16×2 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/water_skill_card.png,20,物伤16×2;裂甲,res://resources/combat_skills/biomes/earth/water/wx_water_earth_02.tres,水,单体敌人,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_03.tres,wx_water_earth_03,wx_water_earth_03,沙洲,"自身 · 获得30护盾 → 【剩余能量≤30时抽1张牌】。
+护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,20,护盾30;低能量抽1,res://resources/combat_skills/biomes/earth/water/wx_water_earth_03.tres,水,自身,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_04.tres,wx_water_earth_04,wx_water_earth_04,地下泉,自身 · 回复19生命 → 抽1张牌。,res://res/skillcard/water_skill_card.png,15,治疗19;抽牌1,res://resources/combat_skills/biomes/earth/water/wx_water_earth_04.tres,水,自身,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_05.tres,wx_water_earth_05,wx_water_earth_05,水切,单体 · 物伤46 → 抽1张牌。,res://res/skillcard/water_skill_card.png,25,物伤46;抽牌1,res://resources/combat_skills/biomes/earth/water/wx_water_earth_05.tres,水,单体敌人,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_06.tres,wx_water_earth_06,wx_water_earth_06,冻土,"全体 · 法伤26 → 施加寒意 → 【自身生命≤50%时获得22护盾】。
+寒意 速度−20，2回合。护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,30,全体法26;寒意,res://resources/combat_skills/biomes/earth/water/wx_water_earth_06.tres,水,全体敌人,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_07.tres,wx_water_earth_07,wx_water_earth_07,深井,"自身 · 获得灵息 → 【剩余能量≥50时抽1张牌】。
+灵息 法强+60，2回合。",res://res/skillcard/water_skill_card.png,20,灵息;高能量抽1,res://resources/combat_skills/biomes/earth/water/wx_water_earth_07.tres,水,自身,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_08.tres,wx_water_earth_08,wx_water_earth_08,急湍,"扩散（邻位半伤，减益仅主目标） · 法伤46 → 获得急流。
+急流 速度+20，2回合。",res://res/skillcard/water_skill_card.png,25,扩散法46;急流,res://resources/combat_skills/biomes/earth/water/wx_water_earth_08.tres,水,扩散敌人,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_09.tres,wx_water_earth_09,wx_water_earth_09,冲积扇,"全体 · 物伤28 → 施加浸透 → 【仅剩1名敌人时造成法伤12】。
+浸透 法抗−60，2回合。",res://res/skillcard/water_skill_card.png,25,全体物28;浸透,res://resources/combat_skills/biomes/earth/water/wx_water_earth_09.tres,水,全体敌人,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_10.tres,wx_water_earth_10,wx_water_earth_10,泥流,"单体 · 法伤61 → 【主目标有寒意时获得20护盾】。
+护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,30,法伤61;寒意盾20,res://resources/combat_skills/biomes/earth/water/wx_water_earth_10.tres,水,单体敌人,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_11.tres,wx_water_earth_11,wx_water_earth_11,石中雨,逐段随机 · 物伤16×4 → 【剩余能量≤30时返还12能量】。,res://res/skillcard/water_skill_card.png,30,散射物16×4;低能量返12,res://resources/combat_skills/biomes/earth/water/wx_water_earth_11.tres,水,随机敌人,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_12.tres,wx_water_earth_12,wx_water_earth_12,凝霜铠,"自身 · 获得35护盾 → 获得石肤。
+护盾 下回合开始时消失。石肤 双防+55，2回合。",res://res/skillcard/water_skill_card.png,25,护盾35;石肤,res://resources/combat_skills/biomes/earth/water/wx_water_earth_12.tres,水,自身,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_13.tres,wx_water_earth_13,wx_water_earth_13,融雪,单体 · 【若主目标有寒意，耗尽后返还16能量】 → 法伤34。,res://res/skillcard/water_skill_card.png,20,法伤34;耗寒意返16,res://resources/combat_skills/biomes/earth/water/wx_water_earth_13.tres,水,单体敌人,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_14.tres,wx_water_earth_14,wx_water_earth_14,砂岩裂泉,单体 · 【主目标有裂甲时造成物伤34】 → 物伤67。,res://res/skillcard/water_skill_card.png,35,物伤67;裂甲+34,res://resources/combat_skills/biomes/earth/water/wx_water_earth_14.tres,水,单体敌人,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_15.tres,wx_water_earth_15,wx_water_earth_15,薄冰,"自身 · 获得急流 → 获得16护盾 → 抽1张牌。
+急流 速度+20，2回合。护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,15,急流;护盾16,res://resources/combat_skills/biomes/earth/water/wx_water_earth_15.tres,水,自身,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_16.tres,wx_water_earth_16,wx_water_earth_16,百川石,"自身 · 获得44护盾 → 抽2张牌。
+护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,30,护盾44;抽牌2,res://resources/combat_skills/biomes/earth/water/wx_water_earth_16.tres,水,自身,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_17.tres,wx_water_earth_17,wx_water_earth_17,冲垮河堤,"扩散（邻位半伤，减益仅主目标） · 施加浸透 → 法伤63 → 获得18护盾。
+浸透 法抗−60，2回合。护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,35,扩散法63;浸透,res://resources/combat_skills/biomes/earth/water/wx_water_earth_17.tres,水,扩散敌人,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_18.tres,wx_water_earth_18,wx_water_earth_18,冰锥阵,"全体 · 法伤20×2 → 施加寒意 → 【仅剩1名敌人时造成法伤14】。
+寒意 速度−20，2回合。",res://res/skillcard/water_skill_card.png,35,全体法20×2;寒意,res://resources/combat_skills/biomes/earth/water/wx_water_earth_18.tres,水,全体敌人,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_19.tres,wx_water_earth_19,wx_water_earth_19,覆水重收,"自身 · 获得40护盾 → 【剩余能量≤30时返还20能量】 → 抽2张牌。
+护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,30,护盾40;低能量返20,res://resources/combat_skills/biomes/earth/water/wx_water_earth_19.tres,水,自身,
+res://resources/skill_cards/biomes/earth/water/wx_water_earth_20.tres,wx_water_earth_20,wx_water_earth_20,峡谷鸣雷,单体 · 【若主目标有浸透，耗尽后造成法伤52】 → 法伤92 → 【剩余能量≤30时抽2张牌】。,res://res/skillcard/water_skill_card.png,45,法伤92;耗浸透+52,res://resources/combat_skills/biomes/earth/water/wx_water_earth_20.tres,水,单体敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_01.tres,wx_wood_earth_01,wx_wood_earth_01,石隙根,"单体 · 物伤29 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/wood_skill_card.png,15,物伤29;裂甲,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_01.tres,木,单体敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_02.tres,wx_wood_earth_02,wx_wood_earth_02,悬崖青松,"自身 · 获得36护盾 → 获得石肤。
+护盾 下回合开始时消失。石肤 双防+55，2回合。",res://res/skillcard/wood_skill_card.png,25,护盾36;石肤,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_02.tres,木,自身,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_03.tres,wx_wood_earth_03,wx_wood_earth_03,榆钱,单体 · 法伤24 → 【主目标有缠藤时抽2张牌】。,res://res/skillcard/wood_skill_card.png,15,法伤24;缠藤抽2,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_03.tres,木,单体敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_04.tres,wx_wood_earth_04,wx_wood_earth_04,绞榕,单体 · 物伤51 → 【主目标有缠藤时造成物伤22】。,res://res/skillcard/wood_skill_card.png,30,物伤51;缠藤+22,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_04.tres,木,单体敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_05.tres,wx_wood_earth_05,wx_wood_earth_05,枯木衣,"自身 · 【自身有护盾时回复15生命】 → 获得28护盾。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,20,有盾愈15;护盾28,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_05.tres,木,自身,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_06.tres,wx_wood_earth_06,wx_wood_earth_06,流胶,"单体 · 施加缠藤 → 施加孢毒1层。
+缠藤 双攻−25，2回合。孢毒 每层每回合10木法伤，每2回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,15,缠藤;孢毒,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_06.tres,木,单体敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_07.tres,wx_wood_earth_07,wx_wood_earth_07,穿岩笋,单体 · 【主目标有裂甲时造成物伤26】 → 物伤46。,res://res/skillcard/wood_skill_card.png,25,物伤46;裂甲+26,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_07.tres,木,单体敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_08.tres,wx_wood_earth_08,wx_wood_earth_08,寄石兰,"自身 · 【自身有护盾时回复22生命】 → 抽1张牌 → 获得18护盾。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,20,有盾愈22;抽牌1,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_08.tres,木,自身,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_09.tres,wx_wood_earth_09,wx_wood_earth_09,刺球,"扩散（邻位半伤，减益仅主目标） · 物伤39 → 施加孢毒1层。
+孢毒 每层每回合10木法伤，每2回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,25,扩散物39;孢毒,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_09.tres,木,扩散敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_10.tres,wx_wood_earth_10,wx_wood_earth_10,断枝再生,自身 · 回复25生命 → 【自身生命≤50%时返还12能量】。,res://res/skillcard/wood_skill_card.png,20,治疗25;残血返12,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_10.tres,木,自身,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_11.tres,wx_wood_earth_11,wx_wood_earth_11,花粉障,"全体 · 法伤21 → 施加寒意 → 【剩余能量≥50时抽1张牌】。
+寒意 速度−20，2回合。",res://res/skillcard/wood_skill_card.png,25,全体法21;寒意,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_11.tres,木,全体敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_12.tres,wx_wood_earth_12,wx_wood_earth_12,厚藤锤,"单体 · 物伤68 → 获得18护盾。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,35,物伤68;护盾18,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_12.tres,木,单体敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_13.tres,wx_wood_earth_13,wx_wood_earth_13,崖柏连弩,"单体 · 物伤19×3 → 施加孢毒1层。
+孢毒 每层每回合10木法伤，每2回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,30,物伤19×3;孢毒,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_13.tres,木,单体敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_14.tres,wx_wood_earth_14,wx_wood_earth_14,土脉滋养,"自身 · 回复28生命 → 获得石肤。
+石肤 双防+55，2回合。",res://res/skillcard/wood_skill_card.png,25,治疗28;石肤,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_14.tres,木,自身,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_15.tres,wx_wood_earth_15,wx_wood_earth_15,石楠丛,"全体 · 法伤29 → 施加缠藤 → 【仅剩1名敌人时造成物伤14】。
+缠藤 双攻−25，2回合。",res://res/skillcard/wood_skill_card.png,30,全体法29;缠藤,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_15.tres,木,全体敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_16.tres,wx_wood_earth_16,wx_wood_earth_16,盘根错节,"单体 · 施加缠藤 → 物伤37×2。
+缠藤 双攻−25，2回合。",res://res/skillcard/wood_skill_card.png,35,物伤37×2;缠藤,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_16.tres,木,单体敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_17.tres,wx_wood_earth_17,wx_wood_earth_17,药王藤,单体 · 【若主目标有孢毒，耗尽后回复44生命】 → 法伤63。,res://res/skillcard/wood_skill_card.png,30,法伤63;耗孢毒愈44,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_17.tres,木,单体敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_18.tres,wx_wood_earth_18,wx_wood_earth_18,枯荣换,自身 · 【若自身有护盾，耗尽后返还16能量】 → 回复24生命。,res://res/skillcard/wood_skill_card.png,20,耗盾返16;治疗24,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_18.tres,木,自身,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_19.tres,wx_wood_earth_19,wx_wood_earth_19,千叶化刃,逐段随机 · 物伤21×5 → 【剩余能量≤30时回复24生命】。,res://res/skillcard/wood_skill_card.png,45,散射物21×5;低能量愈24,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_19.tres,木,随机敌人,
+res://resources/skill_cards/biomes/earth/wood/wx_wood_earth_20.tres,wx_wood_earth_20,wx_wood_earth_20,长生桩,"自身 · 获得58护盾 → 回复32生命 → 抽1张牌。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,40,护盾58;治疗32,res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_20.tres,木,自身,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_01.tres,wx_earth_fire_01,wx_earth_fire_01,热砂,"全体 · 物伤25 → 施加灼烧1层 → 【剩余能量≤30时获得14护盾】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,全体物25;灼烧,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_01.tres,土,全体敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_02.tres,wx_earth_fire_02,wx_earth_fire_02,熔砖墙,"自身 · 获得43护盾 → 【剩余能量≤30时获得石肤】。
+护盾 下回合开始时消失。石肤 双防+55，2回合。",res://res/skillcard/earth_skill_card.png,20,护盾43;低能量石肤,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_02.tres,土,自身,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_03.tres,wx_earth_fire_03,wx_earth_fire_03,火山弹,"扩散（邻位半伤，减益仅主目标） · 法伤70 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/earth_skill_card.png,30,扩散法70;灼烧,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_03.tres,土,扩散敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_04.tres,wx_earth_fire_04,wx_earth_fire_04,灰岩盾,"自身 · 获得54护盾 → 获得蓄锋。
+护盾 下回合开始时消失。蓄锋 2回合内下次攻击每段威力+8。",res://res/skillcard/earth_skill_card.png,30,护盾54;蓄锋,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_04.tres,土,自身,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_05.tres,wx_earth_fire_05,wx_earth_fire_05,熔岩重拳,"单体 · 物伤94 → 获得20护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,35,物伤94;护盾20,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_05.tres,土,单体敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_06.tres,wx_earth_fire_06,wx_earth_fire_06,闷炉,"单体 · 法伤58 → 施加缠藤 → 施加灼烧1层。
+缠藤 双攻−25，2回合。灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/earth_skill_card.png,25,法伤58;缠藤,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_06.tres,土,单体敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_07.tres,wx_earth_fire_07,wx_earth_fire_07,地火脉,"全体 · 【仅剩1名敌人时造成法伤14】 → 法伤42 → 获得15护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,30,全体法42;单挑+14,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_07.tres,土,全体敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_08.tres,wx_earth_fire_08,wx_earth_fire_08,裂纹阵,"全体 · 施加裂甲 → 物伤34 → 【仅剩1名敌人时造成物伤18】。
+裂甲 物防−60，2回合。",res://res/skillcard/earth_skill_card.png,30,全体物34;裂甲,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_08.tres,土,全体敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_09.tres,wx_earth_fire_09,wx_earth_fire_09,坩埚,"自身 · 【若自身有护盾，耗尽后返还20能量】 → 抽1张牌 → 获得石肤。
+石肤 双防+55，2回合。",res://res/skillcard/earth_skill_card.png,25,耗盾返20;抽牌1,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_09.tres,土,自身,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_10.tres,wx_earth_fire_10,wx_earth_fire_10,落灰,"单体 · 法伤46 → 获得20护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,法伤46;护盾20,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_10.tres,土,单体敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_11.tres,wx_earth_fire_11,wx_earth_fire_11,岩钉,"单体 · 物伤27×3 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/earth_skill_card.png,30,物伤27×3;裂甲,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_11.tres,土,单体敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_12.tres,wx_earth_fire_12,wx_earth_fire_12,玄武壳,"自身 · 获得68护盾 → 【自身生命≤50%时回复30生命】。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,35,护盾68;残血愈30,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_12.tres,土,自身,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_13.tres,wx_earth_fire_13,wx_earth_fire_13,红莲土,单体 · 【若主目标有灼烧，耗尽后造成法伤58】 → 法伤87。,res://res/skillcard/earth_skill_card.png,35,法伤87;耗灼烧+58,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_13.tres,土,单体敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_14.tres,wx_earth_fire_14,wx_earth_fire_14,硫磺雾,"全体 · 法伤45 → 施加浸透 → 施加缠藤 → 【剩余能量≥50时抽1张牌】。
+浸透 法抗−60，2回合。缠藤 双攻−25，2回合。",res://res/skillcard/earth_skill_card.png,35,全体法45;浸透,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_14.tres,土,全体敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_15.tres,wx_earth_fire_15,wx_earth_fire_15,焚山,"全体 · 【若自身有护盾，耗尽后造成法伤30】 → 法伤58 → 【自身有灵息时施加灼烧1层】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/earth_skill_card.png,45,全体法58;耗盾+30,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_15.tres,土,全体敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_16.tres,wx_earth_fire_16,wx_earth_fire_16,熔盾为枪,单体 · 【若自身有护盾，耗尽后造成物伤72】 → 物伤106。,res://res/skillcard/earth_skill_card.png,40,物伤106;耗盾+72,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_16.tres,土,单体敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_17.tres,wx_earth_fire_17,wx_earth_fire_17,窑变,"自身 · 【自身有护盾时获得会心】 → 获得42护盾 → 获得武势。
+会心 暴击率+25个百分点，2回合。护盾 下回合开始时消失。武势 物攻+60，2回合。",res://res/skillcard/earth_skill_card.png,25,有盾会心;护盾42,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_17.tres,土,自身,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_18.tres,wx_earth_fire_18,wx_earth_fire_18,赤壁,"自身 · 获得82护盾 → 【剩余能量≤30时抽2张牌】。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,40,护盾82;低能量抽2,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_18.tres,土,自身,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_19.tres,wx_earth_fire_19,wx_earth_fire_19,火山口,"扩散（邻位半伤，减益仅主目标） · 法伤114 → 施加灼烧1层 → 获得42护盾。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,50,扩散法114;灼烧,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_19.tres,土,扩散敌人,
+res://resources/skill_cards/biomes/fire/earth/wx_earth_fire_20.tres,wx_earth_fire_20,wx_earth_fire_20,城郭不夜,"自身 · 获得95护盾 → 获得石肤 → 获得急流 → 抽1张牌。
+护盾 下回合开始时消失。石肤 双防+55，2回合。急流 速度+20，2回合。",res://res/skillcard/earth_skill_card.png,45,护盾95;石肤,res://resources/combat_skills/biomes/fire/earth/wx_earth_fire_20.tres,土,自身,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_01.tres,wx_fire_fire_01,wx_fire_fire_01,炽爪,"单体 · 【自身生命≤50%时获得会心】 → 物伤21×2。
+会心 暴击率+25个百分点，2回合。",res://res/skillcard/fire_skill_card.png,15,物伤21×2;残血会心,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_01.tres,火,单体敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_02.tres,wx_fire_fire_02,wx_fire_fire_02,火种匣,"自身 · 获得蓄锋 → 获得灵息。
+蓄锋 2回合内下次攻击每段威力+8。灵息 法强+60，2回合。",res://res/skillcard/fire_skill_card.png,20,蓄锋;灵息,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_02.tres,火,自身,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_03.tres,wx_fire_fire_03,wx_fire_fire_03,自焚书,自身 · 失去24生命（至少留1） → 抽3张牌。,res://res/skillcard/fire_skill_card.png,15,失血24;抽牌3,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_03.tres,火,自身,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_04.tres,wx_fire_fire_04,wx_fire_fire_04,流焰,"单体 · 法伤67 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,25,法伤67;灼烧,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_04.tres,火,单体敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_05.tres,wx_fire_fire_05,wx_fire_fire_05,灰烬披风,"自身 · 获得46护盾 → 【剩余能量≤30时抽1张牌】。
+护盾 下回合开始时消失。",res://res/skillcard/fire_skill_card.png,25,护盾46;低能量抽1,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_05.tres,火,自身,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_06.tres,wx_fire_fire_06,wx_fire_fire_06,炽风,全体 · 【仅剩1名敌人时造成法伤26】 → 法伤45。,res://res/skillcard/fire_skill_card.png,30,全体法45;单挑+26,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_06.tres,火,全体敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_07.tres,wx_fire_fire_07,wx_fire_fire_07,火蝠,逐段随机 · 法伤21×4 → 【剩余能量≤30时返还14能量】。,res://res/skillcard/fire_skill_card.png,30,散射法21×4;低能量返14,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_07.tres,火,随机敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_08.tres,wx_fire_fire_08,wx_fire_fire_08,踏炭,"单体 · 物伤61 → 获得急流 → 抽1张牌。
+急流 速度+20，2回合。",res://res/skillcard/fire_skill_card.png,25,物伤61;急流,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_08.tres,火,单体敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_09.tres,wx_fire_fire_09,wx_fire_fire_09,燎心,"单体 · 施加灼烧2层 → 法伤61。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,30,法伤61;灼烧×2,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_09.tres,火,单体敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_10.tres,wx_fire_fire_10,wx_fire_fire_10,火山榴弹,"扩散（邻位半伤，减益仅主目标） · 物伤85 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,35,扩散物85;灼烧,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_10.tres,火,扩散敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_11.tres,wx_fire_fire_11,wx_fire_fire_11,炎刃,单体 · 物伤97 → 【主目标有灼烧时返还16能量】。,res://res/skillcard/fire_skill_card.png,35,物伤97;灼烧返16,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_11.tres,火,单体敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_12.tres,wx_fire_fire_12,wx_fire_fire_12,祭火,单体 · 失去34生命（至少留1） → 法伤131。,res://res/skillcard/fire_skill_card.png,40,法伤131;失血34,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_12.tres,火,单体敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_13.tres,wx_fire_fire_13,wx_fire_fire_13,焚城,"全体 · 法伤61 → 施加灼烧1层 → 【仅剩1名敌人时造成法伤24】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,45,全体法61;灼烧,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_13.tres,火,全体敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_14.tres,wx_fire_fire_14,wx_fire_fire_14,赤日穿云,单体 · 【若主目标有灼烧，耗尽后造成法伤72】 → 法伤97。,res://res/skillcard/fire_skill_card.png,40,法伤97;耗灼烧+72,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_14.tres,火,单体敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_15.tres,wx_fire_fire_15,wx_fire_fire_15,焦痕,"单体 · 施加破绽 → 物伤65。
+破绽 受到物伤+50%，1回合。",res://res/skillcard/fire_skill_card.png,30,物伤65;破绽,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_15.tres,火,单体敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_16.tres,wx_fire_fire_16,wx_fire_fire_16,余温,单体 · 【若主目标有灼烧，耗尽后回复42生命】 → 法伤64。,res://res/skillcard/fire_skill_card.png,25,法伤64;耗灼烧愈42,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_16.tres,火,单体敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_17.tres,wx_fire_fire_17,wx_fire_fire_17,熔核暴走,"自身 · 失去32生命（至少留1） → 获得会心 → 获得武势 → 获得灵息 → 抽1张牌。
+会心 暴击率+25个百分点，2回合。武势 物攻+60，2回合。灵息 法强+60，2回合。",res://res/skillcard/fire_skill_card.png,30,失血32;会心,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_17.tres,火,自身,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_18.tres,wx_fire_fire_18,wx_fire_fire_18,火树银花,逐段随机 · 法伤23×5 → 抽1张牌。,res://res/skillcard/fire_skill_card.png,40,散射法23×5;抽牌1,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_18.tres,火,随机敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_19.tres,wx_fire_fire_19,wx_fire_fire_19,三昧炉,"单体 · 法伤42×3 → 施加灼烧2层 → 【击败主目标时回复48生命】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,50,法伤42×3;灼烧×2,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_19.tres,火,单体敌人,
+res://resources/skill_cards/biomes/fire/fire/wx_fire_fire_20.tres,wx_fire_fire_20,wx_fire_fire_20,业火轮,"全体 · 失去45生命（至少留1） → 法伤44×2 → 施加灼烧1层 → 【自身生命≤50%时获得会心】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。会心 暴击率+25个百分点，2回合。",res://res/skillcard/fire_skill_card.png,55,全体法44×2;失血45,res://resources/combat_skills/biomes/fire/fire/wx_fire_fire_20.tres,火,全体敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_01.tres,wx_metal_fire_01,wx_metal_fire_01,淬锋,"自身 · 获得蓄锋 → 获得会心。
+蓄锋 2回合内下次攻击每段威力+8。会心 暴击率+25个百分点，2回合。",res://res/skillcard/gold_skill_card.png,15,蓄锋;会心,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_01.tres,金,自身,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_02.tres,wx_metal_fire_02,wx_metal_fire_02,铜炉,"自身 · 获得35护盾 → 获得灵息。
+护盾 下回合开始时消失。灵息 法强+60，2回合。",res://res/skillcard/gold_skill_card.png,20,护盾35;灵息,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_02.tres,金,自身,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_03.tres,wx_metal_fire_03,wx_metal_fire_03,钨丝,"单体 · 法伤51 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/gold_skill_card.png,20,法伤51;灼烧,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_03.tres,金,单体敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_04.tres,wx_metal_fire_04,wx_metal_fire_04,火花匕,单体 · 物伤32×2 → 【主目标有灼烧时抽1张牌】。,res://res/skillcard/gold_skill_card.png,25,物伤32×2;灼烧抽1,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_04.tres,金,单体敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_05.tres,wx_metal_fire_05,wx_metal_fire_05,破甲弹,"单体 · 施加裂甲 → 物伤73。
+裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,30,物伤73;裂甲,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_05.tres,金,单体敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_06.tres,wx_metal_fire_06,wx_metal_fire_06,热铁链,"扩散（邻位半伤，减益仅主目标） · 物伤65 → 施加缠藤。
+缠藤 双攻−25，2回合。",res://res/skillcard/gold_skill_card.png,30,扩散物65;缠藤,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_06.tres,金,扩散敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_07.tres,wx_metal_fire_07,wx_metal_fire_07,暗器匣,逐段随机 · 物伤22×4。,res://res/skillcard/gold_skill_card.png,30,散射物22×4,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_07.tres,金,随机敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_08.tres,wx_metal_fire_08,wx_metal_fire_08,踏火轮,"全体 · 【自身有急流时造成物伤18】 → 物伤40 → 获得急流。
+急流 速度+20，2回合。",res://res/skillcard/gold_skill_card.png,30,全体物40;急流+18,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_08.tres,金,全体敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_09.tres,wx_metal_fire_09,wx_metal_fire_09,灼金,单体 · 【主目标有灼烧时造成法伤36】 → 法伤87。,res://res/skillcard/gold_skill_card.png,35,法伤87;灼烧+36,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_09.tres,金,单体敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_10.tres,wx_metal_fire_10,wx_metal_fire_10,燃刃,"单体 · 物伤30×3 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/gold_skill_card.png,35,物伤30×3;灼烧,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_10.tres,金,单体敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_11.tres,wx_metal_fire_11,wx_metal_fire_11,铸甲,"自身 · 获得68护盾 → 获得武势。
+护盾 下回合开始时消失。武势 物攻+60，2回合。",res://res/skillcard/gold_skill_card.png,35,护盾68;武势,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_11.tres,金,自身,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_12.tres,wx_metal_fire_12,wx_metal_fire_12,回火,单体 · 法伤61 → 【若主目标有灼烧，耗尽后返还19能量】。,res://res/skillcard/gold_skill_card.png,25,法伤61;耗灼烧返19,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_12.tres,金,单体敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_13.tres,wx_metal_fire_13,wx_metal_fire_13,飞星入炉,单体 · 【若主目标有裂甲，耗尽后造成物伤58】 → 物伤88。,res://res/skillcard/gold_skill_card.png,35,物伤88;耗裂甲+58,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_13.tres,金,单体敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_14.tres,wx_metal_fire_14,wx_metal_fire_14,十面锋,"全体 · 物伤22×2 → 施加破绽 → 【仅剩1名敌人时造成物伤22】。
+破绽 受到物伤+50%，1回合。",res://res/skillcard/gold_skill_card.png,40,全体物22×2;破绽,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_14.tres,金,全体敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_15.tres,wx_metal_fire_15,wx_metal_fire_15,雷火锤,"扩散（邻位半伤，减益仅主目标） · 物伤100 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/gold_skill_card.png,40,扩散物100;灼烧,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_15.tres,金,扩散敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_16.tres,wx_metal_fire_16,wx_metal_fire_16,沥血剑,"自身 · 失去28生命（至少留1） → 获得武势 → 获得复弦 → 获得汲取。
+武势 物攻+60，2回合。复弦 2回合内下次多段攻击+1段。汲取 本回合吸血率+15个百分点。",res://res/skillcard/gold_skill_card.png,30,失血28;武势,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_16.tres,金,自身,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_17.tres,wx_metal_fire_17,wx_metal_fire_17,铁骑破阵,单体 · 【目标生命≥80%时造成物伤62】 → 物伤125。,res://res/skillcard/gold_skill_card.png,45,物伤125;敌高血+62,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_17.tres,金,单体敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_18.tres,wx_metal_fire_18,wx_metal_fire_18,赤铜双钺,"单体 · 物伤49×2 → 【自身有武势时抽2张牌】 → 获得26护盾。
+护盾 下回合开始时消失。",res://res/skillcard/gold_skill_card.png,40,物伤49×2;武势抽2,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_18.tres,金,单体敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_19.tres,wx_metal_fire_19,wx_metal_fire_19,熔金万点,"逐段随机 · 物伤27×6 → 【剩余能量≤30时获得38护盾】 → 抽1张牌。
+护盾 下回合开始时消失。",res://res/skillcard/gold_skill_card.png,50,散射物27×6;低能量盾38,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_19.tres,金,随机敌人,
+res://resources/skill_cards/biomes/fire/metal/wx_metal_fire_20.tres,wx_metal_fire_20,wx_metal_fire_20,断日,单体 · 【若主目标有灼烧，耗尽后造成物伤86】 → 物伤155 → 【击败主目标时回复42生命】。,res://res/skillcard/gold_skill_card.png,55,物伤155;耗灼烧+86,res://resources/combat_skills/biomes/fire/metal/wx_metal_fire_20.tres,金,单体敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_01.tres,wx_water_fire_01,wx_water_fire_01,蒸汽刃,单体 · 物伤51 → 【主目标有灼烧时抽1张牌】。,res://res/skillcard/water_skill_card.png,20,物伤51;灼烧抽1,res://resources/combat_skills/biomes/fire/water/wx_water_fire_01.tres,水,单体敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_02.tres,wx_water_fire_02,wx_water_fire_02,滚泉,"自身 · 回复28生命 → 获得急流。
+急流 速度+20，2回合。",res://res/skillcard/water_skill_card.png,20,治疗28;急流,res://resources/combat_skills/biomes/fire/water/wx_water_fire_02.tres,水,自身,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_03.tres,wx_water_fire_03,wx_water_fire_03,冰炭,"单体 · 法伤53 → 施加寒意 → 施加灼烧1层。
+寒意 速度−20，2回合。灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/water_skill_card.png,25,法伤53;寒意,res://resources/combat_skills/biomes/fire/water/wx_water_fire_03.tres,水,单体敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_04.tres,wx_water_fire_04,wx_water_fire_04,雾化,"自身 · 获得36护盾 → 抽1张牌。
+护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,20,护盾36;抽牌1,res://resources/combat_skills/biomes/fire/water/wx_water_fire_04.tres,水,自身,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_05.tres,wx_water_fire_05,wx_water_fire_05,极沸,扩散（邻位半伤，减益仅主目标） · 【主目标有浸透时造成法伤28】 → 法伤68。,res://res/skillcard/water_skill_card.png,30,扩散法68;浸透+28,res://resources/combat_skills/biomes/fire/water/wx_water_fire_05.tres,水,扩散敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_06.tres,wx_water_fire_06,wx_water_fire_06,热浪,"全体 · 法伤42 → 【剩余能量≤30时返还16能量】 → 【自身有灵息时施加灼烧1层】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/water_skill_card.png,30,全体法42;低能量返16,res://resources/combat_skills/biomes/fire/water/wx_water_fire_06.tres,水,全体敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_07.tres,wx_water_fire_07,wx_water_fire_07,寒铁针,单体 · 物伤26×3 → 【目标存活且生命≤50%时抽1张牌】。,res://res/skillcard/water_skill_card.png,30,物伤26×3;敌半血抽1,res://resources/combat_skills/biomes/fire/water/wx_water_fire_07.tres,水,单体敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_08.tres,wx_water_fire_08,wx_water_fire_08,赤潮,"全体 · 物伤46 → 施加浸透 → 【仅剩1名敌人时造成法伤20】。
+浸透 法抗−60，2回合。",res://res/skillcard/water_skill_card.png,35,全体物46;浸透,res://resources/combat_skills/biomes/fire/water/wx_water_fire_08.tres,水,全体敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_09.tres,wx_water_fire_09,wx_water_fire_09,水汽盾,"自身 · 获得42护盾 → 【剩余能量≤30时返还18能量】。
+护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,25,护盾42;低能量返18,res://resources/combat_skills/biomes/fire/water/wx_water_fire_09.tres,水,自身,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_10.tres,wx_water_fire_10,wx_water_fire_10,激流返,单体 · 法伤87 → 【自身有急流时返还20能量】。,res://res/skillcard/water_skill_card.png,35,法伤87;急流返20,res://resources/combat_skills/biomes/fire/water/wx_water_fire_10.tres,水,单体敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_11.tres,wx_water_fire_11,wx_water_fire_11,雨碎岩心,逐段随机 · 法伤20×5。,res://res/skillcard/water_skill_card.png,35,散射法20×5,res://resources/combat_skills/biomes/fire/water/wx_water_fire_11.tres,水,随机敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_12.tres,wx_water_fire_12,wx_water_fire_12,淬刃冰泉,"自身 · 获得蓄锋 → 获得武势 → 抽1张牌。
+蓄锋 2回合内下次攻击每段威力+8。武势 物攻+60，2回合。",res://res/skillcard/water_skill_card.png,25,蓄锋;武势,res://resources/combat_skills/biomes/fire/water/wx_water_fire_12.tres,水,自身,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_13.tres,wx_water_fire_13,wx_water_fire_13,冻焰,"单体 · 【若主目标有灼烧，耗尽后造成法伤60】 → 法伤81 → 施加寒意。
+寒意 速度−20，2回合。",res://res/skillcard/water_skill_card.png,35,法伤81;耗灼烧+60,res://resources/combat_skills/biomes/fire/water/wx_water_fire_13.tres,水,单体敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_14.tres,wx_water_fire_14,wx_water_fire_14,沸雪,单体 · 【若主目标有寒意，耗尽后返还24能量】 → 法伤77 → 抽1张牌。,res://res/skillcard/water_skill_card.png,30,法伤77;耗寒意返24,res://resources/combat_skills/biomes/fire/water/wx_water_fire_14.tres,水,单体敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_15.tres,wx_water_fire_15,wx_water_fire_15,雷雨,"全体 · 施加浸透 → 法伤53 → 抽1张牌 → 【仅剩1名敌人时造成法伤18】。
+浸透 法抗−60，2回合。",res://res/skillcard/water_skill_card.png,40,全体法53;浸透,res://resources/combat_skills/biomes/fire/water/wx_water_fire_15.tres,水,全体敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_16.tres,wx_water_fire_16,wx_water_fire_16,截江,"扩散（邻位半伤，减益仅主目标） · 物伤99 → 施加寒意 → 获得15护盾。
+寒意 速度−20，2回合。护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,40,扩散物99;寒意,res://resources/combat_skills/biomes/fire/water/wx_water_fire_16.tres,水,扩散敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_17.tres,wx_water_fire_17,wx_water_fire_17,白汽蜃景,"自身 · 获得50护盾 → 获得急流 → 抽2张牌。
+护盾 下回合开始时消失。急流 速度+20，2回合。",res://res/skillcard/water_skill_card.png,30,护盾50;急流,res://resources/combat_skills/biomes/fire/water/wx_water_fire_17.tres,水,自身,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_18.tres,wx_water_fire_18,wx_water_fire_18,坠冰,随机单体 · 法伤138 → 【自身生命≤50%时回复44生命】。,res://res/skillcard/water_skill_card.png,45,随机法138;残血愈44,res://resources/combat_skills/biomes/fire/water/wx_water_fire_18.tres,水,随机敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_19.tres,wx_water_fire_19,wx_water_fire_19,冰火潮生,"全体 · 法伤55 → 施加灼烧1层 → 施加寒意 → 【剩余能量≤30时抽2张牌】 → 【剩余能量≥50时施加浸透】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。寒意 速度−20，2回合。浸透 法抗−60，2回合。",res://res/skillcard/water_skill_card.png,45,全体法55;灼烧,res://resources/combat_skills/biomes/fire/water/wx_water_fire_19.tres,水,全体敌人,
+res://resources/skill_cards/biomes/fire/water/wx_water_fire_20.tres,wx_water_fire_20,wx_water_fire_20,九曲回澜,单体 · 物伤27×5 → 【剩余能量≤30时返还36能量】 → 抽1张牌。,res://res/skillcard/water_skill_card.png,45,物伤27×5;低能量返36,res://resources/combat_skills/biomes/fire/water/wx_water_fire_20.tres,水,单体敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_01.tres,wx_wood_fire_01,wx_wood_fire_01,薪尽芽生,自身 · 回复36生命 → 【剩余能量≤30时抽1张牌】。,res://res/skillcard/wood_skill_card.png,20,治疗36;低能量抽1,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_01.tres,木,自身,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_02.tres,wx_wood_fire_02,wx_wood_fire_02,焦藤鞭,"单体 · 物伤33×2 → 【主目标有灼烧时施加缠藤】。
+缠藤 双攻−25，2回合。",res://res/skillcard/wood_skill_card.png,25,物伤33×2;灼烧缠藤,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_02.tres,木,单体敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_03.tres,wx_wood_fire_03,wx_wood_fire_03,赤松脂,"单体 · 法伤30 → 施加孢毒1层 → 施加灼烧1层。
+孢毒 每层每回合10木法伤，每2回合减1层，最多4层。灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,20,法伤30;孢毒,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_03.tres,木,单体敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_04.tres,wx_wood_fire_04,wx_wood_fire_04,余烬花,扩散（邻位半伤，减益仅主目标） · 法伤65 → 【主目标有灼烧时回复20生命】。,res://res/skillcard/wood_skill_card.png,30,扩散法65;灼烧愈20,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_04.tres,木,扩散敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_05.tres,wx_wood_fire_05,wx_wood_fire_05,荆棘驭火,"自身 · 获得40护盾 → 获得武势。
+护盾 下回合开始时消失。武势 物攻+60，2回合。",res://res/skillcard/wood_skill_card.png,25,护盾40;武势,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_05.tres,木,自身,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_06.tres,wx_wood_fire_06,wx_wood_fire_06,灼木刺,单体 · 物伤77 → 【主目标有孢毒时返还15能量】。,res://res/skillcard/wood_skill_card.png,30,物伤77;孢毒返15,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_06.tres,木,单体敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_07.tres,wx_wood_fire_07,wx_wood_fire_07,焰蕊,"随机单体 · 法伤58 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,20,随机法58;灼烧,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_07.tres,木,随机敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_08.tres,wx_wood_fire_08,wx_wood_fire_08,红棉甲,"自身 · 获得42护盾 → 【自身生命≤50%时抽2张牌】。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,25,护盾42;残血抽2,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_08.tres,木,自身,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_09.tres,wx_wood_fire_09,wx_wood_fire_09,炭化藤,"单体 · 物伤90 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/wood_skill_card.png,35,物伤90;裂甲,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_09.tres,木,单体敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_10.tres,wx_wood_fire_10,wx_wood_fire_10,火漆果,"全体 · 法伤34 → 施加孢毒1层 → 【自身有灵息时施加灼烧1层】。
+孢毒 每层每回合10木法伤，每2回合减1层，最多4层。灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,30,全体法34;孢毒,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_10.tres,木,全体敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_11.tres,wx_wood_fire_11,wx_wood_fire_11,野火花环,全体 · 物伤45 → 回复17生命 → 【自身有武势时造成物伤16】。,res://res/skillcard/wood_skill_card.png,35,全体物45;治疗17,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_11.tres,木,全体敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_12.tres,wx_wood_fire_12,wx_wood_fire_12,噬焰兰,单体 · 【若主目标有灼烧，耗尽后回复42生命】 → 法伤54。,res://res/skillcard/wood_skill_card.png,25,法伤54;耗灼烧愈42,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_12.tres,木,单体敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_13.tres,wx_wood_fire_13,wx_wood_fire_13,凤凰木,单体 · 物伤104 → 【击败主目标时回复54生命】。,res://res/skillcard/wood_skill_card.png,40,物伤104;击败愈54,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_13.tres,木,单体敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_14.tres,wx_wood_fire_14,wx_wood_fire_14,赤霞落叶,逐段随机 · 物伤19×5 → 抽1张牌。,res://res/skillcard/wood_skill_card.png,35,散射物19×5;抽牌1,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_14.tres,木,随机敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_15.tres,wx_wood_fire_15,wx_wood_fire_15,燃根香,"全体 · 施加缠藤 → 法伤40 → 施加灼烧1层 → 【剩余能量≤30时抽1张牌】。
+缠藤 双攻−25，2回合。灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,35,全体法40;缠藤,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_15.tres,木,全体敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_16.tres,wx_wood_fire_16,wx_wood_fire_16,荫火,"自身 · 获得汲取 → 获得38护盾 → 抽1张牌。
+汲取 本回合吸血率+15个百分点。护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,25,汲取;护盾38,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_16.tres,木,自身,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_17.tres,wx_wood_fire_17,wx_wood_fire_17,朱槿裂,单体 · 【若主目标有孢毒，耗尽后造成物伤54】 → 物伤85。,res://res/skillcard/wood_skill_card.png,35,物伤85;耗孢毒+54,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_17.tres,木,单体敌人,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_18.tres,wx_wood_fire_18,wx_wood_fire_18,血竭,"自身 · 失去24生命（至少留1） → 获得武势 → 获得汲取 → 抽1张牌。
+武势 物攻+60，2回合。汲取 本回合吸血率+15个百分点。",res://res/skillcard/wood_skill_card.png,20,失血24;武势,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_18.tres,木,自身,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_19.tres,wx_wood_fire_19,wx_wood_fire_19,涅槃青枝,"自身 · 回复66生命 → 获得52护盾 → 【自身生命≤50%时返还30能量】。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,45,治疗66;护盾52,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_19.tres,木,自身,
+res://resources/skill_cards/biomes/fire/wood/wx_wood_fire_20.tres,wx_wood_fire_20,wx_wood_fire_20,荆林焚城,"全体 · 法伤63 → 施加灼烧1层 → 施加孢毒1层 → 【仅剩1名敌人时造成法伤26】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。孢毒 每层每回合10木法伤，每2回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,50,全体法63;灼烧,res://resources/combat_skills/biomes/fire/wood/wx_wood_fire_20.tres,木,全体敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_01.tres,wx_earth_gold_01,wx_earth_gold_01,金刚砂,"逐段随机 · 物伤13×5 → 获得12护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,散射物13×5;护盾12,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_01.tres,土,随机敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_02.tres,wx_earth_gold_02,wx_earth_gold_02,铜墙,"自身 · 获得64护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,25,护盾64,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_02.tres,土,自身,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_03.tres,wx_earth_gold_03,wx_earth_gold_03,矿脉震波,"全体 · 物伤54 → 施加裂甲 → 【仅剩1名敌人时获得24护盾】。
+裂甲 物防−60，2回合。护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,35,全体物54;裂甲,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_03.tres,土,全体敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_04.tres,wx_earth_gold_04,wx_earth_gold_04,铁靴踏阵,"单体 · 物伤70 → 获得22护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,25,物伤70;护盾22,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_04.tres,土,单体敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_05.tres,wx_earth_gold_05,wx_earth_gold_05,守印人,"自身 · 获得石肤 → 获得58护盾。
+石肤 双防+55，2回合。护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,30,石肤;护盾58,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_05.tres,土,自身,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_06.tres,wx_earth_gold_06,wx_earth_gold_06,星铁落,扩散（邻位半伤，减益仅主目标） · 物伤94 → 【目标存活且生命≤50%时返还18能量】。,res://res/skillcard/earth_skill_card.png,35,扩散物94;敌半血返18,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_06.tres,土,扩散敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_07.tres,wx_earth_gold_07,wx_earth_gold_07,金砖引路,"单体 · 法伤51 → 抽1张牌 → 获得12护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,法伤51;抽牌1,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_07.tres,土,单体敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_08.tres,wx_earth_gold_08,wx_earth_gold_08,铁砂风暴,"全体 · 【自身有武势时造成物伤16】 → 物伤29×2 → 施加缠藤。
+缠藤 双攻−25，2回合。",res://res/skillcard/earth_skill_card.png,40,全体物29×2;武势+16,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_08.tres,土,全体敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_09.tres,wx_earth_gold_09,wx_earth_gold_09,凿山,"单体 · 物伤108 → 【主目标有裂甲时获得38护盾】。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,35,物伤108;裂甲盾38,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_09.tres,土,单体敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_10.tres,wx_earth_gold_10,wx_earth_gold_10,石莲座,"自身 · 获得52护盾 → 回复32生命。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,30,护盾52;治疗32,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_10.tres,土,自身,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_11.tres,wx_earth_gold_11,wx_earth_gold_11,沉金锤,单体 · 【若自身有护盾，耗尽后造成物伤80】 → 物伤128。,res://res/skillcard/earth_skill_card.png,45,物伤128;耗盾+80,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_11.tres,土,单体敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_12.tres,wx_earth_gold_12,wx_earth_gold_12,玉璧,"自身 · 【自身有护盾时抽2张牌】 → 获得46护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,25,有盾抽2;护盾46,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_12.tres,土,自身,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_13.tres,wx_earth_gold_13,wx_earth_gold_13,山岳同寿,"自身 · 获得78护盾 → 【自身生命≤50%时回复60生命】 → 获得石肤。
+护盾 下回合开始时消失。石肤 双防+55，2回合。",res://res/skillcard/earth_skill_card.png,40,护盾78;残血愈60,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_13.tres,土,自身,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_14.tres,wx_earth_gold_14,wx_earth_gold_14,鎏金护城河,"全体 · 法伤55 → 获得50护盾 → 【自身生命≤50%时获得石肤】。
+护盾 下回合开始时消失。石肤 双防+55，2回合。",res://res/skillcard/earth_skill_card.png,40,全体法55;护盾50,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_14.tres,土,全体敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_15.tres,wx_earth_gold_15,wx_earth_gold_15,地心磁场,"全体 · 物伤48 → 施加破绽 → 施加寒意 → 【剩余能量≤30时抽1张牌】。
+破绽 受到物伤+50%，1回合。寒意 速度−20，2回合。",res://res/skillcard/earth_skill_card.png,35,全体物48;破绽,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_15.tres,土,全体敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_16.tres,wx_earth_gold_16,wx_earth_gold_16,陨铁重坠,"随机单体 · 物伤163 → 获得48护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,45,随机物163;护盾48,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_16.tres,土,随机敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_17.tres,wx_earth_gold_17,wx_earth_gold_17,百炼成垒,"自身 · 获得56护盾 → 获得武势 → 获得灵息。
+护盾 下回合开始时消失。武势 物攻+60，2回合。灵息 法强+60，2回合。",res://res/skillcard/earth_skill_card.png,30,护盾56;武势,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_17.tres,土,自身,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_18.tres,wx_earth_gold_18,wx_earth_gold_18,千斤闸,"单体 · 物伤138 → 【自身有护盾时造成物伤52】 → 施加缠藤。
+缠藤 双攻−25，2回合。",res://res/skillcard/earth_skill_card.png,45,物伤138;有盾+52,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_18.tres,土,单体敌人,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_19.tres,wx_earth_gold_19,wx_earth_gold_19,社稷鼎,"自身 · 获得124护盾 → 获得石肤 → 抽2张牌。
+护盾 下回合开始时消失。石肤 双防+55，2回合。",res://res/skillcard/earth_skill_card.png,50,护盾124;石肤,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_19.tres,土,自身,
+res://resources/skill_cards/biomes/gold/earth/wx_earth_gold_20.tres,wx_earth_gold_20,wx_earth_gold_20,山河尽碎,"全体 · 【若自身有护盾，耗尽后造成物伤48】 → 物伤98 → 施加裂甲 → 【自身有石肤时获得40护盾】。
+裂甲 物防−60，2回合。护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,60,全体物98;耗盾+48,res://resources/combat_skills/biomes/gold/earth/wx_earth_gold_20.tres,土,全体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_01.tres,wx_fire_gold_01,wx_fire_gold_01,金乌羽,"单体 · 法伤57 → 施加灼烧1层 → 抽1张牌。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,20,法伤57;灼烧,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_01.tres,火,单体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_02.tres,wx_fire_gold_02,wx_fire_gold_02,炙金,"单体 · 物伤68 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/fire_skill_card.png,25,物伤68;裂甲,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_02.tres,火,单体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_03.tres,wx_fire_gold_03,wx_fire_gold_03,炉前鼓风,"自身 · 获得蓄锋 → 获得急流 → 抽1张牌。
+蓄锋 2回合内下次攻击每段威力+8。急流 速度+20，2回合。",res://res/skillcard/fire_skill_card.png,20,蓄锋;急流,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_03.tres,火,自身,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_04.tres,wx_fire_gold_04,wx_fire_gold_04,烫印,单体 · 【主目标有灼烧时造成法伤32】 → 法伤63。,res://res/skillcard/fire_skill_card.png,25,法伤63;灼烧+32,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_04.tres,火,单体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_05.tres,wx_fire_gold_05,wx_fire_gold_05,铁水,"扩散（邻位半伤，减益仅主目标） · 法伤77 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,30,扩散法77;灼烧,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_05.tres,火,扩散敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_06.tres,wx_fire_gold_06,wx_fire_gold_06,融甲,"全体 · 法伤49 → 施加裂甲 → 【仅剩1名敌人时造成物伤22】。
+裂甲 物防−60，2回合。",res://res/skillcard/fire_skill_card.png,35,全体法49;裂甲,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_06.tres,火,全体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_07.tres,wx_fire_gold_07,wx_fire_gold_07,铸剑血,"自身 · 失去28生命（至少留1） → 获得武势 → 获得会心 → 抽2张牌。
+武势 物攻+60，2回合。会心 暴击率+25个百分点，2回合。",res://res/skillcard/fire_skill_card.png,25,失血28;武势,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_07.tres,火,自身,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_08.tres,wx_fire_gold_08,wx_fire_gold_08,焰锯,单体 · 物伤27×4。,res://res/skillcard/fire_skill_card.png,35,物伤27×4,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_08.tres,火,单体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_09.tres,wx_fire_gold_09,wx_fire_gold_09,烈阳甲,"自身 · 获得62护盾 → 获得蓄锋。
+护盾 下回合开始时消失。蓄锋 2回合内下次攻击每段威力+8。",res://res/skillcard/fire_skill_card.png,30,护盾62;蓄锋,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_09.tres,火,自身,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_10.tres,wx_fire_gold_10,wx_fire_gold_10,熔断,单体 · 法伤102 → 【目标存活且生命≤50%时返还18能量】。,res://res/skillcard/fire_skill_card.png,35,法伤102;敌半血返18,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_10.tres,火,单体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_11.tres,wx_fire_gold_11,wx_fire_gold_11,烙铁,单体 · 【主目标有裂甲时造成物伤46】 → 物伤111。,res://res/skillcard/fire_skill_card.png,40,物伤111;裂甲+46,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_11.tres,火,单体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_12.tres,wx_fire_gold_12,wx_fire_gold_12,飞焰轮,逐段随机 · 法伤27×5。,res://res/skillcard/fire_skill_card.png,40,散射法27×5,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_12.tres,火,随机敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_13.tres,wx_fire_gold_13,wx_fire_gold_13,炉火纯青,"自身 · 获得55护盾 → 获得灵息 → 获得会心。
+护盾 下回合开始时消失。灵息 法强+60，2回合。会心 暴击率+25个百分点，2回合。",res://res/skillcard/fire_skill_card.png,35,护盾55;灵息,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_13.tres,火,自身,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_14.tres,wx_fire_gold_14,wx_fire_gold_14,赤金焚心,单体 · 【若主目标有灼烧，耗尽后造成法伤76】 → 法伤116。,res://res/skillcard/fire_skill_card.png,40,法伤116;耗灼烧+76,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_14.tres,火,单体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_15.tres,wx_fire_gold_15,wx_fire_gold_15,天火坠,"扩散（邻位半伤，减益仅主目标） · 失去35生命（至少留1） → 法伤152 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,45,扩散法152;失血35,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_15.tres,火,扩散敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_16.tres,wx_fire_gold_16,wx_fire_gold_16,丧钟,单体 · 【目标存活且生命≤50%时造成物伤66】 → 物伤133 → 【击败主目标时回复34生命】。,res://res/skillcard/fire_skill_card.png,45,物伤133;敌半血+66,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_16.tres,火,单体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_17.tres,wx_fire_gold_17,wx_fire_gold_17,万家灯,"全体 · 法伤58 → 施加灼烧1层 → 回复34生命 → 【剩余能量≥50时抽1张牌】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,40,全体法58;灼烧,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_17.tres,火,全体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_18.tres,wx_fire_gold_18,wx_fire_gold_18,火凤回翔,单体 · 法伤49×2 → 【自身生命≤50%时回复58生命】。,res://res/skillcard/fire_skill_card.png,35,法伤49×2;残血愈58,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_18.tres,火,单体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_19.tres,wx_fire_gold_19,wx_fire_gold_19,焚天熔日,"全体 · 失去50生命（至少留1） → 【仅剩1名敌人时造成法伤34】 → 法伤104 → 施加灼烧2层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,60,全体法104;失血50,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_19.tres,火,全体敌人,
+res://resources/skill_cards/biomes/gold/fire/wx_fire_gold_20.tres,wx_fire_gold_20,wx_fire_gold_20,九日凌空,单体 · 法伤39×5 → 【若主目标有灼烧，耗尽后造成法伤92】。,res://res/skillcard/fire_skill_card.png,60,法伤39×5;耗灼烧+92,res://resources/combat_skills/biomes/gold/fire/wx_fire_gold_20.tres,火,单体敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_01.tres,wx_metal_gold_01,wx_metal_gold_01,绣花针,单体 · 物伤15×3 → 【剩余能量≤30时抽1张牌】。,res://res/skillcard/gold_skill_card.png,15,物伤15×3;低能量抽1,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_01.tres,金,单体敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_02.tres,wx_metal_gold_02,wx_metal_gold_02,黄金甲,"自身 · 获得58护盾 → 获得武势。
+护盾 下回合开始时消失。武势 物攻+60，2回合。",res://res/skillcard/gold_skill_card.png,25,护盾58;武势,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_02.tres,金,自身,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_03.tres,wx_metal_gold_03,wx_metal_gold_03,铁蒺藜,"全体 · 物伤37 → 施加裂甲 → 【剩余能量≥50时抽1张牌】。
+裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,25,全体物37;裂甲,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_03.tres,金,全体敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_04.tres,wx_metal_gold_04,wx_metal_gold_04,飞梭,逐段随机 · 物伤18×5。,res://res/skillcard/gold_skill_card.png,25,散射物18×5,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_04.tres,金,随机敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_05.tres,wx_metal_gold_05,wx_metal_gold_05,金丝缠腕,"单体 · 法伤77 → 施加缠藤 → 施加寒意。
+缠藤 双攻−25，2回合。寒意 速度−20，2回合。",res://res/skillcard/gold_skill_card.png,30,法伤77;缠藤,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_05.tres,金,单体敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_06.tres,wx_metal_gold_06,wx_metal_gold_06,镜刃,单体 · 【自身有护盾时造成物伤34】 → 物伤80。,res://res/skillcard/gold_skill_card.png,30,物伤80;有盾+34,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_06.tres,金,单体敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_07.tres,wx_metal_gold_07,wx_metal_gold_07,铮鸣,"自身 · 获得武势 → 获得急流 → 抽2张牌。
+武势 物攻+60，2回合。急流 速度+20，2回合。",res://res/skillcard/gold_skill_card.png,30,武势;急流,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_07.tres,金,自身,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_08.tres,wx_metal_gold_08,wx_metal_gold_08,拆骨钳,"单体 · 【主目标有裂甲时返还18能量】 → 物伤99 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,35,物伤99;裂甲返18,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_08.tres,金,单体敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_09.tres,wx_metal_gold_09,wx_metal_gold_09,连环铳,单体 · 物伤37×3。,res://res/skillcard/gold_skill_card.png,35,物伤37×3,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_09.tres,金,单体敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_10.tres,wx_metal_gold_10,wx_metal_gold_10,裂空钺,"扩散（邻位半伤，减益仅主目标） · 物伤114 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,40,扩散物114;裂甲,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_10.tres,金,扩散敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_11.tres,wx_metal_gold_11,wx_metal_gold_11,磁暴,"全体 · 法伤65 → 施加浸透 → 【仅剩1名敌人时造成法伤22】。
+浸透 法抗−60，2回合。",res://res/skillcard/gold_skill_card.png,40,全体法65;浸透,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_11.tres,金,全体敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_12.tres,wx_metal_gold_12,wx_metal_gold_12,金蝉脱壳,"自身 · 获得56护盾 → 【剩余能量≤30时返还23能量】 → 抽1张牌。
+护盾 下回合开始时消失。",res://res/skillcard/gold_skill_card.png,30,护盾56;低能量返23,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_12.tres,金,自身,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_13.tres,wx_metal_gold_13,wx_metal_gold_13,神机匣,"自身 · 获得复弦 → 获得蓄锋 → 获得会心。
+复弦 2回合内下次多段攻击+1段。蓄锋 2回合内下次攻击每段威力+8。会心 暴击率+25个百分点，2回合。",res://res/skillcard/gold_skill_card.png,30,复弦;蓄锋,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_13.tres,金,自身,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_14.tres,wx_metal_gold_14,wx_metal_gold_14,青锋照胆,"单体 · 施加破绽 → 物伤106 → 抽1张牌。
+破绽 受到物伤+50%，1回合。",res://res/skillcard/gold_skill_card.png,40,物伤106;破绽,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_14.tres,金,单体敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_15.tres,wx_metal_gold_15,wx_metal_gold_15,银龙穿云,扩散（邻位半伤，减益仅主目标） · 物伤40×3 → 【自身有急流时抽2张牌】。,res://res/skillcard/gold_skill_card.png,45,扩散物40×3;急流抽2,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_15.tres,金,扩散敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_16.tres,wx_metal_gold_16,wx_metal_gold_16,追魂镖,逐段随机 · 物伤26×6 → 【剩余能量≤30时返还26能量】。,res://res/skillcard/gold_skill_card.png,40,散射物26×6;低能量返26,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_16.tres,金,随机敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_17.tres,wx_metal_gold_17,wx_metal_gold_17,破军,单体 · 【若主目标有裂甲，耗尽后造成物伤86】 → 物伤127 → 【目标存活且生命≤50%时抽2张牌】。,res://res/skillcard/gold_skill_card.png,45,物伤127;耗裂甲+86,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_17.tres,金,单体敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_18.tres,wx_metal_gold_18,wx_metal_gold_18,剑阵森然,"全体 · 【仅剩1名敌人时造成物伤24】 → 物伤36×2 → 获得45护盾。
+护盾 下回合开始时消失。",res://res/skillcard/gold_skill_card.png,45,全体物36×2;单挑+24,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_18.tres,金,全体敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_19.tres,wx_metal_gold_19,wx_metal_gold_19,万剑朝宗,"逐段随机 · 获得会心 → 物伤28×8 → 抽2张牌。
+会心 暴击率+25个百分点，2回合。",res://res/skillcard/gold_skill_card.png,60,散射物28×8;会心,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_19.tres,金,随机敌人,
+res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_20.tres,wx_metal_gold_20,wx_metal_gold_20,一剑开天门,单体 · 【若自身有护盾，耗尽后造成物伤115】 → 物伤203 → 【击败主目标时回复68生命】。,res://res/skillcard/gold_skill_card.png,65,物伤203;耗盾+115,res://resources/combat_skills/biomes/gold/metal/wx_metal_gold_20.tres,金,单体敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_01.tres,wx_water_gold_01,wx_water_gold_01,银河落,逐段随机 · 法伤18×4。,res://res/skillcard/water_skill_card.png,20,散射法18×4,res://resources/combat_skills/biomes/gold/water/wx_water_gold_01.tres,水,随机敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_02.tres,wx_water_gold_02,wx_water_gold_02,星屑冰,"单体 · 法伤68 → 施加寒意 → 【剩余能量≤30时抽1张牌】。
+寒意 速度−20，2回合。",res://res/skillcard/water_skill_card.png,25,法伤68;寒意,res://resources/combat_skills/biomes/gold/water/wx_water_gold_02.tres,水,单体敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_03.tres,wx_water_gold_03,wx_water_gold_03,银镜,"自身 · 获得50护盾 → 抽2张牌。
+护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,25,护盾50;抽牌2,res://resources/combat_skills/biomes/gold/water/wx_water_gold_03.tres,水,自身,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_04.tres,wx_water_gold_04,wx_water_gold_04,切玉,"单体 · 物伤91 → 施加裂甲 → 【剩余能量≥50时抽1张牌】。
+裂甲 物防−60，2回合。",res://res/skillcard/water_skill_card.png,30,物伤91;裂甲,res://resources/combat_skills/biomes/gold/water/wx_water_gold_04.tres,水,单体敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_05.tres,wx_water_gold_05,wx_water_gold_05,冰棱折射,"扩散（邻位半伤，减益仅主目标） · 法伤81 → 施加浸透。
+浸透 法抗−60，2回合。",res://res/skillcard/water_skill_card.png,30,扩散法81;浸透,res://resources/combat_skills/biomes/gold/water/wx_water_gold_05.tres,水,扩散敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_06.tres,wx_water_gold_06,wx_water_gold_06,归帆,"自身 · 获得急流 → 获得36护盾 → 【剩余能量≤30时返还16能量】。
+急流 速度+20，2回合。护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,20,急流;护盾36,res://resources/combat_skills/biomes/gold/water/wx_water_gold_06.tres,水,自身,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_07.tres,wx_water_gold_07,wx_water_gold_07,飞霜,"全体 · 物伤45 → 施加寒意 → 【仅剩1名敌人时造成物伤16】。
+寒意 速度−20，2回合。",res://res/skillcard/water_skill_card.png,30,全体物45;寒意,res://resources/combat_skills/biomes/gold/water/wx_water_gold_07.tres,水,全体敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_08.tres,wx_water_gold_08,wx_water_gold_08,汞流,单体 · 物伤34×3 → 【主目标有浸透时返还20能量】。,res://res/skillcard/water_skill_card.png,35,物伤34×3;浸透返20,res://resources/combat_skills/biomes/gold/water/wx_water_gold_08.tres,水,单体敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_09.tres,wx_water_gold_09,wx_water_gold_09,霜钟,"全体 · 法伤50 → 施加缠藤 → 【剩余能量≤30时获得急流】。
+缠藤 双攻−25，2回合。急流 速度+20，2回合。",res://res/skillcard/water_skill_card.png,35,全体法50;缠藤,res://resources/combat_skills/biomes/gold/water/wx_water_gold_09.tres,水,全体敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_10.tres,wx_water_gold_10,wx_water_gold_10,白虹,单体 · 【主目标有浸透时造成法伤34】 → 法伤77 → 抽1张牌。,res://res/skillcard/water_skill_card.png,30,法伤77;浸透+34,res://resources/combat_skills/biomes/gold/water/wx_water_gold_10.tres,水,单体敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_11.tres,wx_water_gold_11,wx_water_gold_11,寒刃出鞘,"自身 · 获得复弦 → 获得会心 → 获得32护盾。
+复弦 2回合内下次多段攻击+1段。会心 暴击率+25个百分点，2回合。护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,25,复弦;会心,res://resources/combat_skills/biomes/gold/water/wx_water_gold_11.tres,水,自身,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_12.tres,wx_water_gold_12,wx_water_gold_12,潮汐刃,单体 · 物伤120 → 【剩余能量≤30时返还26能量】。,res://res/skillcard/water_skill_card.png,40,物伤120;低能量返26,res://resources/combat_skills/biomes/gold/water/wx_water_gold_12.tres,水,单体敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_13.tres,wx_water_gold_13,wx_water_gold_13,流光凝滞,"全体 · 施加寒意 → 法伤53 → 获得急流 → 【自身有灵息时抽1张牌】。
+寒意 速度−20，2回合。急流 速度+20，2回合。",res://res/skillcard/water_skill_card.png,35,全体法53;寒意,res://resources/combat_skills/biomes/gold/water/wx_water_gold_13.tres,水,全体敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_14.tres,wx_water_gold_14,wx_water_gold_14,雪线之上,单体 · 【主目标有寒意时造成物伤46】 → 物伤99 → 【目标存活且生命≤50%时抽2张牌】。,res://res/skillcard/water_skill_card.png,35,物伤99;寒意+46,res://resources/combat_skills/biomes/gold/water/wx_water_gold_14.tres,水,单体敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_15.tres,wx_water_gold_15,wx_water_gold_15,水银泻地,逐段随机 · 法伤28×5 → 抽1张牌。,res://res/skillcard/water_skill_card.png,40,散射法28×5;抽牌1,res://resources/combat_skills/biomes/gold/water/wx_water_gold_15.tres,水,随机敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_16.tres,wx_water_gold_16,wx_water_gold_16,天河渡,"自身 · 获得60护盾 → 获得急流 → 【剩余能量≤30时抽3张牌】。
+护盾 下回合开始时消失。急流 速度+20，2回合。",res://res/skillcard/water_skill_card.png,30,护盾60;急流,res://resources/combat_skills/biomes/gold/water/wx_water_gold_16.tres,水,自身,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_17.tres,wx_water_gold_17,wx_water_gold_17,潮落见金,单体 · 【若主目标有浸透，耗尽后造成法伤64】 → 法伤109 → 返还20能量。,res://res/skillcard/water_skill_card.png,40,法伤109;耗浸透+64,res://resources/combat_skills/biomes/gold/water/wx_water_gold_17.tres,水,单体敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_18.tres,wx_water_gold_18,wx_water_gold_18,海眼,"自身 · 获得灵息 → 抽3张牌 → 【剩余能量≤30时返还25能量】。
+灵息 法强+60，2回合。",res://res/skillcard/water_skill_card.png,40,灵息;抽牌3,res://resources/combat_skills/biomes/gold/water/wx_water_gold_18.tres,水,自身,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_19.tres,wx_water_gold_19,wx_water_gold_19,岁寒归寂,"全体 · 法伤42×2 → 施加寒意 → 施加浸透 → 抽2张牌 → 【仅剩1名敌人时造成法伤24】。
+寒意 速度−20，2回合。浸透 法抗−60，2回合。",res://res/skillcard/water_skill_card.png,55,全体法42×2;寒意,res://resources/combat_skills/biomes/gold/water/wx_water_gold_19.tres,水,全体敌人,
+res://resources/skill_cards/biomes/gold/water/wx_water_gold_20.tres,wx_water_gold_20,wx_water_gold_20,大江东去,扩散（邻位半伤，减益仅主目标） · 法伤179 → 【剩余能量≤30时返还38能量】 → 【击败主目标时回复46生命】。,res://res/skillcard/water_skill_card.png,60,扩散法179;低能量返38,res://resources/combat_skills/biomes/gold/water/wx_water_gold_20.tres,水,扩散敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_01.tres,wx_wood_gold_01,wx_wood_gold_01,金丝竹,"单体 · 物伤30×2 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/wood_skill_card.png,20,物伤30×2;裂甲,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_01.tres,木,单体敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_02.tres,wx_wood_gold_02,wx_wood_gold_02,翠玉髓,"自身 · 回复36生命 → 获得16护盾。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,20,治疗36;护盾16,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_02.tres,木,自身,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_03.tres,wx_wood_gold_03,wx_wood_gold_03,银叶回旋,逐段随机 · 物伤20×4 → 回复14生命。,res://res/skillcard/wood_skill_card.png,25,散射物20×4;治疗14,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_03.tres,木,随机敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_04.tres,wx_wood_gold_04,wx_wood_gold_04,沉香定神,"自身 · 获得石肤 → 获得34护盾 → 抽1张牌。
+石肤 双防+55，2回合。护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,20,石肤;护盾34,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_04.tres,木,自身,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_05.tres,wx_wood_gold_05,wx_wood_gold_05,蒺藜铁网,"全体 · 物伤55 → 施加缠藤 → 【仅剩1名敌人时造成物伤20】。
+缠藤 双攻−25，2回合。",res://res/skillcard/wood_skill_card.png,35,全体物55;缠藤,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_05.tres,木,全体敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_06.tres,wx_wood_gold_06,wx_wood_gold_06,针松,"单体 · 物伤26×3 → 施加孢毒1层。
+孢毒 每层每回合10木法伤，每2回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,30,物伤26×3;孢毒,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_06.tres,木,单体敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_07.tres,wx_wood_gold_07,wx_wood_gold_07,琥珀眠,"单体 · 法伤67 → 施加缠藤 → 获得20护盾。
+缠藤 双攻−25，2回合。护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,25,法伤67;缠藤,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_07.tres,木,单体敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_08.tres,wx_wood_gold_08,wx_wood_gold_08,钢藤斩,单体 · 物伤103 → 【主目标有缠藤时返还20能量】。,res://res/skillcard/wood_skill_card.png,35,物伤103;缠藤返20,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_08.tres,木,单体敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_09.tres,wx_wood_gold_09,wx_wood_gold_09,五色药囊,自身 · 回复42生命 → 抽2张牌。,res://res/skillcard/wood_skill_card.png,30,治疗42;抽牌2,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_09.tres,木,自身,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_10.tres,wx_wood_gold_10,wx_wood_gold_10,藤甲连环,"自身 · 【自身有护盾时获得急流】 → 获得60护盾。
+急流 速度+20，2回合。护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,30,有盾急流;护盾60,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_10.tres,木,自身,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_11.tres,wx_wood_gold_11,wx_wood_gold_11,毒脉,单体 · 【主目标有孢毒时造成法伤40】 → 法伤79。,res://res/skillcard/wood_skill_card.png,30,法伤79;孢毒+40,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_11.tres,木,单体敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_12.tres,wx_wood_gold_12,wx_wood_gold_12,龙骨花,扩散（邻位半伤，减益仅主目标） · 物伤99 → 回复26生命。,res://res/skillcard/wood_skill_card.png,40,扩散物99;治疗26,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_12.tres,木,扩散敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_13.tres,wx_wood_gold_13,wx_wood_gold_13,勘破年轮,单体 · 【若主目标有缠藤，耗尽后造成物伤68】 → 物伤102。,res://res/skillcard/wood_skill_card.png,35,物伤102;耗缠藤+68,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_13.tres,木,单体敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_14.tres,wx_wood_gold_14,wx_wood_gold_14,万籁生,"自身 · 回复46生命 → 获得灵息 → 获得急流。
+灵息 法强+60，2回合。急流 速度+20，2回合。",res://res/skillcard/wood_skill_card.png,30,治疗46;灵息,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_14.tres,木,自身,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_15.tres,wx_wood_gold_15,wx_wood_gold_15,剑兰千束,"逐段随机 · 获得汲取 → 物伤27×5。
+汲取 本回合吸血率+15个百分点。",res://res/skillcard/wood_skill_card.png,40,散射物27×5;汲取,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_15.tres,木,随机敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_16.tres,wx_wood_gold_16,wx_wood_gold_16,锈色菌落,"全体 · 法伤55 → 施加孢毒1层 → 施加裂甲 → 【自身有武势时施加孢毒1层】。
+孢毒 每层每回合10木法伤，每2回合减1层，最多4层。裂甲 物防−60，2回合。",res://res/skillcard/wood_skill_card.png,40,全体法55;孢毒,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_16.tres,木,全体敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_17.tres,wx_wood_gold_17,wx_wood_gold_17,噬金藤,单体 · 【若主目标有裂甲，耗尽后回复46生命】 → 法伤109。,res://res/skillcard/wood_skill_card.png,35,法伤109;耗裂甲愈46,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_17.tres,木,单体敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_18.tres,wx_wood_gold_18,wx_wood_gold_18,松鹤延年,"自身 · 获得52护盾 → 回复52生命 → 【剩余能量≤30时抽2张牌】。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,35,护盾52;治疗52,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_18.tres,木,自身,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_19.tres,wx_wood_gold_19,wx_wood_gold_19,森罗万象,"全体 · 法伤90 → 施加缠藤 → 施加孢毒1层 → 回复30生命 → 【自身生命≤50%时返还22能量】。
+缠藤 双攻−25，2回合。孢毒 每层每回合10木法伤，每2回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,55,全体法90;缠藤,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_19.tres,木,全体敌人,
+res://resources/skill_cards/biomes/gold/wood/wx_wood_gold_20.tres,wx_wood_gold_20,wx_wood_gold_20,青帝点春,单体 · 物伤40×4 → 【若主目标有孢毒，耗尽后返还31能量】 → 回复42生命。,res://res/skillcard/wood_skill_card.png,45,物伤40×4;耗孢毒返31,res://resources/combat_skills/biomes/gold/wood/wx_wood_gold_20.tres,木,单体敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_01.tres,wx_earth_water_01,wx_earth_water_01,沉沙,"单体 · 物伤31 → 施加浸透。
+浸透 法抗−60，2回合。",res://res/skillcard/earth_skill_card.png,15,物伤31;浸透,res://resources/combat_skills/biomes/water/earth/wx_earth_water_01.tres,土,单体敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_02.tres,wx_earth_water_02,wx_earth_water_02,河堤,"自身 · 获得42护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,护盾42,res://resources/combat_skills/biomes/water/earth/wx_earth_water_02.tres,土,自身,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_03.tres,wx_earth_water_03,wx_earth_water_03,浮岩,"自身 · 获得36护盾 → 获得急流。
+护盾 下回合开始时消失。急流 速度+20，2回合。",res://res/skillcard/earth_skill_card.png,25,护盾36;急流,res://resources/combat_skills/biomes/water/earth/wx_earth_water_03.tres,土,自身,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_04.tres,wx_earth_water_04,wx_earth_water_04,碎冰槌,单体 · 【主目标有寒意时造成物伤28】 → 物伤65。,res://res/skillcard/earth_skill_card.png,30,物伤65;寒意+28,res://resources/combat_skills/biomes/water/earth/wx_earth_water_04.tres,土,单体敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_05.tres,wx_earth_water_05,wx_earth_water_05,海蚀洞,"扩散（邻位半伤，减益仅主目标） · 法伤53 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/earth_skill_card.png,25,扩散法53;裂甲,res://resources/combat_skills/biomes/water/earth/wx_earth_water_05.tres,土,扩散敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_06.tres,wx_earth_water_06,wx_earth_water_06,沙漏倒悬,"自身 · 获得26护盾 → 【剩余能量≤30时返还18能量】。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,护盾26;低能量返18,res://resources/combat_skills/biomes/water/earth/wx_earth_water_06.tres,土,自身,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_07.tres,wx_earth_water_07,wx_earth_water_07,浅滩陷足,"全体 · 法伤29 → 施加寒意 → 【自身生命≤50%时获得24护盾】。
+寒意 速度−20，2回合。护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,30,全体法29;寒意,res://resources/combat_skills/biomes/water/earth/wx_earth_water_07.tres,土,全体敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_08.tres,wx_earth_water_08,wx_earth_water_08,贝岩刺,"单体 · 物伤22×2 → 获得12护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,物伤22×2;护盾12,res://resources/combat_skills/biomes/water/earth/wx_earth_water_08.tres,土,单体敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_09.tres,wx_earth_water_09,wx_earth_water_09,礁链,"全体 · 物伤36 → 获得25护盾 → 【仅剩1名敌人时造成物伤14】。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,35,全体物36;护盾25,res://resources/combat_skills/biomes/water/earth/wx_earth_water_09.tres,土,全体敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_10.tres,wx_earth_water_10,wx_earth_water_10,浑水,"单体 · 法伤51 → 施加缠藤 → 抽1张牌。
+缠藤 双攻−25，2回合。",res://res/skillcard/earth_skill_card.png,25,法伤51;缠藤,res://resources/combat_skills/biomes/water/earth/wx_earth_water_10.tres,土,单体敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_11.tres,wx_earth_water_11,wx_earth_water_11,沼土护体,"自身 · 获得46护盾 → 回复20生命。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,30,护盾46;治疗20,res://resources/combat_skills/biomes/water/earth/wx_earth_water_11.tres,土,自身,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_12.tres,wx_earth_water_12,wx_earth_water_12,沉舟,单体 · 【若自身有护盾，耗尽后造成物伤48】 → 物伤94。,res://res/skillcard/earth_skill_card.png,40,物伤94;耗盾+48,res://resources/combat_skills/biomes/water/earth/wx_earth_water_12.tres,土,单体敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_13.tres,wx_earth_water_13,wx_earth_water_13,逆浪坝,"自身 · 获得60护盾 → 【剩余能量≥50时抽1张牌】。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,30,护盾60;高能量抽1,res://resources/combat_skills/biomes/water/earth/wx_earth_water_13.tres,土,自身,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_14.tres,wx_earth_water_14,wx_earth_water_14,覆海沙,"全体 · 法伤37 → 施加浸透 → 获得16护盾 → 【自身有灵息时抽1张牌】。
+浸透 法抗−60，2回合。护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,35,全体法37;浸透,res://resources/combat_skills/biomes/water/earth/wx_earth_water_14.tres,土,全体敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_15.tres,wx_earth_water_15,wx_earth_water_15,岩浆暗流,单体 · 【主目标有浸透时造成法伤32】 → 法伤82。,res://res/skillcard/earth_skill_card.png,35,法伤82;浸透+32,res://resources/combat_skills/biomes/water/earth/wx_earth_water_15.tres,土,单体敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_16.tres,wx_earth_water_16,wx_earth_water_16,雨花石,"自身 · 获得25护盾 → 抽2张牌。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,护盾25;抽牌2,res://resources/combat_skills/biomes/water/earth/wx_earth_water_16.tres,土,自身,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_17.tres,wx_earth_water_17,wx_earth_water_17,岛礁连破,"逐段随机 · 物伤27×4 → 获得石肤。
+石肤 双防+55，2回合。",res://res/skillcard/earth_skill_card.png,40,散射物27×4;石肤,res://resources/combat_skills/biomes/water/earth/wx_earth_water_17.tres,土,随机敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_18.tres,wx_earth_water_18,wx_earth_water_18,潮纹岩甲,"自身 · 获得石肤 → 获得52护盾 → 获得急流。
+石肤 双防+55，2回合。护盾 下回合开始时消失。急流 速度+20，2回合。",res://res/skillcard/earth_skill_card.png,35,石肤;护盾52,res://resources/combat_skills/biomes/water/earth/wx_earth_water_18.tres,土,自身,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_19.tres,wx_earth_water_19,wx_earth_water_19,海底山脉,扩散（邻位半伤，减益仅主目标） · 【自身有护盾时造成物伤28】 → 物伤92。,res://res/skillcard/earth_skill_card.png,45,扩散物92;有盾+28,res://resources/combat_skills/biomes/water/earth/wx_earth_water_19.tres,土,扩散敌人,
+res://resources/skill_cards/biomes/water/earth/wx_earth_water_20.tres,wx_earth_water_20,wx_earth_water_20,泥龙入海,"全体 · 【仅剩1名敌人时造成法伤24】 → 法伤58 → 施加寒意 → 获得38护盾。
+寒意 速度−20，2回合。护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,50,全体法58;单挑+24,res://resources/combat_skills/biomes/water/earth/wx_earth_water_20.tres,土,全体敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_01.tres,wx_fire_water_01,wx_fire_water_01,灯船,"单体 · 法伤28 → 施加灼烧1层 → 【剩余能量≥50时抽1张牌】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,15,法伤28;灼烧,res://resources/combat_skills/biomes/water/fire/wx_fire_water_01.tres,火,单体敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_02.tres,wx_fire_water_02,wx_fire_water_02,火鳞,"自身 · 获得36护盾 → 【自身生命≤50%时获得蓄锋】。
+护盾 下回合开始时消失。蓄锋 2回合内下次攻击每段威力+8。",res://res/skillcard/fire_skill_card.png,20,护盾36;残血蓄锋,res://resources/combat_skills/biomes/water/fire/wx_fire_water_02.tres,火,自身,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_03.tres,wx_fire_water_03,wx_fire_water_03,燎原风,"随机单体 · 法伤56 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,20,随机法56;灼烧,res://resources/combat_skills/biomes/water/fire/wx_fire_water_03.tres,火,随机敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_04.tres,wx_fire_water_04,wx_fire_water_04,油花,"单体 · 法伤48 → 【主目标有浸透时施加灼烧1层】 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,25,法伤48;浸透灼烧,res://resources/combat_skills/biomes/water/fire/wx_fire_water_04.tres,火,单体敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_05.tres,wx_fire_water_05,wx_fire_water_05,蒸腾,单体 · 【若主目标有浸透，耗尽后造成法伤34】 → 法伤48。,res://res/skillcard/fire_skill_card.png,25,法伤48;耗浸透+34,res://resources/combat_skills/biomes/water/fire/wx_fire_water_05.tres,火,单体敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_06.tres,wx_fire_water_06,wx_fire_water_06,热雾,"全体 · 法伤30 → 施加缠藤 → 【仅剩1名敌人时造成法伤16】。
+缠藤 双攻−25，2回合。",res://res/skillcard/fire_skill_card.png,30,全体法30;缠藤,res://resources/combat_skills/biomes/water/fire/wx_fire_water_06.tres,火,全体敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_07.tres,wx_fire_water_07,wx_fire_water_07,流火,逐段随机 · 物伤21×4。,res://res/skillcard/fire_skill_card.png,30,散射物21×4,res://resources/combat_skills/biomes/water/fire/wx_fire_water_07.tres,火,随机敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_08.tres,wx_fire_water_08,wx_fire_water_08,迸裂,单体 · 【主目标有灼烧时造成物伤24】 → 物伤63。,res://res/skillcard/fire_skill_card.png,30,物伤63;灼烧+24,res://resources/combat_skills/biomes/water/fire/wx_fire_water_08.tres,火,单体敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_09.tres,wx_fire_water_09,wx_fire_water_09,烈酒,"自身 · 失去22生命（至少留1） → 获得会心 → 获得汲取。
+会心 暴击率+25个百分点，2回合。汲取 本回合吸血率+15个百分点。",res://res/skillcard/fire_skill_card.png,20,失血22;会心,res://resources/combat_skills/biomes/water/fire/wx_fire_water_09.tres,火,自身,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_10.tres,wx_fire_water_10,wx_fire_water_10,热泉浴,自身 · 回复36生命 → 【剩余能量≤30时返还16能量】。,res://res/skillcard/fire_skill_card.png,25,治疗36;低能量返16,res://resources/combat_skills/biomes/water/fire/wx_fire_water_10.tres,火,自身,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_11.tres,wx_fire_water_11,wx_fire_water_11,破浪炬,"扩散（邻位半伤，减益仅主目标） · 物伤76 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,35,扩散物76;灼烧,res://resources/combat_skills/biomes/water/fire/wx_fire_water_11.tres,火,扩散敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_12.tres,wx_fire_water_12,wx_fire_water_12,火龙汲水,单体 · 法伤74 → 【击败主目标时回复32生命】。,res://res/skillcard/fire_skill_card.png,35,法伤74;击败愈32,res://resources/combat_skills/biomes/water/fire/wx_fire_water_12.tres,火,单体敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_13.tres,wx_fire_water_13,wx_fire_water_13,沸海,"全体 · 法伤48 → 施加灼烧1层 → 【自身有灵息时施加浸透】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。浸透 法抗−60，2回合。",res://res/skillcard/fire_skill_card.png,40,全体法48;灼烧,res://resources/combat_skills/biomes/water/fire/wx_fire_water_13.tres,火,全体敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_14.tres,wx_fire_water_14,wx_fire_water_14,焰舞,"单体 · 物伤23×3 → 获得急流。
+急流 速度+20，2回合。",res://res/skillcard/fire_skill_card.png,30,物伤23×3;急流,res://resources/combat_skills/biomes/water/fire/wx_fire_water_14.tres,火,单体敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_15.tres,wx_fire_water_15,wx_fire_water_15,焦尾琴,单体 · 【若主目标有灼烧，耗尽后抽2张牌】 → 法伤74。,res://res/skillcard/fire_skill_card.png,30,法伤74;耗灼烧抽2,res://resources/combat_skills/biomes/water/fire/wx_fire_water_15.tres,火,单体敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_16.tres,wx_fire_water_16,wx_fire_water_16,逆火,单体 · 失去20生命（至少留1） → 法伤80 → 【自身生命≤50%时返还20能量】。,res://res/skillcard/fire_skill_card.png,25,法伤80;失血20,res://resources/combat_skills/biomes/water/fire/wx_fire_water_16.tres,火,单体敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_17.tres,wx_fire_water_17,wx_fire_water_17,烈焰旋涡,"扩散（邻位半伤，减益仅主目标） · 法伤37×2 → 施加浸透。
+浸透 法抗−60，2回合。",res://res/skillcard/fire_skill_card.png,35,扩散法37×2;浸透,res://resources/combat_skills/biomes/water/fire/wx_fire_water_17.tres,火,扩散敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_18.tres,wx_fire_water_18,wx_fire_water_18,纸灯渡魂,"自身 · 获得50护盾 → 获得汲取 → 抽1张牌。
+护盾 下回合开始时消失。汲取 本回合吸血率+15个百分点。",res://res/skillcard/fire_skill_card.png,35,护盾50;汲取,res://resources/combat_skills/biomes/water/fire/wx_fire_water_18.tres,火,自身,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_19.tres,wx_fire_water_19,wx_fire_water_19,日照冰川,单体 · 【若主目标有寒意，耗尽后造成法伤64】 → 法伤111 → 抽1张牌。,res://res/skillcard/fire_skill_card.png,45,法伤111;耗寒意+64,res://resources/combat_skills/biomes/water/fire/wx_fire_water_19.tres,火,单体敌人,
+res://resources/skill_cards/biomes/water/fire/wx_fire_water_20.tres,wx_fire_water_20,wx_fire_water_20,潮头万灯,"全体 · 【仅剩1名敌人时造成法伤26】 → 法伤55 → 施加灼烧1层 → 【至少2名敌人存活时返还24能量】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,45,全体法55;单挑+26,res://resources/combat_skills/biomes/water/fire/wx_fire_water_20.tres,火,全体敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_01.tres,wx_metal_water_01,wx_metal_water_01,银鲤,随机单体 · 物伤42 → 【主目标有浸透时抽1张牌】。,res://res/skillcard/gold_skill_card.png,15,随机物42;浸透抽1,res://resources/combat_skills/biomes/water/metal/wx_metal_water_01.tres,金,随机敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_02.tres,wx_metal_water_02,wx_metal_water_02,钩索,"单体 · 物伤30 → 施加寒意。
+寒意 速度−20，2回合。",res://res/skillcard/gold_skill_card.png,15,物伤30;寒意,res://resources/combat_skills/biomes/water/metal/wx_metal_water_02.tres,金,单体敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_03.tres,wx_metal_water_03,wx_metal_water_03,断水,单体 · 物伤56 → 【主目标有浸透时抽1张牌】。,res://res/skillcard/gold_skill_card.png,25,物伤56;浸透抽1,res://resources/combat_skills/biomes/water/metal/wx_metal_water_03.tres,金,单体敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_04.tres,wx_metal_water_04,wx_metal_water_04,鳞光,"自身 · 获得26护盾 → 获得蓄锋 → 【剩余能量≤30时抽1张牌】。
+护盾 下回合开始时消失。蓄锋 2回合内下次攻击每段威力+8。",res://res/skillcard/gold_skill_card.png,20,护盾26;蓄锋,res://resources/combat_skills/biomes/water/metal/wx_metal_water_04.tres,金,自身,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_05.tres,wx_metal_water_05,wx_metal_water_05,水磨锋,"自身 · 获得武势 → 【剩余能量≤30时抽2张牌】。
+武势 物攻+60，2回合。",res://res/skillcard/gold_skill_card.png,20,武势;低能量抽2,res://resources/combat_skills/biomes/water/metal/wx_metal_water_05.tres,金,自身,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_06.tres,wx_metal_water_06,wx_metal_water_06,锈箭,"单体 · 物伤25×2 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,25,物伤25×2;裂甲,res://resources/combat_skills/biomes/water/metal/wx_metal_water_06.tres,金,单体敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_07.tres,wx_metal_water_07,wx_metal_water_07,冰镐,单体 · 【主目标有寒意时造成物伤30】 → 物伤63。,res://res/skillcard/gold_skill_card.png,30,物伤63;寒意+30,res://resources/combat_skills/biomes/water/metal/wx_metal_water_07.tres,金,单体敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_08.tres,wx_metal_water_08,wx_metal_water_08,沉锚,"扩散（邻位半伤，减益仅主目标） · 物伤75 → 施加缠藤。
+缠藤 双攻−25，2回合。",res://res/skillcard/gold_skill_card.png,35,扩散物75;缠藤,res://resources/combat_skills/biomes/water/metal/wx_metal_water_08.tres,金,扩散敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_09.tres,wx_metal_water_09,wx_metal_water_09,雨打铜盘,逐段随机 · 法伤16×5。,res://res/skillcard/gold_skill_card.png,30,散射法16×5,res://resources/combat_skills/biomes/water/metal/wx_metal_water_09.tres,金,随机敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_10.tres,wx_metal_water_10,wx_metal_water_10,银瓶,"自身 · 获得37护盾 → 回复21生命。
+护盾 下回合开始时消失。",res://res/skillcard/gold_skill_card.png,25,护盾37;治疗21,res://resources/combat_skills/biomes/water/metal/wx_metal_water_10.tres,金,自身,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_11.tres,wx_metal_water_11,wx_metal_water_11,浪里沙,"全体 · 物伤34 → 施加裂甲 → 【仅剩1名敌人时造成物伤18】。
+裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,30,全体物34;裂甲,res://resources/combat_skills/biomes/water/metal/wx_metal_water_11.tres,金,全体敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_12.tres,wx_metal_water_12,wx_metal_water_12,金线切流,单体 · 物伤21×4 → 【主目标有寒意时返还17能量】。,res://res/skillcard/gold_skill_card.png,35,物伤21×4;寒意返17,res://resources/combat_skills/biomes/water/metal/wx_metal_water_12.tres,金,单体敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_13.tres,wx_metal_water_13,wx_metal_water_13,潮音剑,单体 · 【若主目标有浸透，耗尽后造成法伤48】 → 法伤65。,res://res/skillcard/gold_skill_card.png,30,法伤65;耗浸透+48,res://resources/combat_skills/biomes/water/metal/wx_metal_water_13.tres,金,单体敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_14.tres,wx_metal_water_14,wx_metal_water_14,破浪连弩,"逐段随机 · 物伤25×4 → 获得急流。
+急流 速度+20，2回合。",res://res/skillcard/gold_skill_card.png,35,散射物25×4;急流,res://resources/combat_skills/biomes/water/metal/wx_metal_water_14.tres,金,随机敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_15.tres,wx_metal_water_15,wx_metal_water_15,寒钢,"自身 · 获得复弦 → 获得武势 → 获得21护盾。
+复弦 2回合内下次多段攻击+1段。武势 物攻+60，2回合。护盾 下回合开始时消失。",res://res/skillcard/gold_skill_card.png,30,复弦;武势,res://resources/combat_skills/biomes/water/metal/wx_metal_water_15.tres,金,自身,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_16.tres,wx_metal_water_16,wx_metal_water_16,霜刃试锋,单体 · 【目标生命≥80%时造成物伤40】 → 物伤65。,res://res/skillcard/gold_skill_card.png,30,物伤65;敌高血+40,res://resources/combat_skills/biomes/water/metal/wx_metal_water_16.tres,金,单体敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_17.tres,wx_metal_water_17,wx_metal_water_17,逆鳞,"单体 · 【自身生命≤50%时造成物伤42】 → 获得汲取 → 物伤75。
+汲取 本回合吸血率+15个百分点。",res://res/skillcard/gold_skill_card.png,35,物伤75;残血+42,res://resources/combat_skills/biomes/water/metal/wx_metal_water_17.tres,金,单体敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_18.tres,wx_metal_water_18,wx_metal_water_18,天罗银网,"全体 · 物伤21×2 → 施加寒意 → 施加裂甲 → 【自身有武势时抽1张牌】。
+寒意 速度−20，2回合。裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,40,全体物21×2;寒意,res://resources/combat_skills/biomes/water/metal/wx_metal_water_18.tres,金,全体敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_19.tres,wx_metal_water_19,wx_metal_water_19,斩蛟,单体 · 【目标存活且生命≤50%时造成物伤72】 → 物伤119 → 【击败主目标时回复52生命】。,res://res/skillcard/gold_skill_card.png,50,物伤119;敌半血+72,res://resources/combat_skills/biomes/water/metal/wx_metal_water_19.tres,金,单体敌人,
+res://resources/skill_cards/biomes/water/metal/wx_metal_water_20.tres,wx_metal_water_20,wx_metal_water_20,海天一线,扩散（邻位半伤，减益仅主目标） · 物伤35×3 → 【剩余能量≤30时返还30能量】。,res://res/skillcard/gold_skill_card.png,45,扩散物35×3;低能量返30,res://resources/combat_skills/biomes/water/metal/wx_metal_water_20.tres,金,扩散敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_01.tres,wx_water_water_01,wx_water_water_01,潮刃,单体 · 物伤34 → 【剩余能量≤30时抽1张牌】。,res://res/skillcard/water_skill_card.png,15,物伤34;低能量抽1,res://resources/combat_skills/biomes/water/water/wx_water_water_01.tres,水,单体敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_02.tres,wx_water_water_02,wx_water_water_02,鱼鳞甲,"自身 · 获得36护盾 → 【剩余能量≥50时返还8能量】。
+护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,20,护盾36;高能量返8,res://resources/combat_skills/biomes/water/water/wx_water_water_02.tres,水,自身,
+res://resources/skill_cards/biomes/water/water/wx_water_water_03.tres,wx_water_water_03,wx_water_water_03,游鱼,随机单体 · 物伤53 → 抽1张牌。,res://res/skillcard/water_skill_card.png,20,随机物53;抽牌1,res://resources/combat_skills/biomes/water/water/wx_water_water_03.tres,水,随机敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_04.tres,wx_water_water_04,wx_water_water_04,雪线,"单体 · 法伤38 → 施加寒意 → 抽1张牌。
+寒意 速度−20，2回合。",res://res/skillcard/water_skill_card.png,20,法伤38;寒意,res://resources/combat_skills/biomes/water/water/wx_water_water_04.tres,水,单体敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_05.tres,wx_water_water_05,wx_water_water_05,雾凇,"全体 · 法伤28 → 施加浸透 → 【自身有急流时抽1张牌】。
+浸透 法抗−60，2回合。",res://res/skillcard/water_skill_card.png,25,全体法28;浸透,res://resources/combat_skills/biomes/water/water/wx_water_water_05.tres,水,全体敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_06.tres,wx_water_water_06,wx_water_water_06,凝露,自身 · 回复18生命 → 【剩余能量≤30时抽2张牌】。,res://res/skillcard/water_skill_card.png,15,治疗18;低能量抽2,res://resources/combat_skills/biomes/water/water/wx_water_water_06.tres,水,自身,
+res://resources/skill_cards/biomes/water/water/wx_water_water_07.tres,wx_water_water_07,wx_water_water_07,漩心,单体 · 法伤22×3 → 【剩余能量≤30时返还16能量】。,res://res/skillcard/water_skill_card.png,30,法伤22×3;低能量返16,res://resources/combat_skills/biomes/water/water/wx_water_water_07.tres,水,单体敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_08.tres,wx_water_water_08,wx_water_water_08,破冰矛,单体 · 【若主目标有寒意，耗尽后造成物伤36】 → 物伤61。,res://res/skillcard/water_skill_card.png,30,物伤61;耗寒意+36,res://resources/combat_skills/biomes/water/water/wx_water_water_08.tres,水,单体敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_09.tres,wx_water_water_09,wx_water_water_09,冰帆,"自身 · 获得急流 → 获得36护盾。
+急流 速度+20，2回合。护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,25,急流;护盾36,res://resources/combat_skills/biomes/water/water/wx_water_water_09.tres,水,自身,
+res://resources/skill_cards/biomes/water/water/wx_water_water_10.tres,wx_water_water_10,wx_water_water_10,雨幕,"全体 · 法伤32 → 获得22护盾 → 【仅剩1名敌人时造成法伤14】。
+护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,30,全体法32;护盾22,res://resources/combat_skills/biomes/water/water/wx_water_water_10.tres,水,全体敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_11.tres,wx_water_water_11,wx_water_water_11,寒江钓影,"单体 · 施加浸透 → 法伤63 → 【主目标有寒意时返还16能量】。
+浸透 法抗−60，2回合。",res://res/skillcard/water_skill_card.png,30,法伤63;浸透,res://resources/combat_skills/biomes/water/water/wx_water_water_11.tres,水,单体敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_12.tres,wx_water_water_12,wx_water_water_12,断潮,扩散（邻位半伤，减益仅主目标） · 物伤73 → 【剩余能量≤30时抽1张牌】。,res://res/skillcard/water_skill_card.png,35,扩散物73;低能量抽1,res://resources/combat_skills/biomes/water/water/wx_water_water_12.tres,水,扩散敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_13.tres,wx_water_water_13,wx_water_water_13,海市,"自身 · 获得急流 → 抽2张牌。
+急流 速度+20，2回合。",res://res/skillcard/water_skill_card.png,20,急流;抽牌2,res://resources/combat_skills/biomes/water/water/wx_water_water_13.tres,水,自身,
+res://resources/skill_cards/biomes/water/water/wx_water_water_14.tres,wx_water_water_14,wx_water_water_14,玄冰封喉,"单体 · 施加寒意 → 法伤79 → 【主目标有浸透时抽2张牌】。
+寒意 速度−20，2回合。",res://res/skillcard/water_skill_card.png,35,法伤79;寒意,res://resources/combat_skills/biomes/water/water/wx_water_water_14.tres,水,单体敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_15.tres,wx_water_water_15,wx_water_water_15,沧海一粟,单体 · 【仅剩1名敌人时造成法伤32】 → 法伤51。,res://res/skillcard/water_skill_card.png,25,法伤51;单挑+32,res://resources/combat_skills/biomes/water/water/wx_water_water_15.tres,水,单体敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_16.tres,wx_water_water_16,wx_water_water_16,雾锁群峰,"全体 · 施加寒意 → 施加浸透 → 法伤33 → 【自身有灵息时返还15能量】。
+寒意 速度−20，2回合。浸透 法抗−60，2回合。",res://res/skillcard/water_skill_card.png,35,全体法33;寒意,res://resources/combat_skills/biomes/water/water/wx_water_water_16.tres,水,全体敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_17.tres,wx_water_water_17,wx_water_water_17,逐浪,逐段随机 · 物伤23×4 → 【剩余能量≤30时返还18能量】。,res://res/skillcard/water_skill_card.png,35,散射物23×4;低能量返18,res://resources/combat_skills/biomes/water/water/wx_water_water_17.tres,水,随机敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_18.tres,wx_water_water_18,wx_water_water_18,潮汐倒转,"自身 · 获得42护盾 → 【剩余能量≤30时返还26能量】 → 抽1张牌。
+护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,30,护盾42;低能量返26,res://resources/combat_skills/biomes/water/water/wx_water_water_18.tres,水,自身,
+res://resources/skill_cards/biomes/water/water/wx_water_water_19.tres,wx_water_water_19,wx_water_water_19,怒海奔流,"全体 · 法伤26×2 → 获得急流 → 抽1张牌 → 【仅剩1名敌人时造成法伤18】。
+急流 速度+20，2回合。",res://res/skillcard/water_skill_card.png,45,全体法26×2;急流,res://resources/combat_skills/biomes/water/water/wx_water_water_19.tres,水,全体敌人,
+res://resources/skill_cards/biomes/water/water/wx_water_water_20.tres,wx_water_water_20,wx_water_water_20,鲸落,单体 · 法伤128 → 【剩余能量≤30时返还28能量】 → 抽2张牌。,res://res/skillcard/water_skill_card.png,50,法伤128;低能量返28,res://resources/combat_skills/biomes/water/water/wx_water_water_20.tres,水,单体敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_01.tres,wx_wood_water_01,wx_wood_water_01,漂木,扩散（邻位半伤，减益仅主目标） · 物伤29 → 【剩余能量≤30时抽1张牌】。,res://res/skillcard/wood_skill_card.png,15,扩散物29;低能量抽1,res://resources/combat_skills/biomes/water/wood/wx_wood_water_01.tres,木,扩散敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_02.tres,wx_wood_water_02,wx_wood_water_02,露饮,自身 · 回复20生命 → 返还8能量。,res://res/skillcard/wood_skill_card.png,15,治疗20;返能8,res://resources/combat_skills/biomes/water/wood/wx_wood_water_02.tres,木,自身,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_03.tres,wx_wood_water_03,wx_wood_water_03,芦苇阵,"全体 · 【自身有护盾时获得急流】 → 物伤32 → 获得12护盾。
+急流 速度+20，2回合。护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,25,全体物32;有盾急流,res://resources/combat_skills/biomes/water/wood/wx_wood_water_03.tres,木,全体敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_04.tres,wx_wood_water_04,wx_wood_water_04,腐根,"单体 · 法伤46 → 【主目标有浸透时施加孢毒1层】 → 施加孢毒1层。
+孢毒 每层每回合10木法伤，每2回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,25,法伤46;浸透孢毒,res://resources/combat_skills/biomes/water/wood/wx_wood_water_04.tres,木,单体敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_05.tres,wx_wood_water_05,wx_wood_water_05,荷衣,"自身 · 获得32护盾 → 抽1张牌。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,20,护盾32;抽牌1,res://resources/combat_skills/biomes/water/wood/wx_wood_water_05.tres,木,自身,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_06.tres,wx_wood_water_06,wx_wood_water_06,莲刺,"单体 · 物伤22×3 → 施加缠藤。
+缠藤 双攻−25，2回合。",res://res/skillcard/wood_skill_card.png,30,物伤22×3;缠藤,res://resources/combat_skills/biomes/water/wood/wx_wood_water_06.tres,木,单体敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_07.tres,wx_wood_water_07,wx_wood_water_07,雨打浮萍,逐段随机 · 法伤16×4。,res://res/skillcard/wood_skill_card.png,25,散射法16×4,res://resources/combat_skills/biomes/water/wood/wx_wood_water_07.tres,木,随机敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_08.tres,wx_wood_water_08,wx_wood_water_08,水葫芦,单体 · 法伤48 → 【主目标有寒意时回复26生命】。,res://res/skillcard/wood_skill_card.png,25,法伤48;寒意愈26,res://resources/combat_skills/biomes/water/wood/wx_wood_water_08.tres,木,单体敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_09.tres,wx_wood_water_09,wx_wood_water_09,芙蓉照影,"自身 · 回复36生命 → 获得急流。
+急流 速度+20，2回合。",res://res/skillcard/wood_skill_card.png,30,治疗36;急流,res://resources/combat_skills/biomes/water/wood/wx_wood_water_09.tres,木,自身,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_10.tres,wx_wood_water_10,wx_wood_water_10,绿萍渡,"单体 · 施加浸透 → 法伤36 → 【自身有急流时返还12能量】。
+浸透 法抗−60，2回合。",res://res/skillcard/wood_skill_card.png,20,法伤36;浸透,res://resources/combat_skills/biomes/water/wood/wx_wood_water_10.tres,木,单体敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_11.tres,wx_wood_water_11,wx_wood_water_11,潮汐种,"单体 · 施加孢毒1层 → 法伤58 → 抽1张牌。
+孢毒 每层每回合10木法伤，每2回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,30,法伤58;孢毒,res://resources/combat_skills/biomes/water/wood/wx_wood_water_11.tres,木,单体敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_12.tres,wx_wood_water_12,wx_wood_water_12,锯齿藤,单体 · 物伤80 → 【目标存活且生命≤50%时回复23生命】。,res://res/skillcard/wood_skill_card.png,35,物伤80;敌半血愈23,res://resources/combat_skills/biomes/water/wood/wx_wood_water_12.tres,木,单体敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_13.tres,wx_wood_water_13,wx_wood_water_13,醉荷香,"全体 · 法伤26 → 施加孢毒1层 → 施加寒意 → 【自身生命≤50%时获得灵息】。
+孢毒 每层每回合10木法伤，每2回合减1层，最多4层。寒意 速度−20，2回合。灵息 法强+60，2回合。",res://res/skillcard/wood_skill_card.png,30,全体法26;孢毒,res://resources/combat_skills/biomes/water/wood/wx_wood_water_13.tres,木,全体敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_14.tres,wx_wood_water_14,wx_wood_water_14,碧潭引,"自身 · 获得灵息 → 回复26生命 → 抽1张牌。
+灵息 法强+60，2回合。",res://res/skillcard/wood_skill_card.png,25,灵息;治疗26,res://resources/combat_skills/biomes/water/wood/wx_wood_water_14.tres,木,自身,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_15.tres,wx_wood_water_15,wx_wood_water_15,并蒂莲,单体 · 法伤42×2 → 【主目标有孢毒时抽2张牌】。,res://res/skillcard/wood_skill_card.png,35,法伤42×2;孢毒抽2,res://resources/combat_skills/biomes/water/wood/wx_wood_water_15.tres,木,单体敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_16.tres,wx_wood_water_16,wx_wood_water_16,莲台护心,"自身 · 获得50护盾 → 【自身生命≤50%时回复40生命】。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,35,护盾50;残血愈40,res://resources/combat_skills/biomes/water/wood/wx_wood_water_16.tres,木,自身,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_17.tres,wx_wood_water_17,wx_wood_water_17,青萍剑舞,"逐段随机 · 物伤20×5 → 获得急流。
+急流 速度+20，2回合。",res://res/skillcard/wood_skill_card.png,40,散射物20×5;急流,res://resources/combat_skills/biomes/water/wood/wx_wood_water_17.tres,木,随机敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_18.tres,wx_wood_water_18,wx_wood_water_18,浮生一梦,单体 · 【若主目标有孢毒，耗尽后造成法伤42】 → 法伤68。,res://res/skillcard/wood_skill_card.png,30,法伤68;耗孢毒+42,res://resources/combat_skills/biomes/water/wood/wx_wood_water_18.tres,木,单体敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_19.tres,wx_wood_water_19,wx_wood_water_19,万木逢春,全体 · 法伤53 → 回复34生命 → 【仅剩1名敌人时造成法伤22】。,res://res/skillcard/wood_skill_card.png,45,全体法53;治疗34,res://resources/combat_skills/biomes/water/wood/wx_wood_water_19.tres,木,全体敌人,
+res://resources/skill_cards/biomes/water/wood/wx_wood_water_20.tres,wx_wood_water_20,wx_wood_water_20,朝露还魂,自身 · 【自身生命≤50%时返还24能量】 → 回复46生命 → 抽2张牌。,res://res/skillcard/wood_skill_card.png,30,残血返24;治疗46,res://resources/combat_skills/biomes/water/wood/wx_wood_water_20.tres,木,自身,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_01.tres,wx_earth_wood_01,wx_earth_wood_01,泥甲,"自身 · 获得18护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,10,护盾18,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_01.tres,土,自身,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_02.tres,wx_earth_wood_02,wx_earth_wood_02,投石,随机单体 · 物伤24。,res://res/skillcard/earth_skill_card.png,10,随机物24,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_02.tres,土,随机敌人,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_03.tres,wx_earth_wood_03,wx_earth_wood_03,踏沙,"单体 · 物伤21 → 获得12护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,15,物伤21;护盾12,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_03.tres,土,单体敌人,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_04.tres,wx_earth_wood_04,wx_earth_wood_04,砂砾刺,逐段随机 · 法伤9×3。,res://res/skillcard/earth_skill_card.png,15,散射法9×3,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_04.tres,土,随机敌人,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_05.tres,wx_earth_wood_05,wx_earth_wood_05,土垒,"自身 · 【自身有护盾时返还10能量】 → 获得30护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,有盾返10;护盾30,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_05.tres,土,自身,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_06.tres,wx_earth_wood_06,wx_earth_wood_06,岩楔,"单体 · 物伤31 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/earth_skill_card.png,20,物伤31;裂甲,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_06.tres,土,单体敌人,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_07.tres,wx_earth_wood_07,wx_earth_wood_07,守拙,"自身 · 获得石肤 → 获得10护盾。
+石肤 双防+55，2回合。护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,15,石肤;护盾10,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_07.tres,土,自身,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_08.tres,wx_earth_wood_08,wx_earth_wood_08,碎瓦,"扩散（邻位半伤，减益仅主目标） · 物伤30 → 获得8护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,扩散物30;护盾8,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_08.tres,土,扩散敌人,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_09.tres,wx_earth_wood_09,wx_earth_wood_09,山根,单体 · 法伤33 → 【自身有护盾时抽1张牌】。,res://res/skillcard/earth_skill_card.png,20,法伤33;有盾抽1,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_09.tres,土,单体敌人,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_10.tres,wx_earth_wood_10,wx_earth_wood_10,震脚,全体 · 【仅剩1名敌人时造成物伤14】 → 物伤21。,res://res/skillcard/earth_skill_card.png,25,全体物21;单挑+14,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_10.tres,土,全体敌人,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_11.tres,wx_earth_wood_11,wx_earth_wood_11,扛鼎,"单体 · 物伤51 → 获得12护盾。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,30,物伤51;护盾12,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_11.tres,土,单体敌人,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_12.tres,wx_earth_wood_12,wx_earth_wood_12,护心土,"自身 · 获得34护盾 → 【自身生命≤50%时回复12生命】。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,25,护盾34;残血愈12,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_12.tres,土,自身,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_13.tres,wx_earth_wood_13,wx_earth_wood_13,崩壁,单体 · 【若自身有护盾，耗尽后造成物伤30】 → 物伤34。,res://res/skillcard/earth_skill_card.png,20,物伤34;耗盾+30,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_13.tres,土,单体敌人,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_14.tres,wx_earth_wood_14,wx_earth_wood_14,石中泉,"自身 · 获得24护盾 → 回复14生命。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,20,护盾24;治疗14,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_14.tres,土,自身,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_15.tres,wx_earth_wood_15,wx_earth_wood_15,拨沙见金,单体 · 法伤22 → 抽1张牌 → 【自身有护盾时返还7能量】。,res://res/skillcard/earth_skill_card.png,15,法伤22;抽牌1,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_15.tres,土,单体敌人,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_16.tres,wx_earth_wood_16,wx_earth_wood_16,黄沙障,"全体 · 施加缠藤 → 法伤16 → 【自身有护盾时抽1张牌】。
+缠藤 双攻−25，2回合。",res://res/skillcard/earth_skill_card.png,25,全体法16;缠藤,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_16.tres,土,全体敌人,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_17.tres,wx_earth_wood_17,wx_earth_wood_17,铁砂掌,"单体 · 施加裂甲 → 物伤21×2。
+裂甲 物防−60，2回合。",res://res/skillcard/earth_skill_card.png,25,物伤21×2;裂甲,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_17.tres,土,单体敌人,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_18.tres,wx_earth_wood_18,wx_earth_wood_18,三才阵,"自身 · 获得40护盾 → 获得蓄锋。
+护盾 下回合开始时消失。蓄锋 2回合内下次攻击每段威力+8。",res://res/skillcard/earth_skill_card.png,30,护盾40;蓄锋,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_18.tres,土,自身,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_19.tres,wx_earth_wood_19,wx_earth_wood_19,不动峰,"自身 · 获得64护盾 → 获得石肤 → 抽1张牌。
+护盾 下回合开始时消失。石肤 双防+55，2回合。",res://res/skillcard/earth_skill_card.png,40,护盾64;石肤,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_19.tres,土,自身,
+res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_20.tres,wx_earth_wood_20,wx_earth_wood_20,地鸣,"全体 · 【自身有护盾时造成物伤16】 → 物伤34 → 【自身有石肤时获得26护盾】。
+护盾 下回合开始时消失。",res://res/skillcard/earth_skill_card.png,40,全体物34;有盾+16,res://resources/combat_skills/biomes/wood/earth/wx_earth_wood_20.tres,土,全体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_01.tres,wx_fire_wood_01,wx_fire_wood_01,弹火星,"单体 · 法伤12 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,10,法伤12;灼烧,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_01.tres,火,单体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_02.tres,wx_fire_wood_02,wx_fire_wood_02,劈柴,单体 · 物伤29 → 【目标存活且生命≤50%时返还8能量】。,res://res/skillcard/fire_skill_card.png,15,物伤29;敌半血返8,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_02.tres,火,单体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_03.tres,wx_fire_wood_03,wx_fire_wood_03,引线,单体 · 法伤24 → 抽1张牌。,res://res/skillcard/fire_skill_card.png,15,法伤24;抽牌1,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_03.tres,火,单体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_04.tres,wx_fire_wood_04,wx_fire_wood_04,炭火,"自身 · 获得蓄锋 → 获得10护盾。
+蓄锋 2回合内下次攻击每段威力+8。护盾 下回合开始时消失。",res://res/skillcard/fire_skill_card.png,15,蓄锋;护盾10,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_04.tres,火,自身,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_05.tres,wx_fire_wood_05,wx_fire_wood_05,热血,"自身 · 失去12生命（至少留1） → 获得武势。
+武势 物攻+60，2回合。",res://res/skillcard/fire_skill_card.png,10,失血12;武势,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_05.tres,火,自身,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_06.tres,wx_fire_wood_06,wx_fire_wood_06,野炊,"自身 · 回复18生命 → 获得16护盾。
+护盾 下回合开始时消失。",res://res/skillcard/fire_skill_card.png,20,治疗18;护盾16,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_06.tres,火,自身,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_07.tres,wx_fire_wood_07,wx_fire_wood_07,薪火相传,单体 · 物伤34 → 【主目标有灼烧时抽1张牌】。,res://res/skillcard/fire_skill_card.png,20,物伤34;灼烧抽1,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_07.tres,火,单体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_08.tres,wx_fire_wood_08,wx_fire_wood_08,烛泪,单体 · 【主目标有灼烧时造成法伤16】 → 法伤30。,res://res/skillcard/fire_skill_card.png,20,法伤30;灼烧+16,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_08.tres,火,单体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_09.tres,wx_fire_wood_09,wx_fire_wood_09,燎草,"全体 · 法伤22 → 【仅剩1名敌人时施加灼烧1层】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,25,全体法22;单挑灼烧,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_09.tres,火,全体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_10.tres,wx_fire_wood_10,wx_fire_wood_10,放爆竹,逐段随机 · 法伤16×3。,res://res/skillcard/fire_skill_card.png,25,散射法16×3,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_10.tres,火,随机敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_11.tres,wx_fire_wood_11,wx_fire_wood_11,火舌,"扩散（邻位半伤，减益仅主目标） · 法伤44 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,30,扩散法44;灼烧,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_11.tres,火,扩散敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_12.tres,wx_fire_wood_12,wx_fire_wood_12,踏焰,"单体 · 物伤41 → 获得急流。
+急流 速度+20，2回合。",res://res/skillcard/fire_skill_card.png,25,物伤41;急流,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_12.tres,火,单体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_13.tres,wx_fire_wood_13,wx_fire_wood_13,焚身拳,单体 · 失去18生命（至少留1） → 物伤58。,res://res/skillcard/fire_skill_card.png,20,物伤58;失血18,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_13.tres,火,单体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_14.tres,wx_fire_wood_14,wx_fire_wood_14,柴堆,"单体 · 施加灼烧2层 → 施加缠藤。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。缠藤 双攻−25，2回合。",res://res/skillcard/fire_skill_card.png,20,灼烧×2;缠藤,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_14.tres,火,单体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_15.tres,wx_fire_wood_15,wx_fire_wood_15,火折子,"自身 · 获得灵息 → 【剩余能量≤30时抽2张牌】。
+灵息 法强+60，2回合。",res://res/skillcard/fire_skill_card.png,15,灵息;低能量抽2,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_15.tres,火,自身,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_16.tres,wx_fire_wood_16,wx_fire_wood_16,双蛇焰,"单体 · 法伤25×2 → 施加灼烧1层。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,30,法伤25×2;灼烧,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_16.tres,火,单体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_17.tres,wx_fire_wood_17,wx_fire_wood_17,烬甲,"自身 · 获得32护盾 → 获得会心。
+护盾 下回合开始时消失。会心 暴击率+25个百分点，2回合。",res://res/skillcard/fire_skill_card.png,25,护盾32;会心,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_17.tres,火,自身,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_18.tres,wx_fire_wood_18,wx_fire_wood_18,焦土,"全体 · 法伤28 → 施加灼烧1层 → 【仅剩1名敌人时造成法伤15】。
+灼烧 每层每回合16火法伤，每回合减1层，最多4层。",res://res/skillcard/fire_skill_card.png,35,全体法28;灼烧,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_18.tres,火,全体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_19.tres,wx_fire_wood_19,wx_fire_wood_19,爆燃,单体 · 【若主目标有灼烧，耗尽后造成法伤42】 → 法伤62。,res://res/skillcard/fire_skill_card.png,35,法伤62;耗灼烧+42,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_19.tres,火,单体敌人,
+res://resources/skill_cards/biomes/wood/fire/wx_fire_wood_20.tres,wx_fire_wood_20,wx_fire_wood_20,浴火,自身 · 失去24生命（至少留1） → 返还20能量 → 抽2张牌。,res://res/skillcard/fire_skill_card.png,25,失血24;返能20,res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_20.tres,火,自身,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_01.tres,wx_metal_wood_01,wx_metal_wood_01,弹指铜钱,随机单体 · 物伤25。,res://res/skillcard/gold_skill_card.png,10,随机物25,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_01.tres,金,随机敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_02.tres,wx_metal_wood_02,wx_metal_wood_02,磨刀,"自身 · 获得蓄锋 → 抽1张牌。
+蓄锋 2回合内下次攻击每段威力+8。",res://res/skillcard/gold_skill_card.png,10,蓄锋;抽牌1,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_02.tres,金,自身,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_03.tres,wx_metal_wood_03,wx_metal_wood_03,剪枝,单体 · 物伤14×2。,res://res/skillcard/gold_skill_card.png,15,物伤14×2,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_03.tres,金,单体敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_04.tres,wx_metal_wood_04,wx_metal_wood_04,铁衣,"自身 · 获得22护盾 → 【剩余能量≥50时获得武势】。
+护盾 下回合开始时消失。武势 物攻+60，2回合。",res://res/skillcard/gold_skill_card.png,15,护盾22;高能量武势,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_04.tres,金,自身,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_05.tres,wx_metal_wood_05,wx_metal_wood_05,金针,"单体 · 法伤24 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,15,法伤24;裂甲,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_05.tres,金,单体敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_06.tres,wx_metal_wood_06,wx_metal_wood_06,探脉,单体 · 物伤31 → 【目标生命≥80%时抽1张牌】。,res://res/skillcard/gold_skill_card.png,20,物伤31;敌高血抽1,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_06.tres,金,单体敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_07.tres,wx_metal_wood_07,wx_metal_wood_07,短刃,单体 · 物伤34 → 【主目标有裂甲时返还10能量】。,res://res/skillcard/gold_skill_card.png,20,物伤34;裂甲返10,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_07.tres,金,单体敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_08.tres,wx_metal_wood_08,wx_metal_wood_08,斧背,"单体 · 物伤29 → 施加缠藤。
+缠藤 双攻−25，2回合。",res://res/skillcard/gold_skill_card.png,20,物伤29;缠藤,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_08.tres,金,单体敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_09.tres,wx_metal_wood_09,wx_metal_wood_09,鸣金,全体 · 【仅剩1名敌人时造成物伤14】 → 法伤16。,res://res/skillcard/gold_skill_card.png,20,全体法16;单挑+14,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_09.tres,金,全体敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_10.tres,wx_metal_wood_10,wx_metal_wood_10,银丝网,"扩散（邻位半伤，减益仅主目标） · 物伤36 → 施加裂甲。
+裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,25,扩散物36;裂甲,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_10.tres,金,扩散敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_11.tres,wx_metal_wood_11,wx_metal_wood_11,连珠,逐段随机 · 物伤13×4。,res://res/skillcard/gold_skill_card.png,25,散射物13×4,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_11.tres,金,随机敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_12.tres,wx_metal_wood_12,wx_metal_wood_12,收割,单体 · 【目标存活且生命≤50%时造成物伤18】 → 物伤46。,res://res/skillcard/gold_skill_card.png,30,物伤46;敌半血+18,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_12.tres,金,单体敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_13.tres,wx_metal_wood_13,wx_metal_wood_13,刀背藏锋,"自身 · 获得24护盾 → 获得蓄锋。
+护盾 下回合开始时消失。蓄锋 2回合内下次攻击每段威力+8。",res://res/skillcard/gold_skill_card.png,20,护盾24;蓄锋,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_13.tres,金,自身,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_14.tres,wx_metal_wood_14,wx_metal_wood_14,锉刃,"单体 · 施加裂甲 → 物伤41。
+裂甲 物防−60，2回合。",res://res/skillcard/gold_skill_card.png,25,物伤41;裂甲,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_14.tres,金,单体敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_15.tres,wx_metal_wood_15,wx_metal_wood_15,连弩机,"自身 · 获得复弦 → 抽1张牌。
+复弦 2回合内下次多段攻击+1段。",res://res/skillcard/gold_skill_card.png,20,复弦;抽牌1,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_15.tres,金,自身,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_16.tres,wx_metal_wood_16,wx_metal_wood_16,折桂,单体 · 物伤44 → 【目标生命≥80%时抽2张牌】。,res://res/skillcard/gold_skill_card.png,25,物伤44;敌高血抽2,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_16.tres,金,单体敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_17.tres,wx_metal_wood_17,wx_metal_wood_17,穿林箭,扩散（邻位半伤，减益仅主目标） · 物伤25×2。,res://res/skillcard/gold_skill_card.png,30,扩散物25×2,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_17.tres,金,扩散敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_18.tres,wx_metal_wood_18,wx_metal_wood_18,铜铃惊雀,"全体 · 法伤20 → 施加寒意 → 【自身有急流时抽1张牌】。
+寒意 速度−20，2回合。",res://res/skillcard/gold_skill_card.png,25,全体法20;寒意,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_18.tres,金,全体敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_19.tres,wx_metal_wood_19,wx_metal_wood_19,百步穿杨,单体 · 【目标生命≥80%时造成物伤32】 → 物伤73。,res://res/skillcard/gold_skill_card.png,40,物伤73;敌高血+32,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_19.tres,金,单体敌人,
+res://resources/skill_cards/biomes/wood/metal/wx_metal_wood_20.tres,wx_metal_wood_20,wx_metal_wood_20,万刃归鞘,"逐段随机 · 物伤14×5 → 获得25护盾。
+护盾 下回合开始时消失。",res://res/skillcard/gold_skill_card.png,35,散射物14×5;护盾25,res://resources/combat_skills/biomes/wood/metal/wx_metal_wood_20.tres,金,随机敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_01.tres,wx_water_wood_01,wx_water_wood_01,滴水穿石,"单体 · 法伤16 → 施加浸透。
+浸透 法抗−60，2回合。",res://res/skillcard/water_skill_card.png,10,法伤16;浸透,res://resources/combat_skills/biomes/wood/water/wx_water_wood_01.tres,水,单体敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_02.tres,wx_water_wood_02,wx_water_wood_02,掬水,"自身 · 获得8护盾 → 抽1张牌。
+护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,10,护盾8;抽牌1,res://resources/combat_skills/biomes/wood/water/wx_water_wood_02.tres,水,自身,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_03.tres,wx_water_wood_03,wx_water_wood_03,霜指,"单体 · 法伤21 → 施加寒意。
+寒意 速度−20，2回合。",res://res/skillcard/water_skill_card.png,15,法伤21;寒意,res://resources/combat_skills/biomes/wood/water/wx_water_wood_03.tres,水,单体敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_04.tres,wx_water_wood_04,wx_water_wood_04,冰针,单体 · 物伤12×2 → 【剩余能量≤30时返还8能量】。,res://res/skillcard/water_skill_card.png,15,物伤12×2;低能量返8,res://resources/combat_skills/biomes/wood/water/wx_water_wood_04.tres,水,单体敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_05.tres,wx_water_wood_05,wx_water_wood_05,溪涧,扩散（邻位半伤，减益仅主目标） · 法伤30 → 抽1张牌。,res://res/skillcard/water_skill_card.png,20,扩散法30;抽牌1,res://resources/combat_skills/biomes/wood/water/wx_water_wood_05.tres,水,扩散敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_06.tres,wx_water_wood_06,wx_water_wood_06,回波,单体 · 物伤31 → 【剩余能量≥50时返还10能量】。,res://res/skillcard/water_skill_card.png,20,物伤31;高能量返10,res://resources/combat_skills/biomes/wood/water/wx_water_wood_06.tres,水,单体敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_07.tres,wx_water_wood_07,wx_water_wood_07,碎浪步,"自身 · 获得急流 → 抽1张牌。
+急流 速度+20，2回合。",res://res/skillcard/water_skill_card.png,20,急流;抽牌1,res://resources/combat_skills/biomes/wood/water/wx_water_wood_07.tres,水,自身,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_08.tres,wx_water_wood_08,wx_water_wood_08,冷泉,自身 · 回复12生命 → 返还8能量。,res://res/skillcard/water_skill_card.png,15,治疗12;返能8,res://resources/combat_skills/biomes/wood/water/wx_water_wood_08.tres,水,自身,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_09.tres,wx_water_wood_09,wx_water_wood_09,水镜,"自身 · 获得24护盾 → 【剩余能量≤30时抽1张牌】。
+护盾 下回合开始时消失。",res://res/skillcard/water_skill_card.png,20,护盾24;低能量抽1,res://resources/combat_skills/biomes/wood/water/wx_water_wood_09.tres,水,自身,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_10.tres,wx_water_wood_10,wx_water_wood_10,浅雪,"全体 · 法伤16 → 施加寒意 → 【仅剩1名敌人时造成法伤14】。
+寒意 速度−20，2回合。",res://res/skillcard/water_skill_card.png,25,全体法16;寒意,res://resources/combat_skills/biomes/wood/water/wx_water_wood_10.tres,水,全体敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_11.tres,wx_water_wood_11,wx_water_wood_11,水车,逐段随机 · 法伤12×4。,res://res/skillcard/water_skill_card.png,25,散射法12×4,res://resources/combat_skills/biomes/wood/water/wx_water_wood_11.tres,水,随机敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_12.tres,wx_water_wood_12,wx_water_wood_12,暗流,单体 · 法伤51 → 【主目标有浸透时返还14能量】。,res://res/skillcard/water_skill_card.png,30,法伤51;浸透返14,res://resources/combat_skills/biomes/wood/water/wx_water_wood_12.tres,水,单体敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_13.tres,wx_water_wood_13,wx_water_wood_13,结冰,"单体 · 【主目标有浸透时造成法伤18】 → 法伤30 → 施加寒意。
+寒意 速度−20，2回合。",res://res/skillcard/water_skill_card.png,20,法伤30;浸透+18,res://resources/combat_skills/biomes/wood/water/wx_water_wood_13.tres,水,单体敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_14.tres,wx_water_wood_14,wx_water_wood_14,逆舟,"自身 · 获得22护盾 → 获得复弦。
+护盾 下回合开始时消失。复弦 2回合内下次多段攻击+1段。",res://res/skillcard/water_skill_card.png,20,护盾22;复弦,res://resources/combat_skills/biomes/wood/water/wx_water_wood_14.tres,水,自身,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_15.tres,wx_water_wood_15,wx_water_wood_15,洗砚,"自身 · 获得灵息 → 抽1张牌。
+灵息 法强+60，2回合。",res://res/skillcard/water_skill_card.png,20,灵息;抽牌1,res://resources/combat_skills/biomes/wood/water/wx_water_wood_15.tres,水,自身,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_16.tres,wx_water_wood_16,wx_water_wood_16,冰谷,"扩散（邻位半伤，减益仅主目标） · 物伤48 → 施加寒意。
+寒意 速度−20，2回合。",res://res/skillcard/water_skill_card.png,30,扩散物48;寒意,res://resources/combat_skills/biomes/wood/water/wx_water_wood_16.tres,水,扩散敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_17.tres,wx_water_wood_17,wx_water_wood_17,听雨,自身 · 抽2张牌 → 【剩余能量≤30时返还12能量】。,res://res/skillcard/water_skill_card.png,20,抽牌2;低能量返12,res://resources/combat_skills/biomes/wood/water/wx_water_wood_17.tres,水,自身,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_18.tres,wx_water_wood_18,wx_water_wood_18,水蛭,单体 · 法伤44 → 回复19生命。,res://res/skillcard/water_skill_card.png,25,法伤44;治疗19,res://resources/combat_skills/biomes/wood/water/wx_water_wood_18.tres,水,单体敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_19.tres,wx_water_wood_19,wx_water_wood_19,惊涛回岸,"全体 · 法伤32 → 【仅剩1名敌人时施加浸透】 → 【剩余能量≤30时返还25能量】。
+浸透 法抗−60，2回合。",res://res/skillcard/water_skill_card.png,35,全体法32;单挑浸透,res://resources/combat_skills/biomes/wood/water/wx_water_wood_19.tres,水,全体敌人,
+res://resources/skill_cards/biomes/wood/water/wx_water_wood_20.tres,wx_water_wood_20,wx_water_wood_20,镜湖月,"自身 · 获得28护盾 → 获得急流 → 抽2张牌。
+护盾 下回合开始时消失。急流 速度+20，2回合。",res://res/skillcard/water_skill_card.png,25,护盾28;急流,res://resources/combat_skills/biomes/wood/water/wx_water_wood_20.tres,水,自身,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_01.tres,wx_wood_wood_01,wx_wood_wood_01,飞叶,单体 · 物伤17 → 抽1张牌。,res://res/skillcard/wood_skill_card.png,10,物伤17;抽牌1,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_01.tres,木,单体敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_02.tres,wx_wood_wood_02,wx_wood_wood_02,山茶饮,"自身 · 回复18生命 → 获得10护盾。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,15,治疗18;护盾10,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_02.tres,木,自身,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_03.tres,wx_wood_wood_03,wx_wood_wood_03,荆条锁,"单体 · 物伤31 → 施加缠藤。
+缠藤 双攻−25，2回合。",res://res/skillcard/wood_skill_card.png,20,物伤31;缠藤,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_03.tres,木,单体敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_04.tres,wx_wood_wood_04,wx_wood_wood_04,孢粉,"单体 · 法伤12 → 施加孢毒1层。
+孢毒 每层每回合10木法伤，每2回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,15,法伤12;孢毒,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_04.tres,木,单体敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_05.tres,wx_wood_wood_05,wx_wood_wood_05,双芽,单体 · 物伤13×2 → 回复6生命。,res://res/skillcard/wood_skill_card.png,15,物伤13×2;治疗6,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_05.tres,木,单体敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_06.tres,wx_wood_wood_06,wx_wood_wood_06,抚苔,"自身 · 获得16护盾 → 【自身生命≤50%时回复12生命】。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,10,护盾16;残血愈12,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_06.tres,木,自身,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_07.tres,wx_wood_wood_07,wx_wood_wood_07,藤桥,"自身 · 获得20护盾 → 获得急流。
+护盾 下回合开始时消失。急流 速度+20，2回合。",res://res/skillcard/wood_skill_card.png,20,护盾20;急流,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_07.tres,木,自身,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_08.tres,wx_wood_wood_08,wx_wood_wood_08,柳叶镖,逐段随机 · 物伤14×3。,res://res/skillcard/wood_skill_card.png,20,散射物14×3,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_08.tres,木,随机敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_09.tres,wx_wood_wood_09,wx_wood_wood_09,新篁,扩散（邻位半伤，减益仅主目标） · 物伤41。,res://res/skillcard/wood_skill_card.png,25,扩散物41,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_09.tres,木,扩散敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_10.tres,wx_wood_wood_10,wx_wood_wood_10,蘑菇圈,"全体 · 法伤18 → 施加缠藤 → 【仅剩1名敌人时施加孢毒1层】。
+缠藤 双攻−25，2回合。孢毒 每层每回合10木法伤，每2回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,25,全体法18;缠藤,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_10.tres,木,全体敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_11.tres,wx_wood_wood_11,wx_wood_wood_11,药引,单体 · 法伤31 → 【主目标有孢毒时回复18生命】。,res://res/skillcard/wood_skill_card.png,20,法伤31;孢毒愈18,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_11.tres,木,单体敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_12.tres,wx_wood_wood_12,wx_wood_wood_12,伐枯,单体 · 物伤51 → 【目标存活且生命≤50%时返还12能量】。,res://res/skillcard/wood_skill_card.png,30,物伤51;敌半血返12,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_12.tres,木,单体敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_13.tres,wx_wood_wood_13,wx_wood_wood_13,寄生草,"单体 · 施加孢毒1层 → 施加缠藤 → 回复14生命。
+孢毒 每层每回合10木法伤，每2回合减1层，最多4层。缠藤 双攻−25，2回合。",res://res/skillcard/wood_skill_card.png,25,孢毒;缠藤,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_13.tres,木,单体敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_14.tres,wx_wood_wood_14,wx_wood_wood_14,风滚草,随机单体 · 物伤54 → 抽1张牌。,res://res/skillcard/wood_skill_card.png,25,随机物54;抽牌1,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_14.tres,木,随机敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_15.tres,wx_wood_wood_15,wx_wood_wood_15,甘霖芽,自身 · 回复24生命 → 抽1张牌。,res://res/skillcard/wood_skill_card.png,20,治疗24;抽牌1,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_15.tres,木,自身,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_16.tres,wx_wood_wood_16,wx_wood_wood_16,荆棘衣,"自身 · 获得32护盾 → 获得蓄锋。
+护盾 下回合开始时消失。蓄锋 2回合内下次攻击每段威力+8。",res://res/skillcard/wood_skill_card.png,25,护盾32;蓄锋,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_16.tres,木,自身,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_17.tres,wx_wood_wood_17,wx_wood_wood_17,破笋,单体 · 【主目标有缠藤时造成物伤28】 → 物伤58。,res://res/skillcard/wood_skill_card.png,35,物伤58;缠藤+28,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_17.tres,木,单体敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_18.tres,wx_wood_wood_18,wx_wood_wood_18,翠烟,"全体 · 法伤20 → 施加孢毒1层 → 【仅剩1名敌人时施加孢毒1层】。
+孢毒 每层每回合10木法伤，每2回合减1层，最多4层。",res://res/skillcard/wood_skill_card.png,30,全体法20;孢毒,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_18.tres,木,全体敌人,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_19.tres,wx_wood_wood_19,wx_wood_wood_19,百草回春,"自身 · 回复40生命 → 获得18护盾 → 【自身生命≤50%时抽2张牌】。
+护盾 下回合开始时消失。",res://res/skillcard/wood_skill_card.png,35,治疗40;护盾18,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_19.tres,木,自身,
+res://resources/skill_cards/biomes/wood/wood/wx_wood_wood_20.tres,wx_wood_wood_20,wx_wood_wood_20,花雨逐风,逐段随机 · 物伤16×5 → 回复16生命。,res://res/skillcard/wood_skill_card.png,40,散射物16×5;治疗16,res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_20.tres,木,随机敌人,
 res://resources/skill_cards/bmob.tres,bmob,,炸弹,爆炸扩散伤害中间灼烧。,res://res/skillcard/fire_skill_card.png,20,扩散伤害;灼烧,res://resources/combat_skills/bmob.tres,火,扩散敌人,淬火铁卫;熔锻魔兵
 res://resources/skill_cards/earth_magic_houtufenglingmai.tres,earth_magic_houtufenglingmai,,厚土封灵脉,对单体敌人造成70点土属性法术伤害。,res://res/skillcard/earth_skill_card.png,60,高额伤害,res://resources/combat_skills/earth_magic_houtufenglingmai.tres,土,单体敌人,黑心佣兵;岩壳兽;秘宝噬影
 res://resources/skill_cards/earth_magic_shachenlongtiandi.tres,earth_magic_shachenlongtiandi,,沙尘笼天地,对所有敌人造成10点土属性法术伤害。,res://res/skillcard/earth_skill_card.png,20,范围伤害,res://resources/combat_skills/earth_magic_shachenlongtiandi.tres,土,全体敌人,黑心佣兵;石甲守卫;岩壳兽;秘宝噬影

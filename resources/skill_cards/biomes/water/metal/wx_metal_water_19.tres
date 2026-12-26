@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/gold_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/water/metal/wx_metal_water_19.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 5
+Skill = ExtResource("r3")
+cost = 50
+CardTags = Array[String](["物伤119", "敌半血+72"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_metal_water_19"
+CardName = "斩蛟"
+Description = "单体 · 【目标存活且生命≤50%时造成物伤72】 → 物伤119 → 【击败主目标时回复52生命】。"

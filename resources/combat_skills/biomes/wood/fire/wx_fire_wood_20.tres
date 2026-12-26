@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r2"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+Operation = 3
+Amount = 24
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r1")
+Operation = 1
+Amount = 20
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r1")
+Operation = 2
+Amount = 2
+
+[resource]
+script = ExtResource("r2")
+Element = 5
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e3")])
+CardId = "wx_fire_wood_20"
+CardName = "浴火"
+Description = "自身 · 失去24生命（至少留1） → 返还20能量 → 抽2张牌。"

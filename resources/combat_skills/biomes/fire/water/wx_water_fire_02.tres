@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r1"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/rush.tres" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r4"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+Operation = 0
+Amount = 28
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Status = ExtResource("r2")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r4")
+Element = 3
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2")])
+CardId = "wx_water_fire_02"
+CardName = "滚泉"
+Description = "自身 · 回复28生命 → 获得急流。\n急流 速度+20，2回合。"

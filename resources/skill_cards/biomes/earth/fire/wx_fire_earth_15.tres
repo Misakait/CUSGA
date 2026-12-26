@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/fire_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/earth/fire/wx_fire_earth_15.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 4
+Skill = ExtResource("r3")
+cost = 25
+CardTags = Array[String](["失血20", "灵息"])
+CardCategory = 3
+CardIcon = ExtResource("r2")
+CardId = "wx_fire_earth_15"
+CardName = "烧窑"
+Description = "自身 · 失去20生命（至少留1） → 获得灵息 → 获得蓄锋 → 抽1张牌。\n灵息 法强+60，2回合。蓄锋 2回合内下次攻击每段威力+8。"

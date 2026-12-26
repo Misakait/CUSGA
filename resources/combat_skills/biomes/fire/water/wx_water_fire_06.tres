@@ -1,0 +1,49 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r3"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/ember.tres" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r6"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 42
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 3
+TargetScope = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Operation = 1
+Amount = 16
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r3")
+Condition = 6
+Threshold = 30
+Bonus = SubResource("e2")
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r5")
+Status = ExtResource("r4")
+TargetScope = 1
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("r3")
+Condition = 0
+StatusId = &"wx_focus"
+Consume = false
+Bonus = SubResource("e4")
+
+[resource]
+script = ExtResource("r6")
+Element = 3
+TargetingType = 2
+Effects = Array[Resource]([SubResource("e1"), SubResource("e3"), SubResource("e5")])
+CardId = "wx_water_fire_06"
+CardName = "热浪"
+Description = "全体 · 法伤42 → 【剩余能量≤30时返还16能量】 → 【自身有灵息时施加灼烧1层】。\n灼烧 每层每回合16火法伤，每回合减1层，最多4层。"

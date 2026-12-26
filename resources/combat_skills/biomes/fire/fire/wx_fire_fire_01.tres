@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/crit.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r5"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Condition = 2
+Threshold = 50
+Bonus = SubResource("e1")
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+BaseDamage = 21
+HitCount = 2
+HitTargetMode = 0
+Type = 0
+Element = 5
+TargetScope = 2
+
+[resource]
+script = ExtResource("r5")
+Element = 5
+TargetingType = 1
+Effects = Array[Resource]([SubResource("e2"), SubResource("e3")])
+CardId = "wx_fire_fire_01"
+CardName = "炽爪"
+Description = "单体 · 【自身生命≤50%时获得会心】 → 物伤21×2。\n会心 暴击率+25个百分点，2回合。"

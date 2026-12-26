@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/water_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/fire/water/wx_water_fire_12.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 3
+Skill = ExtResource("r3")
+cost = 25
+CardTags = Array[String](["蓄锋", "武势"])
+CardCategory = 3
+CardIcon = ExtResource("r2")
+CardId = "wx_water_fire_12"
+CardName = "淬刃冰泉"
+Description = "自身 · 获得蓄锋 → 获得武势 → 抽1张牌。\n蓄锋 2回合内下次攻击每段威力+8。武势 物攻+60，2回合。"

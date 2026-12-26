@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/metal_icon.svg" id="r1"]
+[ext_resource type="Script" path="res://core/combat/buffs/hit_count_modifier_status_data.gd" id="r2"]
+
+[resource]
+script = ExtResource("r2")
+Id = &"wx_echo"
+DisplayName = "复弦"
+Description = "2回合内下次多段攻击+1段"
+Icon = ExtResource("r1")
+MaxStacks = 1
+Policy = 0
+DurationTickTiming = 0
+InitOwnerTurnDuration = 2
+FlatHitCountBonusPerStack = 1
+AttackSkillUses = 1

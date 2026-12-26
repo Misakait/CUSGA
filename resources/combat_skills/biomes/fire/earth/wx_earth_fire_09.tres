@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r2"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/wall.tres" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r5"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+Operation = 1
+Amount = 20
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Condition = 0
+StatusId = &"wx_shield"
+Consume = true
+Bonus = SubResource("e1")
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r1")
+Operation = 2
+Amount = 1
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r4")
+Status = ExtResource("r3")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r5")
+Element = 4
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e2"), SubResource("e3"), SubResource("e4")])
+CardId = "wx_earth_fire_09"
+CardName = "坩埚"
+Description = "自身 · 【若自身有护盾，耗尽后返还20能量】 → 抽1张牌 → 获得石肤。\n石肤 双防+55，2回合。"

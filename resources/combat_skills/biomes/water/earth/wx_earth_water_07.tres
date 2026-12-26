@@ -1,0 +1,54 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/chill.tres" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r3"]
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/earth_icon.svg" id="r4"]
+[ext_resource type="Script" path="res://core/combat/buffs/shield_status_data.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_shield_card_effect.gd" id="r6"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r7"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r8"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 29
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 4
+TargetScope = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Status = ExtResource("r2")
+TargetScope = 1
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r5")
+Id = &"wx_shield"
+DisplayName = "护盾"
+Description = "下回合开始时消失。"
+Icon = ExtResource("r4")
+DefaultShieldAmount = 24
+InitOwnerTurnDuration = 1
+DurationTickTiming = 0
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r6")
+ShieldStatus = SubResource("e3")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("r7")
+Condition = 2
+Threshold = 50
+Bonus = SubResource("e4")
+
+[resource]
+script = ExtResource("r8")
+Element = 4
+TargetingType = 2
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e5")])
+CardId = "wx_earth_water_07"
+CardName = "浅滩陷足"
+Description = "全体 · 法伤29 → 施加寒意 → 【自身生命≤50%时获得24护盾】。\n寒意 速度−20，2回合。护盾 下回合开始时消失。"

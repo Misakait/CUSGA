@@ -1,0 +1,64 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r2"]
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/earth_icon.svg" id="r3"]
+[ext_resource type="Script" path="res://core/combat/buffs/shield_status_data.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_shield_card_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r6"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 16
+HitCount = 1
+HitTargetMode = 0
+Type = 0
+Element = 4
+TargetScope = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Condition = 0
+StatusId = &"wx_shield"
+Consume = false
+Bonus = SubResource("e1")
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r1")
+BaseDamage = 34
+HitCount = 1
+HitTargetMode = 0
+Type = 0
+Element = 4
+TargetScope = 1
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r4")
+Id = &"wx_shield"
+DisplayName = "护盾"
+Description = "下回合开始时消失。"
+Icon = ExtResource("r3")
+DefaultShieldAmount = 26
+InitOwnerTurnDuration = 1
+DurationTickTiming = 0
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("r5")
+ShieldStatus = SubResource("e4")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("r2")
+Condition = 0
+StatusId = &"wx_wall"
+Consume = false
+Bonus = SubResource("e5")
+
+[resource]
+script = ExtResource("r6")
+Element = 4
+TargetingType = 2
+Effects = Array[Resource]([SubResource("e2"), SubResource("e3"), SubResource("e6")])
+CardId = "wx_earth_wood_20"
+CardName = "地鸣"
+Description = "全体 · 【自身有护盾时造成物伤16】 → 物伤34 → 【自身有石肤时获得26护盾】。\n护盾 下回合开始时消失。"

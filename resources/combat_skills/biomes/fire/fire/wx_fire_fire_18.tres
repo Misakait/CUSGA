@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r3"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 23
+HitCount = 5
+HitTargetMode = 1
+Type = 1
+Element = 5
+TargetScope = 2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Operation = 2
+Amount = 1
+
+[resource]
+script = ExtResource("r3")
+Element = 5
+TargetingType = 5
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2")])
+CardId = "wx_fire_fire_18"
+CardName = "火树银花"
+Description = "逐段随机 · 法伤23×5 → 抽1张牌。"

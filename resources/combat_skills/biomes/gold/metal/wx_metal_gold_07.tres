@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/might.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/rush.tres" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r5"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Status = ExtResource("r3")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+Operation = 2
+Amount = 2
+
+[resource]
+script = ExtResource("r5")
+Element = 2
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e3")])
+CardId = "wx_metal_gold_07"
+CardName = "铮鸣"
+Description = "自身 · 获得武势 → 获得急流 → 抽2张牌。\n武势 物攻+60，2回合。急流 速度+20，2回合。"

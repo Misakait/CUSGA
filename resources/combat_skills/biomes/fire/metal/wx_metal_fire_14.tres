@@ -1,0 +1,45 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/expose.tres" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r5"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 22
+HitCount = 2
+HitTargetMode = 0
+Type = 0
+Element = 2
+TargetScope = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Status = ExtResource("r2")
+TargetScope = 1
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r1")
+BaseDamage = 22
+HitCount = 1
+HitTargetMode = 0
+Type = 0
+Element = 2
+TargetScope = 1
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r4")
+Condition = 8
+Threshold = 1
+Bonus = SubResource("e3")
+
+[resource]
+script = ExtResource("r5")
+Element = 2
+TargetingType = 2
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e4")])
+CardId = "wx_metal_fire_14"
+CardName = "十面锋"
+Description = "全体 · 物伤22×2 → 施加破绽 → 【仅剩1名敌人时造成物伤22】。\n破绽 受到物伤+50%，1回合。"

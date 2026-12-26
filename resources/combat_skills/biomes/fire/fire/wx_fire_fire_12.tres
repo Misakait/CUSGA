@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r3"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+Operation = 3
+Amount = 34
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+BaseDamage = 131
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 5
+TargetScope = 2
+
+[resource]
+script = ExtResource("r3")
+Element = 5
+TargetingType = 1
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2")])
+CardId = "wx_fire_fire_12"
+CardName = "祭火"
+Description = "单体 · 失去34生命（至少留1） → 法伤131。"

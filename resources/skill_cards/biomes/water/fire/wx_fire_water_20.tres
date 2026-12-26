@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/fire_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/water/fire/wx_fire_water_20.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 5
+Skill = ExtResource("r3")
+cost = 45
+CardTags = Array[String](["全体法55", "单挑+26"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_fire_water_20"
+CardName = "潮头万灯"
+Description = "全体 · 【仅剩1名敌人时造成法伤26】 → 法伤55 → 施加灼烧1层 → 【至少2名敌人存活时返还24能量】。\n灼烧 每层每回合16火法伤，每回合减1层，最多4层。"

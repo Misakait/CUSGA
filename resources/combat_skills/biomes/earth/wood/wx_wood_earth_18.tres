@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r3"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+Operation = 1
+Amount = 16
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Condition = 0
+StatusId = &"wx_shield"
+Consume = true
+Bonus = SubResource("e1")
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r1")
+Operation = 0
+Amount = 24
+
+[resource]
+script = ExtResource("r3")
+Element = 1
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e2"), SubResource("e3")])
+CardId = "wx_wood_earth_18"
+CardName = "枯荣换"
+Description = "自身 · 【若自身有护盾，耗尽后返还16能量】 → 回复24生命。"

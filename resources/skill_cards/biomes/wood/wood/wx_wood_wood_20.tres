@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/wood_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_20.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 5
+Skill = ExtResource("r3")
+cost = 40
+CardTags = Array[String](["散射物16×5", "治疗16"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_wood_wood_20"
+CardName = "花雨逐风"
+Description = "逐段随机 · 物伤16×5 → 回复16生命。"

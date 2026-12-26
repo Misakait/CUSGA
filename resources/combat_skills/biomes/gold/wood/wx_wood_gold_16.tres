@@ -1,0 +1,48 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/spore.tres" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r3"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/split.tres" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r6"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 55
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 1
+TargetScope = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Status = ExtResource("r2")
+TargetScope = 1
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r3")
+Status = ExtResource("r4")
+TargetScope = 1
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r3")
+Status = ExtResource("r2")
+TargetScope = 1
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("r5")
+Condition = 0
+StatusId = &"wx_might"
+Consume = false
+Bonus = SubResource("e4")
+
+[resource]
+script = ExtResource("r6")
+Element = 1
+TargetingType = 2
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e5")])
+CardId = "wx_wood_gold_16"
+CardName = "锈色菌落"
+Description = "全体 · 法伤55 → 施加孢毒1层 → 施加裂甲 → 【自身有武势时施加孢毒1层】。\n孢毒 每层每回合10木法伤，每2回合减1层，最多4层。裂甲 物防−60，2回合。"

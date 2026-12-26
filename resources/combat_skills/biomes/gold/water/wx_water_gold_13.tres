@@ -1,0 +1,49 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/chill.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r3"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/rush.tres" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r6"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r7"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+BaseDamage = 53
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 3
+TargetScope = 1
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r2")
+Status = ExtResource("r4")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r5")
+Operation = 2
+Amount = 1
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("r6")
+Condition = 0
+StatusId = &"wx_focus"
+Consume = false
+Bonus = SubResource("e4")
+
+[resource]
+script = ExtResource("r7")
+Element = 3
+TargetingType = 2
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e5")])
+CardId = "wx_water_gold_13"
+CardName = "流光凝滞"
+Description = "全体 · 施加寒意 → 法伤53 → 获得急流 → 【自身有灵息时抽1张牌】。\n寒意 速度−20，2回合。急流 速度+20，2回合。"

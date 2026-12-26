@@ -1369,6 +1369,7 @@ func _is_run_ending() -> bool:
 ## 实例化战斗场景并按需注入卡组与怪物数据。
 ##
 ## @param battle_deck 玩家本场战斗使用的技能卡组；为空时不覆盖战斗场景导出值。
+## 正式遭遇必须覆盖测试牌，空组交给 DeckManager 生成本场借用牌。独立调试场景不走这个入口。
 ## @param monsters 本场战斗生成的怪物数组；为空时不覆盖战斗场景导出值。
 ## @return 尚未加入场景树的战斗场景根节点。
 func _create_battle_instance(battle_deck: Array[Resource], monsters: Array[Resource]) -> Node:
@@ -1378,8 +1379,7 @@ func _create_battle_instance(battle_deck: Array[Resource], monsters: Array[Resou
 	var loot_collector: Node = BATTLE_LOOT_COLLECTOR.new()
 	loot_collector.call("Configure", _board_controller, _player_char)
 	battle_instance.add_child(loot_collector)
-	if battle_deck != null and battle_deck.size() > 0:
-		battle_instance.set("starting_deck_data", battle_deck)
+	battle_instance.set("starting_deck_data", battle_deck)
 	if monsters != null and monsters.size() > 0:
 		battle_instance.set("starting_monster_data", monsters)
 

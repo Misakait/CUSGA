@@ -1,0 +1,44 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/earth_icon.svg" id="r1"]
+[ext_resource type="Script" path="res://core/combat/buffs/shield_status_data.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_shield_card_effect.gd" id="r3"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/wall.tres" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r6"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r7"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Id = &"wx_shield"
+DisplayName = "护盾"
+Description = "下回合开始时消失。"
+Icon = ExtResource("r1")
+DefaultShieldAmount = 40
+InitOwnerTurnDuration = 1
+DurationTickTiming = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+ShieldStatus = SubResource("e1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r5")
+Status = ExtResource("r4")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r6")
+Condition = 7
+Threshold = 50
+Bonus = SubResource("e3")
+
+[resource]
+script = ExtResource("r7")
+Element = 4
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e2"), SubResource("e4")])
+CardId = "wx_earth_earth_03"
+CardName = "砾岩铠"
+Description = "自身 · 获得40护盾 → 【剩余能量≥50时获得石肤】。\n护盾 下回合开始时消失。石肤 双防+55，2回合。"

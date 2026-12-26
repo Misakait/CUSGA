@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/wood_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_19.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 5
+Skill = ExtResource("r3")
+cost = 35
+CardTags = Array[String](["治疗40", "护盾18"])
+CardCategory = 2
+CardIcon = ExtResource("r2")
+CardId = "wx_wood_wood_19"
+CardName = "百草回春"
+Description = "自身 · 回复40生命 → 获得18护盾 → 【自身生命≤50%时抽2张牌】。\n护盾 下回合开始时消失。"

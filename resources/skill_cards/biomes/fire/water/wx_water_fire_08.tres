@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/water_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/fire/water/wx_water_fire_08.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 3
+Skill = ExtResource("r3")
+cost = 35
+CardTags = Array[String](["全体物46", "浸透"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_water_fire_08"
+CardName = "赤潮"
+Description = "全体 · 物伤46 → 施加浸透 → 【仅剩1名敌人时造成法伤20】。\n浸透 法抗−60，2回合。"

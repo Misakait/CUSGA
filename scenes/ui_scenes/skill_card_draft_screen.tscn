@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dm43363dca5gp" path="res://core/gameflow/run_start_skill_card_draft.gd" id="1_kony2"]
 [ext_resource type="PackedScene" uid="uid://ca8m4rlwkbbvq" path="res://scenes/skill_card_scenes/SkillCard.tscn" id="2_5e8co"]
+[ext_resource type="Theme" path="res://res/theme/pause_menu.tres" id="3_draft_theme"]
 
 [node name="SkillCardDraftScreen" type="Control" unique_id=397584942]
 process_mode = 3
@@ -23,18 +24,23 @@ color = Color(0, 0, 0, 0.65)
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
+theme = ExtResource("3_draft_theme")
 theme_override_constants/separation = 18
 alignment = 1
 
 [node name="TitleLabel" type="Label" parent="Content" unique_id=1220742296]
+custom_minimum_size = Vector2(0, 86)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "开局技能卡抽取"
+theme_override_colors/font_color = Color(1, 0.933, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.105, 0.07, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 36
+text = "选择开局技能"
 horizontal_alignment = 1
 
 [node name="CardsContainer" type="HBoxContainer" parent="Content" unique_id=1034125010]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 28
 alignment = 1
 
 [node name="HintLabel" type="Label" parent="Content" unique_id=606609551]
@@ -43,8 +49,18 @@ theme_override_font_sizes/font_size = 20
 text = "已选 0/2"
 horizontal_alignment = 1
 
-[node name="ConfirmButton" type="Button" parent="Content" unique_id=1359550291]
+[node name="EquipChoice" type="CheckButton" parent="Content"]
+custom_minimum_size = Vector2(208, 40)
 layout_mode = 2
 size_flags_horizontal = 4
+button_pressed = true
+text = "直接编入卡组"
+tooltip_text = "取消勾选则放入背包"
+
+[node name="ConfirmButton" type="Button" parent="Content" unique_id=1359550291]
+custom_minimum_size = Vector2(208, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PausePrimary"
 disabled = true
 text = "确认"

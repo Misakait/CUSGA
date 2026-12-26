@@ -1,0 +1,37 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/rush.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/earth_icon.svg" id="r3"]
+[ext_resource type="Script" path="res://core/combat/buffs/shield_status_data.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_shield_card_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r6"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r4")
+Id = &"wx_shield"
+DisplayName = "护盾"
+Description = "下回合开始时消失。"
+Icon = ExtResource("r3")
+DefaultShieldAmount = 36
+InitOwnerTurnDuration = 1
+DurationTickTiming = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r5")
+ShieldStatus = SubResource("e2")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r6")
+Element = 3
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e3")])
+CardId = "wx_water_water_09"
+CardName = "冰帆"
+Description = "自身 · 获得急流 → 获得36护盾。\n急流 速度+20，2回合。护盾 下回合开始时消失。"

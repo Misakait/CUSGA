@@ -36,6 +36,19 @@ class CardTableSyncSafetyTests(unittest.TestCase):
         """加载被测模块一次，避免每个用例重复解析大型同步脚本。"""
         cls.sync_module = load_sync_module()
 
+    def test_multiline_skill_description_round_trip(self) -> None:
+        """同一技能经过重复回写和导出，换行以及反斜线均须保留。"""
+        # 同时保留多行说明与转义内容，覆盖正则替换模板会二次解释的字符。
+        description = "先获得护盾。\n再抽1张牌。\\1"
+        # 最小资源只保留根属性，确保第二次操作仍然只有一条说明。
+        text = '[resource]\nDescription = "旧说明"\n'
+        for _ in range(2):
+            text = self.sync_module.replace_or_add_resource_property(
+                text, "Description", self.sync_module.godot_string(description)
+            )
+            self.assertEqual(len(text.splitlines()), 2)
+            self.assertEqual(self.sync_module.parse_scalar(text, "Description"), description)
+
     def test_managed_resource_path_rejects_directory_escape(self) -> None:
         """表格路径不能借由 `..` 越出受管资源目录。"""
         with tempfile.TemporaryDirectory() as temporary_directory:

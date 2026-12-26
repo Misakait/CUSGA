@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/water_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/wood/water/wx_water_wood_01.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 3
+Skill = ExtResource("r3")
+cost = 10
+CardTags = Array[String](["法伤16", "浸透"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_water_wood_01"
+CardName = "滴水穿石"
+Description = "单体 · 法伤16 → 施加浸透。\n浸透 法抗−60，2回合。"

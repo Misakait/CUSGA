@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/water_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/fire/water/wx_water_fire_19.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 5
+Skill = ExtResource("r3")
+cost = 45
+CardTags = Array[String](["全体法55", "灼烧"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_water_fire_19"
+CardName = "冰火潮生"
+Description = "全体 · 法伤55 → 施加灼烧1层 → 施加寒意 → 【剩余能量≤30时抽2张牌】 → 【剩余能量≥50时施加浸透】。\n灼烧 每层每回合16火法伤，每回合减1层，最多4层。寒意 速度−20，2回合。浸透 法抗−60，2回合。"

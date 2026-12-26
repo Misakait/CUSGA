@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r2"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 13
+HitCount = 4
+HitTargetMode = 1
+Type = 0
+Element = 2
+TargetScope = 2
+
+[resource]
+script = ExtResource("r2")
+Element = 2
+TargetingType = 5
+Effects = Array[Resource]([SubResource("e1")])
+CardId = "wx_metal_wood_11"
+CardName = "连珠"
+Description = "逐段随机 · 物伤13×4。"

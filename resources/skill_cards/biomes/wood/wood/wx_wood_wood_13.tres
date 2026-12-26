@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/wood_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/wood/wood/wx_wood_wood_13.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 4
+Skill = ExtResource("r3")
+cost = 25
+CardTags = Array[String](["孢毒", "缠藤"])
+CardCategory = 2
+CardIcon = ExtResource("r2")
+CardId = "wx_wood_wood_13"
+CardName = "寄生草"
+Description = "单体 · 施加孢毒1层 → 施加缠藤 → 回复14生命。\n孢毒 每层每回合10木法伤，每2回合减1层，最多4层。缠藤 双攻−25，2回合。"

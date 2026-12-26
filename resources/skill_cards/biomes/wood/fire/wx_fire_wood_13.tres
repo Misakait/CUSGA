@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/fire_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/wood/fire/wx_fire_wood_13.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 4
+Skill = ExtResource("r3")
+cost = 20
+CardTags = Array[String](["物伤58", "失血18"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_fire_wood_13"
+CardName = "焚身拳"
+Description = "单体 · 失去18生命（至少留1） → 物伤58。"

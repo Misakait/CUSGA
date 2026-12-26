@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/wood_icon.svg" id="r1"]
+[ext_resource type="Script" path="res://core/combat/buffs/burn_status_data.gd" id="r2"]
+
+[resource]
+script = ExtResource("r2")
+Id = &"wx_spore"
+DisplayName = "孢毒"
+Description = "每层每回合10木法伤，每2回合减1层，最多4层"
+Icon = ExtResource("r1")
+MaxStacks = 4
+Policy = 0
+DurationTickTiming = 1
+InitOwnerTurnDuration = 2
+DamagePerStack = 10
+DamageType = 1
+Element = 1
+DamageModifiers = 0

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/water_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/wood/water/wx_water_wood_03.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 3
+Skill = ExtResource("r3")
+cost = 15
+CardTags = Array[String](["法伤21", "寒意"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_water_wood_03"
+CardName = "霜指"
+Description = "单体 · 法伤21 → 施加寒意。\n寒意 速度−20，2回合。"

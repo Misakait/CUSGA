@@ -172,7 +172,9 @@ const GD_FUNCTIONS: Array[String] = [
 	"func _apply_gdscript_ops(",
 	"func _enter_combat(battle_deck: Array[Resource], monsters: Array[Resource]) -> bool:",
 	"func _on_battle_ended(is_victory: bool, battle_instance: Node) -> void:",
-	"func _run_screen_transition(method_name: String, completed_signal: StringName) -> void:",
+	"func _create_battle_instance(battle_deck: Array[Resource], monsters: Array[Resource]) -> Node:",
+	"func _configure_battle_background(battle_instance: Node, map_scene_path: String) -> void:",
+	"func _run_screen_transition(method_name: String, completed_signal: StringName, arguments: Array = []) -> void:",
 ]
 
 ## 旧 C# 垫片必须继续提供的公开与私有成员。
@@ -206,8 +208,6 @@ const SHARED_TEXTS: Array[String] = [
 	"Checking gathering encounter for tag: ",
 	"[WorldCombatScenePresenter] Entering Combat!",
 	"[WorldCombatScenePresenter] Combat Ended! Victory: ",
-	"无法加载战斗背景解析器：",
-	"战斗背景解析器缺少 DuplicateCurrentBackground 协议。",
 ]
 
 
@@ -384,7 +384,7 @@ func test_cross_language_boundaries() -> void:
 
 	# 过场按稳定方法名与完成信号名驱动，且先连接再发起，避免极短动画丢信号。
 	assert_true(
-		coordinator.contains("_run_screen_transition(\"fade_out\", &\"fade_complete\")"),
+		coordinator.contains("_run_screen_transition(\"fade_out\", &\"fade_complete\", [true])"),
 		"淡出必须等待 fade_complete 信号。"
 	)
 	assert_true(
@@ -395,6 +395,37 @@ func test_cross_language_boundaries() -> void:
 		coordinator.contains("_screen_transitions.connect(completed_signal, on_completed, CONNECT_ONE_SHOT)"),
 		"过场完成信号必须先建立一次性连接再发起动画。"
 	)
+	# 生产背景已经改为战斗场景自身读取房间路径，不再调用旧版背景复制器。
+	assert_true(coordinator.contains("_screen_transitions.callv(method_name, arguments)"), "过场参数必须传给实际动画。")
+	assert_true(coordinator.contains("_configure_battle_background(battle_instance, map_scene_path)"), "战斗必须使用遭遇所在房间。")
+	assert_true(coordinator.contains('background.call("configure_for_map", map_scene_path)'), "必须调用场景背景组件的地图协议。")
+
+
+## 通过真实战斗预制场景验证空组、补牌与超额出战，不进入地图、不扣库存。
+## 无参数，无返回值，检查每一场的卡组副本与原组身份。
+func test_encounter_deck_never_inherits_debug_cards() -> void:
+	# 未入树实例可独立创建战斗，测试不订阅真实玩家信号。
+	var coordinator: Node = track(load(COORDINATOR_GD).new())
+	# 末图牌不会出现在首图借牌中，可以精确统计带入重复牌的数量。
+	var owned: Resource = load("res://resources/skill_cards/biomes/gold/metal/wx_metal_gold_19.tres")
+	# 保留场景自带的怪物配置，验证卡组是否独立覆盖。
+	var enemies: Array[Resource] = []
+	for amount in [0, 2, 10, 14]:
+		# 同一资源可在出战区出现多次，禁止去重和截短。
+		var cards: Array[Resource] = []
+		for index in amount:
+			cards.append(owned)
+		# 战斗场景入树前就必须完成玩家卡组注入。
+		var battle: Node = track(coordinator._create_battle_instance(cards, enemies))
+		assert_eq(battle.starting_deck_data, cards, "空卡组也要覆盖调试牌")
+		# 使用场景实例的借牌配置检查实际补足规则。
+		var deck: Node = battle.get_node("DeckManager")
+		deck.initialize_deck(battle.starting_deck_data)
+		assert_eq(deck.draw_pile_data.size(), maxi(10, amount), "补到十张，不限制大卡组")
+		assert_eq(deck.draw_pile_data.count(owned), amount, "原有牌必须逐张保留")
+		assert_eq(cards.size(), amount, "借牌只写入本场副本")
+		for card: Resource in deck.draw_pile_data:
+			assert_true(card == owned or (card.resource_path.contains("/biomes/wood/") and card.StarLevel == 3), "只能借木境三星卡")
 
 
 ## 验证旧 C# 垫片仍是完整实现，没有被掏空成空壳。

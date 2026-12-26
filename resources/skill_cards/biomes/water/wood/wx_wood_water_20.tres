@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/wood_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/water/wood/wx_wood_water_20.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 5
+Skill = ExtResource("r3")
+cost = 30
+CardTags = Array[String](["残血返24", "治疗46"])
+CardCategory = 2
+CardIcon = ExtResource("r2")
+CardId = "wx_wood_water_20"
+CardName = "朝露还魂"
+Description = "自身 · 【自身生命≤50%时返还24能量】 → 回复46生命 → 抽2张牌。"

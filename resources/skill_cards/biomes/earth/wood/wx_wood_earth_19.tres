@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/wood_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/earth/wood/wx_wood_earth_19.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 5
+Skill = ExtResource("r3")
+cost = 45
+CardTags = Array[String](["散射物21×5", "低能量愈24"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_wood_earth_19"
+CardName = "千叶化刃"
+Description = "逐段随机 · 物伤21×5 → 【剩余能量≤30时回复24生命】。"

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/wood_icon.svg" id="r1"]
+[ext_resource type="Script" path="res://core/combat/status/attribute_modifier_data.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/buffs/attribute_modifier_status_data.gd" id="r3"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Type = 0
+Mode = 0
+ValuePerStack = -25
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Type = 2
+Mode = 0
+ValuePerStack = -25
+
+[resource]
+script = ExtResource("r3")
+Id = &"wx_bind"
+DisplayName = "缠藤"
+Description = "双攻−25，2回合"
+Icon = ExtResource("r1")
+MaxStacks = 1
+Policy = 0
+DurationTickTiming = 1
+InitOwnerTurnDuration = 2
+Modifiers = Array[Resource]([SubResource("e1"), SubResource("e2")])

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/wall.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r4"]
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/earth_icon.svg" id="r5"]
+[ext_resource type="Script" path="res://core/combat/buffs/shield_status_data.gd" id="r6"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_shield_card_effect.gd" id="r7"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r8"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Operation = 2
+Amount = 2
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+Condition = 0
+StatusId = &"wx_shield"
+Consume = false
+Bonus = SubResource("e2")
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r6")
+Id = &"wx_shield"
+DisplayName = "护盾"
+Description = "下回合开始时消失。"
+Icon = ExtResource("r5")
+DefaultShieldAmount = 16
+InitOwnerTurnDuration = 1
+DurationTickTiming = 0
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("r7")
+ShieldStatus = SubResource("e4")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r8")
+Element = 4
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e3"), SubResource("e5")])
+CardId = "wx_earth_earth_15"
+CardName = "沉积"
+Description = "自身 · 获得石肤 → 【自身有护盾时抽2张牌】 → 获得16护盾。\n石肤 双防+55，2回合。护盾 下回合开始时消失。"

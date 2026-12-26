@@ -1,0 +1,41 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r3"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 28
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 3
+TargetScope = 1
+SecondaryDamageMultiplier = 0.5
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Condition = 1
+StatusId = &"wx_soak"
+Consume = false
+Bonus = SubResource("e1")
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r1")
+BaseDamage = 68
+HitCount = 1
+HitTargetMode = 0
+Type = 1
+Element = 3
+TargetScope = 1
+SecondaryDamageMultiplier = 0.5
+
+[resource]
+script = ExtResource("r3")
+Element = 3
+TargetingType = 6
+Effects = Array[Resource]([SubResource("e2"), SubResource("e3")])
+CardId = "wx_water_fire_05"
+CardName = "极沸"
+Description = "扩散（邻位半伤，减益仅主目标） · 【主目标有浸透时造成法伤28】 → 法伤68。"

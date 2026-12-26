@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://d1ln6w8iaa4px" path="res://resources/item/card/skill_card_data.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://res/skillcard/earth_skill_card.png" id="r2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/biomes/water/earth/wx_earth_water_07.tres" id="r3"]
+
+[resource]
+script = ExtResource("r1")
+StarLevel = 3
+Skill = ExtResource("r3")
+cost = 30
+CardTags = Array[String](["全体法29", "寒意"])
+CardCategory = 1
+CardIcon = ExtResource("r2")
+CardId = "wx_earth_water_07"
+CardName = "浅滩陷足"
+Description = "全体 · 法伤29 → 施加寒意 → 【自身生命≤50%时获得24护盾】。\n寒意 速度−20，2回合。护盾 下回合开始时消失。"
