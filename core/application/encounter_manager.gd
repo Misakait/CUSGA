@@ -107,7 +107,9 @@ func ResolveGatheringEncounter(
 			if monsters.is_empty():
 				return _none_result()
 			# 只替换单怪，原有编队必须作为整体保留。抽取失败也不再做一次遇敌判定。
-			if bestiary != null and monsters.size() == 1:
+			if bestiary != null and monsters.size() == 1 and (
+				not bestiary.legacy_habitats.has(tag) or bestiary.includes_rule(tag, monsters)
+			):
 				# 只读资源由后续倍率入口复制，不能直接覆盖 GatheringRules。
 				var visitor: Resource = bestiary.pick_gathering(tag, is_night)
 				if visitor != null:
@@ -132,6 +134,9 @@ func list_immediate_choices(tag: StringName) -> Array[Dictionary]:
 		var rule: Resource = GatheringRules[index]
 		if rule == null or _read_string_name(rule, "TriggerTag") != tag:
 			continue
+		# 旧单怪已经作为完整原组出现，不能让三个后备入口占第二份菜单名额。
+		if bestiary != null and bestiary.includes_rule(tag, _read_monster_array(rule, "MonsterToSpawn")):
+			continue
 		# 名称只用于界面展示，身份由当前运行中的组号指定。
 		var names: PackedStringArray = []
 		for monster: Resource in _read_monster_array(rule, "MonsterToSpawn"):
@@ -150,8 +155,13 @@ func ResolveImmediateEncounter(choice: String = "") -> RefCounted:
 	# 先排除空配置，保证存在可用怪物时每次点击都能得到完整的一组遭遇。
 	var candidates: Array[Resource] = []
 	for rule: Resource in GatheringRules:
-		if rule != null and not _read_monster_array(rule, "MonsterToSpawn").is_empty():
-			candidates.append(rule)
+		if rule == null:
+			continue
+		# 原组路径已由图鉴计票，这里只保留额外自定义规则和多人编队。
+		var group: Array = _read_monster_array(rule, "MonsterToSpawn")
+		if group.is_empty() or (bestiary != null and bestiary.includes_rule(_read_string_name(rule, "TriggerTag"), group)):
+			continue
+		candidates.append(rule)
 	if bestiary != null:
 		# 调试入口不用昼夜权重，每个新怪和每个原有组都占一票。
 		var visitor: Resource = bestiary.pick_immediate(candidates.size())

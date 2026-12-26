@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/market/market_stock.gd" id="stock"]
+[ext_resource type="Resource" path="res://items/items/branch.tres" id="branch"]
+[ext_resource type="Resource" path="res://items/items/littlerock.tres" id="stone"]
+[ext_resource type="Resource" path="res://items/items/fish.tres" id="fish"]
+[ext_resource type="Resource" path="res://resources/content/items/water_coral.tres" id="water_coral"]
+[ext_resource type="Resource" path="res://resources/content/items/water_pearl.tres" id="water_pearl"]
+[ext_resource type="Resource" path="res://resources/content/items/water_silk.tres" id="water_silk"]
+[ext_resource type="Resource" path="res://resources/content/items/water_glue.tres" id="water_glue"]
+[ext_resource type="Resource" path="res://resources/content/items/water_kelp.tres" id="water_kelp"]
+[ext_resource type="Resource" path="res://resources/content/items/water_icejade.tres" id="water_icejade"]
+[ext_resource type="Resource" path="res://resources/content/items/water_driftwood.tres" id="water_driftwood"]
+[ext_resource type="Resource" path="res://resources/content/items/water_silverfish.tres" id="water_silverfish"]
+
+[resource]
+script = ExtResource("stock")
+region_name = "水境"
+region_dir = "res://scenes/map_scenes/map_env/water/"
+market_scene = "res://scenes/map_scenes/map_env/water/market/abyss_sea_market.tscn"
+materials = Array[Resource]([ExtResource("branch"), ExtResource("stone"), ExtResource("fish"), ExtResource("water_coral"), ExtResource("water_pearl"), ExtResource("water_silk"), ExtResource("water_glue"), ExtResource("water_kelp"), ExtResource("water_icejade"), ExtResource("water_driftwood"), ExtResource("water_silverfish")])

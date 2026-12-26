@@ -30,6 +30,8 @@ const TIME_SYSTEM_PATH: NodePath = ^"/root/TimeSystem"
 const BATTLE_SCENE_PATH: String = "res://scenes/battle_scenes/battle.tscn"
 ## 战斗期间暂存怪物掉落，胜利后交给世界棋盘。
 const BATTLE_LOOT_COLLECTOR: GDScript = preload("res://core/gameflow/battle_loot_collector.gd")
+## 主动放下物品时的最大侧向偏移，单位世界像素，保持物品可见且仍在拾取圈内。
+const DROP_OFFSET_LIMIT: float = 42.0
 ## 战斗场景的结束信号名。
 const BATTLE_ENDED_SIGNAL: StringName = &"battle_ended"
 ## 怪物数据的跨语言字段协议：C# MonsterData 为 [Export]，GDScript monster_data.gd 为 @export。
@@ -64,6 +66,8 @@ const FLOATING_TEXT_PATH: NodePath = ^"/root/FloatingText"
 const OUT_OF_RANGE_TEXT: String = "距离不够！"
 ## 飘字服务的公开入口方法名；动态协议名集中定义，避免字符串散落到调用点。
 const FLOATING_TEXT_SHOW_AT_TARGET: StringName = &"show_at_target"
+## 胜利成长的暖金色飘字，沿用地图提示时长，不增加结束回合的等待时间。
+const EXPERIENCE_TEXT_COLOR := Color("ffde78")
 
 ## 失败提示的正文色，与服务 `DEFAULT_TEXT_COLOR` 同值。
 ##
@@ -178,6 +182,8 @@ var _is_transitioning: bool = false
 var _battle_result_ready: bool = false
 ## 最近一次战斗结果（胜利为 true）。
 var _battle_result: bool = false
+## 同步落地及清空原格期间锁住重复请求，防止库存或棋盘回调重入。
+var _dropping_stack: bool = false
 
 
 ## 返回局外操作是否可用；无参数，战斗、过场或暂停时返回 false。
@@ -185,6 +191,43 @@ var _battle_result: bool = false
 func CanUseWorld() -> bool:
 	return is_inside_tree() and not get_tree().paused and not _is_transitioning \
 		and is_instance_valid(_board_controller) and (_board_controller as CanvasItem).is_visible_in_tree()
+
+
+## 核验背包快照后放到脚边。参数为背包格号和选中时的完整堆叠副本，成功转移返回 true。
+func TryDropInventoryStack(index: int, expected: RefCounted) -> bool:
+	if _dropping_stack or not CanUseWorld() or _is_run_ending() or is_instance_valid(_active_battle):
+		return false
+	if not is_instance_valid(_player_char) or not is_instance_valid(_gameplay_port) \
+			or not is_instance_valid(_loot_store) or not _board_controller.has_method("PlacePlayerDrop"):
+		return false
+	# 仅接受正式局内物品栏，装备栏、出战区和局外仓库都不能直接放下。
+	var inventory: Node = _gameplay_port.get("PlayerInventory")
+	if not is_instance_valid(inventory) or not _matches_drop_source(inventory, index, expected):
+		return false
+	_dropping_stack = true
+	# 物品立刻在脚边出现。偏移必须小于拾取半径，离开后重新靠近才允许拾取。
+	var offset := minf(DROP_OFFSET_LIMIT, AutoPickupRange * 0.7)
+	# 先建卡再扣库存，房间或视图缺失时无需回滚玩家的数据。
+	var card: Node2D = _board_controller.call("PlacePlayerDrop", expected.call("Duplicate"), _player_char.global_position, offset)
+	# 建卡会发出同步信号，提交前再次核对数量、装备词条及原格物品。
+	var moved: bool = is_instance_valid(card) and _matches_drop_source(inventory, index, expected) \
+			and bool(inventory.call("TryClearStackAt", index))
+	if not moved and is_instance_valid(card):
+		_loot_store.call("RemoveLoot", card.get("RoomPosition"), card.get("LootId"))
+		_board_controller.call("RemoveCard", card)
+	_dropping_stack = false
+	return moved
+
+
+## 选择后若发生整理、合并或换装，不可把新物品误当作原物品。
+func _matches_drop_source(inventory: Node, index: int, expected: RefCounted) -> bool:
+	if expected == null or expected.get("Item") == null or not inventory.call("IsValidSlotIndex", index):
+		return false
+	# 背包格对象会被复用，因此必须按值比较整组物品。
+	var current: RefCounted = inventory.call("GetStackAt", index)
+	return current != null and current.get("Item") == expected.get("Item") \
+			and int(current.get("Amount")) == int(expected.get("Amount")) \
+			and current.get("RolledAttributes") == expected.get("RolledAttributes")
 
 
 ## 进入场景树时解析导出路径、连接棋盘与遭遇/时间信号。
@@ -632,6 +675,11 @@ func _process_auto_pickup() -> void:
 		if not (card_variant is Node2D):
 			continue
 		var card: Node2D = card_variant
+		# 主动丢下的卡必须先离开拾取范围。普通掉落仍可在腾出空格后原地拾取。
+		if is_instance_valid(card) and card.has_meta(&"wait_for_departure"):
+			if not _is_loot_within_auto_pickup_range(card):
+				card.remove_meta(&"wait_for_departure")
+			continue
 		if not _should_auto_pickup(card):
 			continue
 		var stack: RefCounted = _read_ref_counted_property(card, "GetLootStackOrNull")
@@ -656,7 +704,7 @@ func _is_loot_card(card: Node2D) -> bool:
 ## @param card 待判定的棋盘卡视图。
 ## @return 是掉落卡、仍可拾取且玩家在 AutoPickupRange 内时为 true。
 func _should_auto_pickup(card: Node2D) -> bool:
-	if not is_instance_valid(card):
+	if not is_instance_valid(card) or card.has_meta(&"wait_for_departure"):
 		return false
 	if not _is_loot_card(card):
 		return false
@@ -735,7 +783,7 @@ func _handle_loot_card_pickup(card: Node2D, stack: RefCounted) -> void:
 		return
 	var settlement: Node = get_node_or_null("/root/SettlementManager")
 	var item: Resource = stack.get("Item")
-	if settlement != null and item != null:
+	if settlement != null and item != null and not card.has_meta(&"player_drop"):
 		# 成功拾取只记录统计；资格和实际带出始终由选择入口控制。
 		settlement.call("record_resource", str(item.get("CardId")), int(stack.get("Amount")))
 	var loot_id: int = int(card.get("LootId")) if card.has_method("SetRoomIdentity") else -1
@@ -1349,6 +1397,9 @@ func _enter_combat_and_wait_for_result(
 ## @param battle_instance 结束的战斗场景实例。
 ## @return 无返回值。
 func _on_battle_ended(is_victory: bool, battle_instance: Node) -> void:
+	# 同一场过渡中的重复通知和上一场迟到的通知都不能触发第二次奖励。
+	if not is_instance_valid(battle_instance) or battle_instance != _active_battle:
+		return
 	var settlement: Node = get_node_or_null("/root/SettlementManager")
 	if not is_victory and settlement != null:
 		# 战斗失败可能先于全局死亡事件；两入口使用同一编号与结束门禁去重。
@@ -1362,6 +1413,8 @@ func _on_battle_ended(is_victory: bool, battle_instance: Node) -> void:
 		return
 
 	_is_transitioning = true
+	# 活怪列表在阵亡时就会减少，必须在释放战斗场景前保存完整的初始阵容。
+	var opponents: Variant = battle_instance.get("starting_monster_data") if is_victory else null
 	print("[WorldCombatScenePresenter] Combat Ended! Victory: %s" % str(is_victory))
 	await _fade_out()
 	if _is_run_ending():
@@ -1383,9 +1436,31 @@ func _on_battle_ended(is_victory: bool, battle_instance: Node) -> void:
 	var save_manager: Node = get_node_or_null("/root/SaveManager")
 	if save_manager != null:
 		save_manager.call("resume_run_after_battle")
+	# 战斗场景也有供独立运行的玩家实体。等它退场后再发经验，让地图上的玩家领取属性点。
+	if is_victory and opponents is Array and settlement != null and settlement.call("is_run_active"):
+		_grant_victory_experience(opponents)
 	_is_transitioning = false
 	_battle_result = is_victory
 	_battle_result_ready = true
+
+
+## 每场胜利只结算一次。返回地图再提示经验和升级，失败或满级不展示空奖励。
+func _grant_victory_experience(opponents: Array) -> void:
+	# 等级系统负责档位、曲线和点数，本层只负责结算时机及地图反馈。
+	var levels: Node = get_node_or_null("/root/PlayerLevel")
+	if levels == null:
+		return
+	# 发放前等级用于区分普通经验与升级反馈。
+	var before: int = levels.call("GetLevel")
+	# 实际入账的本战经验值，满级或空阵容返回零。
+	var earned: int = levels.call("AddVictoryExperience", opponents)
+	if earned <= 0 or not is_instance_valid(_player_char) or not is_instance_valid(_floating_text):
+		return
+	# 合并相同战斗的提示，避免与采集所得的飘字竞争位置。
+	var notice: String = "经验 +%d" % earned
+	if int(levels.call("GetLevel")) > before:
+		notice += "  升至 %d 级" % int(levels.call("GetLevel"))
+	_floating_text.call(FLOATING_TEXT_SHOW_AT_TARGET, _player_char, notice, EXPERIENCE_TEXT_COLOR)
 
 
 ## 无参数；返回轮回流程是否已接管本局，防止异步战斗回调恢复输入。

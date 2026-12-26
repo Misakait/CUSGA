@@ -53,15 +53,30 @@ func MaxCraftableQuantity(inventory: Variant, recipe: Variant) -> int:
 	if max_by_materials <= 0 or max_by_materials == 2147483647:
 		return 0
 
-	var low: int = 0
-	var high: int = max_by_materials
-	while low < high:
-		var middle: int = low + ((high - low + 1) / 2)
-		if CanCraft(inventory, recipe, middle):
-			low = middle
-		else:
-			high = middle - 1
-	return low
+	# 满包时 1 批可能放不下，2 批却刚好用完一组原料。不能二分“是否能制作”。
+	# 每次先按上界模拟扣料。少做只会保留更多原料，可用空间不会比本次大，
+	# 所以可直接跳到本次空间容纳的批数，不用逐份试遍几千份原料。
+	# 成品资源来自当前配方，只读，受库存准入限制。
+	var output_item: Resource = _get_resource(recipe, "OutputItem")
+	if not inventory.has_method("CanStore") or not bool(inventory.call("CanStore", output_item)):
+		return 0
+	# 每批成品数量在配方校验时已限定为正数。
+	var per_batch: int = int(_get_property(recipe, "OutputAmount", 0))
+	# 上界同时受材料量和库存协议的数量上限约束，失败时严格递减。
+	var high: int = mini(max_by_materials, 2147483647 / per_batch)
+	while high > 0:
+		# 每次从真实库存重新复制，不能在上次扣料结果上继续扣。
+		var slots: Array = _copy_virtual_slots(inventory)
+		# 当前上界需要的原料，沿用重复材料合并和溢出检查。
+		var required: Dictionary = TryBuildRequirements(recipe, high)
+		if required.is_empty() or not _virtual_remove(slots, required):
+			return 0
+		# 空位和已有同类堆叠合计可接收的完整批数，向下取整。
+		var fits: int = _virtual_capacity(slots, output_item) / per_batch
+		if fits >= high:
+			return high
+		high = fits
+	return 0
 
 
 ## 执行一次合成，并把失败原因写入 LastFailureReason。
@@ -282,28 +297,20 @@ func _virtual_remove(slots: Array, requirements: Dictionary) -> bool:
 
 ## 在虚拟槽位中先填同物品堆叠，再填空槽位。
 func _virtual_can_add(slots: Array, item: Resource, amount: int) -> bool:
-	var remaining: int = amount
+	return amount > 0 and _virtual_capacity(slots, item) >= amount
+
+
+## 统计扣料后同类堆叠与空格合计容纳的件数。只读虚拟库存，供单批和最大批量共用。
+func _virtual_capacity(slots: Array, item: Resource) -> int:
+	# 每格上限取自成品资源，无效成品无法入包。
 	var max_stack: int = _max_stack_size(item)
-	if item == null or remaining <= 0 or max_stack <= 0:
-		return false
+	if item == null or max_stack <= 0:
+		return 0
+	# 从零开始合计尚能装入的件数，异常超量的旧堆叠不占其它格的容量。
+	var available: int = 0
 	for slot: Dictionary in slots:
-		if slot["Item"] == null or not _same_item(slot["Item"], item):
-			continue
-		var available: int = max_stack - int(slot["Amount"])
-		if available <= 0:
-			continue
-		var added: int = mini(available, remaining)
-		slot["Amount"] = int(slot["Amount"]) + added
-		remaining -= added
-		if remaining <= 0:
-			return true
-	for slot: Dictionary in slots:
-		if slot["Item"] != null:
-			continue
-		var added: int = mini(max_stack, remaining)
-		slot["Item"] = item
-		slot["Amount"] = added
-		remaining -= added
-		if remaining <= 0:
-			return true
-	return remaining <= 0
+		if slot["Item"] == null:
+			available += max_stack
+		elif _same_item(slot["Item"], item):
+			available += maxi(0, max_stack - int(slot["Amount"]))
+	return available

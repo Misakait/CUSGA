@@ -8,22 +8,49 @@
 [ext_resource type="Script" path="res://resources/stats/starting_stats.gd" id="csv_stats_script"]
 [ext_resource type="Resource" path="res://resources/content/drops/tree_gulinshuren.tres" id="content_drop_pool"]
 
+
+
+[ext_resource type="Resource" path="res://resources/combat_skills/wood_phys_cangtengci.tres" id="csv_skill_1"]
+[ext_resource type="Resource" path="res://resources/combat_skills/wood_phys_chouzhi.tres" id="csv_skill_2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/wood_phys_gumuhanshanyue.tres" id="csv_skill_3"]
+[ext_resource type="Resource" path="res://resources/combat_skills/wood_phys_manzhijiao.tres" id="csv_skill_4"]
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_1"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_1")
+VisibleInPreview = true
+
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_2"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_2")
+VisibleInPreview = true
+
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_3"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_3")
+VisibleInPreview = true
+
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_4"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_4")
+VisibleInPreview = true
+
 [sub_resource type="Resource" id="CSV_MonsterSkillSet"]
 script = ExtResource("csv_set_script")
-Skills = Array[ExtResource("csv_entry_script")]([])
+Skills = Array[Resource]([SubResource("CSV_MonsterSkillEntry_1"), SubResource("CSV_MonsterSkillEntry_2"), SubResource("CSV_MonsterSkillEntry_3"), SubResource("CSV_MonsterSkillEntry_4")])
+base_damage_bonus = 7
 [sub_resource type="Resource" id="CSV_StartingStats"]
 script = ExtResource("csv_stats_script")
-BasePhysAtk = 120.0
+BasePhysAtk = 77.0
 PhysAtkGrowth = 25.0
-BasePhysDef = 220.0
+BasePhysDef = 67.0
 PhysDefGrowth = 20.0
-BaseMagPower = 160.0
+BaseMagPower = 61.0
 MagPowerGrowth = 30.0
-BaseMagResist = 280.0
+BaseMagResist = 48.0
 MagResistGrowth = 20.0
-BaseSpeed = 115.0
+BaseSpeed = 69.0
 SpeedGrowth = 5.0
-BaseMaxHealth = 1000.0
+BaseMaxHealth = 533.0
 MaxHealthGrowth = 0.0
 BaseFixedPhysPenetration = 0.0
 FixedPhysPenetrationGrowth = 0.0

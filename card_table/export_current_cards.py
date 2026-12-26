@@ -1113,7 +1113,11 @@ def monster_skill_paths(text: str) -> list[str]:
     """有招式循环的怪物保留技能槽序号。旧随机技能表沿用原排序。"""
     # 从条目解析对应技能，改名、换招或重排外部资源声明都不会改变编号。
     resources = parse_resource_paths(text)
-    if parse_scalar_in_subresource(text, "CSV_MonsterSkillSet", "action_order"):
+    # 同一旧资源可能同时保留迁移前的技能组。只读取当前绑定的条目，避免已移除技能又被反向写回。
+    active = parse_scalar(text, "SkillSet")
+    if active == 'SubResource("CSV_MonsterSkillSet")':
+        # 有序招式保留每个槽位，随机组保持历史去重、排序规则。
+        ordered = parse_scalar_in_subresource(text, "CSV_MonsterSkillSet", "action_order")
         # 使用 Skills 中实际保存的条目顺序，不按技能中文名或文件名排序。
         entries = parse_scalar_in_subresource(text, "CSV_MonsterSkillSet", "Skills")
         # 只接受可定位的外部技能引用，缺失时阻止把错位数据写回资源。
@@ -1123,9 +1127,9 @@ def monster_skill_paths(text: str) -> list[str]:
             field = parse_scalar_in_subresource(text, entry, "Skill")
             match = re.fullmatch(r'ExtResource\("([^"]+)"\)', field)
             if not match or match[1] not in resources:
-                raise CardTableSyncError(f"有序怪物技能条目无法解析：{entry}")
+                raise CardTableSyncError(f"怪物技能条目无法解析：{entry}")
             paths.append(resources[match[1]])
-        return paths
+        return paths if ordered else sorted(set(paths))
     return sorted({path for path in resources.values() if path.startswith("res://resources/combat_skills/")})
 
 
@@ -1846,6 +1850,10 @@ def update_monster_skillset(text: str, skill_paths: list[str]) -> str:
             if any(not 1 <= int(n) <= len(skill_paths) for n in re.findall(r"-?\d+", order.partition("(")[2])):
                 raise CardTableSyncError(f"{parse_scalar(text, 'MonsterName')} 的 {field} 引用不存在的招式")
             orders.append(f"{field} = {order}")
+    # 旧怪的基础威力只作用于敌方技能表，刷新技能引用时也必须原样保留。
+    bonus = parse_scalar_in_subresource(text, "CSV_MonsterSkillSet", "base_damage_bonus")
+    if bonus:
+        orders.append(f"base_damage_bonus = {bonus}")
     # 未换招时保留条目、预览覆盖和编辑器 UID，避免每次导入都重建整套子资源。
     if orders and monster_skill_paths(text) == skill_paths:
         return text

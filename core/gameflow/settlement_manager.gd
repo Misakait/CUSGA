@@ -11,6 +11,8 @@ const MAIN_PATH: String = "res://scenes/Main.tscn"
 signal settlement_ready(result: Dictionary)
 ## 参数 capacity 是下局使用的局外格数。
 signal harvest_capacity_changed(capacity: int)
+## 补领事务完成后通知局外界面，参数为仍待入库的件数。
+signal pending_harvest_changed(remaining: int)
 
 ## 与 SaveManager 共用配置资产；测试赠品开关允许在检查器中修改。
 @export var config: SettlementConfig = preload("res://resources/save/settlement_config.tres")
@@ -22,6 +24,10 @@ var _ending: bool = false
 var _navigating: bool = false
 var _selecting_harvest: bool = false
 var _panel: Node = null
+## 同一轮库存、卖出及扩容通知只排一次补领，避免插入尚未结束的搬运操作。
+var _claim_queued: bool = false
+## AddItemStack 同步广播库存变化，提交剩余队列前禁止二次领取。
+var _claiming_pending: bool = false
 
 
 func _ready() -> void:
@@ -29,9 +35,11 @@ func _ready() -> void:
 	var bus: Node = get_node_or_null("/root/GlobalEventBus")
 	if bus != null and not bus.is_connected("player_died", _on_player_died):
 		bus.connect("player_died", _on_player_died)
+	_watch_storage(true)
 
 
 func _exit_tree() -> void:
+	_watch_storage(false)
 	# 离树时归还订阅，避免缓存重入或替换经理留下旧死亡回调。
 	var bus: Node = get_node_or_null("/root/GlobalEventBus")
 	if is_instance_valid(bus) and bus.has_signal("player_died") and bus.is_connected("player_died", _on_player_died):
@@ -51,6 +59,10 @@ func begin_run(context: Dictionary = {}) -> void:
 		save.call("begin_run_write_hold")
 	var id: String = "%s-%s-%s" % [Time.get_unix_time_from_system(), Time.get_ticks_usec(), randi()]
 	_run = RUN_DATA.new(id, _profile_capacity())
+	# 等级单例的生命周期长于 Main。重开时和新角色一起归零，不能沿用上一局经验。
+	var levels: Node = get_node_or_null("/root/PlayerLevel")
+	if levels != null:
+		levels.call("ResetForRun")
 	_run.call("set_description", str(context.get("description", "")))
 	_last_result.clear()
 	_timing_started = false
@@ -222,6 +234,7 @@ func finish_run(reason: String = "death", ending_id: String = "", ending_title: 
 		"duration_seconds": _run.get("duration_seconds"), "description": _run.get("description"),
 		"statistics": statistics,
 		"capacity": _run.get("capacity"), "harvest": harvest, "token_delta": token_delta,
+		"gold_delta": 0,
 		"persisted": false, "pending_count": 0, "error": ""
 	}
 	var profile: RefCounted = _profile()
@@ -235,6 +248,8 @@ func finish_run(reason: String = "death", ending_id: String = "", ending_title: 
 				if remaining != null:
 					profile.call("add_pending_harvest", [remaining])
 			profile.call("add_tokens", token_delta)
+			# 和寄存物品共用本局编号，保存重试不会再次增加金币。
+			_last_result["gold_delta"] = _credit_gold(int(rewards.get("gold", 0)))
 			profile.call("mark_run_settled", id)
 		_last_result["pending_count"] = _pending_amount(profile)
 		var save: Node = _save_manager()
@@ -279,24 +294,79 @@ func retry_persistence() -> bool:
 	return success
 
 
+## 由钱包负责余额上限和变更信号。返回实际增加的金币，避免上限附近展示虚高数字。
+func _credit_gold(amount: int) -> int:
+	if amount <= 0:
+		return 0
+	# 只通过与商店共用的钱包支付，余额由同一份玩法存档管理。
+	var wallet: Node = get_node_or_null("/root/PlayerWallet")
+	if wallet == null:
+		return 0
+	# 发奖前的真实余额用于计算受上限约束的净增量。
+	var before: int = int(wallet.get("Gold"))
+	wallet.call("Add", amount)
+	return int(wallet.get("Gold")) - before
+
+
+## 根据生命周期订阅或解除局外库存、容量变更。只看最终库存，不改动正在拖拽的事务。
+func _watch_storage(connecting: bool) -> void:
+	for binding: Array in [["/root/GlobalWarehouse", &"InventoryChanged"], ["/root/PlayerProgression", &"UpgradeChanged"]]:
+		# 允许独立场景只提供部分自动加载节点。
+		var source: Node = get_node_or_null(binding[0])
+		if source == null or not source.has_signal(binding[1]):
+			continue
+		if connecting and not source.is_connected(binding[1], _queue_claim):
+			source.connect(binding[1], _queue_claim)
+		elif not connecting and source.is_connected(binding[1], _queue_claim):
+			source.disconnect(binding[1], _queue_claim)
+
+
+## 入仓、出售、拖出及扩容都可能让待领堆叠有可用空间，等原事务完成后再合并。
+func _queue_claim(_kind: String = "", _level: int = 0) -> void:
+	if _claim_queued or _claiming_pending or is_run_active() or (_ending and not _navigating):
+		return
+	if get_pending_harvest_count() <= 0:
+		return
+	_claim_queued = true
+	_claim_after_inventory_change.call_deferred()
+
+
+## 到达下一次空闲时可能已经开始新局，领取入口会再次检查局内门禁。
+func _claim_after_inventory_change() -> void:
+	_claim_queued = false
+	if is_inside_tree() and not (_ending and not _navigating):
+		claim_pending_harvest()
+
+
+## 查询尚待进入仓库的实际物品件数，无参数，存档未就绪时返回 0。
+func get_pending_harvest_count() -> int:
+	# 在档案中读取真实剩余量，不使用上次结算页的历史快照。
+	var profile: RefCounted = _profile()
+	return _pending_amount(profile) if profile != null else 0
+
+
 ## 无参数；局外重试领取待领取真实收获，返回本次实际入库数量。
 func claim_pending_harvest() -> int:
-	if is_run_active():
+	if is_run_active() or _claiming_pending or (_ending and not _navigating):
 		return 0
 	var profile: RefCounted = _profile()
 	if profile == null:
 		return 0
 	var leftovers: Array = []
 	var claimed: int = 0
+	_claiming_pending = true
 	for stack: RefCounted in profile.call("get_pending_harvest"):
 		var remaining: RefCounted = _deposit_stack(stack)
 		claimed += int(stack.get("Amount")) - (int(remaining.get("Amount")) if remaining != null else 0)
 		if remaining != null:
 			leftovers.append(remaining)
 	profile.call("replace_pending_harvest", leftovers)
+	_claiming_pending = false
 	var save: Node = _save_manager()
 	if save != null and claimed > 0:
 		save.call("request_save")
+	if claimed > 0:
+		pending_harvest_changed.emit(_pending_amount(profile))
 	return claimed
 
 

@@ -76,7 +76,11 @@ func test_config_defaults_and_asset() -> void:
 	assert_eq(config.get("death_test_item"), load("res://items/items/wheat.tres"))
 	var asset: Resource = load("res://resources/save/settlement_config.tres")
 	assert_true(asset != null)
-	assert_false(asset.get("persistence_enabled"))
+	# 正式资源已启用局外存档，关闭小麦调试奖励。不要将脚本的预览默认值当作发布配置。
+	assert_true(asset.get("persistence_enabled"))
+	assert_false(asset.get("enable_death_test_reward"))
+	assert_eq(asset.get("victory_gold"), 200)
+	assert_eq(asset.get("allowed_resources").size(), 5)
 
 
 ## 无参数；相同物品不同洗炼不可合并，容量下限与局外默认一致。
@@ -101,6 +105,7 @@ func test_default_reward_calculation_isolated_and_zero_tokens() -> void:
 	for reason: String in ["death", "win", "abandon"]:
 		var rewards: Dictionary = config.call("calculate_rewards", input, statistics, reason)
 		assert_eq(rewards["tokens"], 0)
+		assert_eq(rewards["gold"], 200 if reason == "win" else 0)
 		var output: Array = rewards["harvest"]
 		assert_eq(output.size(), 1)
 		assert_eq(output[0].get("Item"), item)

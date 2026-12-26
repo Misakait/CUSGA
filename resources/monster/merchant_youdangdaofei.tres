@@ -13,14 +13,6 @@
 
 [ext_resource type="Resource" path="res://resources/content/drops/merchant_youdangdaofei.tres" id="content_drop_pool"]
 
-[sub_resource type="Resource" id="CSV_StartingStats"]
-script = ExtResource("csv_stats_script")
-BasePhysAtk = 120.0
-BasePhysDef = 200.0
-BaseMagPower = 60.0
-BaseMagResist = 160.0
-BaseSpeed = 95.0
-
 [sub_resource type="Resource" id="CSV_MonsterSkillEntry_1"]
 script = ExtResource("csv_entry_script")
 Skill = ExtResource("csv_skill_1")
@@ -40,9 +32,41 @@ Skill = ExtResource("csv_skill_4")
 [sub_resource type="Resource" id="CSV_MonsterSkillSet"]
 script = ExtResource("csv_set_script")
 Skills = Array[Resource]([SubResource("CSV_MonsterSkillEntry_1"), SubResource("CSV_MonsterSkillEntry_2"), SubResource("CSV_MonsterSkillEntry_3"), SubResource("CSV_MonsterSkillEntry_4")])
+base_damage_bonus = 21
 
 [sub_resource type="Resource" id="Resource_yc3c7"]
 script = ExtResource("9_as7ct")
+
+[sub_resource type="Resource" id="CSV_StartingStats"]
+script = ExtResource("csv_stats_script")
+BasePhysAtk = 113.0
+PhysAtkGrowth = 25.0
+BasePhysDef = 63.0
+PhysDefGrowth = 20.0
+BaseMagPower = 65.0
+MagPowerGrowth = 30.0
+BaseMagResist = 65.0
+MagResistGrowth = 20.0
+BaseSpeed = 110.0
+SpeedGrowth = 5.0
+BaseMaxHealth = 529.0
+MaxHealthGrowth = 0.0
+BaseFixedPhysPenetration = 0.0
+FixedPhysPenetrationGrowth = 0.0
+BasePhysPenetrationRate = 0.0
+PhysPenetrationRateGrowth = 0.0
+BaseFixedMagicPenetration = 0.0
+FixedMagicPenetrationGrowth = 0.0
+BaseMagicPenetrationRate = 0.0
+MagicPenetrationRateGrowth = 0.0
+BaseCritRate = 0.0
+CritRateGrowth = 0.0
+BaseCritDamage = 1.5
+CritDamageGrowth = 0.0
+BaseEvasionRate = 0.0
+EvasionRateGrowth = 0.0
+BaseLifestealRate = 0.0
+LifestealRateGrowth = 0.0
 
 [resource]
 script = ExtResource("2_monster")
@@ -52,3 +76,4 @@ ElementalProperty = 2
 drop_pool = ExtResource("content_drop_pool")
 SkillSet = SubResource("CSV_MonsterSkillSet")
 metadata/_custom_type_script = "uid://buhigatdeqss6"
+Faction = 0

@@ -114,6 +114,33 @@ class BestiaryTests(unittest.TestCase):
             profile = (builder.ROOT / room["profile"]).read_text(encoding="utf-8")
             self.assertIn(f'&"{room["biome"]}_encounter"', profile)
 
+    def test_legacy_habitats_and_moves(self):
+        """按栖息地而非元素校验旧怪，改技能后不得丢掉敌方专用威力。"""
+        # 各区按实装生态的原有物种分布，避免只检查总数而发生错区。
+        expected = {"wood": (8, 7), "earth": (11, 21), "water": (10, 38),
+                    "fire": (4, 50), "gold": (18, 72)}
+        # 一份聚合目录对应五个标签，每只怪只占一个位置。
+        pools = builder.legacy_habitats()
+        self.assertEqual(set(pools), set(expected))
+        self.assertEqual(len({path for paths in pools.values() for path in paths}), 51)
+        # 只统计真实引用的招式，失去技能组或改回测试卡都应失败。
+        slots = 0
+        for biome, (count, bonus) in expected.items():
+            self.assertEqual(len(pools[biome]), count)
+            for path in pools[biome]:
+                # 旧怪的无序随机池按路径排序，模拟删去一招，确保确实触发重建。
+                text = (builder.ROOT / path.removeprefix("res://")).read_text(encoding="utf-8")
+                paths = sync.monster_skill_paths(text)
+                self.assertGreaterEqual(len(paths), 2, path)
+                self.assertFalse(any("/test_" in name for name in paths), path)
+                self.assertEqual(sync.update_monster_skillset(text, paths), text, path)
+                changed = sync.update_monster_skillset(text, paths[:-1])
+                self.assertEqual(sync.monster_skill_paths(changed), paths[:-1], path)
+                self.assertEqual(sync.parse_scalar_in_subresource(
+                    changed, "CSV_MonsterSkillSet", "base_damage_bonus"), str(bonus), path)
+                slots += len(paths)
+        self.assertEqual(slots, 252)
+
     def test_exported_order_defaults(self):
         """Godot 4.7.1 二进制导出可能忽略用普通数组初始化的 PackedInt32Array 覆盖值。"""
         for script, fields in (("monster/monster_skill_set_data.gd", ("action_order", "desperate_order")),
@@ -150,6 +177,12 @@ class BestiaryTests(unittest.TestCase):
         managed = [r for r in rows if "/monster/biomes/" in r["resource_path"]]
         self.assertEqual(len(managed), 150)
         self.assertFalse(sync.plan_monster_updates(managed, cards, sync.build_future_skill_key_map(cards)))
+        # 原怪物的招式同时在怪物表与技能归属列中维护，重导入不得回退为空招或测试卡。
+        legacy = {path for paths in builder.legacy_habitats().values() for path in paths}
+        # 两只仅用于开发的怪物不属于正式采集，不能因此改写它们的技能或初始属性。
+        original_rows = [row for row in rows if row["resource_path"] in legacy]
+        self.assertEqual(len(original_rows), 51)
+        self.assertFalse(sync.plan_monster_updates(original_rows, cards, sync.build_future_skill_key_map(cards)))
 
     def test_slot_edit_preserves_orders(self):
         """重排操作保留原编号循环与掉落，删掉半血变招引用的槽位应报错。"""

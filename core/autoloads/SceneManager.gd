@@ -33,6 +33,17 @@ func _ready() -> void:
 	if initial_scene and initial_scene.has_method("init"):
 		initial_scene.init()
 
+func _exit_tree() -> void:
+	if is_instance_valid(GlobalEventBus) and GlobalEventBus.scene_requested.is_connected(_on_scene_requested):
+		GlobalEventBus.scene_requested.disconnect(_on_scene_requested)
+	# 切页期间缓存保留整棵界面树。退出应用时引擎只释放仍在树上的页面，
+	# 其余脱离父节点的仓库、商店和菜单必须由持有缓存的管理器同步释放。
+	for cached: Variant in _cache.values():
+		if is_instance_valid(cached) and cached.get_parent() == null and not cached.is_inside_tree():
+			cached.free()
+	_cache.clear()
+
+
 func _on_scene_requested(scene_id: String) -> void:
 	if _switching or scene_id == _current_id:
 		return

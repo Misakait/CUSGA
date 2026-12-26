@@ -198,6 +198,8 @@ Windows 下 Excel/WPS 会锁定打开中的 `.xlsx` 文件。
 
 `StartingStats` 中除 `BaseMaxEnergy` 以外的 `Base*` 基础属性都会同步到怪物表；`BaseMaxEnergy` 继续保留在资源默认值或 Inspector 配置中，不进入 CSV/XLSX 表格。
 
+原有 51 种正式怪物按 `resources/content/content_manifest.json` 中的 `biome` 分区，`build_bestiary.py` 生成五组 `legacy_habitats`。随机招式优先读取当前绑定的 `CSV_MonsterSkillSet.Skills`，不合并资源里旧的迁移条目。敌方专用的 `base_damage_bonus` 随该技能组保存，木、土、水、火、金境依次为 7、21、38、50、72。表格改招时保留该字段，不会给玩家的同名牌加伤害。修改归属时核对 `monster_cards.csv` 的 `skill_names` 和 `skill_cards.csv` 的 `monster_owners`，使用 `test_bestiary.py` 验证反向导入。
+
 属性成长列已经从表格中移除，例如：
 
 - `phys_atk_growth`

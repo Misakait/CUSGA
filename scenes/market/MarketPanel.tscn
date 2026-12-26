@@ -1,0 +1,277 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/ui/market/market_panel.gd" id="panel"]
+[ext_resource type="Texture2D" path="res://res/content/scenery/wood/market_stall.png" id="stall"]
+[ext_resource type="Theme" path="res://res/theme/pause_menu.tres" id="hud"]
+[ext_resource type="FontFile" path="res://res/font/Uranus_Pixel_11Px.ttf" id="pixel"]
+
+[sub_resource type="StyleBoxFlat" id="frame"]
+bg_color = Color(0.2667, 0.1412, 0.1686, 1)
+border_color = Color(0.1216, 0.0627, 0.1020, 1)
+anti_aliasing = false
+border_width_left = 5
+content_margin_left = 20.0
+border_width_top = 5
+content_margin_top = 14.0
+border_width_right = 5
+content_margin_right = 20.0
+border_width_bottom = 5
+content_margin_bottom = 14.0
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+shadow_size = 8
+shadow_color = Color(0.08, 0.03, 0.07, 0.4)
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="well"]
+bg_color = Color(0.1882, 0.1059, 0.1412, 1)
+border_color = Color(0.5137, 0.2627, 0.2000, 1)
+anti_aliasing = false
+border_width_left = 2
+content_margin_left = 12.0
+border_width_top = 2
+content_margin_top = 8.0
+border_width_right = 2
+content_margin_right = 12.0
+border_width_bottom = 2
+content_margin_bottom = 8.0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="row"]
+bg_color = Color(0.3765, 0.2000, 0.1608, 1)
+border_color = Color(0.6431, 0.3333, 0.2118, 1)
+anti_aliasing = false
+border_width_left = 2
+content_margin_left = 12.0
+border_width_top = 2
+content_margin_top = 8.0
+border_width_right = 2
+content_margin_right = 12.0
+border_width_bottom = 2
+content_margin_bottom = 8.0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[node name="MarketPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+process_mode = 3
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("panel")
+
+[node name="Visit" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -208.0
+offset_top = -124.0
+offset_right = -18.0
+offset_bottom = -74.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("hud")
+theme_override_constants/icon_max_width = 36
+theme_override_constants/h_separation = 6
+theme_override_font_sizes/font_size = 20
+mouse_default_cursor_shape = 2
+icon = ExtResource("stall")
+text = "集市  3/3"
+
+[node name="Curtain" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07, 0.03, 0.08, 0.65)
+
+[node name="Center" type="CenterContainer" parent="Curtain"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Frame" type="PanelContainer" parent="Curtain/Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(996, 0)
+theme_override_styles/panel = SubResource("frame")
+
+[node name="Body" type="VBoxContainer" parent="Curtain/Center/Frame"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Curtain/Center/Frame/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Stall" type="TextureRect" parent="Curtain/Center/Frame/Body/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(50, 50)
+texture = ExtResource("stall")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarketName" type="Label" parent="Curtain/Center/Frame/Body/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1.0000, 0.8863, 0.6392, 1)
+theme_override_fonts/font = ExtResource("pixel")
+theme_override_font_sizes/font_size = 30
+text = "集市"
+
+[node name="Quota" type="Label" parent="Curtain/Center/Frame/Body/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0000, 0.8118, 0.4392, 1)
+theme_override_font_sizes/font_size = 20
+text = ""
+
+[node name="Leave" type="Button" parent="Curtain/Center/Frame/Body/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(94, 46)
+mouse_default_cursor_shape = 2
+theme = ExtResource("hud")
+theme_override_font_sizes/font_size = 20
+text = "离开"
+
+[node name="Columns" type="HBoxContainer" parent="Curtain/Center/Frame/Body"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Give" type="PanelContainer" parent="Curtain/Center/Frame/Body/Columns"]
+layout_mode = 2
+custom_minimum_size = Vector2(470, 354)
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("well")
+
+[node name="GiveBox" type="VBoxContainer" parent="Curtain/Center/Frame/Body/Columns/Give"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="GiveRow" type="HBoxContainer" parent="Curtain/Center/Frame/Body/Columns/Give/GiveBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 6
+
+[node name="GiveTitle" type="Label" parent="Curtain/Center/Frame/Body/Columns/Give/GiveBox/GiveRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1.0000, 0.8353, 0.4941, 1)
+theme_override_fonts/font = ExtResource("pixel")
+theme_override_font_sizes/font_size = 20
+text = "交出 3 份"
+
+[node name="Source" type="Label" parent="Curtain/Center/Frame/Body/Columns/Give/GiveBox/GiveRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9333, 0.7373, 0.5647, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+
+[node name="Payments" type="GridContainer" parent="Curtain/Center/Frame/Body/Columns/Give/GiveBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 7
+theme_override_constants/v_separation = 7
+columns = 3
+
+[node name="Take" type="PanelContainer" parent="Curtain/Center/Frame/Body/Columns"]
+layout_mode = 2
+custom_minimum_size = Vector2(470, 354)
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("well")
+
+[node name="TakeBox" type="VBoxContainer" parent="Curtain/Center/Frame/Body/Columns/Take"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TakeRow" type="HBoxContainer" parent="Curtain/Center/Frame/Body/Columns/Take/TakeBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 6
+
+[node name="TakeTitle" type="Label" parent="Curtain/Center/Frame/Body/Columns/Take/TakeBox/TakeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1.0000, 0.8353, 0.4941, 1)
+theme_override_fonts/font = ExtResource("pixel")
+theme_override_font_sizes/font_size = 20
+text = "换取 1 份"
+
+[node name="Regions" type="HBoxContainer" parent="Curtain/Center/Frame/Body/Columns/Take/TakeBox/TakeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Goods" type="GridContainer" parent="Curtain/Center/Frame/Body/Columns/Take/TakeBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 7
+theme_override_constants/v_separation = 7
+columns = 3
+
+[node name="Footer" type="PanelContainer" parent="Curtain/Center/Frame/Body"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("row")
+
+[node name="FooterRow" type="HBoxContainer" parent="Curtain/Center/Frame/Body/Footer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Review" type="VBoxContainer" parent="Curtain/Center/Frame/Body/Footer/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 3
+
+[node name="Summary" type="Label" parent="Curtain/Center/Frame/Body/Footer/FooterRow/Review"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.8039, 1)
+theme_override_font_sizes/font_size = 20
+text = ""
+
+[node name="Hint" type="Label" parent="Curtain/Center/Frame/Body/Footer/FooterRow/Review"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1.0000, 0.8863, 0.6824, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+
+[node name="Confirm" type="Button" parent="Curtain/Center/Frame/Body/Footer/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(164, 54)
+mouse_default_cursor_shape = 2
+theme = ExtResource("hud")
+theme_override_font_sizes/font_size = 22
+text = "确认兑换"
+disabled = true

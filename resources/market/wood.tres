@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/market/market_stock.gd" id="stock"]
+[ext_resource type="Resource" path="res://items/items/branch.tres" id="branch"]
+[ext_resource type="Resource" path="res://items/items/littlerock.tres" id="stone"]
+[ext_resource type="Resource" path="res://items/items/berry.tres" id="berry"]
+[ext_resource type="Resource" path="res://items/items/leaf.tres" id="leaf"]
+[ext_resource type="Resource" path="res://items/items/fish.tres" id="fish"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_fiber.tres" id="wood_fiber"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_resin.tres" id="wood_resin"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_herb.tres" id="wood_herb"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_bamboo.tres" id="wood_bamboo"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_mushroom.tres" id="wood_mushroom"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_honey.tres" id="wood_honey"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_bark.tres" id="wood_bark"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_seed.tres" id="wood_seed"]
+
+[resource]
+script = ExtResource("stock")
+region_name = "木境"
+region_dir = "res://scenes/map_scenes/map_env/wood/"
+market_scene = "res://scenes/map_scenes/map_env/wood/market/jade_abyss_exchange.tscn"
+materials = Array[Resource]([ExtResource("branch"), ExtResource("stone"), ExtResource("berry"), ExtResource("leaf"), ExtResource("fish"), ExtResource("wood_fiber"), ExtResource("wood_resin"), ExtResource("wood_herb"), ExtResource("wood_bamboo"), ExtResource("wood_mushroom"), ExtResource("wood_honey"), ExtResource("wood_bark"), ExtResource("wood_seed")])

@@ -41,6 +41,28 @@ def write_maps():
             p.write_text(s,encoding='utf-8')
             MAPS.append(dict(biome=b,tier=t,scene=p.relative_to(ROOT).as_posix(),profile=profile,resources=keys))
 
+def write_markets(maps):
+    """从各境正式地形的采集清单生成换料白名单，参数为地图记录列表，无返回值。"""
+    # 以配方产物为排除集，防止后续调整采集物时把加工品纳入集市。
+    products = {recipe['output'] for recipe in RECIPES}
+    for biome, label in zip(BIO, LABEL):
+        # 每境只认正式集市的完整场景路径，避免普通测试地图或同名房间误用。
+        rooms = [room for room in maps if room['biome'] == biome]
+        # 解包恰好一个场景，地图配置有遗漏或重复时应在构建阶段发现。
+        scene, = [room['scene'] for room in rooms if '/market/' in room['scene']]
+        # 保留清单中的物品顺序，固定按钮位置，不因背包内容变化而跳动。
+        gathered = {key for room in rooms for key in room['resources']}
+        # 仅允许可采集原料，掉落专属物、胚、遗珍及加工品均不参与。
+        goods = [key for key, item in ITEMS.items() if key in gathered and key not in products
+                 and item['kind'] == '材料' and not key.endswith('_essence')]
+        # 使用资源强引用，导出的游戏无需读取构建清单。
+        text = '[gd_resource type="Resource" format=3]\n\n' + ext('Script', 'resources/market/market_stock.gd', 'stock')
+        text += ''.join(ext('Resource', ITEMS[key]['path'], key) for key in goods)
+        text += '\n[resource]\nscript = ' + ref('stock') + '\nregion_name = ' + q(label + '境')
+        text += '\nregion_dir = ' + q('res://scenes/map_scenes/map_env/' + biome + '/')
+        text += '\nmarket_scene = ' + q('res://' + scene) + '\nmaterials = ' + arr([ref(key) for key in goods]) + '\n'
+        put(f'resources/market/{biome}.tres', text)
+
 def write_monsters():
     by_biome={b:[] for b in BIO}
     element_tier={1:1,2:2,3:5,4:3,5:4}
@@ -126,5 +148,6 @@ def bind_settlement_and_tags():
 if __name__=='__main__':
     for d in RECIPES: d.setdefault("path", "resources/content/recipes/"+d["id"]+".tres")
     write_maps(); by_biome=write_monsters(); bind_player(); bind_encounters(by_biome); bind_settlement_and_tags(); bind_production_economy()
+    write_markets(MAPS)
     put('resources/content/content_manifest.json',json.dumps(dict(items=ITEMS,recipes=RECIPES,maps=MAPS,sets=SETS,monsters=MONSTERS,stations=STATIONS),ensure_ascii=False,indent=2))
     print(f'已接入 {len(MAPS)} 个地图，{len(MONSTERS)} 种怪物，{len(RECIPES)} 个配方')

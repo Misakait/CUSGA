@@ -13,5 +13,6 @@
 script = ExtResource("1_config")
 
 enable_death_test_reward = false
+victory_gold = 200
 allowed_resources = Array[Resource]([ExtResource("content_wood_relic"), ExtResource("content_earth_relic"), ExtResource("content_water_relic"), ExtResource("content_fire_relic"), ExtResource("content_gold_relic")])
 persistence_enabled = true

@@ -204,9 +204,65 @@ func SpawnLootRecord(room: Vector2i, record: Dictionary, root: Node2D) -> Node2D
 	if card == null:
 		return null
 	card.call("SetRoomIdentity", room, id)
+	if bool(record.get("player_drop", false)):
+		card.set_meta(&"player_drop", true)
 	_room_by_card[card] = room
 	_loot_cards_by_id[id] = card
 	return card
+
+
+## 放下一整组背包物品，不拆成多张单件掉落卡，也不重新随机装备属性。
+## @param stack 与背包分离的真实堆叠。@param origin 玩家脚边的世界坐标。
+## @param radius 允许放在角色附近的最大距离，不能大于自动拾取范围。
+## @return 当次落地的卡片，房间不可用或创建失败时返回空并撤回记录。
+func PlacePlayerDrop(stack: RefCounted, origin: Vector2, radius: float) -> Node2D:
+	if not is_instance_valid(_loot_store) or not is_instance_valid(_map_view):
+		return null
+	# 只向玩家当前的房间写入，不允许退回到没有持久记录的临时棋盘。
+	var room: Vector2i = _map_view.get("current_position")
+	# 相邻房间可能还在预加载，因此按当前坐标显式取根节点。
+	var scene: Node2D = (_map_view.get("active_instances") as Dictionary).get(room) as Node2D
+	if not is_instance_valid(scene):
+		return null
+	# 与采集掉落使用同一局部坐标系，跨房卸载重建时位置不变。
+	var root: Node2D = scene.get_node_or_null("RoomContentRoot") as Node2D
+	if root == null:
+		return null
+	# 记录的 ID 与卡片一一对应，呈现器已同步建卡时会直接复用。
+	var record: Dictionary = _loot_store.call("AddLoot", room, stack, _drop_point(room, root.to_local(origin), radius), true)
+	if record.is_empty():
+		return null
+	# 只锁定本次视图，离开拾取范围或重访房间后走普通拾取。
+	var card: Node2D = SpawnLootRecord(room, record, root)
+	if card == null:
+		_loot_store.call("RemoveLoot", room, int(record["id"]))
+	else:
+		card.set_meta(&"wait_for_departure", true)
+	return card
+
+
+func _drop_point(room: Vector2i, center: Vector2, radius: float) -> Vector2:
+	# 与普通掉落使用相同房间坐标。只在玩家操作时检查落点，无需常驻空间索引。
+	var nearby: Array = _loot_store.GetLoot(room)
+	# 靠桥口时优先朝房间内部放，夹取后仍须限制距离，避免刚丢下就被判定已离开。
+	var best: Vector2 = center
+	# 从负值起算保证至少接受一个候选，拥挤时也要保留全部堆叠。
+	var clearance: float = -1.0
+	for index: int in SCATTER_PLACEMENT_ATTEMPTS:
+		# 固定方向轮询，不消耗采集和战斗的随机序列。
+		var raw := center + Vector2.RIGHT.rotated(TAU * index / SCATTER_PLACEMENT_ATTEMPTS) * radius
+		# 落点既要贴近人物，也尽量不覆盖上一组物品。
+		var candidate := center + (raw.clamp(LOOT_AREA_MIN, LOOT_AREA_MAX) - center).limit_length(radius)
+		# 物品过多无法满足标准间距时，用最远的候选兜底。
+		var nearest: float = INF
+		for record: Dictionary in nearby:
+			nearest = minf(nearest, candidate.distance_squared_to(record.position))
+		if nearest > clearance:
+			best = candidate
+			clearance = nearest
+		if clearance >= LootMinSeparation * LootMinSeparation:
+			break
+	return best
 
 
 ## 根据仓库记录生成一张掉落卡，并播放「从破坏点飞到最终落点」的掉落动画。

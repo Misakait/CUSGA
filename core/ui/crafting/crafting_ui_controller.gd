@@ -78,8 +78,13 @@ func _ready() -> void:
 	_status = get_node_or_null("DetailSection/StatusLabel") as Label
 	if _status == null:
 		_status = Label.new()
-		_status.position = Vector2(-185, 310)
-		_status.size = Vector2(480, 54)
+		# 右页两侧有金属扣，提示限制在配方滚动区下方的空白处，满包时也要看清可行批数。
+		_status.name = "StatusLabel"
+		_status.position = Vector2(-135, 300)
+		_status.size = Vector2(340, 40)
+		_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_status.add_theme_color_override("font_color", Color("49230f"))
 		_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_status.add_theme_font_size_override("font_size", 18)
 		get_node("DetailSection").add_child(_status)
@@ -186,15 +191,10 @@ func _refresh_details() -> void:
 	var max_quantity: int = 0
 	if _selected_recipe != null and _crafting != null and _crafting.has_method(MAX_CRAFTABLE_METHOD):
 		max_quantity = int(_crafting.call(MAX_CRAFTABLE_METHOD, _selected_recipe))
-		if _status != null and _crafting.has_method("GetRecipeBlockReason"):
-			var block: String = _crafting.call("GetRecipeBlockReason", _selected_recipe)
-			_status.text = block if not block.is_empty() else ("材料不足或背包空间不足" if max_quantity <= 0 else "可制作 · 每次 %d 行动值" % int(_selected_recipe.get("ActionCost")))
 	if _quantity != null:
 		_quantity.max_value = maxi(1, max_quantity)
 		_quantity.editable = max_quantity > 0
-	if _craft_button != null:
-		# 清空配方时也要撤销上一次可合成状态，避免空面板留下可点击按钮。
-		_craft_button.disabled = max_quantity <= 0 or _quantity == null
+	_refresh_quantity_state(max_quantity)
 	if _output_name == null:
 		return
 	if _selected_recipe == null:
@@ -218,6 +218,28 @@ func _refresh_details() -> void:
 func _on_quantity_changed(_value: float) -> void:
 	if _selected_recipe != null:
 		_ingredient_controller.refresh(_selected_recipe, int(_quantity.value))
+		_refresh_quantity_state(int(_quantity.max_value) if _quantity.editable else 0)
+
+
+## 最大可做批数之间可能有放不下成品的数量，输入变化时需要逐次复查。
+func _refresh_quantity_state(max_quantity: int) -> void:
+	# 以当前输入值为准，用户确认前不自动放大批量或增加行动值支出。
+	var quantity: int = int(_quantity.value) if _quantity != null else 0
+	# 空提示表示允许制作。保留只提供最大批数的旧组件兼容路径。
+	var block: String = ""
+	if _selected_recipe != null and _crafting != null and _crafting.has_method("GetQuantityBlockReason"):
+		block = _crafting.call("GetQuantityBlockReason", _selected_recipe, quantity)
+	if _craft_button != null:
+		# 清空配方时也要撤销上一次可合成状态，避免空面板留下可点击按钮。
+		_craft_button.disabled = max_quantity <= 0 or quantity < 1 or not block.is_empty()
+	if _status == null:
+		return
+	if _selected_recipe == null:
+		_status.text = ""
+	elif not block.is_empty():
+		_status.text = block + (" · 可做 %d 批" % max_quantity if max_quantity > 0 else "")
+	else:
+		_status.text = "可制作 · 每次 %d 行动值" % int(_selected_recipe.get("ActionCost")) if max_quantity > 0 else "暂不可制作"
 
 func _craft_selected() -> void:
 	# 鼠标遮罩之外还要拦截焦点按钮的键盘确认，防止变形中的面板提交合成。
@@ -233,9 +255,9 @@ func _craft_selected() -> void:
 	if quantity < 1:
 		return
 	var reason: int = int(_crafting.call(TRY_CRAFT_METHOD, _selected_recipe, quantity))
-	if _status != null:
-		_status.text = "已合成" if reason == 0 else ("材料不足" if reason == 3 else "无法合成")
 	_refresh_details()
+	if reason == OK and _status != null:
+		_status.text = "已合成 %d 批" % quantity
 
 func _on_inventory_changed() -> void:
 	if not is_visible_in_tree():

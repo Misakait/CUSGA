@@ -157,9 +157,14 @@ func test_disabled_corrupt_load_is_read_only() -> void:
 func test_test_override_rejects_real_save_path() -> void:
 	var manager: Node = MANAGER.new()
 	track(manager)
-	assert_false(bool(manager.call("configure_test_persistence", "user://save/game_save.json", true)))
-	assert_false(bool(manager.call("configure_test_persistence", "user://test_fake/../save/game_save.json", true)))
-	assert_false(bool(manager.call("is_persistence_enabled")))
+	# 路径校验失败不得改变正式配置或锁定策略。生产资源已启用持久化，使用相反值验证没有被覆盖。
+	var original_path: String = manager.SaveFilePath
+	# 先读取配置资源，不调用会锁定策略的查询接口。
+	var enabled: bool = manager.SettlementSettings.persistence_enabled
+	assert_false(bool(manager.call("configure_test_persistence", "user://save/game_save.json", not enabled)))
+	assert_false(bool(manager.call("configure_test_persistence", "user://test_fake/../save/game_save.json", not enabled)))
+	assert_eq(manager.SaveFilePath, original_path)
+	assert_eq(bool(manager.call("is_persistence_enabled")), enabled)
 
 
 func _manager(enabled: bool) -> Node:

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/market/market_stock.gd" id="stock"]
+[ext_resource type="Resource" path="res://items/items/branch.tres" id="branch"]
+[ext_resource type="Resource" path="res://items/items/littlerock.tres" id="stone"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_iron.tres" id="gold_iron"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_copper.tres" id="gold_copper"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_sand.tres" id="gold_sand"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_magnet.tres" id="gold_magnet"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_gear.tres" id="gold_gear"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_silver.tres" id="gold_silver"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_wire.tres" id="gold_wire"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_core.tres" id="gold_core"]
+
+[resource]
+script = ExtResource("stock")
+region_name = "金境"
+region_dir = "res://scenes/map_scenes/map_env/gold/"
+market_scene = "res://scenes/map_scenes/map_env/gold/market/steel_dome_exchange.tscn"
+materials = Array[Resource]([ExtResource("branch"), ExtResource("stone"), ExtResource("gold_iron"), ExtResource("gold_copper"), ExtResource("gold_sand"), ExtResource("gold_magnet"), ExtResource("gold_gear"), ExtResource("gold_silver"), ExtResource("gold_wire"), ExtResource("gold_core")])

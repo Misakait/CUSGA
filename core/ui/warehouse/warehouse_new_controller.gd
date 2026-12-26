@@ -63,6 +63,12 @@ func init() -> void:
 	_subscribe(true)
 	clear_selection()
 	_absorb_items_brought_back()
+	# 读档后可能已有空位，因此首次打开仓库也重试，不要求玩家先移动物品。
+	# 独立预览或测试仓库时没有局内管理器，仓库本身仍可正常整理。
+	var settlement := get_node_or_null(^"/root/SettlementManager")
+	if settlement != null:
+		settlement.claim_pending_harvest()
+		_show_pending(settlement.get_pending_harvest_count())
 	refresh()
 
 ## SceneManager 的离开入口；返回无，解除所有权威订阅、结束拖动会话并清除提示。
@@ -391,7 +397,11 @@ func _request_scene(scene_id: String) -> void:
 		bus.emit_signal("scene_requested", scene_id)
 
 func _subscribe(connecting: bool) -> void:
-	for binding: Array in [[_warehouse, &"InventoryChanged", refresh], [_carry, &"carry_items_changed", refresh], [_wallet, &"GoldChanged", _on_gold_changed], [_progression, &"UpgradeChanged", _on_upgrade_changed]]:
+	for binding: Array in [
+		[_warehouse, &"InventoryChanged", refresh], [_carry, &"carry_items_changed", refresh],
+		[_wallet, &"GoldChanged", _on_gold_changed], [_progression, &"UpgradeChanged", _on_upgrade_changed],
+		[get_node_or_null(^"/root/SettlementManager"), &"pending_harvest_changed", _show_pending]
+	]:
 		var source: Node = binding[0] as Node
 		var signal_name: StringName = binding[1]
 		var callback: Callable = binding[2]
@@ -404,6 +414,14 @@ func _subscribe(connecting: bool) -> void:
 
 func _on_gold_changed(_gold: int) -> void:
 	_refresh_money()
+
+
+## 仓库标题仅在仍有遗留收获时显示待入库件数，全部补领后自动恢复。
+func _show_pending(remaining: int) -> void:
+	# 在现有标题内显示次级数字，避免遮挡物品格和升级按钮。
+	var title := get_node("ItemSection/bg/RichTextLabel") as RichTextLabel
+	title.bbcode_enabled = true
+	title.text = "局外仓库" + ("  [font_size=23]待领 %d 件[/font_size]" % remaining if remaining > 0 else "")
 
 func _on_upgrade_changed(_kind: String, _value: int) -> void:
 	refresh()

@@ -143,6 +143,8 @@ func _check_picker(coordinator: Node, manager: Node) -> void:
 	var enemy: OptionButton = picker.get_node("Enemy")
 	# 可从菜单请求的身份不能重复，每次应能解析到对应怪物。
 	var ids: Dictionary = {}
+	# 地图菜单依次是木土水火金，原组数量取自正式生态清单，独立核实菜单没有漏项。
+	var originals: Array[int] = [8, 11, 10, 4, 18]
 	_expect(biome.item_count == 6, "缺少随机或地图选项")
 	for region in range(1, biome.item_count):
 		biome.select(region)
@@ -151,7 +153,7 @@ func _check_picker(coordinator: Node, manager: Node) -> void:
 		for group in school.item_count:
 			school.select(group)
 			school.item_selected.emit(group)
-			_expect(enemy.item_count == (3 if group == 5 else 6), "组内对手数量不正确")
+			_expect(enemy.item_count == (originals[region - 1] if group == 5 else 6), "组内对手数量不正确")
 			for index in enemy.item_count:
 				enemy.select(index)
 				# 检查索引对应的实际结果，而非只判断菜单文本。
@@ -163,7 +165,7 @@ func _check_picker(coordinator: Node, manager: Node) -> void:
 				_expect(result.Triggered and result.MonsterToSpawn.size() == 1, "点选无效 " + id)
 				if result.Triggered:
 					_expect(enemy.text.ends_with(result.MonsterToSpawn[0].MonsterName), "菜单与出战不符")
-	_expect(ids.size() == 165, "名单漏组")
+	_expect(ids.size() == 201, "名单漏组")
 	# 非法路径、旧规则越界或空菜单不能意外触发随机战斗。
 	for invalid in ["res://scenes/Main.tscn", "-1", "15", "invalid"]:
 		_expect(not manager.ResolveImmediateEncounter(invalid).Triggered, "无效点选没有拒绝")

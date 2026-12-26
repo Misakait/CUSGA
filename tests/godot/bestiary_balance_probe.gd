@@ -26,6 +26,10 @@ func _run() -> void:
 	var main: Node = MAIN.instantiate()
 	# 同一份配置同时驱动正式采集与测试，不手抄资源列表。
 	var habitats: Dictionary = main.get_node("Gameplay/EncounterManager").bestiary.habitats
+	# 增加独立对照参数，避免原组的普通怪改变既有 150 种怪的统计分母。
+	var legacy: bool = OS.get_cmdline_user_args().has("--legacy-only")
+	if legacy:
+		habitats = main.get_node("Gameplay/EncounterManager").bestiary.legacy_habitats
 	# 手牌数量与借牌顺序跟随正式战斗。
 	var battle: Node = BATTLE.instantiate()
 	_reserve.assign(battle.get_node("DeckManager").starter_reserve)
@@ -54,7 +58,7 @@ func _run() -> void:
 			entry_cards.append(POOLS.cards_for(previous, element))
 		# 每只怪在每种配置下均从相同区间的随机种子开始。
 		var paths: PackedStringArray = habitats[StringName(biome + "_encounter")]
-		if paths.size() != GROUP_SIZE * POOLS.SCHOOLS.size():
+		if paths.is_empty() or (not legacy and paths.size() != GROUP_SIZE * POOLS.SCHOOLS.size()):
 			push_error("遭遇表数量不符 " + biome)
 			get_tree().quit(1)
 			return
@@ -77,7 +81,7 @@ func _run() -> void:
 					total += _fight(unit, previous if entering else biome, strategy)
 					completed += 1
 				print("BESTIARY_SAMPLE %s %s %s %s %d %d %.5f %d" % [
-					biome, RANKS[index % GROUP_SIZE], unit.MonsterName, mode,
+					biome, "普通" if legacy else RANKS[index % GROUP_SIZE], unit.MonsterName, mode,
 					total.x, total.y, total.z, total.w
 				])
 			await get_tree().process_frame

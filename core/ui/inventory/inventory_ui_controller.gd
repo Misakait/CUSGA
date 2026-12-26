@@ -15,6 +15,8 @@ const SHORTCUT_ALT_CLICK: int = 1
 ## 建筑放置菜单项标识。
 const ACTION_PLACE_BUILDING: int = 1
 const ACTION_USE_CONSUMABLE: int = 2
+## 与放置、使用的菜单编号分离，放下整组无需消耗行动值。
+const ACTION_DROP_STACK: int = 3
 const CONSUMABLE_SERVICE: GDScript = preload("res://core/items/consumable_service.gd")
 var _consumable_service: RefCounted = CONSUMABLE_SERVICE.new()
 const SETTINGS_SECTION: String = "inventory"
@@ -59,6 +61,12 @@ var _deck_slot_views: Array = []
 var _item_action_menu: PopupMenu = null
 var _menu_item: Resource = null
 var _menu_slot_index: int = -1
+## 菜单打开时的完整堆叠副本，用来拒绝已变化的旧请求，菜单关闭时清除。
+var _menu_stack: RefCounted = null
+## 普通物品单击仍展示详情，选中后通过与刻印并列的入口放下整组。
+var _drop_button: Button = null
+## 在点选时保存物品、数量和随机词条。换位或合并后清空，避免按钮误放同格的新物品。
+var _drop_selection: RefCounted = null
 var _motion: UI_MOTION = null
 
 ## 解析新场景节点，连接请求并保持初始隐藏。
@@ -116,6 +124,18 @@ func _ready() -> void:
 		imprint_button.add_theme_font_size_override("font_size", 28)
 		add_child(imprint_button)
 		imprint_button.pressed.connect(_on_imprint_button_pressed)
+		_drop_button = Button.new()
+		_drop_button.name = "DropStackButton"
+		_drop_button.text = "放下整组"
+		_drop_button.tooltip_text = "选择背包中的物品放在脚边，离开后靠近可捡回"
+		_drop_button.size = imprint_button.size
+		_drop_button.position = imprint_button.position * 2.0 - _crafting_button.position
+		_drop_button.theme = imprint_button.theme
+		_drop_button.add_theme_font_override("font", imprint_button.get_theme_font("font"))
+		_drop_button.add_theme_font_size_override("font_size", 24)
+		_drop_button.disabled = true
+		add_child(_drop_button)
+		_drop_button.pressed.connect(_on_drop_pressed)
 	_connect_signal(_gameplay_port, &"InventoryToggleRequested", Callable(self, "_handle_inventory_toggle_request"))
 	_connect_signal(_gameplay_port, &"InventoryNodeToggleRequested", Callable(self, "_handle_inventory_toggle_request"))
 	for section in [_inventory_section, _equipment_section, _deck_section]:
@@ -260,6 +280,8 @@ func _rebind_deck_slots() -> void:
 func _on_inventory_changed() -> void:
 	_clear_item_menu()
 	_rebind_inventory_slots()
+	if _drop_selection != null and not _matches_selection():
+		_clear_selection()
 	_refresh_tooltip()
 
 func _on_equipment_changed() -> void:
@@ -289,6 +311,10 @@ func _on_slot_clicked(slot: ItemSlot) -> void:
 	else:
 		_selected_slot = slot
 		_suppressed_hover_slot = null
+	_drop_selection = null
+	if is_instance_valid(_selected_slot) and _selected_slot.Inventory == _player_inventory \
+			and not _stack_is_empty(_selected_slot.CurrentStack):
+		_drop_selection = _selected_slot.CurrentStack.call("Duplicate")
 	_refresh_tooltip()
 
 func _on_slot_pointer_entered(slot: ItemSlot) -> void:
@@ -316,6 +342,8 @@ func _on_setting_changed(section: String, key: String, value: Variant) -> void:
 	_refresh_tooltip()
 
 func _refresh_tooltip() -> void:
+	if _drop_button != null:
+		_drop_button.disabled = not _can_drop_selected()
 	if not _can_interact() or (_item_action_menu != null and _item_action_menu.visible):
 		_hide_selected_tooltip()
 		_hide_hover_tooltip()
@@ -364,6 +392,9 @@ func _hide_hover_tooltip() -> void:
 	_displayed_hover_item = null
 
 func _clear_selection() -> void:
+	_drop_selection = null
+	if _drop_button != null:
+		_drop_button.disabled = true
 	for section in [_inventory_section, _equipment_section, _deck_section]:
 		if section != null and section.has_method("ClearSelection"):
 			section.call("ClearSelection")
@@ -468,6 +499,7 @@ func _handle_slot_use(slot_ui: Object) -> bool:
 		return false
 	_clear_item_menu()
 	_menu_item = item
+	_menu_stack = stack.call("Duplicate")
 	_menu_slot_index = int(slot_ui.get("SlotIndex"))
 	_item_action_menu.clear()
 	_item_action_menu.add_separator(String(item.get("CardName")))
@@ -475,6 +507,8 @@ func _handle_slot_use(slot_ui: Object) -> bool:
 		_item_action_menu.add_item("放置", ACTION_PLACE_BUILDING)
 	if is_consumable:
 		_item_action_menu.add_item("使用补给", ACTION_USE_CONSUMABLE)
+	if _drop_world_available():
+		_item_action_menu.add_item("放下整组 ×%d" % int(stack.get("Amount")), ACTION_DROP_STACK)
 	_item_action_menu.add_item("取消", 0)
 	_hide_selected_tooltip()
 	_hide_hover_tooltip()
@@ -488,7 +522,12 @@ func _handle_slot_use(slot_ui: Object) -> bool:
 func _on_item_action_selected(action_id: int) -> void:
 	var item: Resource = _menu_item
 	var slot_index: int = _menu_slot_index
+	# 保存菜单打开时的数量及词条，关闭菜单后不再从格子重新构造请求。
+	var snapshot: RefCounted = _menu_stack
 	_clear_item_menu()
+	if action_id == ACTION_DROP_STACK:
+		_drop_stack(slot_index, snapshot)
+		return
 	if action_id == ACTION_USE_CONSUMABLE:
 		_use_consumable(item, slot_index)
 		return
@@ -514,9 +553,54 @@ func _request_place_building(item: Resource, slot_index: int) -> void:
 
 func _clear_item_menu() -> void:
 	_menu_item = null
+	_menu_stack = null
 	_menu_slot_index = -1
 	if is_instance_valid(_item_action_menu):
 		_item_action_menu.hide()
+
+
+## 仅在地图自由操作阶段显示放下入口，战斗中仍能打开背包查看属性。
+func _drop_world_available() -> bool:
+	if not is_instance_valid(_gameplay_port) or not _gameplay_port.is_inside_tree():
+		return false
+	# 复用补给的世界操作门禁，测试用的独立背包没有协调器时只读。
+	var coordinator: Node = _gameplay_port.get_parent().get_node_or_null("WorldInteractionCoordinator")
+	return coordinator != null and coordinator.has_method("TryDropInventoryStack") \
+			and bool(coordinator.call("CanUseWorld"))
+
+
+## 只有物品栏的有效选中格可直接放下，装备和出战卡需先移回背包。
+func _can_drop_selected() -> bool:
+	return _matches_selection() and _drop_world_available()
+
+
+func _matches_selection() -> bool:
+	if _drop_selection == null or not is_instance_valid(_selected_slot) \
+			or _selected_slot.Inventory != _player_inventory or not is_instance_valid(_player_inventory) \
+			or not _player_inventory.IsValidSlotIndex(_selected_slot.SlotIndex):
+		return false
+	# 格子在刷新过程中可以继续指向旧视图，身份必须以背包中的实际堆叠为准。
+	var source: RefCounted = _player_inventory.GetStackAt(_selected_slot.SlotIndex)
+	return source != null and source.Item == _drop_selection.Item and source.Amount == _drop_selection.Amount \
+			and source.RolledAttributes == _drop_selection.RolledAttributes
+
+
+## 直接按钮沿用当前可见选中格，背包刷新后不沿用旧选择。
+func _on_drop_pressed() -> void:
+	if _can_drop_selected():
+		_drop_stack(_selected_slot.SlotIndex, _drop_selection)
+
+
+## 放下后保留背包界面以便继续整理，提示物品仍在当前房间。
+func _drop_stack(index: int, snapshot: RefCounted) -> void:
+	if not _can_interact() or snapshot == null or not _drop_world_available():
+		return
+	# 由世界协调器校验当前物品和房间，界面本身不修改库存。
+	var coordinator: Node = _gameplay_port.get_parent().get_node_or_null("WorldInteractionCoordinator")
+	if coordinator.call("TryDropInventoryStack", index, snapshot):
+		_clear_selection()
+		if _tooltip_panel != null:
+			_tooltip_panel.call("show_tooltip_now", "已放下", "离开后再靠近可捡回")
 
 func _on_panel_visibility_changed() -> void:
 	# 外部直接隐藏时也取消过渡；仅祖先暂时隐藏时保留面板的打开意图。

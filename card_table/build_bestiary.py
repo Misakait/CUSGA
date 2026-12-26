@@ -284,6 +284,26 @@ def render_drop(unit):
     return text.finish()
 
 
+def legacy_habitats():
+    """无参数，返回按实际地图归属划分的旧怪路径，怪物自身五行不决定栖息地。"""
+    # 地形整合清单同时控制掉落和原主场景遭遇组，不能按名字或招式反推区域。
+    content = json.loads((ROOT / "resources/content/content_manifest.json").read_text(encoding="utf-8"))
+    # 固定路线顺序，组内沿用原始清单次序，三个旧入口都由同一份表抽取。
+    pools = {region: [] for region in cards.BIOMES.values()}
+    # 一只怪物只能占一个名额，同名资源重复会导致其遇敌率翻倍。
+    seen = set()
+    for monster in content["monsters"]:
+        # 验证完整路径，避免纳入开发用测试怪或尚未落地的设计稿。
+        path = monster["path"]
+        if path in seen or not (ROOT / path).is_file() or not path.startswith("resources/monster/"):
+            raise ValueError(f"重复或不存在的旧怪资源 {path}")
+        seen.add(path)
+        pools[monster["biome"]].append("res://" + path)
+    if len(seen) != 51 or not all(pools.values()):
+        raise ValueError("旧怪清单不完整，请先运行五生态整合步骤")
+    return pools
+
+
 def render_bestiary(units):
     """第一组固定为本境属性，其他四组各占一份，组内按编号排序。"""
     # 目录清单仅包含路径，避免在进入主页时就加载 475 个招式。
@@ -297,11 +317,18 @@ def render_bestiary(units):
         # Godot 引擎负责导出包内部文本路径到二进制资源的映射。
         refs = ", ".join(cards.literal("res://" + unit.path) for unit in local)
         groups.append(f'&"{label}_encounter": PackedStringArray({refs})')
+    # 确认命中原组后才在本境等概率选择，不为额外怪物创建新的几率判定。
+    originals = []
+    for label, paths in legacy_habitats().items():
+        # 路径索引与新怪一致，未遇到的原有怪物不提前加载。
+        refs = ", ".join(map(cards.literal, paths))
+        originals.append(f'&"{label}_encounter": PackedStringArray({refs})')
     # 与 Resource 的导出字段同名，参数可在检查器逐项检查。
     text = cards.ResourceText()
     text.block("resources/encounters/biome_bestiary.gd", dict(
         legacy_percent=LEGACY, native_weight=NATIVE, day_weights=packed(DAY), night_weights=packed(NIGHT),
-        habitats="Dictionary[StringName, PackedStringArray]({\n" + ",\n".join(groups) + "\n})"), True)
+        habitats="Dictionary[StringName, PackedStringArray]({\n" + ",\n".join(groups) + "\n})",
+        legacy_habitats="Dictionary[StringName, PackedStringArray]({\n" + ",\n".join(originals) + "\n})"), True)
     return text.finish()
 
 

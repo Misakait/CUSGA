@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/market/market_stock.gd" id="stock"]
+[ext_resource type="Resource" path="res://items/items/branch.tres" id="branch"]
+[ext_resource type="Resource" path="res://items/items/littlerock.tres" id="stone"]
+[ext_resource type="Resource" path="res://resources/content/items/fire_obsidian.tres" id="fire_obsidian"]
+[ext_resource type="Resource" path="res://resources/content/items/fire_ember.tres" id="fire_ember"]
+[ext_resource type="Resource" path="res://resources/content/items/fire_sulfur.tres" id="fire_sulfur"]
+[ext_resource type="Resource" path="res://resources/content/items/fire_flower.tres" id="fire_flower"]
+[ext_resource type="Resource" path="res://resources/content/items/fire_crystal.tres" id="fire_crystal"]
+[ext_resource type="Resource" path="res://resources/content/items/fire_ash.tres" id="fire_ash"]
+[ext_resource type="Resource" path="res://resources/content/items/fire_ore.tres" id="fire_ore"]
+[ext_resource type="Resource" path="res://resources/content/items/fire_scale.tres" id="fire_scale"]
+
+[resource]
+script = ExtResource("stock")
+region_name = "火境"
+region_dir = "res://scenes/map_scenes/map_env/fire/"
+market_scene = "res://scenes/map_scenes/map_env/fire/market/scorched_wilds_exchange.tscn"
+materials = Array[Resource]([ExtResource("branch"), ExtResource("stone"), ExtResource("fire_obsidian"), ExtResource("fire_ember"), ExtResource("fire_sulfur"), ExtResource("fire_flower"), ExtResource("fire_crystal"), ExtResource("fire_ash"), ExtResource("fire_ore"), ExtResource("fire_scale")])

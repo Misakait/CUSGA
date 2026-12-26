@@ -26,6 +26,8 @@ const SAMPLES: int = 6000
 const TEST_HEALTH: int = 10000
 ## 记录独立路径和对象，也能让抽样过程只命中资源缓存。
 var _units: Dictionary = {}
+## 仅测试期间持有原组引用，避免概率抽样每次都从磁盘重载同一批技能和掉落。
+var _original_units: Dictionary = {}
 ## 执行到最后的招式单独计数，防止执行错误中止循环后误报。
 var _executed: Dictionary = {}
 ## 各元素累计数量，独立于生成工具。
@@ -87,6 +89,7 @@ func _run() -> void:
 		await get_tree().process_frame
 	_expect(_units.size() == 150 and _executed.size() == 475, "怪物或已施放招式数量")
 	_expect(_elements.size() == 5 and _elements.values().all(func(n): return n == 30), "每系应有30种")
+	_check_originals(manager)
 	_check_draws(manager)
 	main.free()
 	_expect(_sources == 378, "采集行为覆盖变化")
@@ -287,6 +290,68 @@ func _check_drops(data: Resource, biome: StringName, index: int) -> void:
 	)
 
 
+func _check_originals(manager: Node) -> void:
+	# 实际地图与怪物五行并不一一对应，按地图核对旧组的只数和掉落。
+	var sizes := {"wood": 8, "earth": 11, "water": 10, "fire": 4, "gold": 18}
+	# 防止原来的三个入口在索引中重复计数。
+	var seen: Dictionary = {}
+	# 逐个施放旧组的每个技能槽，随机抽样未必能发现坏招。
+	var actions: int = 0
+	for biome: String in sizes:
+		# 正式主场景必须仍然只声明三次命中判定。
+		var tag := StringName(biome + "_encounter")
+		# 读取运行时绑定的路径而非测试自行扫描资源目录。
+		var paths: PackedStringArray = manager.bestiary.legacy_habitats[tag]
+		_expect(paths.size() == sizes[biome], "原组数量 " + biome)
+		# 抽取机会与单次权重都必须保持不变。
+		var attempts: int = 0
+		for rule: Resource in manager.GatheringRules:
+			if rule.TriggerTag == tag:
+				attempts += 1
+				_expect(is_equal_approx(rule.ExtraChanceMultiplier, 1.0), "命中倍率 " + biome)
+				_expect(manager.bestiary.includes_rule(tag, rule.MonsterToSpawn), "原组入口 " + biome)
+		_expect(attempts == 3, "命中判定数量 " + biome)
+		for path: String in paths:
+			_expect(not seen.has(path) and not _units.has(path), "重复收录 " + path)
+			seen[path] = true
+			# 使用与开发者点选相同的白名单，再经过正式的地形数值缩放。
+			var source: Resource = manager.bestiary.pick_specific(path)
+			_expect(source != null and source.encounter_rank == 0, "旧怪应为普通档 " + path)
+			if source == null:
+				continue
+			_original_units[path] = source
+			# 实例化怪物确保角色行为和数据文件一致，使用测试英雄承接技能效果。
+			var foe: Node = MONSTER.instantiate()
+			foe.BaseData = manager.ScaleEncounterMonsters(null, [source])[0]
+			add_child(foe)
+			_expect(foe.Health.MaxValue == int(source.InitialAttributes.BaseMaxHealth), path + " 生命上限")
+			_expect(foe.Loot.DropTable == source.drop_pool and source.drop_pool.RollLoot().size() == 3, path + " 掉落")
+			_expect(String(source.drop_pool.entries[1].drop_item.CardId) == biome + "_essence", path + " 遗珍")
+			foe.Loot = null
+			# 检测没有可用技能、只剩测试卡或预览丢失的情况。
+			var moves: Array = foe.GetCombatSkills()
+			# 原组与玩家牌共用旧技能，预览和行动只能使用本怪的副本。
+			for index: int in moves.size():
+				# 设计值来自共享表，重复初始化时不得重复累加。
+				var original: Resource = source.SkillSet.Skills[index].Skill
+				# 对比底层伤害效果，排除仅改变预览文字的假阳性。
+				var expected: int = original.Effects[0].BaseDamage + source.SkillSet.base_damage_bonus
+				_expect(moves[index] != original and moves[index].Effects[0].BaseDamage == expected, path + " 独立威力")
+				_expect(moves[index].Description.contains(str(expected)), path + " 预览威力")
+			_expect(moves.size() >= 3 and moves.size() == foe.SkillComponent.GetSkillPreviews().size(), path + " 技能槽")
+			_expect(foe.GetRandomCombatSkill() in moves, path + " 随机行动")
+			for move: Resource in moves:
+				_expect(not move.CardName.contains("测试") and not move.Effects.is_empty(), path + " 正式招式")
+				_hero.Status.ClearAllStatuses()
+				_hero.get_node("Components/HealthComponent").CurrentValue = TEST_HEALTH
+				move.Execute(CONTEXT.FromSingleTarget(foe, _hero, [_hero]))
+				actions += 1
+			_hero.Status.ClearAllStatuses()
+			foe.free()
+	_expect(seen.size() == 51, "原组覆盖不完整")
+	print("LEGACY_RUNTIME_RESULT units=%d slots=%d" % [seen.size(), actions])
+
+
 func _check_draws(manager: Node) -> void:
 	# 固定事件序列，验证昼夜池、本地权重和旧组比例，循环中使用生产的随机选怪方法。
 	seed(521713)
@@ -303,7 +368,7 @@ func _check_draws(manager: Node) -> void:
 		var result: RefCounted = manager.ResolveImmediateEncounter()
 		_expect(result.Triggered and not result.MonsterToSpawn.is_empty(), "即时遭遇没有给出怪物")
 		immediate[result.MonsterToSpawn[0].resource_path] = true
-	_expect(immediate.size() == 165, "即时入口没有覆盖全部新怪和旧组")
+	_expect(immediate.size() == 201, "即时入口没有覆盖全部新怪和旧组")
 	# 给时间组件一个可控的昼夜，验证原始概率与夜间装备修正仍能拦截遭遇。
 	var clock := Clock.new()
 	manager.TimeSystemNode = clock
@@ -325,6 +390,9 @@ func _check_draws(manager: Node) -> void:
 	pool.legacy_percent = 100
 	# 白天必定命中第一条规则，回退时应保留完整配置。
 	var legacy: RefCounted = manager.ResolveGatheringEncounter(&"wood_encounter")
+	_expect(legacy.MonsterToSpawn[0].resource_path in pool.legacy_habitats[&"wood_encounter"], "原组应在本境")
+	pool.legacy_habitats.clear()
+	legacy = manager.ResolveGatheringEncounter(&"wood_encounter")
 	_expect(legacy.MonsterToSpawn == manager.GatheringRules[0].MonsterToSpawn, "关闭扩展池应保留原组")
 	manager.TimeSystemNode = null
 	clock.free()
@@ -335,6 +403,8 @@ func _check_distribution(pool: Resource, tag: StringName, night: bool) -> void:
 	var seen: Dictionary = {}
 	# 旧组保留计数不会参与新池的条件概率。
 	var original: int = 0
+	# 每一只老怪都必须有机会从正式采集抽中，昼夜分别检查。
+	var originals: Dictionary = {}
 	# 六个位置按组内编号累计，日夜扭转前两个位置的权重。
 	var slots: Array[int] = [0, 0, 0, 0, 0, 0]
 	# 本地怪物组是每境路径表的前六只。
@@ -343,6 +413,10 @@ func _check_distribution(pool: Resource, tag: StringName, night: bool) -> void:
 		# 不允许因抽中旧组而再抛一次采集概率。
 		var pick: Resource = pool.pick_gathering(tag, night)
 		if pick == null:
+			_expect(false, "正式采集命中了空资源 " + tag)
+			continue
+		if pick.resource_path in pool.legacy_habitats[tag]:
+			originals[pick.resource_path] = true
 			original += 1
 			continue
 		# 查真实路径所属的位置，防止把其他境的同五行怪物分进来。
@@ -355,6 +429,7 @@ func _check_distribution(pool: Resource, tag: StringName, night: bool) -> void:
 		native += int(index < 6)
 	# 新池内的条件频率与总命中概率必须分开比较。
 	var total: float = SAMPLES - original
+	_expect(originals.size() == pool.legacy_habitats[tag].size(), "原组抽取覆盖 " + tag)
 	_expect(seen.size() == 30 and absf(float(original) / SAMPLES - 0.15) < 0.035, "旧组占比与覆盖 " + tag)
 	_expect(absf(native / total - 0.5) < 0.04, "本地属性占比 " + tag)
 	# 预期值独立于池的序列化数据，避免配置交换时测试同时交换。

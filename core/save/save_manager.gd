@@ -120,6 +120,8 @@ var _is_applying: bool = false
 
 ## 已经告警过的未知参与者键，避免每次落盘都重复刷同一条警告。
 var _warned_unknown_keys: Dictionary = {}
+## 本次读档后已在离树时正常移交快照的局外键，默认空。重载或清档清空，真正未知的键仍需警告。
+var _captured_global_keys: Dictionary = {}
 
 ## 进程内成功写入的次数。
 ##
@@ -477,6 +479,7 @@ func register_participant(participant: Node) -> bool:
 		_unsubscribe_participant(previous)
 
 	_participants[key] = participant
+	_captured_global_keys.erase(key)
 	_subscribe_participant(participant)
 	# 存档层比 Main 活得久；离树时移除登记，回调只绑定 ID，避免持有失效节点。
 	var exiting: Callable = _on_participant_tree_exiting.bind(key, participant.get_instance_id())
@@ -521,6 +524,7 @@ func _on_participant_tree_exiting(key: String, instance_id: int) -> void:
 			var global_data: Dictionary = _loaded_data.get(SCOPE_GLOBAL, {})
 			global_data[key] = captured
 			_loaded_data[SCOPE_GLOBAL] = global_data
+			_captured_global_keys[key] = true
 	_unsubscribe_participant(participant)
 	_participants.erase(key)
 
@@ -639,6 +643,7 @@ func apply(data: Dictionary) -> bool:
 ## @return 无返回值；结果通过 `has_save()` 与 `get_last_load_error()` 查询。
 func load_from_disk() -> void:
 	_lock_persistence_policy()
+	_captured_global_keys.clear()
 	_loaded = true
 	_loaded_data = {SCOPE_GLOBAL: {}, SCOPE_RUN: {}}
 	_has_valid_save = false
@@ -745,6 +750,7 @@ func erase_save() -> bool:
 	_dirty = false
 	_dirty_elapsed = 0.0
 	_warned_unknown_keys.clear()
+	_captured_global_keys.clear()
 	return all_removed
 
 
@@ -871,7 +877,7 @@ func _warn_unknown_keys(data: Dictionary) -> void:
 
 	for key: Variant in global_data:
 		var key_text: String = String(key)
-		if _participants.has(key_text) or _warned_unknown_keys.has(key_text):
+		if _participants.has(key_text) or _captured_global_keys.has(key_text) or _warned_unknown_keys.has(key_text):
 			continue
 		_warned_unknown_keys[key_text] = true
 		push_warning("SaveManager: 存档里存在无参与者认领的键 %s，其内容不会被读取。" % key_text)

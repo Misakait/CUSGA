@@ -13,13 +13,17 @@ var _next_id: int = 1
 ## @param room 地图房间坐标。
 ## @param stack 有效物品堆叠。
 ## @param local_position 房间局部最终落点。
+## @param player_drop 主动放下的原堆叠标记。默认关闭，避免捡回物品时重复累计采集统计。
 ## @return 新记录；堆叠无效时返回空字典。
-func AddLoot(room: Vector2i, stack: RefCounted, local_position: Vector2) -> Dictionary:
+func AddLoot(room: Vector2i, stack: RefCounted, local_position: Vector2, player_drop: bool = false) -> Dictionary:
 	if stack == null or stack.get("Item") == null or int(stack.get("Amount")) <= 0:
 		return {}
 	var record: Dictionary = {
 		"id": _next_id, "stack": stack, "position": local_position,
 	}
+	# 先写标记再通知房间视图，LootAdded 会同步实例化掉落卡。
+	if player_drop:
+		record["player_drop"] = true
 	_next_id += 1
 	if not _rooms.has(room):
 		_rooms[room] = []
@@ -79,6 +83,7 @@ func SnapshotEncoded() -> Dictionary:
 				"card_id": String(item.get("CardId")) if item != null else "",
 				"amount": int(stack.get("Amount")) if stack != null else 0,
 				"rolled": stack.get("RolledAttributes").duplicate(true) if stack != null else {},
+				"player_drop": bool(record.get("player_drop", false)),
 				"position": [record.get("position", Vector2.ZERO).x, record.get("position", Vector2.ZERO).y],
 			})
 		output["%d,%d" % [room.x, room.y]] = records
@@ -106,7 +111,11 @@ func RestoreEncoded(encoded: Dictionary) -> void:
 			var stack: RefCounted = load("res://resources/item/item_stack.gd").new() as RefCounted
 			stack.call("SetItem", item, amount)
 			stack.set("RolledAttributes", encoded_record.get("rolled", {}).duplicate(true))
-			records.append({"id": int(encoded_record.get("id", -1)), "stack": stack, "position": Vector2(float(position[0]), float(position[1]))})
+			records.append({
+				"id": int(encoded_record.get("id", -1)), "stack": stack,
+				"position": Vector2(float(position[0]), float(position[1])),
+				"player_drop": bool(encoded_record.get("player_drop", false)),
+			})
 		_rooms[room] = records
 
 

@@ -25,7 +25,11 @@
 <p>- 伐木机与采矿机分别从本房木材、矿脉的主产物中选 1 种，每批 2 件。默认取最近资源点，有多个选项时靠近按 F 轮换，保留进度，待发时锁定。纺绳机每批 1 条麻绳，药草园每批 2 株灵草，捕鱼器每批 2 条鱼。单一产物的设备按 F 暂停或恢复。生产不消耗采集次数，不触发遭遇或工具加成。</p>
 <p>- 试锋鼓放下时从本境 5 名精英中等概率锁定 1 名，每名 20%。靠近可看对手和奖品，按 F 挑战，每鼓限 1 战。胜利在正常 4 份掉落之外必掉 1 个敌方战斗属性对应的卡胚。挑战未获准不扣次数，战败没有奖励。</p>
 <p>- 瞭望塔放置时揭示前方 3 列主路和直连支路。前方无新情报时不扣牌。塔下按 F 聚焦前方，按 T 随时查图。塔标只预报必有物资种类，不增加探索数或生产进度。实地到达才显示采集点坐标、数量和恢复情况。</p>
-<p>- 每次采集按所在生态最多独立尝试 3 条规则，命中即停。每条白天 4%、夜间 12%，无修正时总概率为 1−0.96³≈11.5264% 和 1−0.88³≈31.8528%。命中单怪组后，15% 保留原组，85% 在本境 30 种新怪中按权重抽取。新怪里本地属性占一半，其余每系占 12.5%。新怪的普通、精英、首领白天占 82%、14%、4%，夜间占 76%、18%、6%。当前正式地图没有绑定通道驻守池。</p>
+<p>- 背包选中一格后可放下整组。物品留在本局当前房间，离开该物品 60 像素的拾取范围再靠近才捡回。装备保留原来的词条。满包时按扣料后的格子算能做几批，做一批放不下时可以直接改做能腾出整格的批数。</p>
+<p>- 五座沿途集市只用普通原料交换，每次同种本境原料 3 份换已到达区域的另一种原料 1 份。每座每局 3 次，回访不刷新。交易不消耗金币和行动值，空间不足不扣材料或次数。</p>
+<p>- 每次采集按所在生态最多独立尝试 3 条规则，命中即停。每条白天 4%、夜间 12%，无修正时总概率为 1−0.96³≈11.5264% 和 1−0.88³≈31.8528%。命中单怪组后，15% 从本境原有怪物中等概率抽取 1 只（依次 8、11、10、4、18 只），85% 在本境 30 种新怪中按权重抽取。新怪里本地属性占一半，其余每系占 12.5%。新怪的普通、精英、首领白天占 82%、14%、4%，夜间占 76%、18%、6%。当前正式地图没有绑定通道驻守池。</p>
+<p>- 胜利时每只普通怪（含原有怪物）、精英、首领分别给 20、40、60 经验。1 级起步，升级需要 100 + 50 ×（当前等级 − 1）经验，每级给 3 点属性，在背包分配。50 级封顶，新局重置。</p>
+<p>- 成功归途另得 200 金币，死亡和主动结束为 0。只有放下归藏匣并寄存过的遗珍能带回。仓库放不下的按件保留，进仓或腾出空间后自动补领。</p>
 <p>- 原有生态怪物和新增普通怪抽 3 次，新增精英抽 4 次，新增首领抽 5 次。每次放回抽取。按原料、遗珍、属性卡胚、通用卡胚、遗珍武器、皮革排序，三档百分比分别为 40/15/30/5/2/8、32/19/31/8/3/7、22/24/30/12/5/7。每场至少 1 件遗珍武器的概率依次约为 5.88%、11.47%、22.62%。</p>
 <p>- 局外商店只出售12种木阶段开局用品；高级装备保留卖价，但不直接上架。已寄存遗珍可以出售换金币用于下次出发、仓库和带入容量升级。</p>
 <p>- 正式内容关闭死亡测试赠小麦；普通背包物品仍不会自动带出。归藏只有五种遗珍获得正式资格，容量默认5格，满格不扣货。持久化开关由轮回配置控制，正式配置已开启；在既有正式结算中保存，不恢复旧局。新物品目录已加入全局编号索引，保证重启读回遗珍与装备。</p>
@@ -645,62 +649,72 @@
 <tr><td>金</td><td>smelting_ruins</td><td>树枝、小石块、精铁矿、金砂、银矿、晶核碎片</td><td>scenes/map_scenes/map_env/gold/secondary/smelting_ruins.tscn</td><td>resources/content/terrain/gold/smelting_ruins.tres</td></tr>
 <tr><td>金</td><td>gate_steel_dome</td><td>树枝、小石块、精铁矿、磁石、精金丝</td><td>scenes/map_scenes/map_env/gold/transmitting/gate_steel_dome.tscn</td><td>resources/content/terrain/gold/gate_steel_dome.tres</td></tr>
 </table></div>
+<p>### 沿途集市</p>
+<p>在集市房间打开交易，左边交出本境同一种原料 3 份，右边挑选已到过区域的另一种原料 1 份。本境也可换，每座每局 3 次。已探明但没走到的区域不解锁。下表同时列出各境可交出和可换入的原料。</p>
+<div class="table-wrap"><table>
+<tr><th>区域</th><th>集市场景</th><th>种类</th><th>原料</th></tr>
+<tr><td>木境</td><td>jade_abyss_exchange</td><td>13</td><td>树枝、小石块、浆果、树叶、鱼、粗麻、树脂、灵草、韧竹、青伞菇、野蜂蜜、古树皮、草籽</td></tr>
+<tr><td>土境</td><td>stone_market</td><td>10</td><td>树枝、小石块、黏土、燧石、粗铁矿、岩盐、化石骨、石英、煤块、赭石</td></tr>
+<tr><td>水境</td><td>abyss_sea_market</td><td>11</td><td>树枝、小石块、鱼、珊瑚、珍珠、鲛绡、蚌胶、海带、寒玉、沉木、银鳞鱼</td></tr>
+<tr><td>火境</td><td>scorched_wilds_exchange</td><td>10</td><td>树枝、小石块、黑曜石、余烬、硫磺、焰花、炽晶、火山灰、赤铁矿、熔甲片</td></tr>
+<tr><td>金境</td><td>steel_dome_exchange</td><td>10</td><td>树枝、小石块、精铁矿、赤铜矿、金砂、磁石、旧齿轮、银矿、精金丝、晶核碎片</td></tr>
+</table></div>
 <h2>怪物与掉落</h2>
 <p><a href="五境怪物图鉴.html">五境怪物图鉴</a>收录 150 种新增怪物的招式、出招顺序、五行、数值与掉落。首领生命不高于一半时，从下一次选招开始永久变招，已预告的招式照常执行。</p>
-<p>下表只列出原有 51 种生态怪物资源，其中 15 组绑定到正式采集。表格直接读取每只怪物 `InitialAttributes` 指向的子资源；未显式配置的字段沿用 `resources/stats/starting_stats.gd` 默认值，不使用统一生态数值覆盖。实际战斗仍受既有等级、房间倍率和状态影响。</p>
+<p>原有 51 种全部进入本境普通怪池，按掉落所属区域分布。木、土、水境的基础物穿与法穿均为 0，火境为 4% 和 3%，金境为 14% 和 9%。表格直接读取每只怪物 `InitialAttributes` 指向的子资源；未显式配置的字段沿用 `resources/stats/starting_stats.gd` 默认值，不使用统一生态数值覆盖。正式主场景日成长为 0。实际伤害仍受攻防、五行和状态影响。</p>
 <div class="table-wrap"><table>
 <tr><th>生态</th><th>怪物</th><th>基础生命</th><th>基础物攻</th><th>基础物防</th><th>基础法强</th><th>基础法抗</th><th>基础速度</th><th>资源</th></tr>
-<tr><td>土</td><td>淬火铁卫</td><td>1000</td><td>100</td><td>320</td><td>120</td><td>240</td><td>105</td><td>resources/monster/anvil_cuihuotiewei.tres</td></tr>
-<tr><td>土</td><td>锻铁战偶</td><td>1000</td><td>140</td><td>320</td><td>60</td><td>160</td><td>90</td><td>resources/monster/anvil_duantiezhano.tres</td></tr>
-<tr><td>火</td><td>熔锻魔兵</td><td>1000</td><td>120</td><td>180</td><td>170</td><td>180</td><td>115</td><td>resources/monster/anvil_rongduanmobing.tres</td></tr>
-<tr><td>木</td><td>毒丛妖</td><td>1000</td><td>80</td><td>140</td><td>150</td><td>200</td><td>113</td><td>resources/monster/berrybush_ducongyao.tres</td></tr>
-<tr><td>木</td><td>蔓藤毒兽</td><td>1000</td><td>140</td><td>220</td><td>180</td><td>280</td><td>118</td><td>resources/monster/berrybush_mantengdushou.tres</td></tr>
-<tr><td>木</td><td>野果兽</td><td>1000</td><td>120</td><td>180</td><td>140</td><td>240</td><td>110</td><td>resources/monster/berrybush_yeguoshou.tres</td></tr>
-<tr><td>木</td><td>地脉芽妖</td><td>1000</td><td>100</td><td>180</td><td>150</td><td>240</td><td>115</td><td>resources/monster/fertileland_dimaiyao.tres</td></tr>
-<tr><td>水</td><td>泥沼根须怪</td><td>1000</td><td>130</td><td>320</td><td>110</td><td>300</td><td>95</td><td>resources/monster/fertileland_nizhaogenxuguai.tres</td></tr>
-<tr><td>水</td><td>沃土蚓魔</td><td>1000</td><td>90</td><td>240</td><td>90</td><td>220</td><td>85</td><td>resources/monster/fertileland_wotuyinmo.tres</td></tr>
-<tr><td>金</td><td>深水巨螯</td><td>1000</td><td>110</td><td>160</td><td>130</td><td>220</td><td>115</td><td>resources/monster/fishingspot_shenshuijuao.tres</td></tr>
-<tr><td>金</td><td>深渊鱼魔</td><td>1000</td><td>110</td><td>200</td><td>170</td><td>260</td><td>125</td><td>resources/monster/fishingspot_shenyuanyumo.tres</td></tr>
-<tr><td>金</td><td>噬鱼妖</td><td>1000</td><td>80</td><td>120</td><td>130</td><td>180</td><td>120</td><td>resources/monster/fishingspot_shiyuyao.tres</td></tr>
-<tr><td>土</td><td>晶金岩怪</td><td>1000</td><td>160</td><td>320</td><td>80</td><td>200</td><td>100</td><td>resources/monster/golddeposit_jingjinyanguai.tres</td></tr>
-<tr><td>土</td><td>鎏金幻兽</td><td>1000</td><td>160</td><td>240</td><td>60</td><td>160</td><td>95</td><td>resources/monster/golddeposit_liujinhuanshou.tres</td></tr>
-<tr><td>土</td><td>碎金守财兽</td><td>1000</td><td>200</td><td>400</td><td>100</td><td>260</td><td>102</td><td>resources/monster/golddeposit_suijingshoucaishou.tres</td></tr>
-<tr><td>金</td><td>冰棱寒兽</td><td>1000</td><td>90</td><td>120</td><td>110</td><td>220</td><td>118</td><td>resources/monster/iceberg_binglenghanshou.tres</td></tr>
-<tr><td>金</td><td>冻晶魔像</td><td>1000</td><td>90</td><td>240</td><td>150</td><td>220</td><td>115</td><td>resources/monster/iceberg_dongjingmoxiang.tres</td></tr>
-<tr><td>金</td><td>寒霜冰魄</td><td>1000</td><td>110</td><td>200</td><td>150</td><td>340</td><td>131</td><td>resources/monster/iceberg_hanshuangbingpo.tres</td></tr>
-<tr><td>土</td><td>黑铁战兽</td><td>1000</td><td>200</td><td>320</td><td>100</td><td>240</td><td>105</td><td>resources/monster/irondeposit_heitiezhanshou.tres</td></tr>
-<tr><td>土</td><td>矿铁傀儡</td><td>1000</td><td>160</td><td>360</td><td>80</td><td>200</td><td>95</td><td>resources/monster/irondeposit_kuangtiekuilai.tres</td></tr>
-<tr><td>土</td><td>铁鳞魔</td><td>1000</td><td>140</td><td>240</td><td>80</td><td>160</td><td>95</td><td>resources/monster/irondeposit_tielinmo.tres</td></tr>
-<tr><td>金</td><td>碧波灵龟</td><td>1000</td><td>90</td><td>220</td><td>140</td><td>280</td><td>115</td><td>resources/monster/lake_bibolinggui.tres</td></tr>
-<tr><td>金</td><td>湖底幽影</td><td>1000</td><td>70</td><td>120</td><td>110</td><td>220</td><td>120</td><td>resources/monster/lake_hudiyouying.tres</td></tr>
-<tr><td>金</td><td>湖心水魇</td><td>1000</td><td>110</td><td>200</td><td>150</td><td>260</td><td>125</td><td>resources/monster/lake_huxinshuiyan.tres</td></tr>
-<tr><td>火</td><td>赤焰熔兽</td><td>1000</td><td>170</td><td>220</td><td>190</td><td>220</td><td>120</td><td>resources/monster/lavalake_chiyanrongshou.tres</td></tr>
-<tr><td>火</td><td>熔火岩蜥</td><td>1000</td><td>120</td><td>180</td><td>150</td><td>140</td><td>117</td><td>resources/monster/lavalake_ronghuoyanxi.tres</td></tr>
-<tr><td>火</td><td>炎流魔魂</td><td>1000</td><td>120</td><td>140</td><td>200</td><td>180</td><td>115</td><td>resources/monster/lavalake_yanliumohun.tres</td></tr>
-<tr><td>土</td><td>黑市护卫</td><td>1000</td><td>140</td><td>300</td><td>80</td><td>240</td><td>95</td><td>resources/monster/merchant_heishihuwei.tres</td></tr>
-<tr><td>水</td><td>黑心佣兵</td><td>1000</td><td>130</td><td>320</td><td>110</td><td>300</td><td>95</td><td>resources/monster/merchant_heixinyongbing.tres</td></tr>
-<tr><td>土</td><td>游荡盗匪</td><td>1000</td><td>120</td><td>200</td><td>60</td><td>160</td><td>95</td><td>resources/monster/merchant_youdangdaofei.tres</td></tr>
-<tr><td>金</td><td>河沼水怪</td><td>1000</td><td>90</td><td>160</td><td>130</td><td>220</td><td>120</td><td>resources/monster/river_hezhaoshuiguai.tres</td></tr>
-<tr><td>金</td><td>激流游蛟</td><td>1000</td><td>80</td><td>120</td><td>110</td><td>180</td><td>122</td><td>resources/monster/river_jiliuyoujiao.tres</td></tr>
-<tr><td>金</td><td>逐浪水灵</td><td>1000</td><td>110</td><td>200</td><td>160</td><td>260</td><td>130</td><td>resources/monster/river_zhulangshuiling.tres</td></tr>
-<tr><td>水</td><td>裂岩巨灵</td><td>1000</td><td>150</td><td>360</td><td>120</td><td>300</td><td>95</td><td>resources/monster/rockwall_lieyanjuling.tres</td></tr>
-<tr><td>水</td><td>石甲守卫</td><td>1000</td><td>110</td><td>420</td><td>90</td><td>320</td><td>82</td><td>resources/monster/rockwall_shijiashouwei.tres</td></tr>
-<tr><td>水</td><td>岩壳兽</td><td>1000</td><td>110</td><td>280</td><td>70</td><td>220</td><td>85</td><td>resources/monster/rockwall_yankeshou.tres</td></tr>
-<tr><td>水</td><td>荒漠沙行兽</td><td>1000</td><td>130</td><td>280</td><td>90</td><td>260</td><td>90</td><td>resources/monster/sandpile_huangmoshaxingshou.tres</td></tr>
-<tr><td>水</td><td>黄沙岩隐兽</td><td>1000</td><td>150</td><td>80</td><td>110</td><td>80</td><td>95</td><td>resources/monster/sandpile_huangshayanyinshou.tres</td></tr>
-<tr><td>水</td><td>流沙沙蝎</td><td>1000</td><td>110</td><td>240</td><td>70</td><td>220</td><td>88</td><td>resources/monster/sandpile_liushashaxie.tres</td></tr>
-<tr><td>金</td><td>寒霜雪怪</td><td>1000</td><td>90</td><td>160</td><td>130</td><td>300</td><td>126</td><td>resources/monster/snowpile_hanshuangxueguai.tres</td></tr>
-<tr><td>金</td><td>凛风雪妖</td><td>1000</td><td>110</td><td>200</td><td>160</td><td>300</td><td>133</td><td>resources/monster/snowpile_linfengxueyao.tres</td></tr>
-<tr><td>金</td><td>雪原雪绒兽</td><td>1000</td><td>90</td><td>120</td><td>110</td><td>220</td><td>118</td><td>resources/monster/snowpile_xueyuanxuerongshou.tres</td></tr>
-<tr><td>木</td><td>藏宝邪灵</td><td>1000</td><td>120</td><td>220</td><td>170</td><td>280</td><td>120</td><td>resources/monster/treasurechest_cangbaoxieling.tres</td></tr>
-<tr><td>水</td><td>秘宝噬影</td><td>1000</td><td>120</td><td>280</td><td>100</td><td>300</td><td>95</td><td>resources/monster/treasurechest_mibaoshiying.tres</td></tr>
-<tr><td>土</td><td>守箱幻灵</td><td>1000</td><td>120</td><td>240</td><td>70</td><td>180</td><td>97</td><td>resources/monster/treasurechest_shouxianghuanling.tres</td></tr>
-<tr><td>木</td><td>古林树人</td><td>1000</td><td>120</td><td>220</td><td>160</td><td>280</td><td>115</td><td>resources/monster/tree_gulinshuren.tres</td></tr>
-<tr><td>木</td><td>枯木精</td><td>1000</td><td>80</td><td>140</td><td>120</td><td>200</td><td>105</td><td>resources/monster/tree_kumujing.tres</td></tr>
-<tr><td>木</td><td>树藤魔</td><td>1000</td><td>100</td><td>180</td><td>160</td><td>240</td><td>110</td><td>resources/monster/tree_shutengmo.tres</td></tr>
-<tr><td>金</td><td>暗渊水灵</td><td>1000</td><td>70</td><td>120</td><td>120</td><td>180</td><td>120</td><td>resources/monster/undergroundlake_anyuan_shuiling.tres</td></tr>
-<tr><td>金</td><td>地底幽鳞兽</td><td>1000</td><td>130</td><td>200</td><td>150</td><td>260</td><td>125</td><td>resources/monster/undergroundlake_didi_youlinshou.tres</td></tr>
-<tr><td>金</td><td>穴居水蜥</td><td>1000</td><td>100</td><td>160</td><td>130</td><td>220</td><td>127</td><td>resources/monster/undergroundlake_xueju_shuixi.tres</td></tr>
+<tr><td>土</td><td>淬火铁卫</td><td>633</td><td>99</td><td>110</td><td>79</td><td>73</td><td>87</td><td>resources/monster/anvil_cuihuotiewei.tres</td></tr>
+<tr><td>土</td><td>锻铁战偶</td><td>616</td><td>105</td><td>97</td><td>67</td><td>69</td><td>88</td><td>resources/monster/anvil_duantiezhano.tres</td></tr>
+<tr><td>火</td><td>熔锻魔兵</td><td>959</td><td>163</td><td>154</td><td>142</td><td>124</td><td>101</td><td>resources/monster/anvil_rongduanmobing.tres</td></tr>
+<tr><td>木</td><td>毒丛妖</td><td>406</td><td>54</td><td>42</td><td>80</td><td>58</td><td>91</td><td>resources/monster/berrybush_ducongyao.tres</td></tr>
+<tr><td>木</td><td>蔓藤毒兽</td><td>476</td><td>79</td><td>55</td><td>68</td><td>54</td><td>87</td><td>resources/monster/berrybush_mantengdushou.tres</td></tr>
+<tr><td>木</td><td>野果兽</td><td>428</td><td>69</td><td>45</td><td>66</td><td>48</td><td>95</td><td>resources/monster/berrybush_yeguoshou.tres</td></tr>
+<tr><td>木</td><td>地脉芽妖</td><td>449</td><td>77</td><td>57</td><td>62</td><td>43</td><td>86</td><td>resources/monster/fertileland_dimaiyao.tres</td></tr>
+<tr><td>水</td><td>泥沼根须怪</td><td>779</td><td>129</td><td>115</td><td>114</td><td>116</td><td>93</td><td>resources/monster/fertileland_nizhaogenxuguai.tres</td></tr>
+<tr><td>水</td><td>沃土蚓魔</td><td>706</td><td>111</td><td>101</td><td>135</td><td>113</td><td>96</td><td>resources/monster/fertileland_wotuyinmo.tres</td></tr>
+<tr><td>金</td><td>深水巨螯</td><td>1266</td><td>192</td><td>218</td><td>137</td><td>141</td><td>101</td><td>resources/monster/fishingspot_shenshuijuao.tres</td></tr>
+<tr><td>金</td><td>深渊鱼魔</td><td>1188</td><td>188</td><td>166</td><td>167</td><td>165</td><td>111</td><td>resources/monster/fishingspot_shenyuanyumo.tres</td></tr>
+<tr><td>金</td><td>噬鱼妖</td><td>1054</td><td>197</td><td>138</td><td>147</td><td>136</td><td>132</td><td>resources/monster/fishingspot_shiyuyao.tres</td></tr>
+<tr><td>土</td><td>晶金岩怪</td><td>662</td><td>96</td><td>106</td><td>82</td><td>76</td><td>82</td><td>resources/monster/golddeposit_jingjinyanguai.tres</td></tr>
+<tr><td>土</td><td>鎏金幻兽</td><td>554</td><td>76</td><td>64</td><td>113</td><td>83</td><td>104</td><td>resources/monster/golddeposit_liujinhuanshou.tres</td></tr>
+<tr><td>土</td><td>碎金守财兽</td><td>642</td><td>104</td><td>109</td><td>76</td><td>67</td><td>86</td><td>resources/monster/golddeposit_suijingshoucaishou.tres</td></tr>
+<tr><td>金</td><td>冰棱寒兽</td><td>1132</td><td>149</td><td>144</td><td>206</td><td>181</td><td>123</td><td>resources/monster/iceberg_binglenghanshou.tres</td></tr>
+<tr><td>金</td><td>冻晶魔像</td><td>1272</td><td>143</td><td>193</td><td>189</td><td>196</td><td>99</td><td>resources/monster/iceberg_dongjingmoxiang.tres</td></tr>
+<tr><td>金</td><td>寒霜冰魄</td><td>1095</td><td>150</td><td>142</td><td>205</td><td>191</td><td>123</td><td>resources/monster/iceberg_hanshuangbingpo.tres</td></tr>
+<tr><td>土</td><td>黑铁战兽</td><td>624</td><td>106</td><td>88</td><td>84</td><td>73</td><td>93</td><td>resources/monster/irondeposit_heitiezhanshou.tres</td></tr>
+<tr><td>土</td><td>矿铁傀儡</td><td>673</td><td>102</td><td>112</td><td>68</td><td>68</td><td>78</td><td>resources/monster/irondeposit_kuangtiekuilai.tres</td></tr>
+<tr><td>土</td><td>铁鳞魔</td><td>558</td><td>83</td><td>90</td><td>106</td><td>75</td><td>102</td><td>resources/monster/irondeposit_tielinmo.tres</td></tr>
+<tr><td>金</td><td>碧波灵龟</td><td>1316</td><td>159</td><td>199</td><td>177</td><td>216</td><td>96</td><td>resources/monster/lake_bibolinggui.tres</td></tr>
+<tr><td>金</td><td>湖底幽影</td><td>1068</td><td>191</td><td>133</td><td>157</td><td>162</td><td>133</td><td>resources/monster/lake_hudiyouying.tres</td></tr>
+<tr><td>金</td><td>湖心水魇</td><td>1118</td><td>147</td><td>142</td><td>211</td><td>179</td><td>125</td><td>resources/monster/lake_huxinshuiyan.tres</td></tr>
+<tr><td>火</td><td>赤焰熔兽</td><td>1012</td><td>139</td><td>128</td><td>163</td><td>149</td><td>106</td><td>resources/monster/lavalake_chiyanrongshou.tres</td></tr>
+<tr><td>火</td><td>熔火岩蜥</td><td>886</td><td>148</td><td>128</td><td>162</td><td>112</td><td>121</td><td>resources/monster/lavalake_ronghuoyanxi.tres</td></tr>
+<tr><td>火</td><td>炎流魔魂</td><td>871</td><td>111</td><td>101</td><td>178</td><td>147</td><td>114</td><td>resources/monster/lavalake_yanliumohun.tres</td></tr>
+<tr><td>土</td><td>黑市护卫</td><td>594</td><td>111</td><td>86</td><td>69</td><td>70</td><td>99</td><td>resources/monster/merchant_heishihuwei.tres</td></tr>
+<tr><td>水</td><td>黑心佣兵</td><td>739</td><td>136</td><td>115</td><td>105</td><td>93</td><td>106</td><td>resources/monster/merchant_heixinyongbing.tres</td></tr>
+<tr><td>土</td><td>游荡盗匪</td><td>529</td><td>113</td><td>63</td><td>65</td><td>65</td><td>110</td><td>resources/monster/merchant_youdangdaofei.tres</td></tr>
+<tr><td>金</td><td>河沼水怪</td><td>1178</td><td>186</td><td>167</td><td>169</td><td>149</td><td>115</td><td>resources/monster/river_hezhaoshuiguai.tres</td></tr>
+<tr><td>金</td><td>激流游蛟</td><td>1068</td><td>150</td><td>123</td><td>213</td><td>167</td><td>134</td><td>resources/monster/river_jiliuyoujiao.tres</td></tr>
+<tr><td>金</td><td>逐浪水灵</td><td>1114</td><td>195</td><td>148</td><td>169</td><td>154</td><td>129</td><td>resources/monster/river_zhulangshuiling.tres</td></tr>
+<tr><td>水</td><td>裂岩巨灵</td><td>831</td><td>129</td><td>127</td><td>127</td><td>107</td><td>90</td><td>resources/monster/rockwall_lieyanjuling.tres</td></tr>
+<tr><td>水</td><td>石甲守卫</td><td>846</td><td>117</td><td>151</td><td>108</td><td>94</td><td>87</td><td>resources/monster/rockwall_shijiashouwei.tres</td></tr>
+<tr><td>水</td><td>岩壳兽</td><td>794</td><td>113</td><td>132</td><td>124</td><td>112</td><td>90</td><td>resources/monster/rockwall_yankeshou.tres</td></tr>
+<tr><td>水</td><td>荒漠沙行兽</td><td>704</td><td>143</td><td>98</td><td>92</td><td>90</td><td>112</td><td>resources/monster/sandpile_huangmoshaxingshou.tres</td></tr>
+<tr><td>水</td><td>黄沙岩隐兽</td><td>691</td><td>144</td><td>92</td><td>106</td><td>82</td><td>116</td><td>resources/monster/sandpile_huangshayanyinshou.tres</td></tr>
+<tr><td>水</td><td>流沙沙蝎</td><td>681</td><td>139</td><td>94</td><td>106</td><td>92</td><td>118</td><td>resources/monster/sandpile_liushashaxie.tres</td></tr>
+<tr><td>金</td><td>寒霜雪怪</td><td>1238</td><td>185</td><td>182</td><td>175</td><td>186</td><td>105</td><td>resources/monster/snowpile_hanshuangxueguai.tres</td></tr>
+<tr><td>金</td><td>凛风雪妖</td><td>1086</td><td>185</td><td>130</td><td>183</td><td>169</td><td>133</td><td>resources/monster/snowpile_linfengxueyao.tres</td></tr>
+<tr><td>金</td><td>雪原雪绒兽</td><td>1082</td><td>141</td><td>139</td><td>204</td><td>197</td><td>128</td><td>resources/monster/snowpile_xueyuanxuerongshou.tres</td></tr>
+<tr><td>木</td><td>藏宝邪灵</td><td>418</td><td>75</td><td>44</td><td>70</td><td>60</td><td>98</td><td>resources/monster/treasurechest_cangbaoxieling.tres</td></tr>
+<tr><td>水</td><td>秘宝噬影</td><td>729</td><td>117</td><td>99</td><td>137</td><td>116</td><td>107</td><td>resources/monster/treasurechest_mibaoshiying.tres</td></tr>
+<tr><td>土</td><td>守箱幻灵</td><td>563</td><td>107</td><td>77</td><td>81</td><td>80</td><td>103</td><td>resources/monster/treasurechest_shouxianghuanling.tres</td></tr>
+<tr><td>木</td><td>古林树人</td><td>533</td><td>77</td><td>67</td><td>61</td><td>48</td><td>69</td><td>resources/monster/tree_gulinshuren.tres</td></tr>
+<tr><td>木</td><td>枯木精</td><td>402</td><td>50</td><td>39</td><td>84</td><td>56</td><td>89</td><td>resources/monster/tree_kumujing.tres</td></tr>
+<tr><td>木</td><td>树藤魔</td><td>446</td><td>59</td><td>48</td><td>81</td><td>54</td><td>84</td><td>resources/monster/tree_shutengmo.tres</td></tr>
+<tr><td>金</td><td>暗渊水灵</td><td>1042</td><td>141</td><td>130</td><td>214</td><td>174</td><td>135</td><td>resources/monster/undergroundlake_anyuan_shuiling.tres</td></tr>
+<tr><td>金</td><td>地底幽鳞兽</td><td>1211</td><td>169</td><td>196</td><td>177</td><td>172</td><td>108</td><td>resources/monster/undergroundlake_didi_youlinshou.tres</td></tr>
+<tr><td>金</td><td>穴居水蜥</td><td>1126</td><td>152</td><td>165</td><td>201</td><td>174</td><td>121</td><td>resources/monster/undergroundlake_xueju_shuixi.tres</td></tr>
 </table></div>
 <div class="table-wrap"><table>
 <tr><th>生态</th><th>怪物</th><th>40%原料</th><th>怪物资源</th><th>掉落池</th></tr>
@@ -755,6 +769,62 @@
 <tr><td>金</td><td>暗渊水灵</td><td>精金丝</td><td>resources/monster/undergroundlake_anyuan_shuiling.tres</td><td>resources/content/drops/undergroundlake_anyuan_shuiling.tres</td></tr>
 <tr><td>金</td><td>地底幽鳞兽</td><td>精铁矿</td><td>resources/monster/undergroundlake_didi_youlinshou.tres</td><td>resources/content/drops/undergroundlake_didi_youlinshou.tres</td></tr>
 <tr><td>金</td><td>穴居水蜥</td><td>旧齿轮</td><td>resources/monster/undergroundlake_xueju_shuixi.tres</td><td>resources/content/drops/undergroundlake_xueju_shuixi.tres</td></tr>
+</table></div>
+<p>### 原有怪物的招式威力</p>
+<p>每回合随机使用一招。物、法分别指物理与法术，扩散列出主目标/相邻目标的威力。表中已含本怪的基础威力加值，仅作用于首个单段直接伤害效果，不改玩家同名牌。炸弹对主目标另附灼烧，初始 5 回合，最多 3 层。</p>
+<div class="table-wrap"><table>
+<tr><th>区域</th><th>怪物</th><th>加值</th><th>招式与威力</th></tr>
+<tr><td>土</td><td>淬火铁卫</td><td>21</td><td>炸弹 物·扩散 31/16、金芒覆八方 法·群 31、金术 法·单 26、金击 物·单 26</td></tr>
+<tr><td>土</td><td>锻铁战偶</td><td>21</td><td>火击 物·单 26、金芒覆八方 法·群 31、切割 物·单 31、锐锋击 物·随机 51、碎铁狂击 物·群 31</td></tr>
+<tr><td>火</td><td>熔锻魔兵</td><td>50</td><td>炸弹 物·扩散 60/30、焚天击 物·扩散 70/35、烈炎拳 物·随机 80、炎涌 物·单 60</td></tr>
+<tr><td>木</td><td>毒丛妖</td><td>7</td><td>木术 法·单 12、青灵咒 法·随机 37、藤响 法·单 17、万枝乱扑袭 物·群 17</td></tr>
+<tr><td>木</td><td>蔓藤毒兽</td><td>7</td><td>藤响 法·单 17、苍藤刺 物·随机 37、抽枝 物·单 17、古木撼山岳 物·单 77、蔓枝绞 物·扩散 27/14、木击 物·单 12</td></tr>
+<tr><td>木</td><td>野果兽</td><td>7</td><td>青灵咒 法·随机 37、藤响 法·单 17、苍藤刺 物·随机 37、抽枝 物·单 17、古木撼山岳 物·单 77</td></tr>
+<tr><td>木</td><td>地脉芽妖</td><td>7</td><td>土术 法·单 12、苍藤刺 物·随机 37、抽枝 物·单 17、古木撼山岳 物·单 77、蔓枝绞 物·扩散 27/14、木击 物·单 12</td></tr>
+<tr><td>水</td><td>泥沼根须怪</td><td>38</td><td>镇土诀 法·随机 68、浊岩引 法·扩散 58/29、沉岩碎千钧 物·单 108、厚土镇四方 物·群 48、磐石撞 物·扩散 58/29、土击 物·单 43</td></tr>
+<tr><td>水</td><td>沃土蚓魔</td><td>38</td><td>土术 法·单 43、镇土诀 法·随机 68、浊岩引 法·扩散 58/29、沉岩碎千钧 物·单 108</td></tr>
+<tr><td>金</td><td>深水巨螯</td><td>72</td><td>寒浪冲 物·随机 102、洪涛席卷来 物·群 82、浪击 物·单 82、流波撞 物·扩散 92/46、水击 物·单 77</td></tr>
+<tr><td>金</td><td>深渊鱼魔</td><td>72</td><td>寒汐引 法·扩散 92/46、浪决 法·单 82、洪涛席卷来 物·群 82、浪击 物·单 82、流波撞 物·扩散 92/46、水击 物·单 77</td></tr>
+<tr><td>金</td><td>噬鱼妖</td><td>72</td><td>沧海覆凡尘 物·单 142、寒浪冲 物·随机 102、浪击 物·单 82、流波撞 物·扩散 92/46</td></tr>
+<tr><td>土</td><td>晶金岩怪</td><td>21</td><td>碎星诀 法·扩散 41/21、玄金镇神魂 法·单 91、金击 物·单 26、裂金斩 物·扩散 41/21、千锋破敌势 物·单 91</td></tr>
+<tr><td>土</td><td>鎏金幻兽</td><td>21</td><td>锐芒 法·单 31、碎星诀 法·扩散 41/21、玄金镇神魂 法·单 91、金击 物·单 26</td></tr>
+<tr><td>土</td><td>碎金守财兽</td><td>21</td><td>玄金镇神魂 法·单 91、金击 物·单 26、裂金斩 物·扩散 41/21、千锋破敌势 物·单 91、切割 物·单 31、锐锋击 物·随机 51</td></tr>
+<tr><td>金</td><td>冰棱寒兽</td><td>72</td><td>寒汐引 法·扩散 92/46、浪决 法·单 82、凝水诀 法·随机 102、水术 法·单 77</td></tr>
+<tr><td>金</td><td>冻晶魔像</td><td>72</td><td>浪决 法·单 82、凝水诀 法·随机 102、水术 法·单 77、玄水灭灵台 法·单 142、烟雨锁千川 法·群 82</td></tr>
+<tr><td>金</td><td>寒霜冰魄</td><td>72</td><td>凝水诀 法·随机 102、水术 法·单 77、玄水灭灵台 法·单 142、烟雨锁千川 法·群 82、沧海覆凡尘 物·单 142、寒浪冲 物·随机 102</td></tr>
+<tr><td>土</td><td>黑铁战兽</td><td>21</td><td>鎏光咒 法·随机 51、锐芒 法·单 31、碎星诀 法·扩散 41/21、玄金镇神魂 法·单 91、金击 物·单 26、裂金斩 物·扩散 41/21</td></tr>
+<tr><td>土</td><td>矿铁傀儡</td><td>21</td><td>裂金斩 物·扩散 41/21、千锋破敌势 物·单 91、锐锋击 物·随机 51、碎铁狂击 物·群 31</td></tr>
+<tr><td>土</td><td>铁鳞魔</td><td>21</td><td>金芒覆八方 法·群 31、金术 法·单 26、鎏光咒 法·随机 51、碎铁狂击 物·群 31</td></tr>
+<tr><td>金</td><td>碧波灵龟</td><td>72</td><td>寒汐引 法·扩散 92/46、浪决 法·单 82、凝水诀 法·随机 102、流波撞 物·扩散 92/46、水击 物·单 77</td></tr>
+<tr><td>金</td><td>湖底幽影</td><td>72</td><td>寒汐引 法·扩散 92/46、浪击 物·单 82、流波撞 物·扩散 92/46、水击 物·单 77</td></tr>
+<tr><td>金</td><td>湖心水魇</td><td>72</td><td>寒汐引 法·扩散 92/46、浪决 法·单 82、凝水诀 法·随机 102、水术 法·单 77、玄水灭灵台 法·单 142、水击 物·单 77</td></tr>
+<tr><td>火</td><td>赤焰熔兽</td><td>50</td><td>烬火引 法·扩散 70/35、烈焰吞八方 法·群 60、燃魂咒 法·随机 80、神火炼凡躯 法·单 120、赤焰焚苍穹 物·单 120、烈炎拳 物·随机 80</td></tr>
+<tr><td>火</td><td>熔火岩蜥</td><td>50</td><td>焚灼 法·单 60、火术 法·单 55、燃魂咒 法·随机 80、火击 物·单 55</td></tr>
+<tr><td>火</td><td>炎流魔魂</td><td>50</td><td>烬火引 法·扩散 70/35、烈焰吞八方 法·群 60、燃魂咒 法·随机 80、神火炼凡躯 法·单 120</td></tr>
+<tr><td>土</td><td>黑市护卫</td><td>21</td><td>裂金斩 物·扩散 41/21、千锋破敌势 物·单 91、切割 物·单 31、锐锋击 物·随机 51、碎铁狂击 物·群 31</td></tr>
+<tr><td>水</td><td>黑心佣兵</td><td>38</td><td>厚土封灵脉 法·单 108、沙尘笼天地 法·群 48、磐石撞 物·扩散 58/29、土击 物·单 43、岩崩 物·单 48、岩崩击 物·随机 68、切割 物·单 48</td></tr>
+<tr><td>土</td><td>游荡盗匪</td><td>21</td><td>金击 物·单 26、裂金斩 物·扩散 41/21、千锋破敌势 物·单 91、切割 物·单 31</td></tr>
+<tr><td>金</td><td>河沼水怪</td><td>72</td><td>玄水灭灵台 法·单 142、烟雨锁千川 法·群 82、沧海覆凡尘 物·单 142、寒浪冲 物·随机 102、洪涛席卷来 物·群 82</td></tr>
+<tr><td>金</td><td>激流游蛟</td><td>72</td><td>水术 法·单 77、玄水灭灵台 法·单 142、烟雨锁千川 法·群 82、沧海覆凡尘 物·单 142</td></tr>
+<tr><td>金</td><td>逐浪水灵</td><td>72</td><td>烟雨锁千川 法·群 82、沧海覆凡尘 物·单 142、寒浪冲 物·随机 102、洪涛席卷来 物·群 82、浪击 物·单 82、流波撞 物·扩散 92/46</td></tr>
+<tr><td>水</td><td>裂岩巨灵</td><td>38</td><td>石啸 法·单 48、土术 法·单 43、镇土诀 法·随机 68、浊岩引 法·扩散 58/29、沉岩碎千钧 物·单 108、厚土镇四方 物·群 48、烈炎拳 物·随机 68</td></tr>
+<tr><td>水</td><td>石甲守卫</td><td>38</td><td>沙尘笼天地 法·群 48、石啸 法·单 48、土术 法·单 43、镇土诀 法·随机 68、岩崩击 物·随机 68</td></tr>
+<tr><td>水</td><td>岩壳兽</td><td>38</td><td>厚土封灵脉 法·单 108、沙尘笼天地 法·群 48、石啸 法·单 48、岩崩 物·单 48</td></tr>
+<tr><td>水</td><td>荒漠沙行兽</td><td>38</td><td>沉岩碎千钧 物·单 108、厚土镇四方 物·群 48、磐石撞 物·扩散 58/29、土击 物·单 43、岩崩 物·单 48</td></tr>
+<tr><td>水</td><td>黄沙岩隐兽</td><td>38</td><td>沙尘笼天地 法·群 48、沉岩碎千钧 物·单 108、磐石撞 物·扩散 58/29、岩崩击 物·随机 68</td></tr>
+<tr><td>水</td><td>流沙沙蝎</td><td>38</td><td>浊岩引 法·扩散 58/29、沉岩碎千钧 物·单 108、厚土镇四方 物·群 48、磐石撞 物·扩散 58/29</td></tr>
+<tr><td>金</td><td>寒霜雪怪</td><td>72</td><td>玄水灭灵台 法·单 142、烟雨锁千川 法·群 82、沧海覆凡尘 物·单 142、寒浪冲 物·随机 102、洪涛席卷来 物·群 82</td></tr>
+<tr><td>金</td><td>凛风雪妖</td><td>72</td><td>烟雨锁千川 法·群 82、沧海覆凡尘 物·单 142、寒浪冲 物·随机 102、洪涛席卷来 物·群 82、浪击 物·单 82、流波撞 物·扩散 92/46</td></tr>
+<tr><td>金</td><td>雪原雪绒兽</td><td>72</td><td>水术 法·单 77、玄水灭灵台 法·单 142、烟雨锁千川 法·群 82、沧海覆凡尘 物·单 142</td></tr>
+<tr><td>木</td><td>藏宝邪灵</td><td>7</td><td>翠雾漫四野 法·群 17、抽枝 物·单 17、古木撼山岳 物·单 77、蔓枝绞 物·扩散 27/14、木击 物·单 12、万枝乱扑袭 物·群 17</td></tr>
+<tr><td>水</td><td>秘宝噬影</td><td>38</td><td>厚土封灵脉 法·单 108、沙尘笼天地 法·群 48、土击 物·单 43、岩崩 物·单 48、岩崩击 物·随机 68</td></tr>
+<tr><td>土</td><td>守箱幻灵</td><td>21</td><td>千锋破敌势 物·单 91、切割 物·单 31、锐锋击 物·随机 51、碎铁狂击 物·群 31、藤响 法·单 31</td></tr>
+<tr><td>木</td><td>古林树人</td><td>7</td><td>苍藤刺 物·随机 37、抽枝 物·单 17、古木撼山岳 物·单 77、蔓枝绞 物·扩散 27/14</td></tr>
+<tr><td>木</td><td>枯木精</td><td>7</td><td>翠雾漫四野 法·群 17、毒藤引 法·扩散 27/14、灵木噬生机 法·单 77、古木撼山岳 物·单 77</td></tr>
+<tr><td>木</td><td>树藤魔</td><td>7</td><td>毒藤引 法·扩散 27/14、灵木噬生机 法·单 77、木术 法·单 12、青灵咒 法·随机 37、蔓枝绞 物·扩散 27/14</td></tr>
+<tr><td>金</td><td>暗渊水灵</td><td>72</td><td>寒汐引 法·扩散 92/46、浪决 法·单 82、凝水诀 法·随机 102、水术 法·单 77</td></tr>
+<tr><td>金</td><td>地底幽鳞兽</td><td>72</td><td>磐石撞 物·扩散 92/46、凝水诀 法·随机 102、水术 法·单 77、玄水灭灵台 法·单 142、烟雨锁千川 法·群 82、沧海覆凡尘 物·单 142、寒浪冲 物·随机 102</td></tr>
+<tr><td>金</td><td>穴居水蜥</td><td>72</td><td>浪决 法·单 82、凝水诀 法·随机 102、水术 法·单 77、玄水灭灵台 法·单 142、烟雨锁千川 法·群 82</td></tr>
 </table></div>
 <h2>五境技能卡</h2>
 <p>木境、土境、水境、火境、金境依次提升技能强度。每境可以刻印全部五行，每系在当地有 12 张三星、6 张四星、2 张五星。首印每局每境一次，单抽 1 胚、十连 10 胚，优先使用对应属性胚。普通刻印按 78%、20%、2% 选择星级。开局卡组不足 10 张时战斗会临时补足，借牌随战斗结束归还。</p>

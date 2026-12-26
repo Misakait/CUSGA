@@ -17,6 +17,14 @@ const ELITE_SLOT := 4
 @export var night_weights := PackedInt32Array([12, 30, 18, 16, 18, 6])
 ## 标签到有序路径表的映射。默认空表不干预原有规则，修改后下次抽取生效。
 @export var habitats: Dictionary[StringName, PackedStringArray] = {}
+## 旧怪按原有生态清单分境，每条路径等权。空表沿用命中的旧规则，修改在下次抽取时生效。
+@export var legacy_habitats: Dictionary[StringName, PackedStringArray] = {}
+
+
+## 参数为采集标签和规则中的怪物数组，返回是否已由原组索引覆盖。多怪编队永远独立保留。
+func includes_rule(tag: StringName, monsters: Array) -> bool:
+	return monsters.size() == 1 and monsters[0] is Resource and legacy_habitats.has(tag) \
+		and legacy_habitats[tag].has(monsters[0].resource_path)
 
 
 ## 读取当前生态各组的精英位置，预览阶段不加载怪物或抽取随机数。
@@ -38,9 +46,14 @@ func elite_paths(tag: StringName) -> PackedStringArray:
 ## 在一次成功的单怪采集遭遇中决定是否替换原来的怪物。
 ## @param tag 已经命中的采集标签，night 表示本次判定是否为夜间。
 ## @return 新怪物的只读资源。返回 null 时调用方保留原组和原提示。
+## 选中原组时也使用索引内的只读资源，旧存量规则仅作为无索引时的后备。
 func pick_gathering(tag: StringName, night: bool) -> Resource:
-	if not habitats.has(tag) or randi_range(0, 99) < legacy_percent:
+	if not habitats.has(tag):
 		return null
+	if randi_range(0, 99) < legacy_percent:
+		# 不增加采集判定，只在已经命中且选中旧组后抽一次本境候选。
+		var local: PackedStringArray = legacy_habitats.get(tag, PackedStringArray())
+		return null if local.is_empty() else _load_monster(local[randi_range(0, local.size() - 1)])
 	# 每组槽位数决定切片边界，配置缺项时不得把外来怪误作本地怪。
 	var slots: int = day_weights.size()
 	# 路径按属性分组，只有最后选中者需要实际加载。
@@ -59,21 +72,24 @@ func pick_gathering(tag: StringName, night: bool) -> Resource:
 ## 开发者即时遭遇一次等概率覆盖旧组和全部新怪，便于测试低概率首领。
 ## @param original_count 可用的旧组数。每个旧组与一只新怪各占一票。
 ## @return 新怪资源，抽到旧组时返回 null 交由原逻辑等概率挑选。
+## 已被索引覆盖的旧怪与新怪一样按单只计票，original_count 只计未收录的规则。
 func pick_immediate(original_count: int) -> Resource:
 	# 汇总路径数量，无需在运行时建立第二份怪物清单。
 	var total: int = original_count
-	for tag in habitats:
-		total += habitats[tag].size()
+	for table: Dictionary in [habitats, legacy_habitats]:
+		for tag in table:
+			total += table[tag].size()
 	if total <= original_count:
 		return null
 	# 将旧组放在区间开头，后续按表长逐段定位。
 	var ticket: int = randi_range(0, total - 1) - original_count
 	if ticket < 0:
 		return null
-	for tag in habitats:
-		if ticket < habitats[tag].size():
-			return _load_monster(habitats[tag][ticket])
-		ticket -= habitats[tag].size()
+	for table: Dictionary in [habitats, legacy_habitats]:
+		for tag in table:
+			if ticket < table[tag].size():
+				return _load_monster(table[tag][ticket])
+			ticket -= table[tag].size()
 	return null
 
 
@@ -109,6 +125,11 @@ func list_choices(tag: StringName) -> Array[Dictionary]:
 			choices.append({
 				"id": path, "element": data.ElementalProperty, "label": prefix + data.MonsterName
 			})
+	for path: String in legacy_habitats.get(tag, PackedStringArray()):
+		# 原组保留独立菜单，避免旧怪的战斗五行改变新池每组六只的排列。
+		var original: Resource = _load_monster(path)
+		if original != null:
+			choices.append({"id": path, "element": 0, "label": original.MonsterName})
 	return choices
 
 
@@ -116,9 +137,10 @@ func list_choices(tag: StringName) -> Array[Dictionary]:
 ## @param choice 由 list_choices 返回的资源标识。
 ## @return 属于本池的怪物资源，否则为 null。
 func pick_specific(choice: String) -> Resource:
-	for paths: PackedStringArray in habitats.values():
-		if paths.has(choice):
-			return _load_monster(choice)
+	for table: Dictionary in [habitats, legacy_habitats]:
+		for paths: PackedStringArray in table.values():
+			if paths.has(choice):
+				return _load_monster(choice)
 	return null
 
 

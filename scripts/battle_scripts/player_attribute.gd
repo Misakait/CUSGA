@@ -13,6 +13,8 @@ const ATTRIBUTE_TYPE_SPEED: int = 4 ## AttributeType.Speed，用于读取速度�
 
 @export var empty_value_text: String = "--" ## 找不到属性组件时显示的兜底文本，避免界面残留编辑器里的测试值。
 @export var integer_display: bool = true ## 当前五维都是整数语义，默认四舍五入显示，后续若支持小数属性可在检查器关闭。
+## 本场战斗的玩家管理节点，默认对应 battle.tscn 的 UI/PlayerAttribute。运行时改动后调用 refresh 生效。
+@export var player_manager_path: NodePath = ^"../../PlayerManager"
 
 @onready var _phy_power_label: Label = $attribute/PhyPowerLabel
 @onready var _mag_power_label: Label = $attribute/MagPowerLabel
@@ -30,6 +32,7 @@ func _ready() -> void:
 ## 重新查找玩家实体并刷新五维显示。
 ## 使用场景：战斗场景刚载入、玩家节点被替换、外部系统希望手动强制同步 UI。
 func refresh() -> void:
+	_disconnect_attribute_changed_signal()
 	_resolve_attribute_component()
 	_connect_attribute_changed_signal()
 	_update_all_labels()
@@ -46,26 +49,38 @@ func _resolve_attribute_component() -> void:
 ## 查找玩家实体。
 ## 返回值：找到的玩家 Node；找不到时返回 null，并由显示层使用兜底文本。
 func _find_player_entity() -> Node:
-	var player_manager := get_tree().current_scene.get_node_or_null("PlayerManager") if get_tree().current_scene else null
+	# 战斗作为 Main 的子场景运行，current_scene 并不一定是本场战斗根节点。
+	var player_manager := get_node_or_null(player_manager_path)
 	if player_manager:
 		if player_manager.has_method("get_combat_entity"):
 			var combat_entity = player_manager.call("get_combat_entity")
-			if combat_entity:
+			if combat_entity is Node and combat_entity.has_node("Components/AttributeComponent"):
 				return combat_entity
 
 		var local_player = player_manager.get_node_or_null("Player")
 		if local_player:
 			return local_player
 
-	var grouped_players := get_tree().get_nodes_in_group("Player")
-	if grouped_players.size() > 0:
-		return grouped_players[0]
-
 	var gameplay_port := get_tree().root.get_node_or_null("Main/Gameplay/GameplayPort")
 	if gameplay_port and gameplay_port.get("Player") != null:
 		return gameplay_port.get("Player")
 
+	# 地图移动外观 PlayerChar 也在 Player 组中，只能选择持有战斗属性的实体。
+	var grouped_players := get_tree().get_nodes_in_group("Player")
+	for candidate: Node in grouped_players:
+		if candidate.has_node("Components/AttributeComponent"):
+			return candidate
 	return get_tree().root.get_node_or_null("Main/Player")
+
+
+func _exit_tree() -> void:
+	_disconnect_attribute_changed_signal()
+
+
+## 重绑和退场时解除跨场景信号，旧角色的属性变化不应刷新新面板。
+func _disconnect_attribute_changed_signal() -> void:
+	if is_instance_valid(_attribute_component) and _attribute_component.is_connected("AttributeChanged", _on_attribute_changed):
+		_attribute_component.disconnect("AttributeChanged", _on_attribute_changed)
 
 ## 监听属性变化，确保战斗中 Buff 或其它系统改变五维时 UI 能自动刷新。
 func _connect_attribute_changed_signal() -> void:

@@ -8,30 +8,57 @@
 [ext_resource type="Script" path="res://resources/stats/starting_stats.gd" id="csv_stats_script"]
 [ext_resource type="Resource" path="res://resources/content/drops/fishingspot_shiyuyao.tres" id="content_drop_pool"]
 
+
+
+[ext_resource type="Resource" path="res://resources/combat_skills/water_phys_canghaifufanchen.tres" id="csv_skill_1"]
+[ext_resource type="Resource" path="res://resources/combat_skills/water_phys_hanlangchong.tres" id="csv_skill_2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/water_phys_langji.tres" id="csv_skill_3"]
+[ext_resource type="Resource" path="res://resources/combat_skills/water_phys_liubozhuang.tres" id="csv_skill_4"]
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_1"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_1")
+VisibleInPreview = true
+
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_2"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_2")
+VisibleInPreview = true
+
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_3"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_3")
+VisibleInPreview = true
+
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_4"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_4")
+VisibleInPreview = true
+
 [sub_resource type="Resource" id="CSV_MonsterSkillSet"]
 script = ExtResource("csv_set_script")
-Skills = Array[ExtResource("csv_entry_script")]([])
+Skills = Array[Resource]([SubResource("CSV_MonsterSkillEntry_1"), SubResource("CSV_MonsterSkillEntry_2"), SubResource("CSV_MonsterSkillEntry_3"), SubResource("CSV_MonsterSkillEntry_4")])
+base_damage_bonus = 72
 [sub_resource type="Resource" id="CSV_StartingStats"]
 script = ExtResource("csv_stats_script")
-BasePhysAtk = 80.0
+BasePhysAtk = 197.0
 PhysAtkGrowth = 25.0
-BasePhysDef = 120.0
+BasePhysDef = 138.0
 PhysDefGrowth = 20.0
-BaseMagPower = 130.0
+BaseMagPower = 147.0
 MagPowerGrowth = 30.0
-BaseMagResist = 180.0
+BaseMagResist = 136.0
 MagResistGrowth = 20.0
-BaseSpeed = 120.0
+BaseSpeed = 132.0
 SpeedGrowth = 5.0
-BaseMaxHealth = 1000.0
+BaseMaxHealth = 1054.0
 MaxHealthGrowth = 0.0
 BaseFixedPhysPenetration = 0.0
 FixedPhysPenetrationGrowth = 0.0
-BasePhysPenetrationRate = 0.0
+BasePhysPenetrationRate = 0.14
 PhysPenetrationRateGrowth = 0.0
 BaseFixedMagicPenetration = 0.0
 FixedMagicPenetrationGrowth = 0.0
-BaseMagicPenetrationRate = 0.0
+BaseMagicPenetrationRate = 0.09
 MagicPenetrationRateGrowth = 0.0
 BaseCritRate = 0.0
 CritRateGrowth = 0.0

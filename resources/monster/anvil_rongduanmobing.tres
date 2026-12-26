@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://buhigatdeqss6" path="res://resources/monster/monster_data.gd" id="2_monster"]
 [ext_resource type="Script" path="res://resources/stats/starting_stats.gd" id="3_stats"]
 
-[ext_resource type="Resource" path="res://resources/combat_skills/bmob.tres" id="csv_skill_1"]
 [ext_resource type="Script" path="res://resources/monster/monster_skill_entry_data.gd" id="csv_entry_script"]
 [ext_resource type="Script" path="res://resources/monster/monster_skill_set_data.gd" id="csv_set_script"]
 [ext_resource type="Script" path="res://resources/stats/starting_stats.gd" id="csv_stats_script"]
 [ext_resource type="Resource" path="res://resources/content/drops/anvil_rongduanmobing.tres" id="content_drop_pool"]
 
+[ext_resource type="Resource" path="res://resources/combat_skills/bmob.tres" id="csv_skill_1"]
+[ext_resource type="Resource" path="res://resources/combat_skills/fire_phys_fentianji.tres" id="csv_skill_2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/fire_phys_lieyanquan.tres" id="csv_skill_3"]
+[ext_resource type="Resource" path="res://resources/combat_skills/fire_phys_yanyong.tres" id="csv_skill_4"]
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("3_stats")
 BasePhysAtk = 120.0
@@ -20,35 +23,54 @@ BaseMagResist = 180.0
 BaseSpeed = 115.0
 BaseMaxHealth = 120.0
 
+
+
+
 [sub_resource type="Resource" id="CSV_MonsterSkillEntry_1"]
 script = ExtResource("csv_entry_script")
 Skill = ExtResource("csv_skill_1")
 VisibleInPreview = true
 
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_2"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_2")
+VisibleInPreview = true
+
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_3"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_3")
+VisibleInPreview = true
+
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_4"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_4")
+VisibleInPreview = true
+
 [sub_resource type="Resource" id="CSV_MonsterSkillSet"]
 script = ExtResource("csv_set_script")
-Skills = Array[ExtResource("csv_entry_script")]([SubResource("CSV_MonsterSkillEntry_1")])
+Skills = Array[Resource]([SubResource("CSV_MonsterSkillEntry_1"), SubResource("CSV_MonsterSkillEntry_2"), SubResource("CSV_MonsterSkillEntry_3"), SubResource("CSV_MonsterSkillEntry_4")])
+base_damage_bonus = 50
 [sub_resource type="Resource" id="CSV_StartingStats"]
 script = ExtResource("csv_stats_script")
-BasePhysAtk = 120.0
+BasePhysAtk = 163.0
 PhysAtkGrowth = 25.0
-BasePhysDef = 180.0
+BasePhysDef = 154.0
 PhysDefGrowth = 20.0
-BaseMagPower = 170.0
+BaseMagPower = 142.0
 MagPowerGrowth = 30.0
-BaseMagResist = 180.0
+BaseMagResist = 124.0
 MagResistGrowth = 20.0
-BaseSpeed = 115.0
+BaseSpeed = 101.0
 SpeedGrowth = 5.0
-BaseMaxHealth = 1000.0
+BaseMaxHealth = 959.0
 MaxHealthGrowth = 0.0
 BaseFixedPhysPenetration = 0.0
 FixedPhysPenetrationGrowth = 0.0
-BasePhysPenetrationRate = 0.0
+BasePhysPenetrationRate = 0.04
 PhysPenetrationRateGrowth = 0.0
 BaseFixedMagicPenetration = 0.0
 FixedMagicPenetrationGrowth = 0.0
-BaseMagicPenetrationRate = 0.0
+BaseMagicPenetrationRate = 0.03
 MagicPenetrationRateGrowth = 0.0
 BaseCritRate = 0.0
 CritRateGrowth = 0.0

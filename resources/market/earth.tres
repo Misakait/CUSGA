@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/market/market_stock.gd" id="stock"]
+[ext_resource type="Resource" path="res://items/items/branch.tres" id="branch"]
+[ext_resource type="Resource" path="res://items/items/littlerock.tres" id="stone"]
+[ext_resource type="Resource" path="res://resources/content/items/earth_clay.tres" id="earth_clay"]
+[ext_resource type="Resource" path="res://resources/content/items/earth_flint.tres" id="earth_flint"]
+[ext_resource type="Resource" path="res://resources/content/items/earth_ore.tres" id="earth_ore"]
+[ext_resource type="Resource" path="res://resources/content/items/earth_salt.tres" id="earth_salt"]
+[ext_resource type="Resource" path="res://resources/content/items/earth_bone.tres" id="earth_bone"]
+[ext_resource type="Resource" path="res://resources/content/items/earth_quartz.tres" id="earth_quartz"]
+[ext_resource type="Resource" path="res://resources/content/items/earth_coal.tres" id="earth_coal"]
+[ext_resource type="Resource" path="res://resources/content/items/earth_ochre.tres" id="earth_ochre"]
+
+[resource]
+script = ExtResource("stock")
+region_name = "土境"
+region_dir = "res://scenes/map_scenes/map_env/earth/"
+market_scene = "res://scenes/map_scenes/map_env/earth/market/stone_market.tscn"
+materials = Array[Resource]([ExtResource("branch"), ExtResource("stone"), ExtResource("earth_clay"), ExtResource("earth_flint"), ExtResource("earth_ore"), ExtResource("earth_salt"), ExtResource("earth_bone"), ExtResource("earth_quartz"), ExtResource("earth_coal"), ExtResource("earth_ochre")])

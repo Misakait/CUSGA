@@ -45,6 +45,8 @@ var _attributes: Node = null
 var _player_level: Node = null
 ## 摘要区等级数值标签。
 var _level_value: Label = null
+## 等级行中间的本级经验进度。旧面板缺少该节点时只显示等级。
+var _experience_value: Label = null
 ## 摘要区物理攻击数值标签。
 var _phys_atk_value: Label = null
 ## 摘要区物理防御数值标签。
@@ -85,6 +87,7 @@ var _allocation_popup: PopupPanel = null
 ## 返回值：无。
 func _ready() -> void:
 	_level_value = get_node("%LevelValue") as Label
+	_experience_value = get_node_or_null("%ExperienceValue") as Label
 	_phys_atk_value = get_node("%PhysAtkValue") as Label
 	_phys_def_value = get_node("%PhysDefValue") as Label
 	_mag_power_value = get_node("%MagPowerValue") as Label
@@ -152,6 +155,8 @@ func _connect_player_level_signals() -> void:
 	var level_changed_callback := Callable(self, "_on_level_changed")
 	if _player_level.has_signal(&"LevelChanged") and not _player_level.is_connected(&"LevelChanged", level_changed_callback):
 		_player_level.connect(&"LevelChanged", level_changed_callback)
+	if _player_level.has_signal(&"ExperienceChanged") and not _player_level.is_connected(&"ExperienceChanged", _on_experience_changed):
+		_player_level.connect(&"ExperienceChanged", _on_experience_changed)
 
 
 ## 解除等级来源的等级变化信号。
@@ -162,6 +167,14 @@ func _disconnect_player_level_signals() -> void:
 	var level_changed_callback := Callable(self, "_on_level_changed")
 	if _player_level.has_signal(&"LevelChanged") and _player_level.is_connected(&"LevelChanged", level_changed_callback):
 		_player_level.disconnect(&"LevelChanged", level_changed_callback)
+	if _player_level.has_signal(&"ExperienceChanged") and _player_level.is_connected(&"ExperienceChanged", _on_experience_changed):
+		_player_level.disconnect(&"ExperienceChanged", _on_experience_changed)
+
+
+## 没有升级的战斗同样需要刷新经验。最大等级的阈值为 0，显示满级而非 0/0。
+func _on_experience_changed(current: int, required: int) -> void:
+	if _experience_value != null:
+		_experience_value.text = "经验 %d/%d" % [current, required] if required > 0 else "满级"
 
 
 ## 等级变化后刷新等级行。
@@ -175,6 +188,10 @@ func _refresh_level() -> void:
 	if _level_value == null:
 		return
 	_level_value.text = "-" if _player_level == null else str(_read_player_level())
+	if _experience_value != null:
+		_experience_value.text = ""
+		if _player_level != null and _player_level.has_method("GetExperience") and _player_level.has_method("GetExperienceToNextLevel"):
+			_on_experience_changed(_player_level.call("GetExperience"), _player_level.call("GetExperienceToNextLevel"))
 
 
 ## 通过稳定方法名读取等级来源的当前等级，方法缺失时回退到同名属性。

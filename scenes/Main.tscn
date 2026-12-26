@@ -49,6 +49,14 @@
 [ext_resource type="Script" uid="uid://b4rqfaefga4gv" path="res://core/gameflow/run_snapshot.gd" id="41_run_snapshot"]
 [ext_resource type="Script" path="res://core/ui/world_resource_tooltip.gd" id="42_resource_tooltip"]
 [ext_resource type="Script" path="res://core/building/field_buildings.gd" id="43_field"]
+[ext_resource type="Script" path="res://core/market/market_exchange.gd" id="market_exchange"]
+[ext_resource type="Script" path="res://resources/market/market_stock.gd" id="market_stock"]
+[ext_resource type="PackedScene" path="res://scenes/market/MarketPanel.tscn" id="market_panel"]
+[ext_resource type="Resource" path="res://resources/market/wood.tres" id="market_wood"]
+[ext_resource type="Resource" path="res://resources/market/earth.tres" id="market_earth"]
+[ext_resource type="Resource" path="res://resources/market/water.tres" id="market_water"]
+[ext_resource type="Resource" path="res://resources/market/fire.tres" id="market_fire"]
+[ext_resource type="Resource" path="res://resources/market/gold.tres" id="market_gold"]
 
 [ext_resource type="Resource" path="res://resources/monster/berrybush_ducongyao.tres" id="content_wood_monster0"]
 [ext_resource type="Resource" path="res://resources/monster/berrybush_mantengdushou.tres" id="content_wood_monster1"]
@@ -282,6 +290,14 @@ PlayerPath = NodePath("../../Player")
 
 [node name="BuildingController" type="Node" parent="Gameplay" unique_id=75452386]
 script = ExtResource("39_building_controller")
+
+[node name="MarketExchange" type="Node" parent="Gameplay" node_paths=PackedStringArray("model", "inventory")]
+script = ExtResource("market_exchange")
+model = NodePath("../../MapSystem/MapWorldModel")
+inventory = NodePath("../../Player/Components/InventoryComponent")
+stocks = Array[ExtResource("market_stock")]([ExtResource("market_wood"), ExtResource("market_earth"), ExtResource("market_water"), ExtResource("market_fire"), ExtResource("market_gold")])
+price = 3
+trade_limit = 3
 
 [node name="FieldBuildings" type="Node" parent="Gameplay" node_paths=PackedStringArray("model", "terrain_store", "building_store", "inventory", "coordinator", "encounters", "atlas", "player_body")]
 script = ExtResource("43_field")
@@ -581,6 +597,12 @@ grow_vertical = 2
 
 [node name="TalentScreen" parent="UI/HUDLayer/HUDRoot" unique_id=729571503 instance=ExtResource("29_talent")]
 layout_mode = 1
+
+[node name="MarketPanel" parent="UI/HUDLayer/HUDRoot" node_paths=PackedStringArray("exchange", "coordinator", "overlay") instance=ExtResource("market_panel")]
+layout_mode = 1
+exchange = NodePath("../../../../Gameplay/MarketExchange")
+coordinator = NodePath("../../../../Gameplay/WorldInteractionCoordinator")
+overlay = NodePath("../CenterOverlay")
 
 [node name="TooltipPanel" parent="UI/HUDLayer/HUDRoot" unique_id=975095068 instance=ExtResource("16_tooltip")]
 layout_mode = 0

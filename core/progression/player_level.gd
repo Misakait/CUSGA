@@ -40,6 +40,9 @@ const ExperienceRequirementStep: int = 50
 ## 每提升一级发放的属性点数量；改变它会影响满级累计可获得的属性点总量。
 const AttributePointsPerLevel: int = 3
 
+## 下标对应怪物的普通、精英、首领档。单位为每只怪物的经验，旧怪缺少档位时按普通结算。
+const VICTORY_EXPERIENCE: Array[int] = [20, 40, 60]
+
 ## 等级变化信号，参数为变化后的等级；连续升多级时逐级发出。
 signal LevelChanged(level: int)
 
@@ -77,6 +80,31 @@ func _ready() -> void:
 	# 等级必须先于经验读取：经验校验需要依赖已经确定的等级来推算本级需求。
 	Level = _read_stored_level()
 	CurrentExperience = _read_stored_experience()
+
+
+## 在正式新局创建时清空本局成长。无参数、无返回值。进出房间和战斗不会调用。
+func ResetForRun() -> void:
+	Level = MinLevel
+	CurrentExperience = 0
+	PendingAttributePoints = 0
+	LevelChanged.emit(Level)
+	ExperienceChanged.emit(CurrentExperience, GetExperienceToNextLevel())
+
+
+## 按胜利时锁定的初始敌人名单发放经验，不依赖是否掉落物品。
+## @param monsters 本场参战的怪物配置。@return 合计入账的经验，空阵容或满级为 0。
+func AddVictoryExperience(monsters: Array) -> int:
+	# 一场多怪合并为一次发放，连续升级仍由 AddExperience 按级结算。
+	var amount: int = 0
+	for monster: Variant in monsters:
+		if not monster is Resource:
+			continue
+		# 缺失或越界的档位不能被当作首领奖励，尤其不能用负数作为数组下标。
+		var raw: Variant = monster.get("encounter_rank")
+		# 仅接受正式枚举中有效的非负整数，默认普通怪。
+		var rank: int = raw if raw is int and raw >= 0 and raw < VICTORY_EXPERIENCE.size() else 0
+		amount += VICTORY_EXPERIENCE[rank]
+	return AddExperience(amount)
 
 
 ## 获得经验值，并按曲线连续结算升级。

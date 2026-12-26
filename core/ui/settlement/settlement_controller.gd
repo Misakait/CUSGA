@@ -63,7 +63,7 @@ func set_description(text: String) -> void:
 	_result["description"] = text
 	_has_result = true
 	if is_node_ready():
-		_statistics.call("set_description", text)
+		_statistics.call("set_description", _display_description())
 
 ## 保留原文并按调用顺序换行追加，空追加不产生空行。
 ## 参数 text：额外描述；返回值：无。
@@ -125,10 +125,27 @@ func _refresh_result() -> void:
 	_harvest.call("bind_result", harvest if harvest is Array else [], get_harvest_capacity())
 	_statistics.call("set_play_time", float(_result.get("duration_seconds", 0.0)))
 	_statistics.call("set_ending", str(_result.get("ending_id", "")), str(_result.get("ending_title", "")))
-	_statistics.call("set_description", str(_result.get("description", "")))
+	_statistics.call("set_description", _display_description())
 	var statistics: Variant = _result.get("statistics", {})
 	_statistics.call("set_statistics", statistics if statistics is Dictionary else {})
 	_refresh_buttons()
+
+## 奖励摘要与玩法描述分离，刷新面板或重试保存时不重复拼接。
+func _display_description() -> String:
+	# 仅展示有值的条目，保留原有结局描述及换行。
+	var lines := PackedStringArray()
+	# 钱包实际入账的金币，不占用遗珍格。
+	var gold: int = int(_result.get("gold_delta", 0))
+	# 包含早先仍未能领取的收获，按件数提示。
+	var pending: int = int(_result.get("pending_count", 0))
+	if gold > 0:
+		lines.append("通关奖励  +%d 金币" % gold)
+	if pending > 0:
+		lines.append("待入库 %d 件，腾出仓位后自动领取" % pending)
+	if not str(_result.get("description", "")).is_empty():
+		lines.append(str(_result["description"]))
+	return "\n".join(lines)
+
 
 func _refresh_buttons() -> void:
 	if is_node_ready():
