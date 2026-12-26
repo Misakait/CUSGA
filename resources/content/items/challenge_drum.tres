@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/buildings/building_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/content/icons/challenge_drum.svg" id="icon"]
+[ext_resource type="Script" path="res://resources/buildings/challenge_interaction.gd" id="interaction"]
+[ext_resource type="Resource" path="res://items/imprint/wood_embryo.tres" id="wood"]
+[ext_resource type="Resource" path="res://items/imprint/metal_embryo.tres" id="metal"]
+[ext_resource type="Resource" path="res://items/imprint/water_embryo.tres" id="water"]
+[ext_resource type="Resource" path="res://items/imprint/earth_embryo.tres" id="earth"]
+[ext_resource type="Resource" path="res://items/imprint/fire_embryo.tres" id="fire"]
+[ext_resource type="Script" path="res://resources/loot/loot_drop.gd" id="drop"]
+[ext_resource type="Script" path="res://resources/loot/loot_table.gd" id="loot"]
+[ext_resource type="Resource" path="res://items/items/branch.tres" id="salvage"]
+
+[sub_resource type="Resource" id="interaction"]
+script = ExtResource("interaction")
+rewards = Array[Resource]([ExtResource("wood"), ExtResource("metal"), ExtResource("water"), ExtResource("earth"), ExtResource("fire")])
+
+[sub_resource type="Resource" id="salvage_drop"]
+script = ExtResource("drop")
+Item = ExtResource("salvage")
+
+[sub_resource type="Resource" id="salvage_table"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("salvage_drop")])
+
+[resource]
+script = ExtResource("script")
+Interaction = SubResource("interaction")
+Footprint = Vector2(64, 64)
+InteractionRadius = 180.0
+DestructionLoot = SubResource("salvage_table")
+MaxStackSize = 64
+ItemTags = Array[StringName]([&"wood", &"content_item"])
+BuyPrice = 8
+SellPrice = 4
+CardId = &"challenge_drum"
+CardName = "试锋鼓"
+CardIcon = ExtResource("icon")
+Description = "靠近按 F 挑战本境精英。胜利额外掉落 1 枚对应属性卡胚，每面鼓限 1 战。"

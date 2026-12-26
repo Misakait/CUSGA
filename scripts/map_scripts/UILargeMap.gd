@@ -102,6 +102,9 @@ func _refresh_biome_index(current: Vector2i) -> void:
 	_biome_targets.clear()
 	# 索引优先带到离玩家最近的已探索地点，同距离按行列稳定选择。
 	for pos: Vector2i in _rooms:
+		# 侦察允许查看前方地点，首次实地进入该生态后才激活对应书签。
+		if _rooms[pos].get("scouted", false):
+			continue
 		var biome: String = _rooms[pos].biome_id
 		var previous: Vector2i = _biome_targets.get(biome, pos)
 		var distance := current.distance_squared_to(pos)
@@ -204,6 +207,42 @@ func show_map() -> void:
 	_motion.play_open(_refresh_hover_after_open)
 
 
+## 塔下按 F 时聚焦前方整片区域，按 T 打开地图仍然以玩家为中心。
+## @param forward_rooms 塔揭示的主路列数。无返回值。
+func show_lookout(forward_rooms: int) -> void:
+	show_map()
+	# 等待普通开图的聚焦和界面尺寸计算完成，再让塔覆盖默认视角。
+	call_deferred(&"_focus_lookout", forward_rooms)
+
+
+func _focus_lookout(forward_rooms: int) -> void:
+	if not visible or not is_instance_valid(_map_model):
+		return
+	# 对应列内的支路也要完整入画，避免近处只看到两座岛。
+	var current: Vector2i = _map_model.current_position
+	# 从玩家所在地向前包围所有有情报的房间，实际有人抵达的房间也保留。
+	var bounds := Rect2(map_canvas.get_room_canvas_position(current), Vector2.ZERO)
+	# 优先展示前方最近一座还未去过的岛，当前列外的塔不能抢占焦点。
+	var first := current
+	for pos: Vector2i in _rooms:
+		if pos.y <= current.y or pos.y - current.y > forward_rooms:
+			continue
+		bounds = bounds.expand(map_canvas.get_room_canvas_position(pos))
+		if not _rooms[pos].get("scouted", false):
+			continue
+		if first == current or pos.y < first.y or (pos.y == first.y and pos.x == _map_model.start_position.x):
+			first = pos
+	if first == current:
+		return
+	# 四周分别留半个房间，玩家已缩小时不强制放大。
+	var extent: Vector2 = bounds.size + map_canvas.get_room_step()
+	# 视口和格距同为画布局部单位，宽高取较小比例。
+	var fit: float = minf(viewport_control.size.x / extent.x, viewport_control.size.y / extent.y)
+	viewport_control.set_zoom(minf(viewport_control.get_zoom(), fit), viewport_control.size * 0.5)
+	viewport_control.focus_canvas_position(bounds.get_center())
+	_show_room_summary(first)
+
+
 ## 开始收起大地图；动画完成后才隐藏并归还本次打开造成的暂停。
 ##
 ## @return 无返回值。
@@ -286,9 +325,20 @@ func _refresh_details() -> void:
 		if not detail.is_empty():
 			detail.bridge_mask = map_canvas.call(&"get_room_bridge_mask", pos)
 			_rooms[pos] = detail
+	# 屏幕统计只计脚步到达的房间。瞭望信息单独汇入大地图绘制层，不改变小地图和探索门禁。
+	var visited_count := _rooms.size()
+	if _map_model.has_method(&"get_scouted_rooms"):
+		# 一次打开只读取一份快照，鼠标悬停不加载地图场景或改动原仓库。
+		var forecasts: Dictionary = _map_model.get_scouted_rooms()
+		for pos: Vector2i in forecasts:
+			# 舆图共用地点名、生态色和轮廓，侦察房间只预报保证种类。
+			var detail := ROOM_DETAILS.describe(_map_model, null, pos, forecasts[pos])
+			if not detail.is_empty():
+				detail.bridge_mask = _map_model.get_connection_mask(pos)
+				_rooms[pos] = detail
 	var current: Vector2i = _map_model.get(&"current_position")
 	_refresh_biome_index(current)
-	%ExplorationCount.text = "已探索　%d 处" % _rooms.size()
+	%ExplorationCount.text = "已探索　%d 处" % visited_count
 	_overlay.set_rooms(_rooms, current, map_canvas.call(&"get_room_step"))
 	_overlay.set_zoom(viewport_control.call(&"get_zoom"))
 	_sidebar_room = null
@@ -320,6 +370,8 @@ func _on_canvas_hovered(canvas_position: Vector2) -> void:
 	if hit.resource >= 0:
 		var point: Dictionary = room.resources[hit.resource]
 		_tooltip.show_tooltip(point.name, "%s\n%s" % [point.status, room.name])
+	elif room.get("scouted", false):
+		_tooltip.show_tooltip(room.name, "瞭望 · %d 种物资" % room.resources.size())
 	else:
 		_tooltip.show_tooltip(room.name, "%s · %d 处采集点" % [room.biome, room.resources.size()])
 	_tooltip.set_fixed_anchor(pointer)
@@ -351,7 +403,10 @@ func _show_room_summary(position: Vector2i) -> void:
 		%ResourceCount.text = ""
 		return
 	%PlaceName.text = room.name
-	%Region.text = "%s　·　%s" % [room.biome, "当前位置" if position == _map_model.get(&"current_position") else "已探索"]
+	# 预报只显示种类，实地进入后自动改用真实点数和刷新状态。
+	var scouted := bool(room.get("scouted", false))
+	%Region.text = "%s　·　%s" % [room.biome, "瞭望" if scouted else (
+		"当前位置" if position == _map_model.get(&"current_position") else "已探索")]
 	var stamp_index := STAMP_ORDER.find(room.biome_id)
 	for button: Button in %BiomeIndex.get_children():
 		button.set_pressed_no_signal(String(button.name) == room.biome_id)
@@ -364,7 +419,7 @@ func _show_room_summary(position: Vector2i) -> void:
 		landscape.filter_clip = true
 		%Vignette.texture = landscape
 		%Vignette.show()
-	%ResourceCount.text = "采集点 · %d 处" % room.resources.size()
+	%ResourceCount.text = ("物资 · %d 种" if scouted else "采集点 · %d 处") % room.resources.size()
 	var available := 0
 	var groups := {}
 	for point: Dictionary in room.resources:
@@ -374,16 +429,16 @@ func _show_room_summary(position: Vector2i) -> void:
 			groups[point.name] = {"icon": point.icon, "count": 0}
 		groups[point.name].count += 1
 	if groups.is_empty():
-		%Available.text = "暂无采集点"
+		%Available.text = "暂无情报" if scouted else "暂无采集点"
 		return
-	%Available.text = "%d 处可用" % available
+	%Available.text = "尚未到达" if scouted else "%d 处可用" % available
 	# 同名资源只占一行，保留数量列的对齐；图上仍可逐一查询每个落点。
 	for point_name: String in groups:
 		var entry: Dictionary = groups[point_name]
 		var row := RESOURCE_ROW.instantiate()
 		row.get_node("Slot/Icon").texture = _overlay.get_resource_icon(entry.icon)
 		row.get_node("ResourceName").text = point_name
-		row.get_node("Count").text = "× %d" % entry.count
+		row.get_node("Count").text = "必有" if scouted else "× %d" % entry.count
 		_resource_list.add_child(row)
 
 

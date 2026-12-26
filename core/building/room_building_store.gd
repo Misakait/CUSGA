@@ -98,6 +98,16 @@ func GetBuildings(room: Vector2i) -> Array:
 	return (_rooms.get(room, []) as Array).duplicate()
 
 
+## 取得仍有建筑的各房间记录，不依赖这些房间的场景是否在加载窗口内。
+## 无参数。返回独立数组，记录的 state 仍指向仓库，供跨房间生产更新。
+func get_all_buildings() -> Array[Dictionary]:
+	# 不使用快照深拷贝，否则推进的是副本，原建筑永远不会发货。
+	var records: Array[Dictionary] = []
+	for buildings: Array in _rooms.values():
+		records.append_array(buildings)
+	return records
+
+
 ## 登记建筑；room 为房间坐标，data 为配置，local_position 为房间局部坐标。
 ## 返回独立的建筑记录；调用方须先完成落点与库存校验。
 func AddBuilding(room: Vector2i, data: Resource, local_position: Vector2) -> Dictionary:

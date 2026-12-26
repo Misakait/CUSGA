@@ -48,6 +48,7 @@
 [ext_resource type="Script" uid="uid://cutc6r3yse8o2" path="res://core/map/room_loot_store.gd" id="40_loot_store"]
 [ext_resource type="Script" uid="uid://b4rqfaefga4gv" path="res://core/gameflow/run_snapshot.gd" id="41_run_snapshot"]
 [ext_resource type="Script" path="res://core/ui/world_resource_tooltip.gd" id="42_resource_tooltip"]
+[ext_resource type="Script" path="res://core/building/field_buildings.gd" id="43_field"]
 
 [ext_resource type="Resource" path="res://resources/monster/berrybush_ducongyao.tres" id="content_wood_monster0"]
 [ext_resource type="Resource" path="res://resources/monster/berrybush_mantengdushou.tres" id="content_wood_monster1"]
@@ -281,6 +282,17 @@ PlayerPath = NodePath("../../Player")
 
 [node name="BuildingController" type="Node" parent="Gameplay" unique_id=75452386]
 script = ExtResource("39_building_controller")
+
+[node name="FieldBuildings" type="Node" parent="Gameplay" node_paths=PackedStringArray("model", "terrain_store", "building_store", "inventory", "coordinator", "encounters", "atlas", "player_body")]
+script = ExtResource("43_field")
+model = NodePath("../../MapSystem/MapWorldModel")
+terrain_store = NodePath("../../RuntimeState/RoomTerrainStore")
+building_store = NodePath("../../RuntimeState/RoomBuildingStore")
+inventory = NodePath("../../Player/Components/InventoryComponent")
+coordinator = NodePath("../WorldInteractionCoordinator")
+encounters = NodePath("../EncounterManager")
+atlas = NodePath("../../MapSystem/LargeMap")
+player_body = NodePath("../../PlayerChar")
 
 [node name="WorldInteractionCoordinator" type="Node" parent="Gameplay" unique_id=33340727]
 script = ExtResource("7_nxtc6")

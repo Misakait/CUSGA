@@ -174,20 +174,21 @@ func _test_recipe_and_crafting() -> void:
 	# 实际合成服务，用于验证配方完整事务而非模拟算式。
 	var crafting: RefCounted = CRAFTING.new()
 	# 实际配方材料列表，顺序对应树枝与火。
+	# 生产配方只消耗一根树枝，火仅作无关物品的对照，不能读取不存在的第二项。
 	var inputs: Array = RECIPE.get("Inputs")
+	_check(inputs.size() == 1 and inputs[0].Amount == 1, "篝火应只需一根树枝")
 	# 配方引用的生产树枝资源，保留库存要求的资源身份。
 	var branch: Resource = inputs[0].get("RequiredItem")
 	# 配方引用的火资源，验证失败时不得消耗。
-	var fire: Resource = inputs[1].get("RequiredItem")
-	inventory.call("AddItem", branch, 2)
+	var fire: Resource = load("res://items/element/fire.tres")
 	inventory.call("AddItem", fire, 1)
-	_check(not crafting.call("TryCraft", inventory, RECIPE, 1), "不足三树枝必须拒绝合成")
+	_check(not crafting.call("TryCraft", inventory, RECIPE, 1), "没有树枝必须拒绝合成")
 	_check(inventory.call("ItemCnt", fire) == 1, "失败合成不得消耗火")
 	inventory.call("AddItem", branch, 1)
-	_check(crafting.call("TryCraft", inventory, RECIPE, 1), "三树枝一火必须合成成功")
+	_check(crafting.call("TryCraft", inventory, RECIPE, 1), "一根树枝必须合成成功")
 	_check(inventory.call("ItemCnt", CAMPFIRE) == 1, "配方必须产出一张可放置的篝火")
-	_check(inventory.call("ItemCnt", branch) == 0 and inventory.call("ItemCnt", fire) == 0,
-		"成功合成恰好扣除三树枝一火")
+	_check(inventory.call("ItemCnt", branch) == 0 and inventory.call("ItemCnt", fire) == 1,
+		"成功合成只扣树枝，火保持不变")
 	_check(CAMPFIRE.call("IsBuildingCard"), "篝火资产必须符合建筑数据协议")
 	# 不挂树的角色场景也必须携带生产配方，避免仅测试孤立资产。
 	var player: Node = (load("res://scenes/player_scenes/player.tscn") as PackedScene).instantiate()
@@ -328,9 +329,14 @@ func _test_controller_inputs() -> void:
 	# 测试房间根节点，负责局部与世界坐标转换。
 	var room: Node2D = Node2D.new()
 	fixture.add_child(room)
+	# 生产地图按活动房间持有建筑节点。夹具也必须建立内容根，否则不存在可交互的地面实例。
+	var content_root := Node2D.new()
+	content_root.name = "RoomContentRoot"
+	room.add_child(content_root)
 	# 测试房间视图，提供当前房间与切换信号。
 	var map_view: MapViewProbe = MapViewProbe.new()
 	map_view.current_scene = room
+	map_view.active_instances[Vector2i.ZERO] = room
 	fixture.add_child(map_view)
 	# 当前测试独立的房间建筑仓库。
 	var store: Node = STORE.new()

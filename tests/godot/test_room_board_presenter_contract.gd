@@ -36,7 +36,7 @@ const GD_FUNCTIONS: Array[String] = [
 	"func _exit_tree() -> void:",
 	"func _on_room_entered(room_pos: Vector2i, room_scene: Node2D) -> void:",
 	"func _read_total_time() -> int:",
-	"func _create_initial_room_layout(room_pos: Vector2i, room_scene: Node2D) -> void:",
+	"func _create_initial_room_layout(room_pos: Vector2i, room_scene: Node2D) -> bool:",
 	"func _create_layout_generator() -> RefCounted:",
 	"func _read_terrain_data(terrain: RefCounted) -> Resource:",
 	"func _read_interaction(terrain_data: Resource) -> Resource:",

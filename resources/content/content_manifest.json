@@ -3199,6 +3199,98 @@
       "stats": {
         "0": 30
       }
+    },
+    "logging_saw": {
+      "id": "logging_saw",
+      "name": "伐木机",
+      "tier": 1,
+      "kind": "建筑",
+      "path": "resources/content/items/logging_saw.tres",
+      "icon": "res/content/icons/logging_saw.svg",
+      "action": "production",
+      "field": {
+        "source": "wood",
+        "amount": 2
+      },
+      "description": "锁定本房木材。每探索 3 间新房送 2 件入包，靠近按 F 可换产物。"
+    },
+    "ore_drill": {
+      "id": "ore_drill",
+      "name": "采矿机",
+      "tier": 2,
+      "kind": "建筑",
+      "path": "resources/content/items/ore_drill.tres",
+      "icon": "res/content/icons/ore_drill.svg",
+      "action": "production",
+      "field": {
+        "source": "stone",
+        "amount": 2
+      },
+      "description": "锁定本房矿物。每探索 3 间新房送 2 件入包，靠近按 F 可换矿种。"
+    },
+    "rope_spinner": {
+      "id": "rope_spinner",
+      "name": "纺绳机",
+      "tier": 1,
+      "kind": "建筑",
+      "path": "resources/content/items/rope_spinner.tres",
+      "icon": "res/content/icons/rope_spinner.svg",
+      "action": "production",
+      "field": {
+        "product": "rope",
+        "amount": 1
+      },
+      "description": "放置后每探索 3 间新房，自动送 1 条麻绳入包。"
+    },
+    "herb_garden": {
+      "id": "herb_garden",
+      "name": "药草园",
+      "tier": 1,
+      "kind": "建筑",
+      "path": "resources/content/items/herb_garden.tres",
+      "icon": "res/content/icons/herb_garden.svg",
+      "action": "production",
+      "field": {
+        "product": "wood_herb",
+        "amount": 2
+      },
+      "description": "放置后每探索 3 间新房，自动送 2 株灵草入包。"
+    },
+    "fish_trap": {
+      "id": "fish_trap",
+      "name": "捕鱼器",
+      "tier": 1,
+      "kind": "建筑",
+      "path": "resources/content/items/fish_trap.tres",
+      "icon": "res/content/icons/fish_trap.svg",
+      "action": "production",
+      "field": {
+        "product": "fish",
+        "amount": 2
+      },
+      "description": "放置后每探索 3 间新房，自动送 2 条鱼入包。"
+    },
+    "challenge_drum": {
+      "id": "challenge_drum",
+      "name": "试锋鼓",
+      "tier": 1,
+      "kind": "建筑",
+      "path": "resources/content/items/challenge_drum.tres",
+      "icon": "res/content/icons/challenge_drum.svg",
+      "action": "challenge",
+      "field": {},
+      "description": "靠近按 F 挑战本境精英。胜利额外掉落 1 枚对应属性卡胚，每面鼓限 1 战。"
+    },
+    "watchtower": {
+      "id": "watchtower",
+      "name": "瞭望塔",
+      "tier": 1,
+      "kind": "建筑",
+      "path": "resources/content/items/watchtower.tres",
+      "icon": "res/content/icons/watchtower.svg",
+      "action": "lookout",
+      "field": {},
+      "description": "放置即揭示前方 3 间主路及相连支路的地点和物资。靠近按 F 查阅舆图。"
     }
   },
   "recipes": [
@@ -5995,6 +6087,104 @@
       "cost": 4,
       "category": "武器",
       "path": "resources/content/recipes/Truncheon.tres"
+    },
+    {
+      "id": "logging_saw",
+      "output": "logging_saw",
+      "inputs": {
+        "branch": 4,
+        "stone": 3,
+        "rope": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/logging_saw.tres"
+    },
+    {
+      "id": "ore_drill",
+      "output": "ore_drill",
+      "inputs": {
+        "earth_ingot": 2,
+        "earth_brick": 2,
+        "branch": 2
+      },
+      "station": "kiln",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/ore_drill.tres"
+    },
+    {
+      "id": "rope_spinner",
+      "output": "rope_spinner",
+      "inputs": {
+        "branch": 4,
+        "stone": 2,
+        "wood_fiber": 4
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/rope_spinner.tres"
+    },
+    {
+      "id": "herb_garden",
+      "output": "herb_garden",
+      "inputs": {
+        "branch": 4,
+        "leaf": 3,
+        "wood_herb": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/herb_garden.tres"
+    },
+    {
+      "id": "fish_trap",
+      "output": "fish_trap",
+      "inputs": {
+        "branch": 4,
+        "wood_bamboo": 2,
+        "rope": 2
+      },
+      "station": "workbench",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/fish_trap.tres"
+    },
+    {
+      "id": "challenge_drum",
+      "output": "challenge_drum",
+      "inputs": {
+        "branch": 4,
+        "stone": 3,
+        "rope": 2
+      },
+      "station": "",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/challenge_drum.tres"
+    },
+    {
+      "id": "watchtower",
+      "output": "watchtower",
+      "inputs": {
+        "branch": 6,
+        "stone": 4,
+        "rope": 1
+      },
+      "station": "",
+      "amount": 1,
+      "cost": 8,
+      "category": "建筑",
+      "path": "resources/content/recipes/watchtower.tres"
     }
   ],
   "maps": [

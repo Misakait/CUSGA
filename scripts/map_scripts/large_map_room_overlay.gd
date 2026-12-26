@@ -4,6 +4,10 @@ extends Node2D
 
 const DETAIL_ZOOM := 2.0
 const NAME_ZOOM := 1.25
+## 侦察点沿用建筑牌图标，区别于探索后的真实采集图钉。
+const WATCHTOWER := preload("res://res/content/icons/watchtower.svg")
+## 侦察图案在画布局部的边长，保证缩小查看时仍可辨识。
+const LOOKOUT_SIZE := 19.0
 const ATLAS := preload("res://res/content/scenery/world_map/rooms.png")
 const ATLAS_INDEX := preload("res://res/content/scenery/world_map/rooms.json")
 const MAP_FONT := preload("res://res/font/Uranus_Pixel_11Px.ttf")
@@ -84,6 +88,9 @@ func hit_test(canvas_position: Vector2) -> Dictionary:
 		if rect.has_point(local):
 			return {"room": pos, "resource": index}
 	var room: Dictionary = _rooms[pos]
+	# 塔标可能正好覆盖岛内的水面镂空，标记本身仍应允许悬停查看情报。
+	if room.get("scouted", false) and local.length() <= LOOKOUT_SIZE * 0.6:
+		return {"room": pos, "resource": -1}
 	if not compact_mode and _zoom >= NAME_ZOOM and _name_rect(str(room.get("name", ""))).has_point(local):
 		return {"room": pos, "resource": -1}
 	if pos == _current_room and _flag_rect().has_point(local):
@@ -117,6 +124,9 @@ func _refresh_badges() -> void:
 	_badges.clear()
 	if not compact_mode and _zoom >= DETAIL_ZOOM:
 		for pos: Vector2i in _rooms:
+			# 瞭望只知道岛上的资源种类，不能把未知坐标画成看似精确的图钉。
+			if _rooms[pos].get("scouted", false):
+				continue
 			_badges[pos] = _layout_badges(_rooms[pos].get("resources", []))
 	queue_redraw()
 
@@ -221,11 +231,17 @@ func _draw_room(pos: Vector2i, room: Dictionary) -> void:
 		# 斜下方同轮廓的暗墨构成岸线投影，海水可以从不规则岛形之间透出。
 		var shade := Rect2(picture.position + Vector2(0.5, 1), picture.size)
 		draw_texture_rect_region(ATLAS, shade, source, Color("#26192eb8"))
-		draw_texture_rect_region(ATLAS, picture, source)
+		# 淡蓝罩色和塔标在真正到达该地点时一并消失。
+		var tint := Color("#a4cce2") if room.get("scouted", false) else Color.WHITE
+		draw_texture_rect_region(ATLAS, picture, source, tint)
 	else:
 		# 旧地点仍以手绘地形符号显示，有资料时照常绘制据点和地名。
 		var diamond := PackedVector2Array([Vector2(0, -10), Vector2(16, 0), Vector2(0, 10), Vector2(-16, 0)])
 		draw_colored_polygon(diamond, room.get("color", BRASS))
+	if room.get("scouted", false):
+		draw_circle(Vector2.ZERO, LOOKOUT_SIZE * 0.6, INK)
+		draw_circle(Vector2.ZERO, LOOKOUT_SIZE * 0.53, PAPER)
+		draw_texture_rect(WATCHTOWER, Rect2(-Vector2.ONE * LOOKOUT_SIZE * 0.5, Vector2.ONE * LOOKOUT_SIZE), false)
 	if pos == _current_room:
 		_draw_flag()
 	var badges: Array = _badges.get(pos, [])

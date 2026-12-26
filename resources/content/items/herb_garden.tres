@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/buildings/building_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://res/content/icons/herb_garden.svg" id="icon"]
+[ext_resource type="Script" path="res://resources/buildings/production_interaction.gd" id="interaction"]
+[ext_resource type="Resource" path="res://resources/content/items/wood_herb.tres" id="product"]
+[ext_resource type="Script" path="res://resources/loot/loot_drop.gd" id="drop"]
+[ext_resource type="Script" path="res://resources/loot/loot_table.gd" id="loot"]
+[ext_resource type="Resource" path="res://items/items/branch.tres" id="salvage"]
+
+[sub_resource type="Resource" id="interaction"]
+script = ExtResource("interaction")
+product = ExtResource("product")
+batch_size = 2
+rooms_per_batch = 3
+
+[sub_resource type="Resource" id="salvage_drop"]
+script = ExtResource("drop")
+Item = ExtResource("salvage")
+
+[sub_resource type="Resource" id="salvage_table"]
+script = ExtResource("loot")
+Drops = Array[ExtResource("drop")]([SubResource("salvage_drop")])
+
+[resource]
+script = ExtResource("script")
+Interaction = SubResource("interaction")
+Footprint = Vector2(64, 64)
+InteractionRadius = 180.0
+DestructionLoot = SubResource("salvage_table")
+MaxStackSize = 64
+ItemTags = Array[StringName]([&"wood", &"content_item"])
+BuyPrice = 8
+SellPrice = 4
+CardId = &"herb_garden"
+CardName = "药草园"
+CardIcon = ExtResource("icon")
+Description = "放置后每探索 3 间新房，自动送 2 株灵草入包。"

@@ -186,6 +186,36 @@ for p in sorted((ROOT/'items/equip').glob('*.tres'))+sorted((ROOT/'items/tool').
     item(key,name,t,kind,path=p.relative_to(ROOT).as_posix(),existing_icon=tex,**extra)
     recipe(key,dict({MAIN[t-1]:2,SECOND[t-1]:1,'rope':1},**({'leather':2} if 'Leather' in key else {})),['workbench','workbench','loom','forge','master_forge'][t-1])
 
+# 远征建筑排在原有配方之后，旧配方的编号与排序保持稳定。图标使用独立手绘源。
+# 每项依次记录标识、显示名、生态、材料、设施、交互类型、策略参数与卡面说明。
+FIELD_BUILDINGS = [
+    ('logging_saw', '伐木机', 1, {'branch': 4, 'stone': 3, 'rope': 2}, 'workbench',
+     'production', {'source': 'wood', 'amount': 2},
+     '锁定本房木材。每探索 3 间新房送 2 件入包，靠近按 F 可换产物。'),
+    ('ore_drill', '采矿机', 2, {'earth_ingot': 2, 'earth_brick': 2, 'branch': 2}, 'kiln',
+     'production', {'source': 'stone', 'amount': 2},
+     '锁定本房矿物。每探索 3 间新房送 2 件入包，靠近按 F 可换矿种。'),
+    ('rope_spinner', '纺绳机', 1, {'branch': 4, 'stone': 2, 'wood_fiber': 4}, 'workbench',
+     'production', {'product': 'rope', 'amount': 1},
+     '放置后每探索 3 间新房，自动送 1 条麻绳入包。'),
+    ('herb_garden', '药草园', 1, {'branch': 4, 'leaf': 3, 'wood_herb': 2}, 'workbench',
+     'production', {'product': 'wood_herb', 'amount': 2},
+     '放置后每探索 3 间新房，自动送 2 株灵草入包。'),
+    ('fish_trap', '捕鱼器', 1, {'branch': 4, 'wood_bamboo': 2, 'rope': 2}, 'workbench',
+     'production', {'product': 'fish', 'amount': 2},
+     '放置后每探索 3 间新房，自动送 2 条鱼入包。'),
+    ('challenge_drum', '试锋鼓', 1, {'branch': 4, 'stone': 3, 'rope': 2}, '',
+     'challenge', {}, '靠近按 F 挑战本境精英。胜利额外掉落 1 枚对应属性卡胚，每面鼓限 1 战。'),
+    ('watchtower', '瞭望塔', 1, {'branch': 6, 'stone': 4, 'rope': 1}, '',
+     'lookout', {}, '放置即揭示前方 3 间主路及相连支路的地点和物资。靠近按 F 查阅舆图。'),
+]
+
+for key, name, t, inputs, station, action, settings, desc in FIELD_BUILDINGS:
+    item(key, name, t, '建筑', existing_icon=f'res/content/icons/{key}.svg',
+         action=action, field=settings, description=desc)
+    recipe(key, inputs, station, cost=8)
+
+
 def write_items():
     for key,d in ITEMS.items():
         if key=='campfire': continue
@@ -209,10 +239,27 @@ def write_items():
         if kind=='补给': fields += [f'HealAmount = {d["heal"]}',f'EnergyAmount = {d["energy"]}',f'SatietyAmount = {d["satiety"]}','UseTimeCost = 2',f'InventoryCapacity = {d.get("capacity",0)}']
         if kind=='建筑':
             action=d['action']; inter='crafting_station_interaction' if action=='station' else 'rest_building_interaction' if action=='rest' else 'expedition_interaction'
+            if 'field' in d:
+                inter = action + '_interaction'
             text+=ext('Script','resources/buildings/'+inter+'.gd','interaction')
             subs+='\n[sub_resource type="Resource" id="interaction"]\nscript = '+ref('interaction')+'\n'
             if action=='station': subs+='StationId = &'+q(key)+'\nStationName = '+q(d['name'])+'\n'
             elif action=='rest': subs+='ActionPointCost = 40\nHealAmount = 400\nActionLabel = "休息"\n'
+            elif action=='production':
+                # 固定产物绑定真实物品，林场和矿机按放置房间的资源点选择。
+                params = d['field']
+                if 'product' in params:
+                    text += ext('Resource', ITEMS[params['product']]['path'], 'product')
+                    subs += 'product = ' + ref('product') + '\n'
+                else:
+                    subs += 'source_tag = &' + q(params['source']) + '\n'
+                subs += f'batch_size = {params["amount"]}\nrooms_per_batch = 3\n'
+            elif action=='lookout': subs+='forward_rooms = 3\n'
+            elif action=='challenge':
+                # 卡胚按实际战斗五行编号从 1 开始排列，金境目录名与金卡胚的名称不同。
+                for element in ['wood', 'metal', 'water', 'earth', 'fire']:
+                    text += ext('Resource', f'items/imprint/{element}_embryo.tres', element)
+                subs += 'rewards = ' + arr([ref(e) for e in ['wood','metal','water','earth','fire']]) + '\n'
             else: subs+='Mode = '+str(0 if action=='vault' else 1)+'\n'
             fields+=['Interaction = '+sub('interaction'),'Footprint = Vector2(64, 64)','InteractionRadius = 180.0']
             text+=ext('Script','resources/loot/loot_drop.gd','drop')+ext('Script','resources/loot/loot_table.gd','loot')+ext('Resource',ITEMS['branch']['path'],'salvage')

@@ -392,6 +392,18 @@ func RequestImmediateEncounter(choice: String = "") -> bool:
 	return _is_transitioning or is_instance_valid(_active_battle)
 
 
+## 通过正式遭遇入口挑战建筑绑定的单只精英，沿用出战卡组、数值修正和战前快照。
+## @param monster 已附加本场专属掉落的精英副本。
+## @return 仅在本次请求确实进入战斗过场时为真，拒绝时建筑仍可使用。
+func request_elite_encounter(monster: Resource) -> bool:
+	if not CanUseWorld() or _is_run_ending() or is_instance_valid(_active_battle):
+		return false
+	if monster == null or monster.get("encounter_rank") != 1 or not is_instance_valid(_gameplay_port):
+		return false
+	_gameplay_port.call("RequestEncounter", null, [monster], "试锋 · " + str(monster.MonsterName))
+	return _is_transitioning or is_instance_valid(_active_battle)
+
+
 ## 为地图通道驻守怪物发起战斗，并在战斗结束后发出结果信号。
 ##
 ## @param monsters 通道驻守 encounter 配置出的怪物数组。

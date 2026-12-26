@@ -42,6 +42,8 @@ var _room_load_states: Dictionary = {}
 var current_position: Vector2i = Vector2i.ZERO
 ## 本局已经成功进入过的房间集合；键为地图坐标，值固定为 true。
 var discovered_rooms: Dictionary = {}
+## 由瞭望塔得知、但还没有走进的房间。值为保证资源列表，不能当作实际探索或地形实例。
+var _scouted_rooms: Dictionary = {}
 ## 本局地图标记记录；键是稳定 ID，值是只含配置与逻辑坐标的字典。
 var map_markers: Dictionary = {}
 var _next_player_marker_id: int = 1
@@ -71,6 +73,7 @@ func _refresh_from_generator() -> void:
 	start_position = _map_position_create.get(&"start_position")
 	current_position = start_position
 	discovered_rooms.clear()
+	_scouted_rooms.clear()
 	var run_snapshot: Node = get_node_or_null("../../RuntimeState/RunSnapshot")
 	if run_snapshot != null:
 		var restored: Variant = run_snapshot.call("GetCurrentRoomOrNull")
@@ -208,8 +211,29 @@ func discover_room(position: Vector2i) -> bool:
 	if not has_room(position) or discovered_rooms.has(position):
 		return false
 	discovered_rooms[position] = true
+	_scouted_rooms.erase(position)
 	room_discovered.emit(position)
 	return true
+
+
+## 登记侦察得到的地点，不能触发生产、刷新采集点或解锁首次进入奖励。
+## @param position 地图坐标，resources 为房间配置中保证出现的资源卡。
+## @return 首次登记为真，重复侦察或已探索时为假。
+func scout_room(position: Vector2i, resources: Array[Resource]) -> bool:
+	if not has_room(position) or is_room_discovered(position) or is_room_scouted(position):
+		return false
+	_scouted_rooms[position] = resources.duplicate()
+	return true
+
+
+## @param position 地图坐标。@return 仅当玩家已侦察且尚未到达时为真。
+func is_room_scouted(position: Vector2i) -> bool:
+	return _scouted_rooms.has(position)
+
+
+## 无参数，返回本局只读侦察资料的副本。舆图关闭期间无需维护另一套场景节点。
+func get_scouted_rooms() -> Dictionary:
+	return _scouted_rooms.duplicate(true)
 
 
 ## 返回指定房间是否已经被玩家进入过。

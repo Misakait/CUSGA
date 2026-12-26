@@ -43,6 +43,8 @@ const DEMOLITION_MOUSE_MOVE_TOLERANCE: float = 0.5
 @export var MapModelPath: NodePath = ^"../../MapSystem/MapWorldModel"
 ## 本局建筑仓库路径。
 @export var StorePath: NodePath = ^"../../RuntimeState/RoomBuildingStore"
+## 远征建筑的本局服务节点，初始化时解析。无此节点的独立场景仍能放置普通建筑。
+@export var FieldPath: NodePath = ^"../FieldBuildings"
 ## 建筑表现层路径，放在棋盘下以跟随战斗期间的隐藏规则。
 @export var BuildingsRootPath: NodePath = ^"../../BoardSystem/BoardController/BuildingsRoot"
 ## HUD 操作提示路径。
@@ -58,6 +60,10 @@ const DEMOLITION_MOUSE_MOVE_TOLERANCE: float = 0.5
 var _service: RefCounted = SERVICE_SCRIPT.new()
 ## 当前本局建筑状态仓库。
 var _store: Node
+## 可选的远征服务，提供当前地图物资、遭遇与生产计数。
+var _field: Node
+## 最近一次现场检查结果，确认时再算一次，防止使用鼠标移开前的目标。
+var _site: Dictionary = {}
 ## 玩家数值与库存端口。
 var _port: Node
 ## 世界状态协调器。
@@ -97,6 +103,7 @@ var _floating_text: Node = null
 ## 解析场景依赖并连接意图；无参数，无返回值。
 func _ready() -> void:
 	_store = get_node(StorePath)
+	_field = get_node_or_null(FieldPath)
 	_port = get_node(GameplayPortPath)
 	_coordinator = get_node(WorldCoordinatorPath)
 	var crafting: Node = _port.get("PlayerCrafting") as Node
@@ -180,6 +187,7 @@ func BeginPlacement(data: Resource) -> void:
 ## 取消预览；无参数，无返回值，不消耗库存或行动值。
 func CancelPlacement() -> void:
 	_placing_data = null
+	_site = {}
 	if is_instance_valid(_preview):
 		_preview.queue_free()
 	_preview = null
@@ -263,7 +271,7 @@ func _process(_delta: float) -> void:
 		_preview.call("SetPlacementValid", reason.is_empty())
 		_hint.text = "左键放置 %s · 右键 / Esc 取消\n%s" % [
 			_placing_data.get("CardName"),
-			"可以放置" if reason.is_empty() else reason]
+			_site.get("preview", "可以放置") if reason.is_empty() else reason]
 		_set_focus(-1)
 		return
 	if _demolition_id >= 0:
@@ -290,6 +298,11 @@ func _process(_delta: float) -> void:
 func _confirm_placement() -> void:
 	# 待检查的建筑中心位置，交由对应世界或房间坐标接口转换。
 	var point: Vector2 = _buildings_root.get_global_mouse_position()
+	_place_at(point)
+
+
+## 统一校验确定的世界坐标，输入设备只负责提供坐标，不决定扣牌或初始化实例。
+func _place_at(point: Vector2) -> void:
 	# 本次预检的失败原因；空字符串表示可以继续。
 	var reason: String = _placement_failure(point)
 	if not reason.is_empty():
@@ -303,10 +316,20 @@ func _confirm_placement() -> void:
 		_show_world_floating_text(point, "建筑场景配置无效", FAILURE_TEXT_COLOR)
 		return
 	view.free()
+	# 确认落点后才读取需要用到的具体资源。预检失败时仍保留建筑牌和放置模式。
+	var interaction: Resource = _placing_data.Interaction
+	if interaction.has_method(&"prepare_site"):
+		reason = interaction.call(&"prepare_site", _field, _site)
+		if not reason.is_empty():
+			_show_world_floating_text(point, reason, FAILURE_TEXT_COLOR)
+			return
 	# 确认时重查仓库、库存，预览合法不代表提交必然合法。
 	var result: Dictionary = _service.call("TryPlace", _placing_data, _room,
 		_room_scene.to_local(point), _room_bounds(), _inventory(), _store, _placement_blockers())
 	if bool(result.get("success", false)):
+		# 扣牌成功后才落定产物、对手或侦察范围。预览与取消都不会改变世界。
+		if interaction.has_method(&"on_placed"):
+			result.message = interaction.call(&"on_placed", _field, result.record.state, _site)
 		CancelPlacement()
 	_show_world_result(point, result)
 
@@ -335,6 +358,13 @@ func _placement_failure(point: Vector2) -> String:
 	query.collision_mask = ObstacleMask | _player_body.collision_layer
 	if not _player_body.get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty():
 		return "这里有角色或障碍物"
+	# 现场资料只供扩展策略读取，旧工位的距离、阻挡与配方判定保持不变。
+	var interaction: Resource = _placing_data.get("Interaction")
+	if interaction.has_method(&"inspect_site"):
+		if not is_instance_valid(_field):
+			return "当前地图无法使用这类建筑"
+		_site = interaction.call(&"inspect_site", _field, _room, _room_scene.to_local(point))
+		return str(_site.get("error", ""))
 	return ""
 
 
@@ -728,7 +758,7 @@ func _inventory() -> Node:
 ## 构建交互策略上下文，供后续制作台等策略使用。
 func _context() -> Dictionary:
 	return {"health": _port.get("PlayerHealth"), "inventory": _inventory(),
-		"player": _port.get("Player"), "gameplay_port": _port}
+		"player": _port.get("Player"), "gameplay_port": _port, "field": _field}
 
 
 ## 生成靠近提示，同时显示不可用原因。
@@ -743,7 +773,10 @@ func _interaction_prompt(record: Dictionary) -> String:
 	var demolition_prompt: String = ""
 	if bool(record["data"].call("CanDemolish")):
 		demolition_prompt = "\n长按左键 %.1f 秒拆除" % float(record["data"].get("DemolitionHoldSeconds"))
-	return "[F] %s · %s%s%s" % [record["data"].get("CardName"), interaction.call("get_prompt"),
+	# 需要显示进度或目标的建筑从当前实例读取，不把状态写回共享交互资源。
+	var action: String = interaction.call(&"instance_prompt", record.state) \
+		if interaction.has_method(&"instance_prompt") else interaction.call("get_prompt")
+	return "[F] %s · %s%s%s" % [record["data"].get("CardName"), action,
 		"" if reason.is_empty() else "\n" + reason, demolition_prompt]
 
 

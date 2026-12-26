@@ -9,11 +9,14 @@ const CARD_STYLE := preload("res://scripts/item_scripts/resource_card_style.gd")
 ## @param model 当前地图模型，提供探索记录、地图网格及房间尺寸。
 ## @param terrain_store 当前局的地形仓库；为空时只返回地点资料。
 ## @param pos 要查询的行列坐标。
+## @param forecast 瞭望情报可传入保证物资的数组。普通调用仍不返回未探索房间。
 ## @return 未探索或无效房间返回空字典；其余房间返回名称、生态、颜色和资源点数组。
-static func describe(model: Node, terrain_store: Node, pos: Vector2i) -> Dictionary:
+static func describe(model: Node, terrain_store: Node, pos: Vector2i, forecast: Variant = null) -> Dictionary:
 	if not is_instance_valid(model) or not model.has_method(&"is_room_discovered"):
 		return {}
-	if not model.call(&"is_room_discovered", pos):
+	# 只有 Model 登记过的地点可显示侦察情报，不能靠传入任意数组解锁整张地图。
+	var scouted: bool = forecast is Array and model.has_method(&"is_room_scouted") and model.is_room_scouted(pos)
+	if not scouted and not model.call(&"is_room_discovered", pos):
 		return {}
 	if not model.has_method(&"has_room") or not model.call(&"has_room", pos):
 		return {}
@@ -40,7 +43,12 @@ static func describe(model: Node, terrain_store: Node, pos: Vector2i) -> Diction
 	var fallback_name := suffix[0] if suffix.size() == 2 and suffix[1].is_valid_int() else id
 	var points: Array[Dictionary] = []
 	var room_size: Vector2 = model.get(&"room_size")
-	if (is_instance_valid(terrain_store) and terrain_store.has_method(&"GetRoomTerrainsOrEmpty")
+	if scouted:
+		# 这里没有可用次数和精确坐标。预加载过的邻房也遵守同一条情报边界。
+		for card: Resource in forecast:
+			points.append({"name": card.CardName, "icon": card.CardIcon, "available": false,
+				"status": "瞭望 · 保证出现"})
+	elif (is_instance_valid(terrain_store) and terrain_store.has_method(&"GetRoomTerrainsOrEmpty")
 		and room_size.x > 0 and room_size.y > 0):
 		var terrains: Dictionary = terrain_store.call(&"GetRoomTerrainsOrEmpty", pos)
 		var time := model.get_node_or_null(^"/root/TimeSystem") if model.is_inside_tree() else null
@@ -52,6 +60,7 @@ static func describe(model: Node, terrain_store: Node, pos: Vector2i) -> Diction
 			if card != null:
 				points.append(_resource_point(instance, card, room_size, now))
 	return {
+		"scouted": scouted,
 		"id": id, "atlas_id": path.get_file().get_basename(),
 		"name": NAMES.room_names.get(name_key, fallback_name.capitalize()),
 		"biome": NAMES.biome_names.get(biome_id, biome_id.capitalize()), "biome_id": biome_id,
