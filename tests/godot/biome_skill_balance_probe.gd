@@ -21,10 +21,6 @@ const POOLS := preload("res://core/imprint/biome_card_pool.gd")
 const SERVICE := preload("res://core/imprint/imprint_service.gd")
 ## 装备必须通过道具堆叠实例接入，以包含套装加成。
 const STACK := preload("res://resources/item/item_stack.gd")
-## 每只怪物每个配置的独立试验次数，默认共 15 × 5 × 10 场。
-@export_range(1, 100, 1) var trials: int = 10
-## 同一对照组的基础随机种子，启动前可调。部分战斗组件使用独立随机源。
-@export var initial_seed: int = 8820
 ## 每场上限包含敌我行动，超限计为未击败，防止全防御牌组无限循环。
 const ACTION_LIMIT: int = 100
 ## 复用当前手牌上限，抽牌回调也不得突破。
@@ -35,6 +31,10 @@ const MODES := ["开局", "本境", "混编", "混编装备", "本境装备"]
 const KIT := ["helmet", "chest", "legs", "boots", "blade"]
 ## 用固定选牌策略测试同一操作水平。状态优先启动，再打攻击，最后补防御。
 const PRIORITY := {1: 200, 2: 0, 3: 250}
+## 每只怪物每个配置的独立试验次数，默认共 15 × 5 × 10 场。
+@export_range(1, 100, 1) var trials: int = 10
+## 同一对照组的基础随机种子，启动前可调。部分战斗组件使用独立随机源。
+@export var initial_seed: int = 8820
 ## 牌库、手牌和弃牌堆每场重建，效果回调只访问本次测试。
 var _deck: Array[Resource] = []
 ## 手牌按抽入顺序排列，决定同分时的优先出牌顺序。
@@ -226,7 +226,10 @@ func _player_turn(hero: Node, foe: Node) -> int:
 		_hand.erase(selected)
 		hero.Energy.Subtract(selected.cost)
 		# 单怪场合的扩散没有邻位，群攻和随机目标均只有一人。
-		var context: RefCounted = CONTEXT.Self(hero, [foe]) if selected.Skill.TargetingType == 0 else CONTEXT.FromSingleTarget(hero, foe, [foe])
+		var context: RefCounted = (
+			CONTEXT.Self(hero, [foe]) if selected.Skill.TargetingType == 0
+			else CONTEXT.FromSingleTarget(hero, foe, [foe])
+		)
 		context.DrawCards = _draw
 		selected.ApplyEffect(context)
 		_discard.append(selected)
@@ -239,7 +242,10 @@ func _monster_turn(foe: Node, hero: Node) -> void:
 	# 无技能配置沿用正式普通攻击，避免对空技能调用 Execute。
 	var skill: Resource = foe.GetRandomCombatSkill()
 	if skill != null:
-		skill.Execute(CONTEXT.Self(foe, [hero]) if skill.TargetingType == 0 else CONTEXT.FromSingleTarget(foe, hero, [hero]))
+		skill.Execute(
+			CONTEXT.Self(foe, [hero]) if skill.TargetingType == 0
+			else CONTEXT.FromSingleTarget(foe, hero, [hero])
+		)
 		return
 	# 与战斗管理器相同的 10 威力、物理、无五行载荷。
 	var hit: RefCounted = HIT.new()

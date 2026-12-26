@@ -479,7 +479,7 @@ func _handle_calculate_turn():
 
 	# 孢毒和灼烧会在行动者回合开始时结算。最后一个敌人可能已经离场，
 	# 此时不能继续消费预告或递归进入没有敌人的新回合。
-	if player_manager.hp <= 0 or (monster_manager.active_monsters.is_empty() and monster_manager.upcoming_monsters.is_empty()):
+	if _combat_is_finished():
 		change_state(BattleState.COMBAT_END)
 		return
 	if active_entity != player_manager and not monster_manager.active_monsters.has(active_entity):
@@ -639,7 +639,7 @@ func _handle_execute_actions():
 	await _execute_single_action(action)
 
 	# 每次行动后检测是否导致一方死亡而结束战斗
-	if player_manager.hp <= 0 or (monster_manager.active_monsters.is_empty() and monster_manager.upcoming_monsters.is_empty()):
+	if _combat_is_finished():
 		change_state(BattleState.COMBAT_END)
 		return
 
@@ -867,7 +867,7 @@ func _handle_turn_end():
 		_tween_monster_visual_scale(active_entity, monster_normal_scale)
 
 	# 再次做一次安全检测，确认是否应该转入战斗结束
-	if player_manager.hp <= 0 or (monster_manager.active_monsters.is_empty() and monster_manager.upcoming_monsters.is_empty()):
+	if _combat_is_finished():
 		change_state(BattleState.COMBAT_END)
 	else:
 		# 未结束则转入重新计算回合权
@@ -887,6 +887,13 @@ func _handle_combat_end():
 
 	var is_victory = monster_manager.active_monsters.is_empty() and monster_manager.upcoming_monsters.is_empty()
 	battle_ended.emit(is_victory)
+
+
+func _combat_is_finished() -> bool:
+	# 持续伤害、出牌与回合结束都可能改变存活状态。仍有援军时不能提前触发胜利。
+	return player_manager.hp <= 0 or (
+		monster_manager.active_monsters.is_empty() and monster_manager.upcoming_monsters.is_empty()
+	)
 
 
 func _clear_encounter_statuses() -> void:

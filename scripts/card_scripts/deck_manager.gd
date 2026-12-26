@@ -1,18 +1,8 @@
 ## 牌库管理器 (DeckManager)
 ## 负责管理玩家的抽牌堆、弃牌堆以及在战斗中的抽牌/洗牌/弃牌流转。
 ## 同时在玩家拖动卡牌时，将“打出卡牌”行为装载为 Action 发送给战斗状态机。
-extends Node
 class_name DeckManager
-
-@onready var player_hand = $"../PlayerHand"
-@onready var control_lock = $"../ControlLock"
-
-var draw_pile_data: Array[Resource] = []     ## 当前战斗的抽牌堆（只存技能卡 Resource，不存节点）
-var discard_pile_data: Array[Resource] = []  ## 当前战斗的弃牌堆
-var min_start_cards_count:int = 20 ## 最少卡牌数量，低于该值会被填充基础卡牌
-## 按数组先后补足出战卡组，数组长度为目标张数。空数组兼容旧场景的随机补牌规则。
-## 只在战斗初始化时读取，不写入玩家背包或出战槽，运行时修改下次初始化生效。
-@export var starter_reserve: Array[Resource] = []
+extends Node
 
 const BASIC_CARD_PATHS := [
 	"res://resources/skill_cards/metal_phys_jinji.tres",
@@ -31,13 +21,31 @@ const BASIC_CARD_PATHS := [
 # 同一张展示节点只能在行动完成出口写入一次弃牌堆，防止重复入堆与重复销毁。
 const PLAYED_CARD_FINALIZED_METADATA_KEY: StringName = &"deck_manager_played_card_finalized"
 
-var _basic_card_pool: Array[Resource] = []
-var _rng := RandomNumberGenerator.new()
+## 按数组先后补足出战卡组，数组长度为目标张数。空数组兼容旧场景的随机补牌规则。
+## 只在战斗初始化时读取，不写入玩家背包或出战槽，运行时修改下次初始化生效。
+@export var starter_reserve: Array[Resource] = []
 
 #region 动画部分
 @export_group("动画部分")
+## 正常抽牌逐张展示的间隔，单位为秒。运行时修改从下一张起生效，技能即时抽牌不等待。
 @export var draw_interval:float = 0.2 ##摸牌动画间隔
 #endregion
+
+## 仅存当前战斗未摸到的牌，开战时装入玩家实牌与本场借牌。
+var draw_pile_data: Array[Resource] = []     ## 当前战斗的抽牌堆（只存技能卡 Resource，不存节点）
+## 开战时为空，抽牌堆耗尽后将已打出的牌洗回。
+var discard_pile_data: Array[Resource] = []  ## 当前战斗的弃牌堆
+## 只在自定义场景未配置借牌数组时读取，保留旧版最低张数。
+var min_start_cards_count:int = 20 ## 最少卡牌数量，低于该值会被填充基础卡牌
+## 旧场景首次补牌时才加载，不参与正式五境战斗。
+var _basic_card_pool: Array[Resource] = []
+## 旧版随机补牌使用独立随机源，避免改变其它系统的抽取序列。
+var _rng := RandomNumberGenerator.new()
+
+## 由同一战斗场景的手牌节点处理容量限制与卡面创建。
+@onready var player_hand = $"../PlayerHand"
+## 独立抽牌时取得输入锁，技能抽牌沿用行动队列的锁。
+@onready var control_lock = $"../ControlLock"
 
 func _ready() -> void:
 	_rng.randomize()

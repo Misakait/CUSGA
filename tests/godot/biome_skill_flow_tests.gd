@@ -42,7 +42,9 @@ func _run() -> void:
 	draft._on_card_slot_pressed(drawn[0])
 	draft._on_card_slot_pressed(drawn[1])
 	# 完成信号中的同步重入也不能重复发放。
-	draft.SkillCardDraftCompleted.connect(func(_cards: Array) -> void: draft._on_confirm_pressed(), CONNECT_ONE_SHOT)
+	draft.SkillCardDraftCompleted.connect(
+		func(_cards: Array) -> void: draft._on_confirm_pressed(), CONNECT_ONE_SHOT
+	)
 	draft._on_confirm_pressed()
 	draft._on_confirm_pressed()
 	# GameplayPort 是正式的战斗入口。
@@ -147,13 +149,19 @@ func _check_battle(port: Node) -> void:
 	for frame in MAX_FRAMES:
 		await get_tree().process_frame
 		battle = coordinator._active_battle
-		if is_instance_valid(battle) and battle.is_node_ready() and battle.current_state == battle.BattleState.PLAYER_TURN:
+		if (
+			is_instance_valid(battle) and battle.is_node_ready()
+			and battle.current_state == battle.BattleState.PLAYER_TURN
+		):
 			break
 	if not is_instance_valid(battle) or battle.current_state != battle.BattleState.PLAYER_TURN:
 		_expect(false, "未进入玩家回合")
 		return
 	_expect(battle.starting_deck_data == port.GetPlayerSkillCards(), "玩家选卡没有进入遭遇")
-	_expect(battle.player_hand.player_hand_card.size() == 5 and battle.deck_manager.draw_pile_data.size() == 5, "应抽5留5")
+	_expect(
+		battle.player_hand.player_hand_card.size() == 5
+		and battle.deck_manager.draw_pile_data.size() == 5, "应抽5留5"
+	)
 	# 在真实动作中验证抽牌回调和控制锁，之后用护盾检查跨战清理。
 	var player: Node = battle.player_manager
 	# 先扣费再施法，确保低能量判断以支付后的能量为准。
@@ -171,7 +179,10 @@ func _check_battle(port: Node) -> void:
 	var chosen: Node2D = null
 	battle.card_manager.check_cards_energy()
 	for view: Node2D in battle.player_hand.player_hand_card:
-		if view.data in battle.deck_manager.starter_reserve.slice(0, 8) and view.data.Skill.TargetingType == 1:
+		if (
+			view.data in battle.deck_manager.starter_reserve.slice(0, 8)
+			and view.data.Skill.TargetingType == 1
+		):
 			chosen = view
 			break
 	if chosen == null:
@@ -188,8 +199,14 @@ func _check_battle(port: Node) -> void:
 		await get_tree().process_frame
 		if not battle.control_lock.is_lock and battle.current_state == battle.BattleState.PLAYER_TURN:
 			break
-	_expect(target.Health.CurrentValue < original_hp and player.energy == 32 - played.cost, "手牌确认未正确扣费和命中")
-	_expect(battle.deck_manager.discard_pile_data.count(played) == 1 and battle.player_hand.player_hand_card.size() == 6, "结算后牌未唯一进入弃牌堆")
+	_expect(
+		target.Health.CurrentValue < original_hp and player.energy == 32 - played.cost,
+		"手牌确认未正确扣费和命中"
+	)
+	_expect(
+		battle.deck_manager.discard_pile_data.count(played) == 1
+		and battle.player_hand.player_hand_card.size() == 6, "结算后牌未唯一进入弃牌堆"
+	)
 	battle.control_lock.lock()
 	# 选择护盾和持续伤害，覆盖敌方行动前死亡的退出分支。
 	var shield: Resource = load("res://resources/skill_cards/biomes/wood/earth/wx_earth_wood_01.tres")
@@ -206,7 +223,10 @@ func _check_battle(port: Node) -> void:
 		await get_tree().process_frame
 		if not is_instance_valid(coordinator._active_battle) and not coordinator._is_transitioning:
 			break
-	_expect(not is_instance_valid(coordinator._active_battle) and coordinator._battle_result, "回合开始伤害未触发胜利")
+	_expect(
+		not is_instance_valid(coordinator._active_battle) and coordinator._battle_result,
+		"回合开始伤害未触发胜利"
+	)
 	_expect(not port.Player.get_node("Components/StatusComponent").HasStatus(&"wx_shield"), "战斗护盾残留")
 	_battle_finished = true
 

@@ -13,16 +13,6 @@ const ELEMENT_COLORS: Array[Color] = [Color("#8ee05c"), Color("#ffb850"), Color(
 const SERVICE: GDScript = preload("res://core/imprint/imprint_service.gd")
 ## 刻印与开局共用的资源查询，地图档与选中的五行页独立。
 const POOLS := preload("res://core/imprint/biome_card_pool.gd")
-## 面板由 HUDRoot 创建，默认向上四层到 Main。允许运行时改绑，下次刷新或抽取生效。
-@export var MapWorldModelPath: NodePath = ^"../../../../MapSystem/MapWorldModel"
-## 本批的产出地图，未抽取时随当前房间刷新。待领取期间保留原地图。
-var _draw_biome: String = POOLS.BIOMES[0]
-## 只显示本批所在地图和档位，避免玩家把木境误解为只能抽木系。
-var _biome_label: Label
-## HUDRoot 在同一局只创建一次刻印面板，服务和该局同生共灭，关闭界面不重建。
-var _imprinter: RefCounted = SERVICE.new()
-## 当前待领取的结果是否为免费三选一。领取完成才重置，不从当前房间反推。
-var _first_offer: bool = false
 ## 刻印专用展示组件；业务服务保持独立，不依赖视觉实现。
 const STYLE: GDScript = preload("res://core/ui/inventory/imprint_style.gd")
 ## 直接复用游戏内技能卡场景，五行外观与星级由共享卡面统一负责。
@@ -45,8 +35,6 @@ const CARD_SCALE: float = 0.82
 const FLIP_HALF_SECONDS: float = 0.09
 ## 连续揭晓之间的停顿秒数。
 const REVEAL_GAP_SECONDS: float = 0.035
-## 汇聚时长；轻动效会缩短为 0.15 秒。
-@export_range(0.1, 3.0, 0.05) var charge_seconds: float = 0.55
 ## 卡背入场时长；由同一揭晓时间线管理，跳过时可完整取消。
 const ARRIVAL_SECONDS: float = 0.26
 ## 稀有卡额外停顿，三星不增加停顿，四星 0.10 秒、五星 0.18 秒。
@@ -58,6 +46,18 @@ const SETTLE_SECONDS: float = 0.18
 ## 资源计数块尺寸，预留五位数量宽度，避免数字变化推动标题或返回按钮。
 const BALANCE_SIZE: Vector2 = Vector2(196, 42)
 
+## 面板由 HUDRoot 创建，默认向上四层到 Main。允许运行时改绑，下次刷新或抽取生效。
+@export var MapWorldModelPath: NodePath = ^"../../../../MapSystem/MapWorldModel"
+## 汇聚时长；轻动效会缩短为 0.15 秒。
+@export_range(0.1, 3.0, 0.05) var charge_seconds: float = 0.55
+## 本批的产出地图，未抽取时随当前房间刷新。待领取期间保留原地图。
+var _draw_biome: String = POOLS.BIOMES[0]
+## 只显示本批所在地图和档位，避免玩家把木境误解为只能抽木系。
+var _biome_label: Label
+## HUDRoot 在同一局只创建一次刻印面板，服务和该局同生共灭，关闭界面不重建。
+var _imprinter: RefCounted = SERVICE.new()
+## 当前待领取的结果是否为免费三选一。领取完成才重置，不从当前房间反推。
+var _first_offer: bool = false
 ## 当前玩家库存。
 var _inventory: Node
 ## 返回背包时需要恢复的原面板。
@@ -416,7 +416,9 @@ func _refresh() -> void:
 		_tab_buttons[index].disabled = pending or _settling
 	for button in _draw_buttons:
 		button.disabled = pending or _settling
-	_confirm_button.disabled = not pending or _revealing or _settling or (_first_offer and _selected_indices.size() != 1)
+	_confirm_button.disabled = (
+		not pending or _revealing or _settling or (_first_offer and _selected_indices.size() != 1)
+	)
 	_presentation.set("result_mode", pending and not _revealing)
 	_skip_button.visible = _revealing
 	_confirm_button.text = "确定获取" if _selected_indices.is_empty() else "确定获取  /  %d" % _selected_indices.size()
@@ -443,7 +445,9 @@ func _perform_draw(count: int) -> void:
 	if free_offer:
 		outcome = _imprinter.draw_first_offer(ELEMENTS[_selected])
 	else:
-		outcome = _imprinter.draw(_inventory, ELEMENTS[_selected], _resource(_selected), _universal(), count)
+		outcome = _imprinter.draw(
+			_inventory, ELEMENTS[_selected], _resource(_selected), _universal(), count
+		)
 	if outcome.cards.is_empty():
 		_result.text = String(outcome.message)
 		_refresh()

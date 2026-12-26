@@ -4,7 +4,10 @@ extends "res://core/combat/effects/card_effect.gd"
 ## 只读取当前施法上下文，不把命中对象或条件结果写回共享卡牌。
 
 ## 条件编号按资源序列化，追加选项须与制卡工具同步，不能重排。
-enum Trigger { SOURCE_STATUS, TARGET_STATUS, WOUNDED, FINISH, OPENING, KILL, LOW_ENERGY, HIGH_ENERGY, ALONE, CROWD }
+enum Trigger {
+	SOURCE_STATUS, TARGET_STATUS, WOUNDED, FINISH, OPENING,
+	KILL, LOW_ENERGY, HIGH_ENERGY, ALONE, CROWD
+}
 
 ## 条件在本效果执行时取值，默认检测施法者状态，运行时改动从下一次判定生效。
 @export var Condition: Trigger = Trigger.SOURCE_STATUS
@@ -41,36 +44,51 @@ func _matches(context: RefCounted) -> bool:
 		Trigger.TARGET_STATUS:
 			return _match_status(target)
 		Trigger.LOW_ENERGY, Trigger.HIGH_ENERGY:
-			# 支付卡费之后再检查余额，不能用取牌时的初始能量代替。
-			var energy: Node = source.get_node_or_null("Components/EnergyComponent")
-			if energy == null:
-				return false
-			# 当前点数受装备上限影响，条件仍使用固定点数。
-			var available: int = int(energy.get("CurrentValue"))
-			return available <= Threshold if Condition == Trigger.LOW_ENERGY else available >= Threshold
+			return _match_energy(source)
 		Trigger.ALONE, Trigger.CROWD:
-			# 全部候选由行动上下文提供，死亡或已退场的单位不能再给群攻提供收益。
-			var living: int = 0
-			for unit: Node in context.get("CandidateTargets"):
-				# 同一动作可能先击杀再判断敌人数，不能直接使用候选数组长度。
-				var health: Node = _health_of(unit)
-				if health != null and int(health.get("CurrentValue")) > 0:
-					living += 1
-			return living == Threshold if Condition == Trigger.ALONE else living >= Threshold
+			return _match_enemy_count(context)
 		_:
 			# 低血自救检查自己，其余生命条件检查主目标。击败的判据是主目标生命已归零。
-			var health: Node = _health_of(source if Condition == Trigger.WOUNDED else target)
-			if health == null:
-				return false
-			# 保留整数比较，避免奇数上限在临界血量产生四舍五入偏差。
-			var current: int = int(health.get("CurrentValue"))
-			if Condition == Trigger.KILL:
-				return current == 0
-			# 上限必须取实时值，装备会影响玩家最大生命。
-			var maximum: int = int(health.get("MaxValue"))
-			if current <= 0 or maximum <= 0:
-				return false
-			return current * 100 >= maximum * Threshold if Condition == Trigger.OPENING else current * 100 <= maximum * Threshold
+			return _match_life(source if Condition == Trigger.WOUNDED else target)
+
+
+func _match_energy(source: Node) -> bool:
+	# 支付卡费之后再检查余额，不能用取牌时的初始能量代替。
+	var energy: Node = source.get_node_or_null("Components/EnergyComponent")
+	if energy == null:
+		return false
+	# 当前点数受装备上限影响，条件仍使用固定点数。
+	var available: int = int(energy.get("CurrentValue"))
+	return available <= Threshold if Condition == Trigger.LOW_ENERGY else available >= Threshold
+
+
+func _match_enemy_count(context: RefCounted) -> bool:
+	# 全部候选由行动上下文提供，死亡或已退场的单位不能再给群攻提供收益。
+	var living: int = 0
+	for unit: Node in context.get("CandidateTargets"):
+		# 同一动作可能先击杀再判断敌人数，不能直接使用候选数组长度。
+		var health: Node = _health_of(unit)
+		if health != null and int(health.get("CurrentValue")) > 0:
+			living += 1
+	return living == Threshold if Condition == Trigger.ALONE else living >= Threshold
+
+
+func _match_life(unit: Node) -> bool:
+	# 没有生命组件的对象不参与击败或百分比检查。
+	var health: Node = _health_of(unit)
+	if health == null:
+		return false
+	# 保留整数比较，避免奇数上限在临界血量产生四舍五入偏差。
+	var current: int = int(health.get("CurrentValue"))
+	if Condition == Trigger.KILL:
+		return current == 0
+	# 上限必须取实时值，装备会影响玩家最大生命。
+	var maximum: int = int(health.get("MaxValue"))
+	if current <= 0 or maximum <= 0:
+		return false
+	if Condition == Trigger.OPENING:
+		return current * 100 >= maximum * Threshold
+	return current * 100 <= maximum * Threshold
 
 
 func _health_of(unit: Node) -> Node:

@@ -77,7 +77,10 @@ func _check_pool(biome: String, element: int) -> void:
 		_expect(not id.is_empty() and not _known.has(id), "重复或空编号 " + id)
 		_known[id] = card
 		_expect(card.get("CardIcon") != null and card.get("Element") == element, id + " 图标或五行")
-		_expect(card.Skill.CardId == card.CardId and card.Skill.Description == card.Description, id + " 技能与卡面不一致")
+		_expect(
+			card.Skill.CardId == card.CardId and card.Skill.Description == card.Description,
+			id + " 技能与卡面不一致"
+		)
 		_expect(card.cost > 0 and card.cost <= 100 and not card.Skill.Effects.is_empty(), id + " 费用或空效果")
 		_face.init_card_data(card)
 		_expect(_face.get_node("CardTag").text == card.DisplayTag, id + " 标签绑定")
@@ -87,19 +90,29 @@ func _check_pool(biome: String, element: int) -> void:
 			# 当前卡面的自适应字号由生产脚本设置。
 			var size: int = label.get_theme_font_size("font_size")
 			for line: String in label.text.split("\n"):
-				_expect(label.get_theme_font("font").get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x <= label.size.x, id + " 文本越界 " + line)
+				# 用显示字体实测每一行的像素宽度，不把英文字母按汉字宽度估算。
+				var width: float = label.get_theme_font("font").get_string_size(
+					line, HORIZONTAL_ALIGNMENT_LEFT, -1, size
+				).x
+				_expect(width <= label.size.x, id + " 文本越界 " + line)
 		stars[card.StarLevel] += 1
 		_reset_units()
 		_play(card)
 		# 包含任何攻击的牌都须在无前置条件时至少造成一次实际伤害。
 		if card.CardCategory == 1:
-			_expect(_health(_enemies[0]) + _health(_enemies[1]) + _health(_enemies[2]) < LIFE * 3, id + " 未造成伤害")
+			_expect(
+				_health(_enemies[0]) + _health(_enemies[1]) + _health(_enemies[2]) < LIFE * 3,
+				id + " 未造成伤害"
+			)
 			if card.Skill.TargetingType in [2, 6]:
 				_expect(_health(_enemies[1]) < LIFE and _health(_enemies[2]) < LIFE, id + " 遗漏范围目标")
 		elif card.Skill.TargetingType != 0:
 			_expect(not _statuses(_enemies[0]).GetActiveStatusesSnapshot().is_empty(), id + " 未施加敌方状态")
 		else:
-			_expect(_drawn > 0 or _health(_hero) != 450 or _energy() != 20 or not _statuses(_hero).GetActiveStatusesSnapshot().is_empty(), id + " 未改变任何状态")
+			_expect(
+				_drawn > 0 or _health(_hero) != 450 or _energy() != 20
+				or not _statuses(_hero).GetActiveStatusesSnapshot().is_empty(), id + " 未改变任何状态"
+			)
 		_expect(_health(_hero) > 0 and _energy() <= 100, id + " 角色资源越界")
 		_executed += 1
 	_expect(stars == {3: 12, 4: 6, 5: 2}, "%s / %d 星级分布不符" % [biome, element])
@@ -157,7 +170,10 @@ func _check_combos() -> void:
 	_play(_known["wx_metal_wood_15"])
 	_play(_known["wx_metal_wood_02"])
 	_play(_known["wx_metal_wood_03"])
-	_expect(_drawn == 2 and not _statuses(_hero).HasStatus(&"wx_edge") and not _statuses(_hero).HasStatus(&"wx_echo"), "抽牌与下次攻击增益消费")
+	_expect(
+		_drawn == 2 and not _statuses(_hero).HasStatus(&"wx_edge")
+		and not _statuses(_hero).HasStatus(&"wx_echo"), "抽牌与下次攻击增益消费"
+	)
 	_reset_units()
 	_play(_known["wx_water_wood_17"])
 	_expect(_energy() == 32 and _drawn == 2, "低能量时听雨返能且抽牌")
@@ -178,13 +194,22 @@ func _check_payment() -> void:
 	# 同一服务实例改档，验证未缓存错误地图。
 	var service := SERVICE.new()
 	_expect(service.draw_first_offer(99).cards.is_empty() and service.has_first_offer(), "无效首印不能消耗机会")
-	_expect(service.draw_first_offer(1).cards.size() == 3 and service.draw_first_offer(5).cards.is_empty(), "同地图不能换系重领")
+	_expect(
+		service.draw_first_offer(1).cards.size() == 3
+		and service.draw_first_offer(5).cards.is_empty(), "同地图不能换系重领"
+	)
 	service.biome = "missing"
-	_expect(service.draw(inventory, 1, specific, universal, 10).cards.is_empty() and inventory.ItemCnt(specific) == 3, "空池禁止扣料")
+	_expect(
+		service.draw(inventory, 1, specific, universal, 10).cards.is_empty()
+		and inventory.ItemCnt(specific) == 3, "空池禁止扣料"
+	)
 	service.biome = "gold"
 	# 单抽和十连共用此入口，按固定编号校验产出来源。
 	var result: Dictionary = service.draw(inventory, 1, specific, universal, 10)
-	_expect(result.cards.size() == 10 and inventory.ItemCnt(universal) == 0 and inventory.ItemCnt(specific) == 0, "十连正确扣费")
+	_expect(
+		result.cards.size() == 10 and inventory.ItemCnt(universal) == 0
+		and inventory.ItemCnt(specific) == 0, "十连正确扣费"
+	)
 	for card: Resource in result.cards:
 		_expect(String(card.CardId).begins_with("wx_wood_gold_"), "金境木系抽错池")
 
@@ -206,7 +231,10 @@ func _check_thresholds() -> void:
 	_reset_units()
 	# 同一技能遇到三个敌人时只施加缠藤，单挑时附送孢毒。
 	_play(_known["wx_wood_wood_10"])
-	_expect(_statuses(_enemies[1]).HasStatus(&"wx_bind") and not _statuses(_enemies[0]).HasStatus(&"wx_spore"), "多人判定或全体减益异常")
+	_expect(
+		_statuses(_enemies[1]).HasStatus(&"wx_bind")
+		and not _statuses(_enemies[0]).HasStatus(&"wx_spore"), "多人判定或全体减益异常"
+	)
 	# 只传一名存活敌人作为候选，和真正的一对一遭遇相同。
 	var alone: Array[Node] = [_enemies[0]]
 	_known["wx_wood_wood_10"].ApplyEffect(CONTEXT.FromPrimaryTargets(_hero, alone, alone))
