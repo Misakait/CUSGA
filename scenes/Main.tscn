@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://b70fsdh5gper6" path="res://core/application/gameplay_port.gd" id="6_c01mt"]
 [ext_resource type="Script" uid="uid://b1wldintrcuak" path="res://core/gameflow/world_interaction_coordinator.gd" id="7_nxtc6"]
 [ext_resource type="Script" uid="uid://b5jifnh8rghij" path="res://core/application/encounter_manager.gd" id="8_ft6cd"]
+[ext_resource type="Resource" path="res://resources/encounters/biome_bestiary.tres" id="biome_bestiary"]
 [ext_resource type="PackedScene" uid="uid://disdd0mnwhfht" path="res://scenes/player_scenes/player.tscn" id="8_jlsqs"]
 [ext_resource type="Resource" uid="uid://b7sk1cm7siws7" path="res://resources/monster/tree_kumujing.tres" id="9_1iba3"]
 [ext_resource type="Script" uid="uid://bcy1h38m7fs2c" path="res://resources/encounters/gathering_encounter_rule.gd" id="9_bb450"]
@@ -297,6 +298,7 @@ script = ExtResource("42_resource_tooltip")
 
 [node name="EncounterManager" type="Node" parent="Gameplay" unique_id=2003392084]
 script = ExtResource("8_ft6cd")
+bestiary = ExtResource("biome_bestiary")
 BaseGatheringSpawnChance = 0.04
 NightChanceMultiplier = 3.0
 GatheringRules = Array[Resource]([SubResource("content_wood_encounter0"), SubResource("content_wood_encounter1"), SubResource("content_wood_encounter2"), SubResource("content_earth_encounter0"), SubResource("content_earth_encounter1"), SubResource("content_earth_encounter2"), SubResource("content_water_encounter0"), SubResource("content_water_encounter1"), SubResource("content_water_encounter2"), SubResource("content_fire_encounter0"), SubResource("content_fire_encounter1"), SubResource("content_fire_encounter2"), SubResource("content_gold_encounter0"), SubResource("content_gold_encounter1"), SubResource("content_gold_encounter2")])

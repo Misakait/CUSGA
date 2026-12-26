@@ -153,6 +153,10 @@ func BuildSnapshot(monster: Node) -> Dictionary:
 	snapshot["name"] = _read_monster_name(monster)
 	snapshot["element_id"] = _read_element_id(monster)
 	snapshot["element_text"] = _resolve_element_text(monster, int(snapshot["element_id"]))
+	# 标记独立于五行和名称，原有快照字段仍供旧面板与预览测试使用。
+	var data: Resource = monster.get("BaseData") as Resource
+	if data != null and data.get("rank_label") is String:
+		snapshot["rank"] = data.get("rank_label")
 
 	var health: Node = _resolve_component(monster, "Health")
 	if health != null:
@@ -272,6 +276,8 @@ func _shutdown_binding() -> void:
 func _apply_snapshot(snapshot: Dictionary) -> void:
 	_name_label.text = String(snapshot.get("name", UNKNOWN_MONSTER_TEXT))
 	_element_label.text = "五行: %s" % String(snapshot.get("element_text", "无"))
+	if not String(snapshot.get("rank", "")).is_empty():
+		_element_label.text += "　" + snapshot["rank"]
 	_update_health_display(
 		bool(snapshot.get("has_health", false)),
 		int(snapshot.get("current_hp", 0)),

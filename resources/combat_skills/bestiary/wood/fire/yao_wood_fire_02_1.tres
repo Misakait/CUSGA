@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/ember.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/focus.tres" id="r3"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r4"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Status = ExtResource("r3")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r4")
+Element = 5
+TargetingType = 1
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2")])
+CardId = "yao_wood_fire_02_1"
+CardName = "点灯芯"
+Description = "单体 · 施加灼烧1层 → 获得灵息。\n灼烧 每层每回合16火法伤，每回合减1层，最多4层。灵息 法强+60，2回合。"
+intent_category = 3

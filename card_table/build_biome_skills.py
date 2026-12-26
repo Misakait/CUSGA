@@ -319,8 +319,8 @@ def face_labels(card):
     return list(dict.fromkeys(direct + extra))[:2]
 
 
-def render(card):
-    """生成卡牌和战斗技能，返回资源文本和可直接写入策划总表的数值说明。"""
+def render_combat(card, enemy=False):
+    """共用效果与说明生成逻辑。敌方只生成战斗技能，分类直接供预告使用。"""
     # 两份配置共享编号、名称与说明，不共享执行实例。
     skill = ResourceText()
     # 技能的效果严格按牌谱顺序结算。
@@ -358,17 +358,30 @@ def render(card):
     # 卡面不堆叠解释，悬停和背包说明提供数值及动作顺序。
     description = f"{heading} · " + " → ".join(parts) + "。"
     for label in ("灼烧", "孢毒"):
-        description = description.replace(f"施加{label}1层 → 施加{label}1层", f"施加{label}2层")
+        # 先合并最长的连续施加，保留中间被条件或攻击隔开的层数。
+        for stacks in (4, 3, 2):
+            description = description.replace(" → ".join([f"施加{label}1层"] * stacks),
+                                              f"施加{label}{stacks}层")
     if notes:
         description += "\n" + "。".join(f"{k} {v}" for k, v in notes.items()) + "。"
     # 生成与既有 CSV 管理器可往返的字符串型编号。
     common = dict(CardId=literal(card.slug), CardName=literal(card.name), Description=literal(description))
-    skill.block("core/combat/skills/combat_skill_data.gd",
-                dict(Element=ELEMENTS[card.school], TargetingType=target, Effects=array(effects), **common), True)
-    # 共享战斗效果与库存物品分离，只在物品上设置费用、星级和类别。
-    front = ResourceText()
     # 只有直接伤害才消耗攻击次数；盾和治疗按防御着色。
     category = 1 if any(k in "物法" for k in keys) else 2 if any(k in "盾愈固" for k in keys) else 3
+    # 保留玩家技能的原始序列化格式，不为它们设置敌方预告字段。
+    fields = dict(Element=ELEMENTS[card.school], TargetingType=target, Effects=array(effects), **common)
+    if enemy:
+        fields["intent_category"] = category
+    skill.block("core/combat/skills/combat_skill_data.gd", fields, True)
+    return skill.finish(), description, category, common
+
+
+def render(card):
+    """生成卡牌和战斗技能，返回资源文本和可直接写入策划总表的数值说明。"""
+    # 共用底层效果，不为怪物分配库存卡或计入刻印池。
+    skill, description, category, common = render_combat(card)
+    # 共享战斗效果与库存物品分离，只在物品上设置费用、星级和类别。
+    front = ResourceText()
     # 同类标签去重，避免叠加两层灼烧时显示两次相同标签。
     labels = face_labels(card)
     front.ref("resources/item/card/skill_card_data.gd")
@@ -380,7 +393,7 @@ def render(card):
                 dict(StarLevel=card.stars, Skill=combat, cost=card.cost,
                      CardTags=f"Array[String]({literal(labels)})", CardCategory=category,
                      CardIcon=icon, **common), True)
-    return front.finish(), skill.finish(), description, ("攻击", "防御", "状态")[category - 1]
+    return front.finish(), skill, description, ("攻击", "防御", "状态")[category - 1]
 
 
 def generate(cards):

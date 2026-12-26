@@ -1109,6 +1109,26 @@ def strip_csv_subresources(text: str) -> str:
     return re.sub(pattern, "\n", text)
 
 
+def monster_skill_paths(text: str) -> list[str]:
+    """有招式循环的怪物保留技能槽序号。旧随机技能表沿用原排序。"""
+    # 从条目解析对应技能，改名、换招或重排外部资源声明都不会改变编号。
+    resources = parse_resource_paths(text)
+    if parse_scalar_in_subresource(text, "CSV_MonsterSkillSet", "action_order"):
+        # 使用 Skills 中实际保存的条目顺序，不按技能中文名或文件名排序。
+        entries = parse_scalar_in_subresource(text, "CSV_MonsterSkillSet", "Skills")
+        # 只接受可定位的外部技能引用，缺失时阻止把错位数据写回资源。
+        paths = []
+        for entry in re.findall(r'SubResource\("([^"]+)"\)', entries):
+            # CSV 管理的技能均为外部战斗资源。
+            field = parse_scalar_in_subresource(text, entry, "Skill")
+            match = re.fullmatch(r'ExtResource\("([^"]+)"\)', field)
+            if not match or match[1] not in resources:
+                raise CardTableSyncError(f"有序怪物技能条目无法解析：{entry}")
+            paths.append(resources[match[1]])
+        return paths
+    return sorted({path for path in resources.values() if path.startswith("res://resources/combat_skills/")})
+
+
 def collect_monster_skill_map() -> tuple[
     dict[str, list[str]], dict[str, list[str]], dict[str, str]
 ]:
@@ -1116,18 +1136,11 @@ def collect_monster_skill_map() -> tuple[
     owners: dict[str, list[str]] = {}
     monster_skills: dict[str, list[str]] = {}
     monster_names: dict[str, str] = {}
-    for path in sorted(MONSTER_DIR.glob("*.tres")):
+    for path in sorted(MONSTER_DIR.rglob("*.tres")):
         text = path.read_text(encoding="utf-8")
-        resources = parse_resource_paths(text)
         res_path = to_res_path(path)
         monster_names[res_path] = parse_scalar(text, "MonsterName")
-        skill_paths = sorted(
-            {
-                value
-                for value in resources.values()
-                if value.startswith("res://resources/combat_skills/")
-            }
-        )
+        skill_paths = monster_skill_paths(text)
         monster_skills[res_path] = skill_paths
         for skill_path in skill_paths:
             owners.setdefault(skill_path, []).append(res_path)
@@ -1160,7 +1173,7 @@ def build_skill_key_map() -> dict[str, str]:
 def build_monster_key_map(rows: list[dict[str, str]] | None = None) -> dict[str, str]:
     """建立怪物路径、文件名、怪物名到怪物资源路径的索引。"""
     key_map: dict[str, str] = {}
-    for path in sorted(MONSTER_DIR.glob("*.tres")):
+    for path in sorted(MONSTER_DIR.rglob("*.tres")):
         text = path.read_text(encoding="utf-8")
         res_path = to_res_path(path)
         monster_name = parse_scalar(text, "MonsterName")
@@ -1480,14 +1493,7 @@ def get_current_monster_skill_names(monster_path: str) -> list[str]:
     if not file_path.exists():
         return []
     text = file_path.read_text(encoding="utf-8")
-    resources = parse_resource_paths(text)
-    skill_paths = sorted(
-        {
-            value
-            for value in resources.values()
-            if value.startswith("res://resources/combat_skills/")
-        }
-    )
+    skill_paths = monster_skill_paths(text)
     return [get_combat_skill_basics(skill_path)[2] for skill_path in skill_paths]
 
 
@@ -1548,8 +1554,16 @@ def collect_skill_rows(
 
 def export_monster_csv(monster_skills: dict[str, list[str]]) -> list[dict[str, str]]:
     """导出怪物卡表。"""
+    # 读取和落盘分离，五境增量更新时保留表中尚未导入的旧数据。
+    rows = collect_monster_rows(monster_skills)
+    write_csv_rows(MONSTER_CSV, MONSTER_HEADERS, rows)
+    return rows
+
+
+def collect_monster_rows(monster_skills: dict[str, list[str]]) -> list[dict[str, str]]:
+    """只读扫描怪物资源及子目录，供导出工具和五境增量校验共同使用。"""
     rows: list[dict[str, str]] = []
-    for path in sorted(MONSTER_DIR.glob("*.tres")):
+    for path in sorted(MONSTER_DIR.rglob("*.tres")):
         text = path.read_text(encoding="utf-8")
         resources = parse_resource_paths(text)
         res_path = to_res_path(path)
@@ -1585,7 +1599,6 @@ def export_monster_csv(monster_skills: dict[str, list[str]]) -> list[dict[str, s
                 csv_key, raw if raw != "" else default_value
             )
         rows.append(row)
-    write_csv_rows(MONSTER_CSV, MONSTER_HEADERS, rows)
     return rows
 
 
@@ -1824,8 +1837,23 @@ def plan_skill_updates(rows: list[dict[str, str]]) -> tuple[dict[Path, str], dic
 
 def update_monster_skillset(text: str, skill_paths: list[str]) -> str:
     """更新已有怪物的 SkillSet，保留怪物其它资源字段与战利品等配置。"""
+    # 表格只编辑技能槽，不能顺带清空检查器中的行动循环。
+    orders = []
+    for field in ("action_order", "desperate_order"):
+        # 顺序使用从一开始的编号。缩减技能数量前必须先修正引用，否则会静默换招。
+        order = parse_scalar_in_subresource(text, "CSV_MonsterSkillSet", field)
+        if order:
+            if any(not 1 <= int(n) <= len(skill_paths) for n in re.findall(r"-?\d+", order.partition("(")[2])):
+                raise CardTableSyncError(f"{parse_scalar(text, 'MonsterName')} 的 {field} 引用不存在的招式")
+            orders.append(f"{field} = {order}")
+    # 未换招时保留条目、预览覆盖和编辑器 UID，避免每次导入都重建整套子资源。
+    if orders and monster_skill_paths(text) == skill_paths:
+        return text
     text = strip_csv_subresources(text)
     text = remove_ext_resource_by_id(text, "csv_skill_")
+    if orders:
+        # 清除旧条目留下的空行，重复换招也不会使头部持续膨胀。
+        text = re.sub(r"\n{3,}", "\n\n", text)
     for index, skill_path in enumerate(skill_paths, start=1):
         text = ensure_ext_resource(text, "Resource", skill_path, f"csv_skill_{index}")
     block_lines: list[str] = []
@@ -1850,6 +1878,8 @@ def update_monster_skillset(text: str, skill_paths: list[str]) -> str:
             '[sub_resource type="Resource" id="CSV_MonsterSkillSet"]',
             'script = ExtResource("csv_set_script")',
             f'Skills = Array[Resource]([{entry_refs}])',
+            *orders,
+            *([""] if orders else []),
             "",
         ]
     )

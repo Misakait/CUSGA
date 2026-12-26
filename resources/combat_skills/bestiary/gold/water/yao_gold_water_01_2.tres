@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/rush.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/edge.tres" id="r3"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r4"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Status = ExtResource("r3")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r4")
+Element = 3
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2")])
+CardId = "yao_gold_water_01_2"
+CardName = "拟水"
+Description = "自身 · 获得急流 → 获得蓄锋。\n急流 速度+20，2回合。蓄锋 2回合内下次攻击每段威力+8。"
+intent_category = 3

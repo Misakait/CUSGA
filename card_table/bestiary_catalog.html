@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五境怪物图鉴 · CUSGA</title>
+<style>
+:root{color-scheme:light;--ink:#173c34;--muted:#566f64;--faint:#d9ded1;--gold:#f3d18a;--green:#165746;--page:#f5f3e8;--sheet:#fffef9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--page);font:15px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+header{position:relative;isolation:isolate;color:#fff8df;background:#113e35;border-bottom:4px solid #d6ad66;overflow:hidden}
+header>svg{position:absolute;right:0;top:0;height:100%;width:auto;z-index:-1;opacity:.64}
+.wrap{width:min(1350px,94%);margin:auto}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:23px 0}
+.brand{font:700 12px/1.6 system-ui;letter-spacing:.24em;color:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1,h2{font:700 clamp(30px,4vw,40px)/1.4 "STKaiti","KaiTi","Microsoft YaHei",serif;letter-spacing:.08em}
+h2{font-size:clamp(26px,3vw,34px);color:var(--accent)}
+.summary{display:flex;align-items:center;text-align:center;gap:28px;color:#f9f3dd;font-size:13px}
+.summary b{display:block;color:#fff1cb;font:600 30px/1.15 Georgia,serif;letter-spacing:.02em}
+input,select,button{color:inherit;font:inherit;min-width:0;padding:8px 12px;background:var(--sheet);border:1px solid #cdd5c7;border-radius:8px}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{border-color:#528975;background:#ebf1e5}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #c38d30;outline-offset:3px}
+button:disabled{cursor:default;opacity:.48}
+form{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:20px auto}
+#stages{display:flex;gap:6px;flex-wrap:wrap;flex:1 0 auto}
+#stages button{min-width:55px;padding-inline:13px}
+input{flex:1 1 185px}
+section{min-width:0}
+.layout{display:grid;grid-template-columns:minmax(290px,29%) minmax(0,1fr);align-items:start;gap:20px}
+aside,article,.empty{border:1px solid var(--faint);border-radius:15px;background:var(--sheet);overflow:hidden;box-shadow:0 3px 8px #324b3210}
+.bar,.identity,.name,.row,.pager,.route,.bar-title,.pair,.label{display:flex;align-items:center}
+.bar,.pager,.row,.bar-title{justify-content:space-between;gap:7px}
+.bar{font-size:14px;padding:14px 16px;background:#e8eddf;color:#2e5644}
+.bar strong{font-size:16px}
+#list{padding:4px 7px}
+.row{position:relative;width:100%;text-align:left;gap:10px;border:1px solid transparent;background:none;border-radius:8px;padding:9px 10px;line-height:1.4}
+.row .unit{flex:1;display:grid}
+.row small{color:var(--muted);margin-top:3px;font-size:12px}
+.row b{font-size:16px}
+.row img,.identity img{width:32px;height:auto;image-rendering:pixelated}
+.row[aria-current=true]{background:var(--tint);border-color:var(--edge)}
+.row[aria-current=true] b{color:var(--accent)}
+.row[aria-current=true]::before{content:"";position:absolute;inset:10px auto 10px -1px;width:4px;border-radius:6px;background:var(--accent)}
+[data-element=木]{--accent:#316432;--tint:#e9f3dc;--edge:#c0d7a6}
+[data-element=土]{--accent:#875027;--tint:#f8ebd9;--edge:#dfc5a2}
+[data-element=水]{--accent:#205584;--tint:#e5f0f9;--edge:#bbd5e5}
+[data-element=火]{--accent:#983b28;--tint:#fbe6dc;--edge:#eebcac}
+[data-element=金]{--accent:#765410;--tint:#fff2c9;--edge:#e3cf92}
+.tag{font-size:13px;background:#edf0e8;color:#516758;padding:3px 9px;border-radius:5px;white-space:nowrap;font-weight:600}
+[data-rank=精英]{background:#eae6fa;color:#654586}
+[data-rank=首领]{background:#8e3526;color:#fff4df}
+.pager{padding:11px;border-top:1px solid var(--faint);font-size:14px}
+.pager button{padding:5px 11px}
+h3{font-size:17px;letter-spacing:.04em}
+article{padding-bottom:17px}
+.identity{padding:17px 22px;gap:14px;background:var(--tint);border-bottom:1px solid var(--edge)}
+.identity img{width:48px}
+.name{gap:12px;flex-wrap:wrap}
+.identity p,.muted{color:var(--muted);font-size:13px}
+.chance{margin-left:auto;text-align:right;font-size:13px}
+.chance b{display:block;color:var(--accent);font-size:15px;margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:18px 15px 14px;text-align:center}
+.stat{border-right:1px solid var(--faint)}
+.stat:last-child{border:0}
+.stat small{display:block;color:var(--muted);font-size:13px}
+.stat strong{font-size:21px;font-family:Georgia,serif;font-variant-numeric:tabular-nums}
+.stat:last-child strong{font-size:16px;line-height:32.55px;white-space:nowrap}
+.body{padding:0 22px}
+.route{gap:12px;flex-wrap:wrap;padding:10px 13px;background:#f5f5ee;border-radius:9px;font-size:14px}
+.route span{color:#708073;font-size:13px}
+.phase{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.phase+.phase{margin-left:14px}
+.phase b{margin-right:4px;font-size:14px}
+.phase button{width:25px;height:25px;padding:0;border-radius:50%;border-color:var(--edge);color:var(--accent);font-weight:700}
+.phase button:hover,.phase button.selected{background:var(--accent);color:white}
+#moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:13px 0}
+.move{padding:12px 14px;border-radius:10px;border:1px solid var(--faint);background:#fff}
+.move.selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--tint)}
+.move h3{font-size:17px}
+.move p{margin-top:6px;font-size:14px}
+.move small{display:block;margin-top:4px;color:#56685e;font-size:13px}
+.number{color:var(--accent);font:600 17px Georgia,serif;margin-right:10px}
+.kind{font-size:13px;font-weight:700}
+[data-kind=攻击]{color:#a43d2a}
+[data-kind=防御]{color:#497636}
+[data-kind=状态]{color:#32699a}
+.tactic{padding:12px 16px;border-left:4px solid #bb8f4c;background:#faf3dd;border-radius:5px;color:#5d4825}
+.tactic strong{margin-right:13px;color:#7b5015}
+.pair{gap:12px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+details{font-size:14px;margin-top:8px}
+details summary{font-weight:600}
+details p{margin:6px 0}
+.drops{padding-top:15px}
+#loot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+#loot span{border:1px solid var(--faint);background:#fafbf6;padding:4px 9px;border-radius:6px;font-size:13px}
+#loot b{color:var(--green);margin-left:7px}
+footer{padding:18px 0 38px;color:var(--muted);font-size:13px}
+.empty{text-align:center;padding:34px}
+#pick{display:none}
+@media(max-width:1050px){#stages{flex:1 1 100%}.stats{grid-template-columns:repeat(4,1fr);row-gap:8px}.stat:nth-child(4){border:none}.identity{flex-wrap:wrap;gap:8px}.chance{text-align:left;margin:0;width:100%}.chance b{display:inline;margin-left:8px}.phase+.phase{margin:0}.layout{grid-template-columns:275px minmax(0,1fr);gap:12px}.body{padding:0 15px}}
+@media(max-width:800px){#list{display:none}#pick{display:block;margin:10px;width:calc(100% - 20px)}.pager{display:none}.layout{display:flex;flex-direction:column;align-items:stretch}.heading{padding:16px 0;gap:10px}.summary{gap:14px}.summary b{font-size:24px}#stages{display:grid;grid-template-columns:repeat(6,1fr)}#stages button{min-width:0;font-size:14px;padding:8px 0}.bar{padding:8px 12px}form{gap:7px;margin:12px auto}select{padding:8px}#search{flex-basis:100%;order:2}form select{flex:1}#moves{grid-template-columns:1fr}.body{padding:0 12px}.identity{padding:12px}.identity img{width:39px}.stats{margin:11px 4px}.stat:nth-child(5){grid-column:1/2}.stat:last-child{grid-column:3/5}.name{gap:6px}.summary div:last-child{display:none}.route{gap:8px}.tactic{padding:10px}.row img{width:28px}#reset{order:1}}
+@media(max-width:430px){.heading{align-items:start}.summary{gap:8px}.summary b{font-size:22px}.summary div{font-size:12px}h1{font-size:26px}h2{font-size:23px}form select,form button{font-size:13px;padding-inline:5px}.phase button{width:23px;height:23px}.phase{gap:4px}.chance b{font-size:13px}.body{padding:0 10px}.heading{align-items:center}.brand{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 910 145" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="427" cy="57" r="32" fill="#ceac69"/>
+<path fill="#2f6454" d="M0 150 82 101 115 104 218 35 251 50 263 46 322 89 358 75 377 80 442 51 492 68 526 63 636 94 750 45 910 87V150Z"/>
+<path fill="#1c4d43" d="M0 149 121 86 152 93 198 70 250 109 305 84 398 109 472 75 500 80 553 33 592 43 653 94 730 71 860 131 910 102V149Z"/>
+<path d="m20 144 160-39 46 6 64-20 66 31 92-28 61 19 133-42 89 35 122 23" stroke="#a9b78c" fill="none" stroke-width="1"/>
+<path fill="#113e35" d="M0 155 138 125 179 140 253 115 342 138 490 120 558 90 620 110 745 80 778 89 910 48V150Z"/>
+</svg>
+<div class="wrap heading">
+<div><div class="brand">CUSGA　/　五 境 志</div><h1>五境怪物图鉴</h1></div>
+<div class="summary"><div><b id="amount">150</b>种怪物</div><div><b id="movesTotal">475</b>个招式</div><div><b>25</b>位首领</div></div>
+</div>
+</header>
+<main class="wrap">
+<form id="filters">
+<div id="stages" role="group" aria-label="地图"></div>
+<input type="search" id="search" placeholder="怪物、招式、状态、掉落…" aria-label="检索怪物">
+<select id="school" aria-label="五行"><option value="">全部五行</option></select>
+<select id="rank" aria-label="档位"><option value="">全部档位</option><option>普通</option><option>精英</option><option>首领</option></select>
+<select id="sort" aria-label="排序"><option value="">图鉴顺序</option><option value="speed">速度最高</option><option value="hp">生命最高</option><option value="day">白天常见</option><option value="night">夜晚常见</option></select>
+<button type="reset" id="reset">重置</button>
+</form>
+<div class="layout">
+<aside>
+<div class="bar"><strong>遭遇名录</strong><output id="count" aria-live="polite"></output></div>
+<div id="list"></div>
+<select id="pick" aria-label="查看怪物"></select>
+<div class="pager"><button id="prev">上一页</button><span id="position"></span><button id="next">下一页</button></div>
+</aside>
+<section>
+<article id="unit">
+<div class="identity">
+<img id="mark" alt=""><div><div class="name"><h2 id="name"></h2><span id="badge" class="tag"></span></div><p id="meta"></p></div>
+<div class="chance">本境采集遭遇中的占比<b id="chance"></b></div>
+</div>
+<div class="stats" id="stats"></div>
+<div class="body">
+<div class="route" id="route"></div>
+<div id="moves"></div>
+<div class="tactic"><p><strong>应对</strong><span id="tip"></span></p><details id="counter"><summary id="combo"></summary><div id="plays"></div></details></div>
+<div class="drops"><div class="bar-title"><h3 id="rolls"></h3><span class="muted">每次独立抽取</span></div><div id="loot"></div></div>
+<p class="muted" id="source"></p>
+</div>
+</article>
+<p id="empty" class="empty" hidden>没有匹配的怪物。试试其他招式、原料或五行。</p>
+</section>
+</div>
+<footer>点击循环里的数字可定位招式。首领生命降至一半后，从下一次未预告的行动开始变招。伤害为基础威力，穿透依次为物理、法术。</footer>
+</main>
+<script type="application/json" id="dataset"><!-- BESTIARY_DATA --></script>
+<script>
+"use strict";
+// 内嵌图标、卡牌和招式，双击文件离线使用。
+const el=id=>document.getElementById(id);
+// 读取构建器生成的已校验数据，不将输入表格当作 HTML 解析。
+const {units,pairs,icons}=JSON.parse(el("dataset").textContent);
+// 桌面分页每页八行，移动端使用原生选择器直接定位。
+const pageSize=8;
+// 地图、匹配项和当前怪物只保存在本页面。
+let stage="";
+let pool=units;
+let current=units.find(u=>u.id===location.hash.slice(1)) || units.find(u=>u.name==="千枝鹿母") || units[0];
+// 不依赖外部字体图标、跨域请求或本地存储。
+function node(tag,cls,text){
+  const item=document.createElement(tag);
+  if(cls)item.className=cls;
+  if(text!=null)item.textContent=text;
+  return item;
+}
+function badge(rank){
+  const b=node("span","tag",rank);
+  b.dataset.rank=rank;
+  return b;
+}
+function icon(school){
+  const img=node("img");
+  img.alt=school+"系";
+  img.src=icons[school];
+  return img;
+}
+function select(unit){
+  current=unit;
+  if(unit && location.hash.slice(1)!==unit.id) location.replace("#"+unit.id);
+  paint();
+}
+function filter(reset=false){
+  const terms=el("search").value.trim().toLowerCase().split(/\s+/);
+  pool=units.filter(u=>{
+    if(stage && u.stage!==stage) return false;
+    if(el("rank").value && u.rank!==el("rank").value) return false;
+    if(el("school").value && u.school!==el("school").value) return false;
+    const lines=[u.id,u.name,u.stage+"境",u.school+"系",u.rank,u.role,...u.items,...u.moves.flatMap(m=>[m.name,m.text,m.kind])].join(" ").toLowerCase();
+    return terms.every(t=>lines.includes(t));
+  });
+  const order=el("sort").value;
+  if(order){
+    const metric=u=>order==="night"?u.chance[1]:order==="day"?u.chance[0]:u[order];
+    pool.sort((a,b)=>metric(b)-metric(a));
+  }
+  for(const b of el("stages").children)b.setAttribute("aria-pressed",String(b.value===stage));
+  if(reset||!pool.includes(current))current=pool[0];
+  el("pick").replaceChildren(...pool.map(u=>new Option(u.stage+"境 · "+u.name+"　"+u.school+"系 / "+u.rank,u.id)));
+  if(reset)select(current);
+  else paint();
+}
+function paint(){
+  const index=pool.indexOf(current);
+  const page=Math.floor(Math.max(0,index)/pageSize);
+  el("count").textContent=pool.length+" / "+units.length+" 种";
+  el("prev").disabled=page===0;
+  el("next").disabled=(page+1)*pageSize>=pool.length;
+  el("position").textContent=pool.length?(page+1)+" / "+Math.ceil(pool.length/pageSize):"—";
+  el("list").replaceChildren();
+  el("unit").hidden=!current;
+  el("empty").hidden=Boolean(current);
+  el("pick").disabled=!current;
+  if(!current)return;
+  el("pick").value=current.id;
+  for(const u of pool.slice(page*pageSize,(page+1)*pageSize)){
+    const button=node("button","row");
+    button.dataset.element=u.school;
+    button.setAttribute("aria-current",String(current===u));
+    const text=node("span","unit");
+    text.append(node("b","",u.name),node("small","",u.stage+"境 · "+u.role+" · 速 "+u.speed));
+    button.append(icon(u.school),text,badge(u.rank));
+    button.onclick=()=>select(u);
+    el("list").append(button);
+  }
+  show(current);
+}
+function phase(key,steps){
+  const box=node("div","phase");
+  box.append(node("b","",key));
+  for(const n of steps){
+    if(box.children.length>1)box.append(node("span","","→"));
+    const button=node("button","",n);
+    button.title=current.moves[Number(n)-1].name;
+    button.setAttribute("aria-label","第 "+n+" 招 "+button.title);
+    button.onclick=()=>{
+      for(const step of el("route").querySelectorAll("button"))step.classList.toggle("selected",step.textContent===n);
+      for(const card of el("moves").children)card.classList.toggle("selected",card.dataset.index===n);
+      const target=el("moves").children[Number(n)-1];
+      if(target.getBoundingClientRect().bottom>innerHeight)target.scrollIntoView({block:"nearest"});
+    };
+    box.append(button);
+  }
+  return box;
+}
+function show(u){
+  el("unit").dataset.element=u.school;
+  el("mark").src=icons[u.school];
+  el("name").textContent=u.name;
+  el("badge").textContent=u.rank;
+  el("badge").dataset.rank=u.rank;
+  el("meta").textContent=[u.stage+"境",u.school+"系",u.role].join("　·　");
+  el("chance").textContent="白天 "+u.chance[0]+"%　夜晚 "+u.chance[1]+"%";
+  const values=[u.hp,u.speed,...u.stats,u.pierce.join("% / ")+"%"];
+  el("stats").replaceChildren(...["生命","速度","物攻","物防","法强","法抗","物穿 / 法穿"].map((name,index)=>{
+    const cell=node("div","stat");
+    cell.append(node("small","",name),node("strong","",values[index]));
+    return cell;
+  }));
+  el("route").replaceChildren(phase("行动循环",u.order));
+  if(u.second)el("route").append(phase("半血后",u.second));
+  el("moves").replaceChildren(...u.moves.map((move,i)=>{
+    const card=node("div","move");
+    card.dataset.index=String(i+1);
+    const title=node("div","bar-title");
+    const name=node("h3","",move.name);
+    name.prepend(node("span","number","0"+(i+1)));
+    const kind=node("span","kind",move.kind);
+    kind.dataset.kind=move.kind;
+    title.append(name,kind);
+    const [info,...notes]=move.text.split("\n");
+    card.append(title,node("p","",info));
+    if(notes.length)card.append(node("small","",notes.join(" ")));
+    return card;
+  }));
+  el("tip").textContent=u.hint;
+  const combo=pairs[u.stage][u.preferred];
+  el("combo").textContent="同境三星对策　"+combo.map(c=>c.name).join(" → ")+"　"+combo.reduce((a,b)=>a+b.cost,0)+" 能量";
+  el("plays").replaceChildren(...combo.map(c=>node("p","",c.name+" · "+c.cost+" 能量　"+c.text.replace("\n"," "))));
+  el("rolls").textContent="胜利掉落 · "+u.draws+" 抽";
+  el("loot").replaceChildren(...u.items.map((name,i)=>{
+    const item=node("span","",name);
+    item.append(node("b","",u.weights[i]+"%"));
+    return item;
+  }));
+  el("source").textContent="资源编号　"+u.id;
+}
+for(const s of ["","木","土","水","火","金"]){
+  const button=node("button","",s?s+"境":"全境");
+  button.type="button";
+  button.value=s;
+  button.onclick=()=>{stage=s;filter(true)};
+  el("stages").append(button);
+  if(s)el("school").add(new Option(s+"系",s));
+}
+el("prev").onclick=()=>select(pool[(Math.floor(pool.indexOf(current)/pageSize)-1)*pageSize]);
+el("next").onclick=()=>select(pool[(Math.floor(pool.indexOf(current)/pageSize)+1)*pageSize]);
+el("pick").onchange=()=>select(pool.find(u=>u.id===el("pick").value));
+el("filters").onsubmit=e=>e.preventDefault();
+el("filters").onreset=e=>{
+  e.preventDefault();
+  for(const key of ["search","school","rank","sort"])el(key).value="";
+  stage="";
+  filter(true);
+};
+el("search").oninput=()=>filter(true);
+for(const key of ["school","rank","sort"])el(key).onchange=()=>filter(true);
+el("amount").textContent=units.length;
+el("movesTotal").textContent=units.reduce((n,u)=>n+u.moves.length,0);
+filter();
+</script>
+</body>
+</html>

@@ -85,6 +85,8 @@ const MAX_GOLD_AMOUNT: int = 999999
 @onready var _gain_gold_button: Button = %GainGoldButton
 ## 立即遭遇只作用于当前局，位置与其它调试操作一样由场景容器排布。
 @onready var _immediate_encounter_button: Button = %ImmediateEncounterButton
+## 选怪控件仅在支持查询名单的局内宿主可见。旧面板没有此节点时保留随机遭遇。
+@onready var _bestiary_picker: HBoxContainer = get_node_or_null("%BestiaryPicker")
 
 ## 时间系统 Autoload 的动态引用；缺失时面板功能整体禁用。
 var _time_system: Node = null
@@ -352,7 +354,16 @@ func _on_immediate_encounter_button_pressed() -> void:
 	var coordinator: Node = _get_immediate_encounter_coordinator()
 	if not ShowRunFeatures or coordinator == null:
 		return
-	if bool(coordinator.call("RequestImmediateEncounter")):
+	# 默认继续使用无参数调用，兼容只有随机入口的宿主。
+	var choice: String = ""
+	if _bestiary_picker != null and _bestiary_picker.visible:
+		choice = _bestiary_picker.call("selected_id")
+	# 过场与重复请求的限制仍由协调器执行，选怪控件自身不会创建战斗。
+	var accepted: bool = (
+		coordinator.call("RequestImmediateEncounter") if choice.is_empty()
+		else coordinator.call("RequestImmediateEncounter", choice)
+	)
+	if accepted:
 		_on_close_button_pressed()
 	else:
 		_refresh_immediate_encounter_button()
@@ -378,6 +389,12 @@ func _refresh_immediate_encounter_button() -> void:
 		or coordinator == null
 		or not bool(coordinator.call("CanRequestImmediateEncounter"))
 	)
+	if _bestiary_picker != null:
+		_bestiary_picker.visible = (
+			ShowRunFeatures and coordinator != null and coordinator.has_method("list_immediate_choices")
+		)
+		if _bestiary_picker.visible:
+			_bestiary_picker.call("bind_provider", Callable(coordinator, "list_immediate_choices"))
 
 
 ## 在局内开发者面板添加卡胚发放控件，默认发放 100 个通用卡胚。

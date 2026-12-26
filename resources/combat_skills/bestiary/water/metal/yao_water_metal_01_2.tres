@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/rush.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r3"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r3")
+Element = 2
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1")])
+CardId = "yao_water_metal_01_2"
+CardName = "游弋"
+Description = "自身 · 获得急流。\n急流 速度+20，2回合。"
+intent_category = 3

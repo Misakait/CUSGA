@@ -35,6 +35,8 @@ const PRIORITY := {1: 200, 2: 0, 3: 250}
 @export_range(1, 100, 1) var trials: int = 10
 ## 同一对照组的基础随机种子，启动前可调。部分战斗组件使用独立随机源。
 @export var initial_seed: int = 8820
+## 默认使用原守御四件与战刃。派生试验可以在每组开始前替换列表，不能修改共享常量。
+var _equipment_items: Array = KIT
 ## 牌库、手牌和弃牌堆每场重建，效果回调只访问本次测试。
 var _deck: Array[Resource] = []
 ## 手牌按抽入顺序排列，决定同分时的优先出牌顺序。
@@ -144,7 +146,7 @@ func _fight(data: Resource, biome: String, mode: String) -> Vector4:
 	var hero: Node = PLAYER.instantiate()
 	add_child(hero)
 	if mode.ends_with("装备"):
-		for item in KIT:
+		for item in _equipment_items:
 			# 以实际物品允许的第一个槽位穿戴，触发正常套装重算。
 			var equipment: Resource = load("res://resources/content/items/%s_%s.tres" % [biome, item])
 			# 每件独立装备都需要独立堆叠。

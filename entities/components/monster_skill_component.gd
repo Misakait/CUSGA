@@ -11,6 +11,11 @@ extends Node
 ## 预览值对象脚本，避免声明会与 C# 类型冲突的 class_name。
 const MONSTER_SKILL_PREVIEW_SCRIPT: GDScript = preload("res://resources/monster/monster_skill_preview.gd")
 
+## 下一次计划在当前循环中的位置，从 0 开始。相同种类的怪物各走自己的进度。
+var _next_step: int = 0
+## 首领一旦转入半血招式就不再切回，避免靠回血重复触发首招。
+var _desperate: bool = false
+
 
 ## 场景加载后校验技能集合，保持旧组件的诊断时机。
 ## 返回值：无。
@@ -23,6 +28,8 @@ func _ready() -> void:
 ## 返回值：无。
 func Initialize(skill_set: Resource) -> void:
 	SkillSet = skill_set
+	_next_step = 0
+	_desperate = false
 	_validate_skill_set()
 
 
@@ -39,11 +46,42 @@ func GetCombatSkills() -> Array[Resource]:
 
 ## 为怪物自动回合选择一个已配置的战斗技能。
 ## 返回值：随机有效技能；没有技能时返回 null。
+## 配有行动循环的技能集按顺序选招。调用会推进一次循环，展示时使用 GetSkillPreviews。
 func GetRandomCombatSkill() -> Resource:
 	var skills := GetCombatSkills()
 	if skills.is_empty():
 		return null
+	# 预告控制器只为一次行动调用一次。已锁定的技能不因玩家随后打到半血而被替换。
+	var order: PackedInt32Array = _read_order(&"action_order")
+	if not order.is_empty():
+		# 只有配了第二阶段才读取生命。掉血后从新循环首招开始，普通怪保持原顺序。
+		var second: PackedInt32Array = _read_order(&"desperate_order")
+		if not second.is_empty():
+			if not _desperate and _at_half_health():
+				_desperate = true
+				_next_step = 0
+			if _desperate:
+				order = second
+		# 允许检查器在运行时缩短循环，越界招式回退到原有随机选择。
+		var number: int = order[_next_step % order.size()]
+		_next_step = (_next_step + 1) % order.size()
+		if number > 0 and number <= skills.size():
+			return skills[number - 1]
 	return skills[randi() % skills.size()]
+
+
+## 旧技能集合可能只有 Skills 字段，缺少顺序视同随机行动。
+func _read_order(field: StringName) -> PackedInt32Array:
+	# 读取配置副本，战斗状态从不回写到共享的技能集。
+	var value: Variant = SkillSet.get(field) if SkillSet != null else null
+	return value if value is PackedInt32Array else PackedInt32Array()
+
+
+## 正式场景的生命与技能组件同级，独立预览场景没有生命组件时不提前变招。
+func _at_half_health() -> bool:
+	# 每次计划只查看一次实际生命，避免注册跨战斗的事件。
+	var health: Node = get_node_or_null("../HealthComponent")
+	return health != null and health.MaxValue > 0 and health.CurrentValue * 2 <= health.MaxValue
 
 
 ## 构建用于 UI 预览的只读展示数据。
@@ -57,7 +95,28 @@ func GetSkillPreviews() -> Array[RefCounted]:
 		if skill == null:
 			continue
 		result.append(MONSTER_SKILL_PREVIEW_SCRIPT.new(skill, _read_preview_description(entry)))
+	# 只在全部招式都可见时解释编号，隐藏技能的旧集合仍遵守原来的可见性约定。
+	var order: PackedInt32Array = _read_order(&"action_order")
+	if not result.is_empty() and not order.is_empty() and result.size() == GetCombatSkills().size():
+		for index in result.size():
+			result[index].DisplayName = "%d  %s" % [index + 1, result[index].DisplayName]
+		# 第一项旁只列一遍循环，玩家可以对照头顶预告与面板技能编号。
+		var caption: String = "循环 " + _order_text(order)
+		# 第二阶段按实际配置展示，同一行保留首领变招条件。
+		var second: PackedInt32Array = _read_order(&"desperate_order")
+		if not second.is_empty():
+			caption += "　半血后 " + _order_text(second)
+		result[0].Description = caption + "\n" + result[0].Description
 	return result
+
+
+## 招式顺序仅用于显示，打开详情不会推进计划。
+func _order_text(order: PackedInt32Array) -> String:
+	# 逐项转成文本，兼容检查器配置的多位招式编号。
+	var numbers: PackedStringArray = []
+	for number in order:
+		numbers.append(str(number))
+	return "→".join(numbers)
 
 
 ## 校验集合及条目，保留旧 C# 组件的 warning 语义而不阻断战斗启动。

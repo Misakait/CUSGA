@@ -359,13 +359,29 @@ func CanRequestImmediateEncounter() -> bool:
 	)
 
 
+## 供开发者选图后查阅该境的可战斗怪物。
+## @param tag 当前选择的地图生态标签。
+## @return 静态菜单选项，旧协调器或没有遭遇管理器时返回空列表。
+func list_immediate_choices(tag: StringName) -> Array:
+	if (
+		is_instance_valid(_encounter_manager)
+		and _encounter_manager.has_method("list_immediate_choices")
+	):
+		return _encounter_manager.call("list_immediate_choices", tag)
+	return []
+
+
 ## 从开发者面板发起当前地图内的即时遭遇，复用卡组、怪物倍率与战斗过场流程。
+## @param choice 可选的调试名单标识，空字符串沿用随机组。
 ## @return 已开始进入战斗时返回 true；状态不允许、配置为空或战前冻结失败时返回 false。
-func RequestImmediateEncounter() -> bool:
+func RequestImmediateEncounter(choice: String = "") -> bool:
 	if not CanRequestImmediateEncounter():
 		return false
 	# 只跳过采集等待与概率，不扣采集行动值，不改写世界角色位置或通道驻守状态。
-	var encounter: RefCounted = _encounter_manager.call("ResolveImmediateEncounter") as RefCounted
+	var encounter: RefCounted = (
+		_encounter_manager.call("ResolveImmediateEncounter") if choice.is_empty()
+		else _encounter_manager.call("ResolveImmediateEncounter", choice)
+	)
 	if encounter == null or not bool(encounter.get("Triggered")):
 		return false
 	# 正常遭遇入口会同步开始淡出并置入过场状态，随后异步完成战斗装配。

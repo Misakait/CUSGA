@@ -46,6 +46,9 @@ const TARGETING_SPREAD_FROM_ENEMY: int = 6
 ## 技能效果列表；使用通用 Resource 数组，可同时承载旧 C# CardEffect 与 GDScript 效果。
 @export var Effects: Array[Resource] = []
 
+## 敌方专用招式没有物品牌。0 沿用原有技能卡分类，1～3 直接指定下次预告的类别。
+@export_enum("沿用卡牌", "攻击", "防御", "状态") var intent_category: int = 0
+
 
 ## 判断技能是否需要显式选择目标，规则与旧 C# RequiresTarget 完全一致。
 ##

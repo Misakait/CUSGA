@@ -38,8 +38,17 @@ func Refresh(actors: Array, show_intents: bool) -> void:
 			continue
 		label.visible = show_intents
 		if show_intents:
-			label.text = GetCategoryText(_get_or_plan(actor))
-			label.add_theme_color_override("font_color", CATEGORY_COLORS.get(label.text, CATEGORY_COLORS["未分类"]))
+			# 与详情共用从 1 开始的编号，让同为攻击的试探和重击在出手前就能区分。
+			var planned: Resource = _get_or_plan(actor)
+			# 着色只取类别，避免编号使预告回退到未分类色。
+			var category: String = GetCategoryText(planned)
+			label.text = category
+			if planned != null and planned.get("intent_category") and actor.has_method("GetCombatSkills"):
+				# 读技能列表不会请求新的行动计划。
+				var slot: int = actor.call("GetCombatSkills").find(planned)
+				if slot >= 0:
+					label.text += " %d" % (slot + 1)
+			label.add_theme_color_override("font_color", CATEGORY_COLORS.get(category, CATEGORY_COLORS["未分类"]))
 
 
 ## 取走角色已经预告的技能；未经过玩家回合的快速角色会在此首次选定。
@@ -78,6 +87,10 @@ func Clear(actors: Array) -> void:
 func GetCategoryText(skill: Resource) -> String:
 	if skill == null:
 		return SKILL_CARD_VIEW.CATEGORY_DISPLAY_NAMES[SKILL_CARD_VIEW.CATEGORY_ATTACK]
+	# 敌方专用招式无需创建一张可掉落的玩家卡，也无需为预告扫描玩家牌库。
+	var intent: Variant = skill.get("intent_category")
+	if intent is int and intent > 0 and SKILL_CARD_VIEW.CATEGORY_DISPLAY_NAMES.has(intent):
+		return SKILL_CARD_VIEW.CATEGORY_DISPLAY_NAMES[intent]
 	_ensure_catalog()
 	# 资源路径是技能与卡牌的关联键，不把同名的不同技能混为一谈。
 	var card: Resource = _skill_cards.get(skill.resource_path) as Resource

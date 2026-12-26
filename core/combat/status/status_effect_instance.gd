@@ -77,7 +77,10 @@ var InitRoundDuration: int:
 		return _read_int(FIELD_INIT_ROUND_DURATION)
 
 ## 施加该状态的来源节点。
-var Source: Node
+## 怪物退场可能早于玩家减益的结算或清理。已释放的节点仍可能非空，统一按无来源处理。
+var Source: Node:
+	get:
+		return Source if is_instance_valid(Source) else null
 
 ## 该状态的拥有者节点。
 var Owner: Node

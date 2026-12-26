@@ -1,0 +1,71 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/monster/monster_data.gd" id="monster_script"]
+[ext_resource type="Resource" path="res://resources/content/drops/bestiary/water/yao_water_wood_01.tres" id="drop"]
+[ext_resource type="Script" path="res://resources/monster/monster_skill_entry_data.gd" id="csv_entry_script"]
+[ext_resource type="Script" path="res://resources/monster/monster_skill_set_data.gd" id="csv_set_script"]
+[ext_resource type="Script" path="res://resources/stats/starting_stats.gd" id="csv_stats_script"]
+
+[ext_resource type="Resource" path="res://resources/combat_skills/bestiary/water/wood/yao_water_wood_01_1.tres" id="csv_skill_1"]
+[ext_resource type="Resource" path="res://resources/combat_skills/bestiary/water/wood/yao_water_wood_01_2.tres" id="csv_skill_2"]
+[ext_resource type="Resource" path="res://resources/combat_skills/bestiary/water/wood/yao_water_wood_01_3.tres" id="csv_skill_3"]
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_1"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_1")
+VisibleInPreview = true
+
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_2"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_2")
+VisibleInPreview = true
+
+[sub_resource type="Resource" id="CSV_MonsterSkillEntry_3"]
+script = ExtResource("csv_entry_script")
+Skill = ExtResource("csv_skill_3")
+VisibleInPreview = true
+
+[sub_resource type="Resource" id="CSV_MonsterSkillSet"]
+script = ExtResource("csv_set_script")
+Skills = Array[Resource]([SubResource("CSV_MonsterSkillEntry_1"), SubResource("CSV_MonsterSkillEntry_2"), SubResource("CSV_MonsterSkillEntry_3")])
+action_order = PackedInt32Array(1, 2, 1, 3)
+
+[sub_resource type="Resource" id="CSV_StartingStats"]
+script = ExtResource("csv_stats_script")
+BasePhysAtk = 135.0
+PhysAtkGrowth = 25.0
+BasePhysDef = 78.0
+PhysDefGrowth = 20.0
+BaseMagPower = 102.0
+MagPowerGrowth = 30.0
+BaseMagResist = 84.0
+MagResistGrowth = 20.0
+BaseSpeed = 116.0
+SpeedGrowth = 5.0
+BaseMaxHealth = 681.0
+MaxHealthGrowth = 0.0
+BaseFixedPhysPenetration = 0.0
+FixedPhysPenetrationGrowth = 0.0
+BasePhysPenetrationRate = 0.0
+PhysPenetrationRateGrowth = 0.0
+BaseFixedMagicPenetration = 0.0
+FixedMagicPenetrationGrowth = 0.0
+BaseMagicPenetrationRate = 0.0
+MagicPenetrationRateGrowth = 0.0
+BaseCritRate = 0.0
+CritRateGrowth = 0.0
+BaseCritDamage = 1.5
+CritDamageGrowth = 0.0
+BaseEvasionRate = 0.0
+EvasionRateGrowth = 0.0
+BaseLifestealRate = 0.0
+LifestealRateGrowth = 0.0
+
+[resource]
+script = ExtResource("monster_script")
+MonsterName = "漂叶狸"
+encounter_rank = 0
+ElementalProperty = 1
+Faction = 0
+drop_pool = ExtResource("drop")
+SkillSet = SubResource("CSV_MonsterSkillSet")
+InitialAttributes = SubResource("CSV_StartingStats")

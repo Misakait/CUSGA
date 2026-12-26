@@ -351,6 +351,12 @@ func _update_card_ui(data: Resource) -> void:
 	var card_visual: Node = get_node_or_null(SPRITE_PATH)
 	if card_visual != null and card_visual.has_method("ApplyElement"):
 		card_visual.call("ApplyElement", _read_elemental_property(data) if data != null else ELEMENT_NONE)
+		# 利用原卡面五行行的留白标记危险度，不挤压名称或战斗预告。
+		var caption: Label = card_visual.get_node_or_null("ElementCaption") as Label
+		if caption != null:
+			# 替换为普通怪时也要清空上一个实例的高阶标记。
+			var rank: Variant = data.get("rank_label") if data != null else null
+			caption.text = rank + "·五行" if rank is String and rank != "" else "五行"
 	if _card_name_label != null:
 		_card_name_label.text = (
 			_read_monster_name(data) if data != null else ""

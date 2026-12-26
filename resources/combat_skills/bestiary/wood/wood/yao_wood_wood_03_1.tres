@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/edge.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r3"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r3")
+Element = 1
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1")])
+CardId = "yao_wood_wood_03_1"
+CardName = "展臂"
+Description = "自身 · 获得蓄锋。\n蓄锋 2回合内下次攻击每段威力+8。"
+intent_category = 3

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cj40pkfg5gy2s"]
 
 [ext_resource type="Script" uid="uid://bd7vtsl5dkwh4" path="res://core/ui/dev/dev_settings_ui.gd" id="1_8tr2l"]
+[ext_resource type="Script" path="res://core/ui/dev/bestiary_picker.gd" id="2_picker"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8tr2l"]
 
@@ -116,6 +117,26 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxEmpty_c24di")
 text = "获得金币"
+
+[node name="BestiaryPicker" type="HBoxContainer" parent="CenterOverlay/Panel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+script = ExtResource("2_picker")
+
+[node name="Biome" type="OptionButton" parent="CenterOverlay/Panel/MarginContainer/VBoxContainer/BestiaryPicker"]
+layout_mode = 2
+tooltip_text = "选择怪物所属地图。随机会从全境抽取一组。"
+
+[node name="School" type="OptionButton" parent="CenterOverlay/Panel/MarginContainer/VBoxContainer/BestiaryPicker"]
+layout_mode = 2
+tooltip_text = "按怪物五行筛选，原有的遭遇组单独列出。"
+
+[node name="Enemy" type="OptionButton" parent="CenterOverlay/Panel/MarginContainer/VBoxContainer/BestiaryPicker"]
+custom_minimum_size = Vector2(182, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "在当前房间试打所选对手。战斗与战利品按正常规则结算。"
 
 [node name="ImmediateEncounterButton" type="Button" parent="CenterOverlay/Panel/MarginContainer/VBoxContainer" unique_id=1408303561]
 unique_name_in_owner = true

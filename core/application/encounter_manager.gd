@@ -19,6 +19,8 @@ const STARTING_STATS_SCRIPT: GDScript = preload("res://resources/stats/starting_
 
 ## 生产怪物数据的 GDScript 脚本；用于「按源实现新建副本」的回退构造。
 const MONSTER_DATA_SCRIPT: GDScript = preload("res://resources/monster/monster_data.gd")
+## 池只负责命中后的选怪，不参与采集判定、倍率或掉落结算。
+const BESTIARY_SCRIPT := preload("res://resources/encounters/biome_bestiary.gd")
 ## 怪物数据的跨语言字段协议：C# MonsterData 为 [Export]，GDScript monster_data.gd 为 @export。
 ## 判定只看字段面，不看类型名或脚本路径，避免把语言身份写进生产逻辑。
 const MONSTER_DATA_REQUIRED_FIELDS: Array[StringName] = [
@@ -35,6 +37,8 @@ const MULTIPLIER_FIELDS: Array[String] = [
 ## 采集遭遇规则资源列表；规则只需提供 TriggerTag、ExtraChanceMultiplier、
 ## MonsterToSpawn 与 SpawnMessage 这几个稳定字段，允许旧 C# 与 GDScript 规则并存。
 @export var GatheringRules: Array[Resource] = []
+## 可选的五境怪物池。留空保持原有行为，运行时换池从下次选怪开始生效。
+@export var bestiary: BESTIARY_SCRIPT
 ## 单次采集的基础遭遇概率，沿用旧 C# 默认值 0.05。
 @export var BaseGatheringSpawnChance: float = 0.05
 ## 夜晚遭遇概率倍率，沿用旧 C# 默认值 6.0。
@@ -102,6 +106,12 @@ func ResolveGatheringEncounter(
 			var monsters: Array = _read_monster_array(rule, "MonsterToSpawn")
 			if monsters.is_empty():
 				return _none_result()
+			# 只替换单怪，原有编队必须作为整体保留。抽取失败也不再做一次遇敌判定。
+			if bestiary != null and monsters.size() == 1:
+				# 只读资源由后续倍率入口复制，不能直接覆盖 GatheringRules。
+				var visitor: Resource = bestiary.pick_gathering(tag, is_night)
+				if visitor != null:
+					return _create_result([visitor], "采集惊动了%s%s！" % [visitor.rank_label, visitor.MonsterName])
 			for monster: Resource in monsters:
 				print("Gathering encounter triggered: %s" % _read_string(monster, "MonsterName", ""))
 			return _create_result(monsters, _read_string(rule, "SpawnMessage", ""))
@@ -109,14 +119,44 @@ func ResolveGatheringEncounter(
 	return _none_result()
 
 
+## 按采集标签取得调试用名单，原有编队占一个位置，空组不可选。
+## @param tag 选中的地图对应的采集标签。
+## @return 新怪和原组的身份、分组和名称，原组以 0 表示，保留所有成员。
+func list_immediate_choices(tag: StringName) -> Array[Dictionary]:
+	# 只有主动选图才会访问该地图的资源，默认随机按钮不依赖这份列表。
+	var choices: Array[Dictionary] = []
+	if bestiary != null:
+		choices = bestiary.list_choices(tag)
+	for index in GatheringRules.size():
+		# 老怪物按既有规则分组。以组序号区别同一怪物的不同编队。
+		var rule: Resource = GatheringRules[index]
+		if rule == null or _read_string_name(rule, "TriggerTag") != tag:
+			continue
+		# 名称只用于界面展示，身份由当前运行中的组号指定。
+		var names: PackedStringArray = []
+		for monster: Resource in _read_monster_array(rule, "MonsterToSpawn"):
+			names.append(_read_string(monster, "MonsterName", "未知怪物"))
+		if not names.is_empty():
+			choices.append({"id": str(index), "element": 0, "label": "、".join(names)})
+	return choices
+
+
 ## 为开发者调试立即选择一组已有遭遇怪物，不进行概率、标签或昼夜判定。
+## @param choice 留空沿用等概率抽取，非空时只允许当前名单中的标识。
 ## @return 从非空规则中等概率选择的遭遇结果；没有有效怪物配置时返回未触发结果。
-func ResolveImmediateEncounter() -> RefCounted:
+func ResolveImmediateEncounter(choice: String = "") -> RefCounted:
+	if not choice.is_empty():
+		return _specific_encounter(choice)
 	# 先排除空配置，保证存在可用怪物时每次点击都能得到完整的一组遭遇。
 	var candidates: Array[Resource] = []
 	for rule: Resource in GatheringRules:
 		if rule != null and not _read_monster_array(rule, "MonsterToSpawn").is_empty():
 			candidates.append(rule)
+	if bestiary != null:
+		# 调试入口不用昼夜权重，每个新怪和每个原有组都占一票。
+		var visitor: Resource = bestiary.pick_immediate(candidates.size())
+		if visitor != null:
+			return _create_result([visitor], "遭遇%s%s！" % [visitor.rank_label, visitor.MonsterName])
 	if candidates.is_empty():
 		return _none_result()
 	# 保留规则里的组队配置；不修改共享规则、概率或怪物资源，倍率仍由正常入口处理。
@@ -125,6 +165,26 @@ func ResolveImmediateEncounter() -> RefCounted:
 		_read_monster_array(selected_rule, "MonsterToSpawn"),
 		_read_string(selected_rule, "SpawnMessage", "")
 	)
+
+
+## 选项过期时应明确拒绝，不将用户点选的目标悄悄替换为随机组。
+func _specific_encounter(choice: String) -> RefCounted:
+	if choice.is_valid_int():
+		# 整数只允许选择当前的原有组。
+		var index: int = choice.to_int()
+		if index >= 0 and index < GatheringRules.size() and GatheringRules[index] != null:
+			# 读取此刻的编队，避免从菜单缓存恢复过期的运行时状态。
+			var rule: Resource = GatheringRules[index]
+			# 组内所有怪物一起出战。
+			var monsters: Array = _read_monster_array(rule, "MonsterToSpawn")
+			if not monsters.is_empty():
+				return _create_result(monsters, _read_string(rule, "SpawnMessage", ""))
+	elif bestiary != null:
+		# 资源路径必须再次通过正式索引检查。
+		var monster: Resource = bestiary.pick_specific(choice)
+		if monster != null:
+			return _create_result([monster], "遭遇%s%s！" % [monster.rank_label, monster.MonsterName])
+	return _none_result()
 
 
 ## 按地形浮动倍率与每日成长率缩放遭遇怪物。
@@ -394,6 +454,9 @@ func _scale_monster(
 	var scaled: Resource = _new_monster_like(source)
 	# 使用 get/set 读取字段，保证旧 C# MonsterData 与后续 GDScript 实现都能被同一协议写入。
 	scaled.set("MonsterName", source.get("MonsterName"))
+	# 展示档位不参与倍率，旧来源没有此字段时保持默认值。
+	if source.get("encounter_rank") is int:
+		scaled.set("encounter_rank", source.get("encounter_rank"))
 	scaled.set("ElementalProperty", source.get("ElementalProperty"))
 	scaled.set("ModelScene", source.get("ModelScene"))
 	# 掉落配置不参与属性倍率计算，缩放后的怪物沿用源怪物的独立掉落池。

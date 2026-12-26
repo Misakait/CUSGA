@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r1"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/crit.tres" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r3"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/split.tres" id="r4"]
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r6"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+Operation = 3
+Amount = 50
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Status = ExtResource("r2")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r3")
+Status = ExtResource("r4")
+TargetScope = 2
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r5")
+BaseDamage = 112
+HitCount = 1
+HitTargetMode = 0
+Type = 0
+Element = 2
+TargetScope = 2
+
+[resource]
+script = ExtResource("r6")
+Element = 2
+TargetingType = 1
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])
+CardId = "yao_gold_metal_06_4"
+CardName = "断剑重铸"
+Description = "单体 · 失去50生命（至少留1） → 获得会心 → 施加裂甲 → 物伤112。\n会心 暴击率+25个百分点，2回合。裂甲 物防−60，2回合。"
+intent_category = 1

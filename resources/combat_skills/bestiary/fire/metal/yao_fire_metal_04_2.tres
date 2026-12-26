@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effects/damage_effect.gd" id="r1"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r2"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r1")
+BaseDamage = 34
+HitCount = 3
+HitTargetMode = 0
+Type = 0
+Element = 2
+TargetScope = 2
+
+[resource]
+script = ExtResource("r2")
+Element = 2
+TargetingType = 1
+Effects = Array[Resource]([SubResource("e1")])
+CardId = "yao_fire_metal_04_2"
+CardName = "拉锯"
+Description = "单体 · 物伤34×3。"
+intent_category = 1

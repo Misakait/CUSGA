@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/wall.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Script" path="res://core/combat/effects/player_resource_effect.gd" id="r3"]
+[ext_resource type="Script" path="res://core/combat/effects/conditional_card_effect.gd" id="r4"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r5"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r3")
+Operation = 0
+Amount = 30
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r4")
+Condition = 2
+Threshold = 50
+Bonus = SubResource("e2")
+
+[resource]
+script = ExtResource("r5")
+Element = 4
+TargetingType = 0
+Effects = Array[Resource]([SubResource("e1"), SubResource("e3")])
+CardId = "yao_earth_earth_03_3"
+CardName = "磨壳"
+Description = "自身 · 获得石肤 → 【自身生命≤50%时回复30生命】。\n石肤 双防+55，2回合。"
+intent_category = 2

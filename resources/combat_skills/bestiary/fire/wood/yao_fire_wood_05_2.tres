@@ -1,0 +1,44 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/soak.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/focus.tres" id="r3"]
+[ext_resource type="Texture2D" path="res://res/skillcard/elemental/earth_icon.svg" id="r4"]
+[ext_resource type="Script" path="res://core/combat/buffs/shield_status_data.gd" id="r5"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_shield_card_effect.gd" id="r6"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r7"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Status = ExtResource("r3")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("r5")
+Id = &"wx_shield"
+DisplayName = "护盾"
+Description = "下回合开始时消失。"
+Icon = ExtResource("r4")
+DefaultShieldAmount = 47
+InitOwnerTurnDuration = 1
+DurationTickTiming = 0
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("r6")
+ShieldStatus = SubResource("e3")
+TargetScope = 0
+
+[resource]
+script = ExtResource("r7")
+Element = 1
+TargetingType = 1
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2"), SubResource("e4")])
+CardId = "yao_fire_wood_05_2"
+CardName = "炽露"
+Description = "单体 · 施加浸透 → 获得灵息 → 获得47护盾。\n浸透 法抗−60，2回合。灵息 法强+60，2回合。护盾 下回合开始时消失。"
+intent_category = 2

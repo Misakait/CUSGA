@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CUSGA 游戏内容清单</title>
 <style>body{margin:0;background:#f4f1e9;color:#29332d;font:16px/1.7 "Microsoft YaHei",sans-serif}main{max-width:1500px;margin:auto;padding:32px}h1{font-size:38px;margin:10px 0}h2{margin-top:55px;border-bottom:2px solid #b6c3b1;padding-bottom:8px}p{max-width:1100px}header{position:sticky;top:0;background:#173a2e;color:white;padding:15px 32px;z-index:2;display:flex;align-items:center;gap:20px}header input{border:0;border-radius:6px;padding:11px;width:min(500px,65vw);font:inherit}.table-wrap{overflow:auto;background:white;border:1px solid #c9d1c7;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #dce3d9;min-width:80px}th{background:#e1eadf;color:#173a2e}td:last-child{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}tr:nth-child(even){background:#f8faf6}tr:hover{background:#edf4e9}.note{color:#c3dec8;font-size:14px}footer{padding:40px;text-align:center;color:#657061}@media print{header{position:static}input{display:none}main{padding:0}table{font-size:10px}}</style>
 <header><strong>CUSGA · 内容清单</strong><input id="search" placeholder="搜索物品、材料、配方或地图名称"><span class="note">筛选所有表格 · 清空恢复全部</span></header><main><h1>游戏内容清单</h1>
-<p>本文列出已接入的 246 项物品配置、200 个生产配方、10 套套装、60 张地图、51 种生态怪物和 500 张玩家技能卡。可在<a href="五境技能卡图鉴.html">五境技能卡图鉴</a>中筛选每一张牌。</p>
+<p>本文列出 246 项物品配置、200 个生产配方、10 套套装、60 张地图、201 种生态怪物资源和 500 张五境玩家技能卡。查战斗数值可按地图筛选<a href="五境怪物图鉴.html">五境怪物图鉴</a>与<a href="五境技能卡图鉴.html">五境技能卡图鉴</a>。</p>
 <p>本清单由 `resources/content/content_manifest.json` 与实际资源生成；规则和数值的权威汇总仍是《游戏机制与玩法内容》。遗珍、设施、装备、补给都使用实际库存和既有结算流程。</p>
 <h2>开始游玩</h2>
 <p>1. 新开一局，从木境五系各一张的候选里选两张，默认直接出战。每到一境可打开背包刻印，任选一系免费三选一。刻印获得的牌需从背包装入卡组。</p>
@@ -20,8 +20,8 @@
 <p>- 守御、灵术每生态各一套，2件和4件效果累加；同一件装备只计一次套装件数。</p>
 <p>- 消耗品从点击的来源槽位扣1件；恢复受当前上限限制。死亡、失效来源、相关状态全满时不扣物品或时间。背包扩容为目标容量32、40、48、56、64格，本局结束后新局恢复基础容量。</p>
 <p>- 设施配方必须在当前房间对应设施180像素范围内，且没有实体遮挡；普通篝火范围仍为120像素。材料不足、设施不满足、产物放不下均不制作、不扣费。每次制作耗时按下表，乘以执行次数。</p>
-<p>- 采集遭遇白天4%、夜晚12%。每生态3条遭遇规则，按现有规则逐条独立判定，因此单次采集至少触发一次的总概率分别为1−0.96³≈11.5264%、1−0.88³≈31.8528%；命中第一条即返回对应怪物。通道驻守在入夜时生成，基础概率28%，最终值为clamp((0.28＋适用加法修正之和)×适用倍率之积,0,1)；当前无标签默认修正为+0、×1。</p>
-<p>- 每只生态怪物抽取3次掉落，放回抽取；每次为本生态原料40%、本生态遗珍15%、属性卡胚30%、通用卡胚5%、遗珍武器2%、皮革8%。2%是单次抽取概率，单怪至少一件稀有武器概率1−0.98³≈5.8808%。</p>
+<p>- 每次采集按所在生态最多独立尝试 3 条规则，命中即停。每条白天 4%、夜间 12%，无修正时总概率为 1−0.96³≈11.5264% 和 1−0.88³≈31.8528%。命中单怪组后，15% 保留原组，85% 在本境 30 种新怪中按权重抽取。新怪里本地属性占一半，其余每系占 12.5%。新怪的普通、精英、首领白天占 82%、14%、4%，夜间占 76%、18%、6%。当前正式地图没有绑定通道驻守池。</p>
+<p>- 原有生态怪物和新增普通怪抽 3 次，新增精英抽 4 次，新增首领抽 5 次。每次放回抽取。按原料、遗珍、属性卡胚、通用卡胚、遗珍武器、皮革排序，三档百分比分别为 40/15/30/5/2/8、32/19/31/8/3/7、22/24/30/12/5/7。每场至少 1 件遗珍武器的概率依次约为 5.88%、11.47%、22.62%。</p>
 <p>- 局外商店只出售12种木阶段开局用品；高级装备保留卖价，但不直接上架。已寄存遗珍可以出售换金币用于下次出发、仓库和带入容量升级。</p>
 <p>- 正式内容关闭死亡测试赠小麦；普通背包物品仍不会自动带出。归藏只有五种遗珍获得正式资格，容量默认5格，满格不扣货。持久化开关由轮回配置控制，正式配置已开启；在既有正式结算中保存，不恢复旧局。新物品目录已加入全局编号索引，保证重启读回遗珍与装备。</p>
 <h2>阶段目标</h2>
@@ -627,7 +627,8 @@
 <tr><td>金</td><td>gate_steel_dome</td><td>树枝、小石块、精铁矿、磁石、精金丝</td><td>scenes/map_scenes/map_env/gold/transmitting/gate_steel_dome.tscn</td><td>resources/content/terrain/gold/gate_steel_dome.tres</td></tr>
 </table></div>
 <h2>怪物与掉落</h2>
-<p>本轮只修改怪物掉落表，基础属性、等级成长、五行、技能和行为全部沿用原有配置。下表直接读取每只怪物 `InitialAttributes` 指向的子资源；未显式配置的字段沿用 `resources/stats/starting_stats.gd` 默认值，不使用统一生态数值覆盖。实际战斗仍受既有等级、房间倍率和状态影响。</p>
+<p><a href="五境怪物图鉴.html">五境怪物图鉴</a>收录 150 种新增怪物的招式、出招顺序、五行、数值与掉落。首领生命不高于一半时，从下一次选招开始永久变招，已预告的招式照常执行。</p>
+<p>下表只列出原有 51 种生态怪物资源，其中 15 组绑定到正式采集。表格直接读取每只怪物 `InitialAttributes` 指向的子资源；未显式配置的字段沿用 `resources/stats/starting_stats.gd` 默认值，不使用统一生态数值覆盖。实际战斗仍受既有等级、房间倍率和状态影响。</p>
 <div class="table-wrap"><table>
 <tr><th>生态</th><th>怪物</th><th>基础生命</th><th>基础物攻</th><th>基础物防</th><th>基础法强</th><th>基础法抗</th><th>基础速度</th><th>资源</th></tr>
 <tr><td>土</td><td>淬火铁卫</td><td>1000</td><td>100</td><td>320</td><td>120</td><td>240</td><td>105</td><td>resources/monster/anvil_cuihuotiewei.tres</td></tr>
@@ -861,7 +862,7 @@
 <tr><td>木碗</td><td>items/items/woodenbowl.tres</td><td>保留的旧资源，未列入本轮五生态制作／采集链</td></tr>
 </table></div>
 <h2>验收与验证边界</h2>
-<p>建议从空手新局按阶段目标游玩。自动化验证覆盖资源加载、配方可达性、地图保证产出、设施门槛、补给精确扣除、行囊、再生、装备成长、怪物掉落、套装合法部位、遗珍满格与重复请求、商店阶段限制。怪物基础属性不属于本轮可调整范围。</p>
+<p>建议从空手新局按阶段目标游玩。自动化验证覆盖资源加载、配方可达性、地图保证产出、设施门槛、补给精确扣除、行囊、再生、装备成长、怪物掉落、套装合法部位、遗珍满格与重复请求、商店阶段限制。五境新怪按地图与档位区分强度，旧生态怪物保留原有的基础属性。</p>
 <p>Godot 4.7.1 主场景实测：制作并放置工作台；靠近且无遮挡可以制作，远离不能制作；按 F 打开制作界面；青藤战刃使物攻100→135；青藤四件使物防100→142、生命上限1000→1200；沧澜斧对木材减耗16，对矿石减耗0；归藏5个青木遗珍后从背包移走并在结算入仓；消耗归途印得到“五行归途”通关结局。</p>
 <p>没有将自动化测试等同于长时间人工游玩。完整通关所需时长、难度曲线及重复游玩体验，需要最终游玩验收。当前稀有目标由稳定合成和随机掉落共同提供，避免必需物资只靠低概率掉落。</p>
 <h2>配置维护</h2>

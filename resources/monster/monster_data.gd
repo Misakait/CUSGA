@@ -9,6 +9,9 @@ extends Resource
 ## 怪物在 UI 中显示的名称。
 @export var MonsterName: String = "未知怪物"
 
+## 卡面标识，0 沿用普通怪，1 精英，2 首领。下次初始化读取，不额外乘算属性或掉落。
+@export_enum("普通", "精英", "首领") var encounter_rank: int = 0
+
 ## 怪物初始属性资源；允许旧 C# StartingStats 与迁移后的 GDScript starting_stats.gd 并存。
 @export var InitialAttributes: Resource
 
@@ -29,3 +32,14 @@ extends Resource
 
 ## 怪物只配置战斗技能集合，玩家卡牌资源只在玩家牌组和 UI 表现边界使用。
 @export var SkillSet: Resource
+
+## 普通怪沿用原有卡面。高阶印记在卡面、遭遇提示和详情中使用同一份文案。
+var rank_label: String:
+	get:
+		match encounter_rank:
+			1:
+				return "精英"
+			2:
+				return "首领"
+			_:
+				return ""

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://resources/buffs/biomes/rush.tres" id="r1"]
+[ext_resource type="Script" path="res://core/combat/effects/apply_status_card_effect.gd" id="r2"]
+[ext_resource type="Resource" path="res://resources/buffs/biomes/bind.tres" id="r3"]
+[ext_resource type="Script" path="res://core/combat/skills/combat_skill_data.gd" id="r4"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("r2")
+Status = ExtResource("r1")
+TargetScope = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("r2")
+Status = ExtResource("r3")
+TargetScope = 2
+
+[resource]
+script = ExtResource("r4")
+Element = 3
+TargetingType = 1
+Effects = Array[Resource]([SubResource("e1"), SubResource("e2")])
+CardId = "yao_earth_water_02_3"
+CardName = "井绳"
+Description = "单体 · 获得急流 → 施加缠藤。\n急流 速度+20，2回合。缠藤 双攻−25，2回合。"
+intent_category = 3

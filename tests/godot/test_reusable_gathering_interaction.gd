@@ -868,6 +868,8 @@ func test_monster_skill_component_and_preview_contract() -> void:
 	assert_true(combat_skills[0] == skill, "技能组件不得复制 CombatSkillData Resource")
 
 	var previews: Array = component.GetSkillPreviews()
+	# 测试组件未挂入场景树，预览值对象独立持有数据。提前释放可覆盖下方断言失败的返回路径。
+	component.free()
 	assert_eq(previews.size(), 1, "技能预览应过滤 VisibleInPreview=false 条目")
 	if previews.is_empty():
 		return
