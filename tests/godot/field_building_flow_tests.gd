@@ -115,7 +115,9 @@ func _place(item: Resource) -> Dictionary:
 	for radius in [108, 136, 160, 178, 209]:
 		for index in 32:
 			# 对所有方向采样，避开正式地形、资源点和此前建筑。
-			var point: Vector2 = _field.player_body.global_position + Vector2.RIGHT.rotated(index * TAU / 32.0) * radius
+			var point: Vector2 = (
+				_field.player_body.global_position + Vector2.RIGHT.rotated(index * TAU / 32.0) * radius
+			)
 			if not _controller._placement_failure(point).is_empty():
 				continue
 			# 放置失败不得悄悄读取上一栋建筑记录。
@@ -164,7 +166,9 @@ func _build_at_home() -> void:
 	_craft("challenge_drum")
 	# 玩家站位随地形浮动，分散放置以便验证各记录。
 	for index in MACHINES.size():
-		_field.player_body.global_position = _view.current_scene.to_global(Vector2(360 + 170 * index, 390))
+		_field.player_body.global_position = _view.current_scene.to_global(
+			Vector2(360 + 170 * index, 390)
+		)
 		await _settle()
 		# 实际已扣费的设备，通过玩家端口响应背包放置。
 		var item: Resource = _recipe(MACHINES[index]).OutputItem
@@ -213,15 +217,21 @@ func _check_scouting() -> void:
 		_expect(not _field.model.is_room_discovered(pos), "瞭望触发了探索")
 		_expect(reports[pos].size() >= 3, "侦察没读到保证资源 " + str(pos))
 	_expect(_field.model.discovered_rooms.size() == 1 and _machines[0].state.progress == 0, "瞭望误发货")
-	_expect(tower.Interaction.inspect_site(_field, _field.model.current_position, Vector2.ZERO).has("error"),
-		"同一地点不能重复消耗塔牌")
+	_expect(
+		tower.Interaction.inspect_site(_field, _field.model.current_position, Vector2.ZERO).has("error"),
+		"同一地点不能重复消耗塔牌"
+	)
 	await _approach(record)
 	_press_f()
 	await get_tree().create_timer(0.3).timeout
 	_expect(_field.atlas.visible and get_tree().paused, "塔下按 F 没有进入舆图")
 	# 查看第一间预告，验证实际右侧面板和预报种类。
 	var next: Vector2i = _field.model.start_position + Vector2i(0, 1)
-	_expect(_field.atlas._rooms[next].scouted and not _field.atlas._rooms[_field.model.start_position].scouted, "地图标记混淆")
+	_expect(
+		_field.atlas._rooms[next].scouted
+		and not _field.atlas._rooms[_field.model.start_position].scouted,
+		"地图标记混淆"
+	)
 	_expect(_field.atlas._sidebar_room == next, "塔下没有显示最近的主路情报")
 	for pos: Vector2i in reports:
 		# 瞭望区域的每座岛都应出现在首次打开的视口内，且塔标可直接命中。
@@ -249,7 +259,9 @@ func _move_to(pos: Vector2i) -> void:
 		return
 	# 只走真实桥，和正式地图预览一样在切房成功后同步角色位置。
 	_expect(_view.load_scene_at(pos), "无法通过相邻桥 " + str(pos))
-	_field.player_body.global_position = _view.to_global(_field.model.world_origin_for(pos) + Vector2(640, 360))
+	_field.player_body.global_position = _view.to_global(
+		_field.model.world_origin_for(pos) + Vector2(640, 360)
+	)
 	await _settle()
 	_expect(_field.model.current_position == pos, "房间已回退 " + str(pos))
 
@@ -290,7 +302,10 @@ func _check_delivery() -> void:
 	_expect(_field.building_store.RemoveBuilding(start, removed.id), "测试拆除失败")
 	_field.inventory.TryRemoveItem(FILLER, _field.inventory.ItemCnt(FILLER))
 	await _settle()
-	_expect(_field.inventory.ItemCnt(removed.data.Interaction.current_product(removed.state)) == 0, "拆除后仍在补发")
+	_expect(
+		_field.inventory.ItemCnt(removed.data.Interaction.current_product(removed.state)) == 0,
+		"拆除后仍在补发"
+	)
 	for record: Dictionary in _machines:
 		_expect(_field.inventory.ItemCnt(record.data.Interaction.current_product(record.state)) ==
 			record.data.Interaction.batch_size, "满包补发数量错误")
@@ -353,7 +368,10 @@ func _check_drum() -> void:
 	# 追踪原始池，随后验证胜利奖励不会污染非挑战遭遇。
 	var base: Resource = load(record.state.enemy)
 	_expect(base.encounter_rank == 1 and base.resource_path.contains("/earth/"), "试锋鼓跨境或档位错误")
-	_expect(not record.state.spent and not is_instance_valid(_field.coordinator._active_battle), "落地误开战")
+	_expect(
+		not record.state.spent and not is_instance_valid(_field.coordinator._active_battle),
+		"落地误开战"
+	)
 	await _wait_for_labels()
 	await _capture("field_drum")
 	# 真实掉落仓库逐笔记录普通抽取和额外奖励。
@@ -381,12 +399,17 @@ func _check_drum() -> void:
 	battle._on_turn_end_pressed()
 	for frame in MAX_FRAMES:
 		await get_tree().process_frame
-		if not is_instance_valid(_field.coordinator._active_battle) and not _field.coordinator._is_transitioning:
+		if (
+			not is_instance_valid(_field.coordinator._active_battle)
+			and not _field.coordinator._is_transitioning
+		):
 			break
 	loot.LootAdded.disconnect(_on_drop)
 	_expect(_field.coordinator._battle_result, "精英战未正常获胜")
-	_expect(_drops.size() == base.drop_pool.draw_count + 1 and _drops.back() == load(record.state.reward),
-		"胜利奖励未进入地图掉落")
+	_expect(
+		_drops.size() == base.drop_pool.draw_count + 1 and _drops.back() == load(record.state.reward),
+		"胜利奖励未进入地图掉落"
+	)
 	_expect(base.drop_pool.RollLoot().size() == 4, "原始精英掉落池被污染")
 	_press_f()
 	_expect(not _field.coordinator._is_transitioning and record.state.spent, "鼓面重复使用")

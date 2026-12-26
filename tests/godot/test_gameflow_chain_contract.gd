@@ -156,7 +156,8 @@ const CHAIN_ROWS: Array = [
 					"var ScreenTransitionsPath: NodePath = ^\"/root/ScreenTransitions\"",
 					"func _fade_out() -> void:",
 					"func _fade_in() -> void:",
-					"func _run_screen_transition(method_name: String, completed_signal: StringName, arguments: Array = []) -> void:",
+					"func _run_screen_transition(method_name: String, "
+					+ "completed_signal: StringName, arguments: Array = []) -> void:",
 					"_screen_transitions.connect(completed_signal, on_completed, CONNECT_ONE_SHOT)",
 				],
 			],

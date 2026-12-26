@@ -230,7 +230,10 @@ func _focus_lookout(forward_rooms: int) -> void:
 		bounds = bounds.expand(map_canvas.get_room_canvas_position(pos))
 		if not _rooms[pos].get("scouted", false):
 			continue
-		if first == current or pos.y < first.y or (pos.y == first.y and pos.x == _map_model.start_position.x):
+		if (
+			first == current or pos.y < first.y
+			or (pos.y == first.y and pos.x == _map_model.start_position.x)
+		):
 			first = pos
 	if first == current:
 		return

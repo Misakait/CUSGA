@@ -97,7 +97,9 @@ func test_all_content_is_obtainable_without_future_materials() -> void:
 func test_every_map_guarantees_its_materials() -> void:
 	var generator: RefCounted = LAYOUT.new(8925)
 	# 读取正式塔牌策略，使用同一轮房间生成对照瞭望清单。
-	var tower: Resource = _executable_copy(load("res://resources/content/items/watchtower.tres").Interaction)
+	var tower: Resource = _executable_copy(
+		load("res://resources/content/items/watchtower.tres").Interaction
+	)
 	for data: Dictionary in _manifest().maps:
 		# 先查情报再加载房间，避免依靠整张场景已在缓存中才能命中。
 		var forecast: Array = tower.call("_guaranteed_cards", "res://" + data.scene)
@@ -270,7 +272,8 @@ func test_new_items_survive_save_codec_and_global_index() -> void:
 	index.set("items", index.call("load_all_items_from_items_folder"))
 	var codec: GDScript = load("res://core/save/save_slot_codec.gd")
 	for key: String in ["wood_essence", "gold_essence", "gold_relic_weapon", "wood_satchel",
-			"logging_saw", "ore_drill", "rope_spinner", "herb_garden", "fish_trap", "challenge_drum", "watchtower"]:
+			"logging_saw", "ore_drill", "rope_spinner", "herb_garden", "fish_trap",
+			"challenge_drum", "watchtower"]:
 		var item: Resource = load("res://resources/content/items/" + key + ".tres")
 		assert_eq(index.call("get_item", StringName(key)), item, "生产索引必须包含新目录")
 		var rolled: Dictionary = {0: 220, 2: 70, 7: 22} if key == "gold_relic_weapon" else {}
@@ -284,7 +287,9 @@ func test_new_items_survive_save_codec_and_global_index() -> void:
 ## 无参数，无返回值。检查两台同名机器独立计数和待发产品锁定。
 func test_parallel_production_uses_independent_state() -> void:
 	# 两台同类机器必须共享配置而保持进度隔离。
-	var spinner: Resource = _executable_copy(load("res://resources/content/items/rope_spinner.tres").Interaction)
+	var spinner: Resource = _executable_copy(
+		load("res://resources/content/items/rope_spinner.tres").Interaction
+	)
 	# 单一产物使用固定配方，不需要本地采集点。
 	var site: Dictionary = spinner.inspect_site(null, Vector2i.ZERO, Vector2.ZERO)
 	# 第一台从放置后暂停。
@@ -302,7 +307,9 @@ func test_parallel_production_uses_independent_state() -> void:
 	assert_true(spinner.execute({}, paused).success, "暂停后应能继续")
 	assert_false(spinner.advance(paused), "暂停期间进度应冻结")
 	# 用正式铁矿与小石块验证多选设备在满包后无法调包。
-	var drill: Resource = _executable_copy(load("res://resources/content/items/ore_drill.tres").Interaction)
+	var drill: Resource = _executable_copy(
+		load("res://resources/content/items/ore_drill.tres").Interaction
+	)
 	# 第二项不同于首项，若切换生效可以直接从产物资源上查出。
 	var selected := {}
 	drill.on_placed(null, selected, {"choices": ["res://items/items/littlerock.tres",
@@ -348,7 +355,9 @@ func test_each_elite_drops_its_own_challenge_embryo() -> void:
 	# 生态名中的 gold 与战斗属性 metal 分开对照。
 	var schools: Dictionary = preload("res://core/imprint/biome_card_pool.gd").SCHOOLS
 	# 同一鼓牌资源贯穿全部五境。
-	var drum: Resource = _executable_copy(load("res://resources/content/items/challenge_drum.tres").Interaction)
+	var drum: Resource = _executable_copy(
+		load("res://resources/content/items/challenge_drum.tres").Interaction
+	)
 	# 每境只取一个代表性地图，测试结束必须覆盖五境共 25 名精英。
 	var seen := {}
 	for data: Dictionary in _manifest().maps:

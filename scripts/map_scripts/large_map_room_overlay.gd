@@ -241,7 +241,11 @@ func _draw_room(pos: Vector2i, room: Dictionary) -> void:
 	if room.get("scouted", false):
 		draw_circle(Vector2.ZERO, LOOKOUT_SIZE * 0.6, INK)
 		draw_circle(Vector2.ZERO, LOOKOUT_SIZE * 0.53, PAPER)
-		draw_texture_rect(WATCHTOWER, Rect2(-Vector2.ONE * LOOKOUT_SIZE * 0.5, Vector2.ONE * LOOKOUT_SIZE), false)
+		draw_texture_rect(
+			WATCHTOWER,
+			Rect2(-Vector2.ONE * LOOKOUT_SIZE * 0.5, Vector2.ONE * LOOKOUT_SIZE),
+			false
+		)
 	if pos == _current_room:
 		_draw_flag()
 	var badges: Array = _badges.get(pos, [])

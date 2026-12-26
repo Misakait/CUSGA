@@ -64,7 +64,11 @@ func instance_prompt(state: Dictionary) -> String:
 func get_unavailable_reason(context: Dictionary, state: Dictionary) -> String:
 	if state.get("spent", false):
 		return "鼓面已破，可拆除"
-	if not is_instance_valid(context.get("field")) or not state.has("enemy") or not state.has("reward"):
+	if (
+		not is_instance_valid(context.get("field"))
+		or not state.has("enemy")
+		or not state.has("reward")
+	):
 		return "当前无法挑战"
 	return ""
 

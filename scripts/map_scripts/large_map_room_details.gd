@@ -11,11 +11,17 @@ const CARD_STYLE := preload("res://scripts/item_scripts/resource_card_style.gd")
 ## @param pos 要查询的行列坐标。
 ## @param forecast 瞭望情报可传入保证物资的数组。普通调用仍不返回未探索房间。
 ## @return 未探索或无效房间返回空字典；其余房间返回名称、生态、颜色和资源点数组。
-static func describe(model: Node, terrain_store: Node, pos: Vector2i, forecast: Variant = null) -> Dictionary:
+static func describe(
+	model: Node, terrain_store: Node, pos: Vector2i, forecast: Variant = null
+) -> Dictionary:
 	if not is_instance_valid(model) or not model.has_method(&"is_room_discovered"):
 		return {}
 	# 只有 Model 登记过的地点可显示侦察情报，不能靠传入任意数组解锁整张地图。
-	var scouted: bool = forecast is Array and model.has_method(&"is_room_scouted") and model.is_room_scouted(pos)
+	var scouted: bool = (
+		forecast is Array
+		and model.has_method(&"is_room_scouted")
+		and model.is_room_scouted(pos)
+	)
 	if not scouted and not model.call(&"is_room_discovered", pos):
 		return {}
 	if not model.has_method(&"has_room") or not model.call(&"has_room", pos):

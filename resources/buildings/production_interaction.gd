@@ -132,4 +132,7 @@ func execute(context: Dictionary, state: Dictionary) -> Dictionary:
 		state.paused = not state.paused
 	else:
 		state.index = (int(state.index) + 1) % state.choices.size()
-	return {"success": true, "message": ("已暂停 · " if state.paused else "生产中 · ") + current_product(state).CardName}
+	return {
+		"success": true,
+		"message": ("已暂停 · " if state.paused else "生产中 · ") + current_product(state).CardName,
+	}
