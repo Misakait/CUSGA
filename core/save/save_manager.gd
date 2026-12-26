@@ -877,7 +877,8 @@ func _warn_unknown_keys(data: Dictionary) -> void:
 
 	for key: Variant in global_data:
 		var key_text: String = String(key)
-		if _participants.has(key_text) or _captured_global_keys.has(key_text) or _warned_unknown_keys.has(key_text):
+		if (_participants.has(key_text) or _captured_global_keys.has(key_text)
+				or _warned_unknown_keys.has(key_text)):
 			continue
 		_warned_unknown_keys[key_text] = true
 		push_warning("SaveManager: 存档里存在无参与者认领的键 %s，其内容不会被读取。" % key_text)

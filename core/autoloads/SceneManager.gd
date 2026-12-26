@@ -34,7 +34,8 @@ func _ready() -> void:
 		initial_scene.init()
 
 func _exit_tree() -> void:
-	if is_instance_valid(GlobalEventBus) and GlobalEventBus.scene_requested.is_connected(_on_scene_requested):
+	if (is_instance_valid(GlobalEventBus)
+			and GlobalEventBus.scene_requested.is_connected(_on_scene_requested)):
 		GlobalEventBus.scene_requested.disconnect(_on_scene_requested)
 	# 切页期间缓存保留整棵界面树。退出应用时引擎只释放仍在树上的页面，
 	# 其余脱离父节点的仓库、商店和菜单必须由持有缓存的管理器同步释放。

@@ -79,7 +79,8 @@ func _exit_tree() -> void:
 
 ## 重绑和退场时解除跨场景信号，旧角色的属性变化不应刷新新面板。
 func _disconnect_attribute_changed_signal() -> void:
-	if is_instance_valid(_attribute_component) and _attribute_component.is_connected("AttributeChanged", _on_attribute_changed):
+	if (is_instance_valid(_attribute_component)
+			and _attribute_component.is_connected("AttributeChanged", _on_attribute_changed)):
 		_attribute_component.disconnect("AttributeChanged", _on_attribute_changed)
 
 ## 监听属性变化，确保战斗中 Buff 或其它系统改变五维时 UI 能自动刷新。

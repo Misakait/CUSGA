@@ -565,7 +565,7 @@ func _drop_world_available() -> bool:
 		return false
 	# 复用补给的世界操作门禁，测试用的独立背包没有协调器时只读。
 	var coordinator: Node = _gameplay_port.get_parent().get_node_or_null("WorldInteractionCoordinator")
-	return coordinator != null and coordinator.has_method("TryDropInventoryStack") \
+	return coordinator != null and coordinator.has_method("try_drop_inventory_stack") \
 			and bool(coordinator.call("CanUseWorld"))
 
 
@@ -581,7 +581,8 @@ func _matches_selection() -> bool:
 		return false
 	# 格子在刷新过程中可以继续指向旧视图，身份必须以背包中的实际堆叠为准。
 	var source: RefCounted = _player_inventory.GetStackAt(_selected_slot.SlotIndex)
-	return source != null and source.Item == _drop_selection.Item and source.Amount == _drop_selection.Amount \
+	return source != null and source.Item == _drop_selection.Item \
+			and source.Amount == _drop_selection.Amount \
 			and source.RolledAttributes == _drop_selection.RolledAttributes
 
 
@@ -597,7 +598,7 @@ func _drop_stack(index: int, snapshot: RefCounted) -> void:
 		return
 	# 由世界协调器校验当前物品和房间，界面本身不修改库存。
 	var coordinator: Node = _gameplay_port.get_parent().get_node_or_null("WorldInteractionCoordinator")
-	if coordinator.call("TryDropInventoryStack", index, snapshot):
+	if coordinator.call("try_drop_inventory_stack", index, snapshot):
 		_clear_selection()
 		if _tooltip_panel != null:
 			_tooltip_panel.call("show_tooltip_now", "已放下", "离开后再靠近可捡回")

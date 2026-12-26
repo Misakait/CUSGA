@@ -17,6 +17,17 @@ const BORDERS: Array[Color] = [Color("975334"), Color("e2964b"), Color("ffe18d")
 ## 现有背包、仓库和制作的父容器，有窗口打开时隐藏入口，开局绑定。
 @export var overlay: Control
 
+## 当前浏览的区域，初始为空，打开时默认选择当地。
+var _region: EXCHANGE.STOCK
+## 待付原料，默认选持有最多的一种，避免自动选择稀缺材料。
+var _payment: Resource
+## 玩家明确点选的目标原料，换境时清空，防止误换。
+var _wanted: Resource
+## 只有本窗口成功接管暂停后才允许释放，初始未接管。
+var _owns_pause: bool = false
+## 四种选项底板只创建一次，共享只读样式，避免每次换页重复构造。
+var _styles: Array[StyleBoxFlat] = []
+
 ## HUD 上的换料入口，只在正式集市且可操作世界时可见。
 @onready var _visit: Button = %Visit
 ## 占满视口的模态遮罩，默认隐藏，打开时接收背景点击。
@@ -29,16 +40,6 @@ const BORDERS: Array[Color] = [Color("975334"), Color("e2964b"), Color("ffe18d")
 @onready var _regions: HBoxContainer = %Regions
 ## 只有交易节点校验通过才能点击的提交按钮。
 @onready var _confirm: Button = %Confirm
-## 当前浏览的区域，初始为空，打开时默认选择当地。
-var _region: EXCHANGE.STOCK
-## 待付原料，默认选持有最多的一种，避免自动选择稀缺材料。
-var _payment: Resource
-## 玩家明确点选的目标原料，换境时清空，防止误换。
-var _wanted: Resource
-## 只有本窗口成功接管暂停后才允许释放，初始未接管。
-var _owns_pause: bool = false
-## 四种选项底板只创建一次，共享只读样式，避免每次换页重复构造。
-var _styles: Array[StyleBoxFlat] = []
 
 
 func _ready() -> void:
@@ -131,7 +132,8 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"pause_game"):
 		_close()
 		get_viewport().set_input_as_handled()
-	elif event.is_action(&"open_map") or event.is_action(&"toggle_inventory") or event.is_action(&"toggle_crafting"):
+	elif (event.is_action(&"open_map") or event.is_action(&"toggle_inventory")
+			or event.is_action(&"toggle_crafting")):
 		get_viewport().set_input_as_handled()
 
 
@@ -154,7 +156,8 @@ func _release_pause() -> void:
 	if settlement != null and settlement.is_run_ending():
 		return
 	for owner_node: Node in get_tree().get_nodes_in_group(PAUSE_GROUP):
-		if owner_node != self and owner_node.has_method("take_pause_release_ownership") and owner_node.take_pause_release_ownership():
+		if (owner_node != self and owner_node.has_method("take_pause_release_ownership")
+				and owner_node.take_pause_release_ownership()):
 			return
 	get_tree().paused = false
 

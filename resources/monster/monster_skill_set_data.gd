@@ -5,6 +5,13 @@ extends Resource
 ## 使用通用 Resource 数组保持与旧 C# MonsterSkillEntryData 的字段协议一致，
 ## 同时允许技能条目在 GDScript 迁移阶段独立加载。
 
+## 只识别直接伤害，护盾、状态、条件伤害均保持技能自己的规则。
+const DAMAGE := preload("res://core/combat/effects/damage_effect.gd")
+## 目标类型与战斗执行器共用，预览按同一目标范围显示实际威力。
+const COMBAT := preload("res://core/combat/skills/combat_skill_data.gd")
+## 与伤害效果的物理、法术、真实枚举顺序一致。
+const TYPES := ["物理", "法术", "真实"]
+
 ## 按配置顺序保存的怪物技能条目。
 @export var Skills: Array[Resource] = []
 
@@ -16,13 +23,6 @@ extends Resource
 
 ## 本套直接攻击的额外基础威力，默认 0 沿用技能原值。仅用于单段旧招，修改后下次初始化生效。
 @export_range(0, 300) var base_damage_bonus: int = 0
-
-## 只识别直接伤害，护盾、状态、条件伤害均保持技能自己的规则。
-const DAMAGE := preload("res://core/combat/effects/damage_effect.gd")
-## 目标类型与战斗执行器共用，预览按同一目标范围显示实际威力。
-const COMBAT := preload("res://core/combat/skills/combat_skill_data.gd")
-## 与伤害效果的物理、法术、真实枚举顺序一致。
-const TYPES := ["物理", "法术", "真实"]
 
 
 ## 无参数，返回当前怪物的战斗技能表。零修正直接复用，避免改写玩家共用的技能与效果。
@@ -63,7 +63,9 @@ func _describe_attack(skill: Resource, hit: Resource) -> String:
 	elif skill.TargetingType == COMBAT.TARGETING_RANDOM_ENEMY:
 		target = "随机目标"
 	# 扩散的主次目标各用自己的倍率，取整与实际效果一致。
-	var summary: String = "%s %d 点%s伤害" % [target, roundi(hit.BaseDamage * hit.PrimaryDamageMultiplier), TYPES[hit.Type]]
+	var summary: String = "%s %d 点%s伤害" % [
+		target, roundi(hit.BaseDamage * hit.PrimaryDamageMultiplier), TYPES[hit.Type]
+	]
 	if skill.TargetingType == COMBAT.TARGETING_SPREAD_FROM_ENEMY:
 		summary += "，相邻 %d 点" % roundi(hit.BaseDamage * hit.SecondaryDamageMultiplier)
 	for effect: Resource in skill.Effects:

@@ -88,7 +88,7 @@ func MaxCraftableQuantity(recipe: Variant) -> int:
 
 ## 只读检查当前输入批数，区分工作站、材料和产物空间，不覆盖上次合成结果。
 ## @param recipe 当前配方。@param quantity 正整数批数。@return 空字符串表示可执行。
-func GetQuantityBlockReason(recipe: Variant, quantity: int) -> String:
+func get_quantity_block_reason(recipe: Variant, quantity: int) -> String:
 	# 先检查当前可用的地面工作站，避免远离建筑时误报缺料。
 	var block: String = GetRecipeBlockReason(recipe)
 	if not block.is_empty():

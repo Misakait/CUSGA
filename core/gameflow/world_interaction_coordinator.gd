@@ -194,11 +194,11 @@ func CanUseWorld() -> bool:
 
 
 ## 核验背包快照后放到脚边。参数为背包格号和选中时的完整堆叠副本，成功转移返回 true。
-func TryDropInventoryStack(index: int, expected: RefCounted) -> bool:
+func try_drop_inventory_stack(index: int, expected: RefCounted) -> bool:
 	if _dropping_stack or not CanUseWorld() or _is_run_ending() or is_instance_valid(_active_battle):
 		return false
 	if not is_instance_valid(_player_char) or not is_instance_valid(_gameplay_port) \
-			or not is_instance_valid(_loot_store) or not _board_controller.has_method("PlacePlayerDrop"):
+			or not is_instance_valid(_loot_store) or not _board_controller.has_method("place_player_drop"):
 		return false
 	# 仅接受正式局内物品栏，装备栏、出战区和局外仓库都不能直接放下。
 	var inventory: Node = _gameplay_port.get("PlayerInventory")
@@ -208,7 +208,9 @@ func TryDropInventoryStack(index: int, expected: RefCounted) -> bool:
 	# 物品立刻在脚边出现。偏移必须小于拾取半径，离开后重新靠近才允许拾取。
 	var offset := minf(DROP_OFFSET_LIMIT, AutoPickupRange * 0.7)
 	# 先建卡再扣库存，房间或视图缺失时无需回滚玩家的数据。
-	var card: Node2D = _board_controller.call("PlacePlayerDrop", expected.call("Duplicate"), _player_char.global_position, offset)
+	var card: Node2D = _board_controller.call(
+		"place_player_drop", expected.call("Duplicate"), _player_char.global_position, offset
+	)
 	# 建卡会发出同步信号，提交前再次核对数量、装备词条及原格物品。
 	var moved: bool = is_instance_valid(card) and _matches_drop_source(inventory, index, expected) \
 			and bool(inventory.call("TryClearStackAt", index))
@@ -221,7 +223,8 @@ func TryDropInventoryStack(index: int, expected: RefCounted) -> bool:
 
 ## 选择后若发生整理、合并或换装，不可把新物品误当作原物品。
 func _matches_drop_source(inventory: Node, index: int, expected: RefCounted) -> bool:
-	if expected == null or expected.get("Item") == null or not inventory.call("IsValidSlotIndex", index):
+	if (expected == null or expected.get("Item") == null
+			or not inventory.call("IsValidSlotIndex", index)):
 		return false
 	# 背包格对象会被复用，因此必须按值比较整组物品。
 	var current: RefCounted = inventory.call("GetStackAt", index)
@@ -1453,7 +1456,7 @@ func _grant_victory_experience(opponents: Array) -> void:
 	# 发放前等级用于区分普通经验与升级反馈。
 	var before: int = levels.call("GetLevel")
 	# 实际入账的本战经验值，满级或空阵容返回零。
-	var earned: int = levels.call("AddVictoryExperience", opponents)
+	var earned: int = levels.call("add_victory_experience", opponents)
 	if earned <= 0 or not is_instance_valid(_player_char) or not is_instance_valid(_floating_text):
 		return
 	# 合并相同战斗的提示，避免与采集所得的飘字竞争位置。

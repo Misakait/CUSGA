@@ -28,7 +28,10 @@ func _ready() -> void:
 ## 返回值：无。
 func Initialize(skill_set: Resource) -> void:
 	# 只在初始化时准备一次，对手详情、意图锁定和实际施放必须看到同一组技能。
-	SkillSet = skill_set.prepare_for_battle() if skill_set != null and skill_set.has_method("prepare_for_battle") else skill_set
+	SkillSet = (
+		skill_set.prepare_for_battle()
+		if skill_set != null and skill_set.has_method("prepare_for_battle") else skill_set
+	)
 	_next_step = 0
 	_desperate = false
 	_validate_skill_set()

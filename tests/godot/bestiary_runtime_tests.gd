@@ -325,7 +325,10 @@ func _check_originals(manager: Node) -> void:
 			foe.BaseData = manager.ScaleEncounterMonsters(null, [source])[0]
 			add_child(foe)
 			_expect(foe.Health.MaxValue == int(source.InitialAttributes.BaseMaxHealth), path + " 生命上限")
-			_expect(foe.Loot.DropTable == source.drop_pool and source.drop_pool.RollLoot().size() == 3, path + " 掉落")
+			_expect(
+				foe.Loot.DropTable == source.drop_pool and source.drop_pool.RollLoot().size() == 3,
+				path + " 掉落"
+			)
 			_expect(String(source.drop_pool.entries[1].drop_item.CardId) == biome + "_essence", path + " 遗珍")
 			foe.Loot = null
 			# 检测没有可用技能、只剩测试卡或预览丢失的情况。
@@ -336,9 +339,15 @@ func _check_originals(manager: Node) -> void:
 				var original: Resource = source.SkillSet.Skills[index].Skill
 				# 对比底层伤害效果，排除仅改变预览文字的假阳性。
 				var expected: int = original.Effects[0].BaseDamage + source.SkillSet.base_damage_bonus
-				_expect(moves[index] != original and moves[index].Effects[0].BaseDamage == expected, path + " 独立威力")
+				_expect(
+					moves[index] != original and moves[index].Effects[0].BaseDamage == expected,
+					path + " 独立威力"
+				)
 				_expect(moves[index].Description.contains(str(expected)), path + " 预览威力")
-			_expect(moves.size() >= 3 and moves.size() == foe.SkillComponent.GetSkillPreviews().size(), path + " 技能槽")
+			_expect(
+				moves.size() >= 3 and moves.size() == foe.SkillComponent.GetSkillPreviews().size(),
+				path + " 技能槽"
+			)
 			_expect(foe.GetRandomCombatSkill() in moves, path + " 随机行动")
 			for move: Resource in moves:
 				_expect(not move.CardName.contains("测试") and not move.Effects.is_empty(), path + " 正式招式")
@@ -390,7 +399,10 @@ func _check_draws(manager: Node) -> void:
 	pool.legacy_percent = 100
 	# 白天必定命中第一条规则，回退时应保留完整配置。
 	var legacy: RefCounted = manager.ResolveGatheringEncounter(&"wood_encounter")
-	_expect(legacy.MonsterToSpawn[0].resource_path in pool.legacy_habitats[&"wood_encounter"], "原组应在本境")
+	_expect(
+		legacy.MonsterToSpawn[0].resource_path in pool.legacy_habitats[&"wood_encounter"],
+		"原组应在本境"
+	)
 	pool.legacy_habitats.clear()
 	legacy = manager.ResolveGatheringEncounter(&"wood_encounter")
 	_expect(legacy.MonsterToSpawn == manager.GatheringRules[0].MonsterToSpawn, "关闭扩展池应保留原组")

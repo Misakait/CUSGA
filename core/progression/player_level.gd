@@ -83,7 +83,7 @@ func _ready() -> void:
 
 
 ## 在正式新局创建时清空本局成长。无参数、无返回值。进出房间和战斗不会调用。
-func ResetForRun() -> void:
+func reset_for_run() -> void:
 	Level = MinLevel
 	CurrentExperience = 0
 	PendingAttributePoints = 0
@@ -93,7 +93,7 @@ func ResetForRun() -> void:
 
 ## 按胜利时锁定的初始敌人名单发放经验，不依赖是否掉落物品。
 ## @param monsters 本场参战的怪物配置。@return 合计入账的经验，空阵容或满级为 0。
-func AddVictoryExperience(monsters: Array) -> int:
+func add_victory_experience(monsters: Array) -> int:
 	# 一场多怪合并为一次发放，连续升级仍由 AddExperience 按级结算。
 	var amount: int = 0
 	for monster: Variant in monsters:

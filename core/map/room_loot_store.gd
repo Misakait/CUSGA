@@ -15,7 +15,9 @@ var _next_id: int = 1
 ## @param local_position 房间局部最终落点。
 ## @param player_drop 主动放下的原堆叠标记。默认关闭，避免捡回物品时重复累计采集统计。
 ## @return 新记录；堆叠无效时返回空字典。
-func AddLoot(room: Vector2i, stack: RefCounted, local_position: Vector2, player_drop: bool = false) -> Dictionary:
+func AddLoot(
+	room: Vector2i, stack: RefCounted, local_position: Vector2, player_drop: bool = false
+) -> Dictionary:
 	if stack == null or stack.get("Item") == null or int(stack.get("Amount")) <= 0:
 		return {}
 	var record: Dictionary = {

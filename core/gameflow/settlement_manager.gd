@@ -2,10 +2,6 @@ extends Node
 
 ## 常驻的轮回协调入口：唯一持有本局账本，统一计算、入库、保存和导航。
 ## 公开方法通过稳定节点路径使用现有存档与仓库，不直接访问玩家私有状态。
-const RUN_DATA: GDScript = preload("res://core/gameflow/run_session_data.gd")
-const PANEL_PATH: String = "res://scenes/GameProcess/Settlement.tscn"
-const MENU_PATH: String = "res://scenes/main_menu_scenes/login_menu.tscn"
-const MAIN_PATH: String = "res://scenes/Main.tscn"
 
 ## 参数 result 是独立结果副本，面板不得用它再次发奖。
 signal settlement_ready(result: Dictionary)
@@ -13,6 +9,11 @@ signal settlement_ready(result: Dictionary)
 signal harvest_capacity_changed(capacity: int)
 ## 补领事务完成后通知局外界面，参数为仍待入库的件数。
 signal pending_harvest_changed(remaining: int)
+
+const RUN_DATA: GDScript = preload("res://core/gameflow/run_session_data.gd")
+const PANEL_PATH: String = "res://scenes/GameProcess/Settlement.tscn"
+const MENU_PATH: String = "res://scenes/main_menu_scenes/login_menu.tscn"
+const MAIN_PATH: String = "res://scenes/Main.tscn"
 
 ## 与 SaveManager 共用配置资产；测试赠品开关允许在检查器中修改。
 @export var config: SettlementConfig = preload("res://resources/save/settlement_config.tres")
@@ -62,7 +63,7 @@ func begin_run(context: Dictionary = {}) -> void:
 	# 等级单例的生命周期长于 Main。重开时和新角色一起归零，不能沿用上一局经验。
 	var levels: Node = get_node_or_null("/root/PlayerLevel")
 	if levels != null:
-		levels.call("ResetForRun")
+		levels.call("reset_for_run")
 	_run.call("set_description", str(context.get("description", "")))
 	_last_result.clear()
 	_timing_started = false
@@ -310,7 +311,10 @@ func _credit_gold(amount: int) -> int:
 
 ## 根据生命周期订阅或解除局外库存、容量变更。只看最终库存，不改动正在拖拽的事务。
 func _watch_storage(connecting: bool) -> void:
-	for binding: Array in [["/root/GlobalWarehouse", &"InventoryChanged"], ["/root/PlayerProgression", &"UpgradeChanged"]]:
+	for binding: Array in [
+		["/root/GlobalWarehouse", &"InventoryChanged"],
+		["/root/PlayerProgression", &"UpgradeChanged"]
+	]:
 		# 允许独立场景只提供部分自动加载节点。
 		var source: Node = get_node_or_null(binding[0])
 		if source == null or not source.has_signal(binding[1]):

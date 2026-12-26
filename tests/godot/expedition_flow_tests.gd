@@ -92,9 +92,16 @@ func _run() -> void:
 	# 玩家对象和所有入口必须来自同一局。
 	var port := _main.get_node("Gameplay/GameplayPort")
 	_expect(not get_tree().paused and levels.Level == 1 and levels.CurrentExperience == 0, "新局经验未重置")
-	_expect(levels.AddVictoryExperience([ORDINARY, ELITE, BOSS]) == 120, "不同档位经验合计错误")
-	_expect(levels.Level == 2 and levels.CurrentExperience == 20 and levels.GetExperienceToNextLevel() == 150, "升级余量")
-	_expect(port.Player.Attributes.AvailablePoints == 3 and levels.PendingAttributePoints == 0, "属性点重复或缺失")
+	_expect(levels.add_victory_experience([ORDINARY, ELITE, BOSS]) == 120, "不同档位经验合计错误")
+	_expect(
+		levels.Level == 2
+		and levels.CurrentExperience == 20 and levels.GetExperienceToNextLevel() == 150,
+		"升级余量"
+	)
+	_expect(
+		port.Player.Attributes.AvailablePoints == 3 and levels.PendingAttributePoints == 0,
+		"属性点重复或缺失"
+	)
 	_check_crafting(port.PlayerInventory, port.PlayerCrafting)
 	_check_ground(port.PlayerInventory)
 	await _check_markets(port.PlayerInventory)
@@ -112,9 +119,15 @@ func _check_claim() -> void:
 	session.archive.add_pending_harvest([stack])
 	_expect(session.get_pending_harvest_count() == 2, "开始时应有两件待领取")
 	_expect(session.claim_pending_harvest() == 1 and session.nested == 0, "应只领取一件且不可重入")
-	_expect(session.claim_pending_harvest() == 0 and session.get_pending_harvest_count() == 1, "满仓重试不可吞掉余量")
+	_expect(
+		session.claim_pending_harvest() == 0 and session.get_pending_harvest_count() == 1,
+		"满仓重试不可吞掉余量"
+	)
 	session.space = 1
-	_expect(session.claim_pending_harvest() == 1 and session.get_pending_harvest_count() == 0, "腾格应补齐最后一件")
+	_expect(
+		session.claim_pending_harvest() == 1 and session.get_pending_harvest_count() == 0,
+		"腾格应补齐最后一件"
+	)
 	_expect(session.claim_pending_harvest() == 0, "补领结束后不可重复发放")
 	session.free()
 
@@ -129,10 +142,14 @@ func _check_crafting(bag: Node, crafting: Node) -> void:
 	_clear_bag(bag)
 	bag.AddItem(FIBER, 6)
 	bag.AddItem(STONE, (bag.Capacity - 1) * STONE.MaxStackSize)
-	_expect(crafting.GetQuantityBlockReason(ROPE, 1) == "背包空间不足", "一批应缺空间")
-	_expect(crafting.GetQuantityBlockReason(ROPE, 3) == "材料不足", "三批应缺材料")
+	_expect(crafting.get_quantity_block_reason(ROPE, 1) == "背包空间不足", "一批应缺空间")
+	_expect(crafting.get_quantity_block_reason(ROPE, 3) == "材料不足", "三批应缺材料")
 	_expect(crafting.MaxCraftableQuantity(ROPE) == 2 and crafting.CanCraft(ROPE, 2), "两批应正好腾格")
-	_expect(crafting.TryCraft(ROPE, 2) and bag.ItemCnt(ROPE.OutputItem) == 4 and bag.ItemCnt(FIBER) == 0, "批量产出")
+	_expect(
+		crafting.TryCraft(ROPE, 2)
+		and bag.ItemCnt(ROPE.OutputItem) == 4 and bag.ItemCnt(FIBER) == 0,
+		"批量产出"
+	)
 
 
 func _check_ground(bag: Node) -> void:
@@ -154,12 +171,15 @@ func _check_ground(bag: Node) -> void:
 	var body := _main.get_node("PlayerChar") as Node2D
 	# 在同房间先离开拾取圈，再返回，避免跨房间生成影响检查。
 	var origin: Vector2 = body.global_position
-	_expect(not world.TryDropInventoryStack(0, wrong), "陈旧堆叠不应移动")
-	_expect(world.TryDropInventoryStack(0, stack.Duplicate()), "无法放下装备")
+	_expect(not world.try_drop_inventory_stack(0, wrong), "陈旧堆叠不应移动")
+	_expect(world.try_drop_inventory_stack(0, stack.Duplicate()), "无法放下装备")
 	bag.AddItem(FIBER, 6)
-	_expect(world.TryDropInventoryStack(0, bag.GetStackAt(0).Duplicate()), "无法继续放下整组")
+	_expect(world.try_drop_inventory_stack(0, bag.GetStackAt(0).Duplicate()), "无法继续放下整组")
 	world._process_auto_pickup()
-	_expect(loot.GetLoot(room).size() == 2 and bag.ItemCnt(BLADE) == 0 and bag.ItemCnt(FIBER) == 0, "站在原地不应捡回")
+	_expect(
+		loot.GetLoot(room).size() == 2 and bag.ItemCnt(BLADE) == 0 and bag.ItemCnt(FIBER) == 0,
+		"站在原地不应捡回"
+	)
 	if loot.GetLoot(room).size() == 2:
 		_expect(loot.GetLoot(room)[0].position != loot.GetLoot(room)[1].position, "连续放下的物品完全重叠")
 	body.global_position = origin + Vector2.LEFT * (world.AutoPickupRange + 80.0)
@@ -213,7 +233,10 @@ func _check_market(market: Node, bag: Node, index: int) -> void:
 	_expect(market.remaining() == 3 and not market.try_exchange(pay, target), "满包不能硬塞")
 	_expect(bag.ItemCnt(pay) == 12 and market.remaining() == 3, "满包扣款或扣次")
 	bag.TryClearStackAt(1)
-	_expect(not market.try_exchange(pay, RELIC) and not market.try_exchange(pay, ROPE.OutputItem), "不可购买遗珍或成品")
+	_expect(
+		not market.try_exchange(pay, RELIC) and not market.try_exchange(pay, ROPE.OutputItem),
+		"不可购买遗珍或成品"
+	)
 	_expect(not market.try_exchange(pay, pay), "禁止同物交换")
 	if index + 1 < market.stocks.size():
 		_expect(not market.try_exchange(pay, market.stocks[index + 1].materials.back()), "未到达区域提前解锁")

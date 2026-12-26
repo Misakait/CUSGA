@@ -70,7 +70,7 @@ func MaxCraftableQuantity(inventory: Variant, recipe: Variant) -> int:
 		# 当前上界需要的原料，沿用重复材料合并和溢出检查。
 		var required: Dictionary = TryBuildRequirements(recipe, high)
 		if required.is_empty() or not _virtual_remove(slots, required):
-			return 0
+			break
 		# 空位和已有同类堆叠合计可接收的完整批数，向下取整。
 		var fits: int = _virtual_capacity(slots, output_item) / per_batch
 		if fits >= high:

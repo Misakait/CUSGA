@@ -97,6 +97,19 @@ func block_reason(payment: Resource, wanted: Resource) -> String:
 		return "集市暂不可用"
 	if remaining() == 0:
 		return "本座集市已售罄"
+	# 展示原料选择错误优先于缺料和缺格，失败时不向合成服务提交无效兑换。
+	var selection_error := _selection_error(payment, wanted)
+	if not selection_error.is_empty():
+		return selection_error
+	if count(payment) < price:
+		return "还缺 %d 份%s" % [price - count(payment), payment.CardName]
+	if not _crafting.CanCraft(inventory, _recipe(payment, wanted)):
+		return "背包空间不足"
+	return ""
+
+
+## 检查当前货单与足迹，仅对已开放且尚有额度的集市调用。
+func _selection_error(payment: Resource, wanted: Resource) -> String:
 	if payment == null or wanted == null:
 		return "请选择两种材料"
 	if not current.materials.has(payment):
@@ -105,10 +118,6 @@ func block_reason(payment: Resource, wanted: Resource) -> String:
 		return "请选择不同材料"
 	if not _can_receive(wanted):
 		return "尚未到达该区域"
-	if count(payment) < price:
-		return "还缺 %d 份%s" % [price - count(payment), payment.CardName]
-	if not _crafting.CanCraft(inventory, _recipe(payment, wanted)):
-		return "背包空间不足"
 	return ""
 
 

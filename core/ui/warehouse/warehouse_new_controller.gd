@@ -399,7 +399,8 @@ func _request_scene(scene_id: String) -> void:
 func _subscribe(connecting: bool) -> void:
 	for binding: Array in [
 		[_warehouse, &"InventoryChanged", refresh], [_carry, &"carry_items_changed", refresh],
-		[_wallet, &"GoldChanged", _on_gold_changed], [_progression, &"UpgradeChanged", _on_upgrade_changed],
+		[_wallet, &"GoldChanged", _on_gold_changed],
+		[_progression, &"UpgradeChanged", _on_upgrade_changed],
 		[get_node_or_null(^"/root/SettlementManager"), &"pending_harvest_changed", _show_pending]
 	]:
 		var source: Node = binding[0] as Node

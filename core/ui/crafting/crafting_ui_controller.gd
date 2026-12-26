@@ -227,8 +227,9 @@ func _refresh_quantity_state(max_quantity: int) -> void:
 	var quantity: int = int(_quantity.value) if _quantity != null else 0
 	# 空提示表示允许制作。保留只提供最大批数的旧组件兼容路径。
 	var block: String = ""
-	if _selected_recipe != null and _crafting != null and _crafting.has_method("GetQuantityBlockReason"):
-		block = _crafting.call("GetQuantityBlockReason", _selected_recipe, quantity)
+	if (_selected_recipe != null and _crafting != null
+			and _crafting.has_method("get_quantity_block_reason")):
+		block = _crafting.call("get_quantity_block_reason", _selected_recipe, quantity)
 	if _craft_button != null:
 		# 清空配方时也要撤销上一次可合成状态，避免空面板留下可点击按钮。
 		_craft_button.disabled = max_quantity <= 0 or quantity < 1 or not block.is_empty()
@@ -239,7 +240,10 @@ func _refresh_quantity_state(max_quantity: int) -> void:
 	elif not block.is_empty():
 		_status.text = block + (" · 可做 %d 批" % max_quantity if max_quantity > 0 else "")
 	else:
-		_status.text = "可制作 · 每次 %d 行动值" % int(_selected_recipe.get("ActionCost")) if max_quantity > 0 else "暂不可制作"
+		_status.text = (
+			"可制作 · 每次 %d 行动值" % int(_selected_recipe.get("ActionCost"))
+			if max_quantity > 0 else "暂不可制作"
+		)
 
 func _craft_selected() -> void:
 	# 鼠标遮罩之外还要拦截焦点按钮的键盘确认，防止变形中的面板提交合成。

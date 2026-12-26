@@ -159,7 +159,9 @@ func ResolveImmediateEncounter(choice: String = "") -> RefCounted:
 			continue
 		# 原组路径已由图鉴计票，这里只保留额外自定义规则和多人编队。
 		var group: Array = _read_monster_array(rule, "MonsterToSpawn")
-		if group.is_empty() or (bestiary != null and bestiary.includes_rule(_read_string_name(rule, "TriggerTag"), group)):
+		if group.is_empty():
+			continue
+		if bestiary != null and bestiary.includes_rule(_read_string_name(rule, "TriggerTag"), group):
 			continue
 		candidates.append(rule)
 	if bestiary != null:

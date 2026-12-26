@@ -155,7 +155,8 @@ func _connect_player_level_signals() -> void:
 	var level_changed_callback := Callable(self, "_on_level_changed")
 	if _player_level.has_signal(&"LevelChanged") and not _player_level.is_connected(&"LevelChanged", level_changed_callback):
 		_player_level.connect(&"LevelChanged", level_changed_callback)
-	if _player_level.has_signal(&"ExperienceChanged") and not _player_level.is_connected(&"ExperienceChanged", _on_experience_changed):
+	if (_player_level.has_signal(&"ExperienceChanged")
+			and not _player_level.is_connected(&"ExperienceChanged", _on_experience_changed)):
 		_player_level.connect(&"ExperienceChanged", _on_experience_changed)
 
 
@@ -167,7 +168,8 @@ func _disconnect_player_level_signals() -> void:
 	var level_changed_callback := Callable(self, "_on_level_changed")
 	if _player_level.has_signal(&"LevelChanged") and _player_level.is_connected(&"LevelChanged", level_changed_callback):
 		_player_level.disconnect(&"LevelChanged", level_changed_callback)
-	if _player_level.has_signal(&"ExperienceChanged") and _player_level.is_connected(&"ExperienceChanged", _on_experience_changed):
+	if (_player_level.has_signal(&"ExperienceChanged")
+			and _player_level.is_connected(&"ExperienceChanged", _on_experience_changed)):
 		_player_level.disconnect(&"ExperienceChanged", _on_experience_changed)
 
 
@@ -190,8 +192,11 @@ func _refresh_level() -> void:
 	_level_value.text = "-" if _player_level == null else str(_read_player_level())
 	if _experience_value != null:
 		_experience_value.text = ""
-		if _player_level != null and _player_level.has_method("GetExperience") and _player_level.has_method("GetExperienceToNextLevel"):
-			_on_experience_changed(_player_level.call("GetExperience"), _player_level.call("GetExperienceToNextLevel"))
+		if (_player_level != null and _player_level.has_method("GetExperience")
+				and _player_level.has_method("GetExperienceToNextLevel")):
+			_on_experience_changed(
+				_player_level.call("GetExperience"), _player_level.call("GetExperienceToNextLevel")
+			)
 
 
 ## 通过稳定方法名读取等级来源的当前等级，方法缺失时回退到同名属性。

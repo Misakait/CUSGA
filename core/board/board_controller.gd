@@ -215,7 +215,7 @@ func SpawnLootRecord(room: Vector2i, record: Dictionary, root: Node2D) -> Node2D
 ## @param stack 与背包分离的真实堆叠。@param origin 玩家脚边的世界坐标。
 ## @param radius 允许放在角色附近的最大距离，不能大于自动拾取范围。
 ## @return 当次落地的卡片，房间不可用或创建失败时返回空并撤回记录。
-func PlacePlayerDrop(stack: RefCounted, origin: Vector2, radius: float) -> Node2D:
+func place_player_drop(stack: RefCounted, origin: Vector2, radius: float) -> Node2D:
 	if not is_instance_valid(_loot_store) or not is_instance_valid(_map_view):
 		return null
 	# 只向玩家当前的房间写入，不允许退回到没有持久记录的临时棋盘。
@@ -229,7 +229,9 @@ func PlacePlayerDrop(stack: RefCounted, origin: Vector2, radius: float) -> Node2
 	if root == null:
 		return null
 	# 记录的 ID 与卡片一一对应，呈现器已同步建卡时会直接复用。
-	var record: Dictionary = _loot_store.call("AddLoot", room, stack, _drop_point(room, root.to_local(origin), radius), true)
+	var record: Dictionary = _loot_store.call(
+		"AddLoot", room, stack, _drop_point(room, root.to_local(origin), radius), true
+	)
 	if record.is_empty():
 		return null
 	# 只锁定本次视图，离开拾取范围或重访房间后走普通拾取。
