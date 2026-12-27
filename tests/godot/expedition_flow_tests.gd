@@ -8,19 +8,23 @@ const FIBER := preload("res://resources/content/items/wood_fiber.tres")
 ## 通用填充材料，不参与麻绳配方。
 const STONE := preload("res://items/items/littlerock.tres")
 ## 两批消耗整组、只做一批不腾格的正式配方。
-const ROPE := preload("res://resources/content/recipes/rope.tres")
+const ROPE := "res://resources/content/recipes/rope.tres"
 ## 可带随机词条的装备，用于检查拾回是否重掷。
-const BLADE := preload("res://resources/content/items/wood_blade.tres")
+const BLADE := "res://resources/content/items/wood_blade.tres"
 ## 旧怪属于普通档，与精英、首领同场时按各自档位发放一次经验。
-const ORDINARY := preload("res://resources/monster/tree_gulinshuren.tres")
+const ORDINARY := "res://resources/monster/tree_gulinshuren.tres"
 ## 首境原生精英。
-const ELITE := preload("res://resources/monster/biomes/wood/wood/yao_wood_wood_05.tres")
+const ELITE := "res://resources/monster/biomes/wood/wood/yao_wood_wood_05.tres"
 ## 首境原生首领。
-const BOSS := preload("res://resources/monster/biomes/wood/wood/yao_wood_wood_06.tres")
+const BOSS := "res://resources/monster/biomes/wood/wood/yao_wood_wood_06.tres"
 ## 隔离的换料组件仍绑定正式货单和真实背包。
 const MARKET := preload("res://core/market/market_exchange.gd")
 ## 集市始终不能换入探索目标。
 const RELIC := preload("res://resources/content/items/wood_essence.tres")
+## 在场景实例内复用同一配方，确保容量预测、扣料和集市过滤都使用同一产物。
+var _rope: Resource = load(ROPE)
+## 在放下和拾回前后保留同一个装备模板，避免编辑器扫描测试时就载入整组装备资源。
+var _blade: Resource = load(BLADE)
 ## 本轮实际检查的市场数，主场景配置缺失时必须失败。
 var _markets: int = 0
 
@@ -77,7 +81,7 @@ func _run() -> void:
 	# 让上一局留下的经验在主场景初始化时被清掉。
 	var levels := get_node("/root/PlayerLevel")
 	levels.AddExperience(65)
-	_main = MAIN.instantiate()
+	_main = (load(MAIN) as PackedScene).instantiate()
 	get_tree().root.add_child(_main)
 	await get_tree().process_frame
 	# 真实走完开局选卡，确保不是在暂停态中直接修改地图。
@@ -92,7 +96,9 @@ func _run() -> void:
 	# 玩家对象和所有入口必须来自同一局。
 	var port := _main.get_node("Gameplay/GameplayPort")
 	_expect(not get_tree().paused and levels.Level == 1 and levels.CurrentExperience == 0, "新局经验未重置")
-	_expect(levels.add_victory_experience([ORDINARY, ELITE, BOSS]) == 120, "不同档位经验合计错误")
+	# 三档各取一只正式怪物，只在触发经验测试时载入技能和掉落依赖。
+	var foes: Array[Resource] = [load(ORDINARY), load(ELITE), load(BOSS)]
+	_expect(levels.add_victory_experience(foes) == 120, "不同档位经验合计错误")
 	_expect(
 		levels.Level == 2
 		and levels.CurrentExperience == 20 and levels.GetExperienceToNextLevel() == 150,
@@ -142,19 +148,19 @@ func _check_crafting(bag: Node, crafting: Node) -> void:
 	_clear_bag(bag)
 	bag.AddItem(FIBER, 6)
 	bag.AddItem(STONE, (bag.Capacity - 1) * STONE.MaxStackSize)
-	_expect(crafting.get_quantity_block_reason(ROPE, 1) == "背包空间不足", "一批应缺空间")
-	_expect(crafting.get_quantity_block_reason(ROPE, 3) == "材料不足", "三批应缺材料")
-	_expect(crafting.MaxCraftableQuantity(ROPE) == 2 and crafting.CanCraft(ROPE, 2), "两批应正好腾格")
+	_expect(crafting.get_quantity_block_reason(_rope, 1) == "背包空间不足", "一批应缺空间")
+	_expect(crafting.get_quantity_block_reason(_rope, 3) == "材料不足", "三批应缺材料")
+	_expect(crafting.MaxCraftableQuantity(_rope) == 2 and crafting.CanCraft(_rope, 2), "两批应正好腾格")
 	_expect(
-		crafting.TryCraft(ROPE, 2)
-		and bag.ItemCnt(ROPE.OutputItem) == 4 and bag.ItemCnt(FIBER) == 0,
+		crafting.TryCraft(_rope, 2)
+		and bag.ItemCnt(_rope.OutputItem) == 4 and bag.ItemCnt(FIBER) == 0,
 		"批量产出"
 	)
 
 
 func _check_ground(bag: Node) -> void:
 	_clear_bag(bag)
-	bag.AddItem(BLADE, 1)
+	bag.AddItem(_blade, 1)
 	# 固定词条以区分两件同名装备，避免随机抽到同值使检查失效。
 	var stack: RefCounted = bag.GetStackAt(0)
 	stack.RolledAttributes = {0: 7, 3: 4}
@@ -177,7 +183,7 @@ func _check_ground(bag: Node) -> void:
 	_expect(world.try_drop_inventory_stack(0, bag.GetStackAt(0).Duplicate()), "无法继续放下整组")
 	world._process_auto_pickup()
 	_expect(
-		loot.GetLoot(room).size() == 2 and bag.ItemCnt(BLADE) == 0 and bag.ItemCnt(FIBER) == 0,
+		loot.GetLoot(room).size() == 2 and bag.ItemCnt(_blade) == 0 and bag.ItemCnt(FIBER) == 0,
 		"站在原地不应捡回"
 	)
 	if loot.GetLoot(room).size() == 2:
@@ -186,10 +192,10 @@ func _check_ground(bag: Node) -> void:
 	world._process_auto_pickup()
 	body.global_position = origin
 	world._process_auto_pickup()
-	_expect(loot.GetLoot(room).is_empty() and bag.ItemCnt(BLADE) == 1, "离开再回来应只捡回一次")
+	_expect(loot.GetLoot(room).is_empty() and bag.ItemCnt(_blade) == 1, "离开再回来应只捡回一次")
 	_expect(bag.ItemCnt(FIBER) == 6, "整组数量变化")
 	# 拾回顺序不影响正确性，按物品身份找到装备再检查词条。
-	var gear_slot: int = 0 if bag.GetStackAt(0).Item == BLADE else 1
+	var gear_slot: int = 0 if bag.GetStackAt(0).Item == _blade else 1
 	_expect(bag.GetStackAt(gear_slot).RolledAttributes == {0: 7, 3: 4}, "拾回装备的词条发生变化")
 
 
@@ -234,7 +240,7 @@ func _check_market(market: Node, bag: Node, index: int) -> void:
 	_expect(bag.ItemCnt(pay) == 12 and market.remaining() == 3, "满包扣款或扣次")
 	bag.TryClearStackAt(1)
 	_expect(
-		not market.try_exchange(pay, RELIC) and not market.try_exchange(pay, ROPE.OutputItem),
+		not market.try_exchange(pay, RELIC) and not market.try_exchange(pay, _rope.OutputItem),
 		"不可购买遗珍或成品"
 	)
 	_expect(not market.try_exchange(pay, pay), "禁止同物交换")

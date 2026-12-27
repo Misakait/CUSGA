@@ -7,19 +7,20 @@ const GENERATOR := preload("res://core/map/room_terrain_layout_generator.gd")
 const PLAYER := preload("res://scenes/player_scenes/PlayerChar.tscn")
 const ITEM := preload("res://scenes/ItemTerrian/Item.tscn")
 const INTERACTION := preload("res://core/gameflow/world_interaction_coordinator.gd")
-const ROOMS: Array[PackedScene] = [
-	preload("res://scenes/map_scenes/map_env/wood/main/ancient_tree.tscn"),
-	preload("res://scenes/map_scenes/map_env/wood/main/spirit_bamboo_path.tscn"),
-	preload("res://scenes/map_scenes/map_env/wood/main/deep_forest.tscn"),
-	preload("res://scenes/map_scenes/map_env/wood/main/sea_of_flowers.tscn"),
-	preload("res://scenes/map_scenes/map_env/wood/main/vine_swamp.tscn"),
-	preload("res://scenes/map_scenes/map_env/wood/market/jade_abyss_exchange.tscn"),
-	preload("res://scenes/map_scenes/map_env/wood/secondary/ancient_root_tunnel.tscn"),
-	preload("res://scenes/map_scenes/map_env/wood/secondary/bamboo_wind_path.tscn"),
-	preload("res://scenes/map_scenes/map_env/wood/secondary/honey_meadow.tscn"),
-	preload("res://scenes/map_scenes/map_env/wood/secondary/mossy_valley.tscn"),
-	preload("res://scenes/map_scenes/map_env/wood/secondary/tree_shadow_path.tscn"),
-	preload("res://scenes/map_scenes/map_env/wood/transmitting/gate_of_jade_abyss.tscn"),
+## 固定首境房间的检查顺序；只在运行美术测试时载入场景与地形资源。
+const ROOMS: Array[String] = [
+	"res://scenes/map_scenes/map_env/wood/main/ancient_tree.tscn",
+	"res://scenes/map_scenes/map_env/wood/main/spirit_bamboo_path.tscn",
+	"res://scenes/map_scenes/map_env/wood/main/deep_forest.tscn",
+	"res://scenes/map_scenes/map_env/wood/main/sea_of_flowers.tscn",
+	"res://scenes/map_scenes/map_env/wood/main/vine_swamp.tscn",
+	"res://scenes/map_scenes/map_env/wood/market/jade_abyss_exchange.tscn",
+	"res://scenes/map_scenes/map_env/wood/secondary/ancient_root_tunnel.tscn",
+	"res://scenes/map_scenes/map_env/wood/secondary/bamboo_wind_path.tscn",
+	"res://scenes/map_scenes/map_env/wood/secondary/honey_meadow.tscn",
+	"res://scenes/map_scenes/map_env/wood/secondary/mossy_valley.tscn",
+	"res://scenes/map_scenes/map_env/wood/secondary/tree_shadow_path.tscn",
+	"res://scenes/map_scenes/map_env/wood/transmitting/gate_of_jade_abyss.tscn",
 ]
 var _checks: int = 0
 var _failed: int = 0
@@ -34,7 +35,10 @@ func _ready() -> void:
 	var interaction := INTERACTION.new()
 	_interaction_range = interaction.InteractionRange
 	interaction.free()
-	var rooms: Array[PackedScene] = ROOMS.duplicate()
+	# 保留首境固定样本，再追加清单中的后四境，避免重复检查。
+	var rooms: Array[PackedScene] = []
+	for path: String in ROOMS:
+		rooms.append(load(path) as PackedScene)
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://resources/content/content_manifest.json"))
 	for data: Dictionary in manifest.maps:
 		if int(data.tier) > 1:

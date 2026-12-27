@@ -4,7 +4,8 @@ extends Node
 ## 使用专用测试存档目录；测试只在当前进程向背包发放材料和手工选择目标。
 
 ## 通过真实节点触发正式初始化，不在测试中重新实现界面逻辑。
-const MAIN := preload("res://scenes/Main.tscn")
+## 扫描测试脚本时只记录路径，等用例启动再载入主场景及其配方、物品与遭遇依赖。
+const MAIN := "res://scenes/Main.tscn"
 ## 每次等待只允许有限帧，防止场景切换出错后测试无限等待。
 const MAX_FRAMES: int = 900
 ## 失败数与退出码保持一致，便于自动化调用。
@@ -22,7 +23,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	_main = MAIN.instantiate()
+	_main = (load(MAIN) as PackedScene).instantiate()
 	get_tree().root.add_child(_main)
 	await get_tree().process_frame
 	# 每次开局五系各一，不能越级取到金境高星牌。

@@ -26,7 +26,7 @@ var _placement_requests := 0
 
 
 func _run() -> void:
-	_main = MAIN.instantiate()
+	_main = (load(MAIN) as PackedScene).instantiate()
 	_main.get_node("MapSystem/MapPositionCreate").map_seed = 4863
 	get_tree().root.add_child(_main)
 	await get_tree().process_frame

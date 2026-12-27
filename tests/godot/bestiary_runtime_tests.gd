@@ -3,9 +3,9 @@ extends Node
 ## 独立场景检查五境采集、技能预告、半血换招、状态结算与掉落。禁写存档，不启动正式探索。
 
 ## 测试读取真正挂在主场景上的遭遇资源，避免生成配置未绑定仍然过关。
-const MAIN := preload("res://scenes/Main.tscn")
+const MAIN := "res://scenes/Main.tscn"
 ## 使用玩家实例受击，覆盖人物属性、防御、状态与生命组件。
-const PLAYER := preload("res://scenes/player_scenes/player.tscn")
+const PLAYER := "res://scenes/player_scenes/player.tscn"
 ## 每种怪物都要通过实际场景完成初始化和预览。
 const MONSTER := preload("res://scenes/monster_scenes/monster.tscn")
 ## 使用实际施法入口，避免重新实现选目标和伤害公式。
@@ -54,13 +54,13 @@ func _ready() -> void:
 func _run() -> void:
 	get_node("/root/SaveManager").begin_run_write_hold()
 	# 主场景不入树，不订阅新一局的自动保存。
-	var main: Node = MAIN.instantiate()
+	var main: Node = (load(MAIN) as PackedScene).instantiate()
 	# 只从场景的真实节点取池和概率。
 	var manager: Node = main.get_node("Gameplay/EncounterManager")
 	_expect(manager.GatheringRules.size() == 15 and manager.bestiary != null, "原始规则或扩展池未绑定")
 	_expect(is_equal_approx(manager.BaseGatheringSpawnChance, 0.04), "白天基础率")
 	_expect(is_equal_approx(manager.NightChanceMultiplier, 3.0), "夜晚倍率")
-	_hero = PLAYER.instantiate()
+	_hero = (load(PLAYER) as PackedScene).instantiate()
 	add_child(_hero)
 	# 减益会令属性组件同步生命上限，只改生命组件会在中途被还原为 1000。
 	var target_stats: Resource = _hero.Attributes.InitialData.duplicate()

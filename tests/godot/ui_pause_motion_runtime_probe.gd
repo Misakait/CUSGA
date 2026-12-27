@@ -3,8 +3,8 @@ extends RefCounted
 ## 使用真实大地图和暂停菜单验证动效期间的暂停交接，不替代生产暂停算法。
 ## 调用方须在游戏进程 await run_runtime_checks，并先关闭已有大地图与暂停菜单。
 
-const MAP_SCENE: PackedScene = preload("res://scenes/map_scenes/map_view/LargeMap.tscn")
-const PAUSE_SCENE: PackedScene = preload("res://scenes/ui_scenes/pause_menu.tscn")
+const MAP_SCENE := "res://scenes/map_scenes/map_view/LargeMap.tscn"
+const PAUSE_SCENE := "res://scenes/ui_scenes/pause_menu.tscn"
 const OPEN_METHODS: Array[StringName] = [&"show_map", &"open_pause_menu"]
 const CLOSE_METHODS: Array[StringName] = [&"hide_map", &"close_pause_menu"]
 const PANEL_NAMES: Array[String] = ["大地图", "暂停菜单"]
@@ -121,7 +121,10 @@ static func _new_fixture(tree: SceneTree) -> Dictionary:
 	host.name = FIXTURE_NAME
 	host.process_mode = Node.PROCESS_MODE_ALWAYS
 	tree.root.add_child(host)
-	var panels: Array[Node] = [MAP_SCENE.instantiate(), PAUSE_SCENE.instantiate()]
+	var panels: Array[Node] = [
+		(load(MAP_SCENE) as PackedScene).instantiate(),
+		(load(PAUSE_SCENE) as PackedScene).instantiate(),
+	]
 	for panel: Node in panels:
 		host.add_child(panel)
 	return {"host": host, "panels": panels}

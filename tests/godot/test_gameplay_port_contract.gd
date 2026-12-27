@@ -23,9 +23,9 @@ const LEGACY_SKILL_CARD_SCRIPT_PATH: String = "res://resources/item/card/SkillCa
 ## 生产怪物数据脚本路径，用于与生产协议一致的跨语言判定。
 const MONSTER_DATA_SCRIPT_PATH: String = "res://resources/monster/monster_data.gd"
 ## 第一只用于验证怪物数组过滤和倍率调用输入的怪物数据资源。
-const MONSTER_A: Resource = preload("res://resources/monster/tree_kumujing.tres")
+const MONSTER_A := "res://resources/monster/tree_kumujing.tres"
 ## 第二只用于验证倍率调用输出顺序与 Resource 身份的怪物数据资源。
-const MONSTER_B: Resource = preload("res://resources/monster/anvil_cuihuotiewei.tres")
+const MONSTER_B := "res://resources/monster/anvil_cuihuotiewei.tres"
 
 
 ## 套件标识：报告里以 gameplay_port_contract 呈现，避免统计面板出现 unnamed。
@@ -213,13 +213,17 @@ func test_gameplay_port_encounter_conversion_and_scaling_contract() -> void:
 		encounter_events.append([terrain, battle_deck, monsters, message])
 	)
 	var terrain_probe := Resource.new()
-	port.call("RequestEncounter", terrain_probe, [MONSTER_A, RefCounted.new(), MONSTER_B], "遭遇")
+	# 仅在这条用例中读取第一只怪物，后续断言按输入资源的引用身份比较。
+	var monster_a: Resource = load(MONSTER_A)
+	# 第二只怪物保留独立引用，用于验证倍率处理后的反向顺序。
+	var monster_b: Resource = load(MONSTER_B)
+	port.call("RequestEncounter", terrain_probe, [monster_a, RefCounted.new(), monster_b], "遭遇")
 	assert_eq(encounter_scaler.scale_call_count, 1, "每次遭遇必须调用同级倍率桥。")
 	assert_true(encounter_scaler.last_terrain == terrain_probe, "倍率桥必须收到原地形引用。")
 	assert_eq(encounter_scaler.last_monsters.size(), 2, "倍率桥必须过滤非怪物数据元素。")
 	if encounter_scaler.last_monsters.size() == 2:
-		assert_true(encounter_scaler.last_monsters[0] == MONSTER_A, "倍率输入必须保持第一只怪物的 Resource 身份。")
-		assert_true(encounter_scaler.last_monsters[1] == MONSTER_B, "倍率输入必须保持第二只怪物的 Resource 身份。")
+		assert_true(encounter_scaler.last_monsters[0] == monster_a, "倍率输入必须保持第一只怪物的 Resource 身份。")
+		assert_true(encounter_scaler.last_monsters[1] == monster_b, "倍率输入必须保持第二只怪物的 Resource 身份。")
 	assert_eq(encounter_events.size(), 1, "遭遇请求必须发出一次。")
 	if encounter_events.size() == 1:
 		assert_eq(encounter_events[0][1].size(), 4, "战斗卡组必须过滤无效动态元素并接收生产 GDScript 与旧 C# 技能卡。")
@@ -228,10 +232,10 @@ func test_gameplay_port_encounter_conversion_and_scaling_contract() -> void:
 		assert_true(encounter_events[0][1][2] == gdscript_skill_card, "临时 GDScript 技能卡的顺序和身份必须保持。")
 		assert_true(encounter_events[0][1][3] == SKILL_CARD_B, "卡组最后一张生产技能卡的顺序和身份必须保持。")
 		assert_eq(encounter_events[0][2].size(), 2, "遭遇信号必须携带倍率入口的有效怪物结果。")
-		assert_true(encounter_events[0][2][0] == MONSTER_B, "遭遇信号必须保持倍率输出的第一只怪物身份。")
-		assert_true(encounter_events[0][2][1] == MONSTER_A, "遭遇信号必须保持倍率输出的第二只怪物身份。")
+		assert_true(encounter_events[0][2][0] == monster_b, "遭遇信号必须保持倍率输出的第一只怪物身份。")
+		assert_true(encounter_events[0][2][1] == monster_a, "遭遇信号必须保持倍率输出的第二只怪物身份。")
 		assert_eq(encounter_events[0][3], "遭遇", "遭遇提示文本必须保持原值。")
-	port.call("RequestEncounter", terrain_probe, MONSTER_A, "单怪物")
+	port.call("RequestEncounter", terrain_probe, monster_a, "单怪物")
 	assert_eq(encounter_scaler.scale_call_count, 2, "单怪物入口也必须经过倍率桥处理。")
 	assert_eq(encounter_scaler.last_monsters.size(), 1, "单个怪物数据必须转换为单元素数组。")
 	root.free()

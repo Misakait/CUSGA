@@ -23,7 +23,7 @@ var _planned_move: Resource
 func _run() -> void:
 	get_node("/root/SaveManager").begin_run_write_hold()
 	# 主场景只读，测试不触发实际世界遭遇。
-	var main: Node = MAIN.instantiate()
+	var main: Node = (load(MAIN) as PackedScene).instantiate()
 	# 同一份配置同时驱动正式采集与测试，不手抄资源列表。
 	var habitats: Dictionary = main.get_node("Gameplay/EncounterManager").bestiary.habitats
 	# 增加独立对照参数，避免原组的普通怪改变既有 150 种怪的统计分母。
@@ -31,7 +31,7 @@ func _run() -> void:
 	if legacy:
 		habitats = main.get_node("Gameplay/EncounterManager").bestiary.legacy_habitats
 	# 手牌数量与借牌顺序跟随正式战斗。
-	var battle: Node = BATTLE.instantiate()
+	var battle: Node = (load(BATTLE) as PackedScene).instantiate()
 	_reserve.assign(battle.get_node("DeckManager").starter_reserve)
 	_draw_count = battle.turn_draw_count
 	main.free()

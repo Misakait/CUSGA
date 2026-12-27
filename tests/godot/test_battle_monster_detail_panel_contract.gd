@@ -7,7 +7,7 @@ extends McpTestSuite
 ## 怪物释放后的自动关闭、Esc 消费，以及 battle.tscn 的宿主层级装配。
 
 ## 待验证的面板场景。
-const PANEL_SCENE: PackedScene = preload("res://scenes/battle_scenes/monster_detail_panel.tscn")
+const PANEL_SCENE := "res://scenes/battle_scenes/monster_detail_panel.tscn"
 ## 待验证的战斗场景，只读取打包状态，不实例化。
 const BATTLE_SCENE_PATH: String = "res://scenes/battle_scenes/battle.tscn"
 ## 怪物数据脚本。
@@ -466,7 +466,7 @@ func _new_entry(skill_name: String, skill_description: String, override_descript
 ## 实例化面板并加入场景树。
 ## 返回值：已完成 _ready 的面板实例。
 func _new_panel() -> Control:
-	var panel: Control = PANEL_SCENE.instantiate() as Control
+	var panel: Control = (load(PANEL_SCENE) as PackedScene).instantiate() as Control
 	var scene_tree := Engine.get_main_loop() as SceneTree
 	scene_tree.root.add_child(panel)
 	return panel

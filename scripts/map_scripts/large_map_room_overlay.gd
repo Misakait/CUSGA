@@ -11,7 +11,8 @@ const LOOKOUT_SIZE := 19.0
 const ATLAS := preload("res://res/content/scenery/world_map/rooms.png")
 const ATLAS_INDEX := preload("res://res/content/scenery/world_map/rooms.json")
 const MAP_FONT := preload("res://res/font/Uranus_Pixel_11Px.ttf")
-const MAP_THEME := preload("res://res/theme/pause_menu.tres")
+## 与暂停菜单共用地名底板样式；脚本被编辑器索引时不加载外部主题。
+const MAP_THEME := "res://res/theme/pause_menu.tres"
 const ITEM_SLOT := preload("res://res/UI/格子/格子1.png")
 const INACTIVE_SLOT := preload("res://res/UI/背包格子-未选中-选中的样子.png")
 const ATLAS_COLUMNS := 10
@@ -26,6 +27,8 @@ const BRIDGE_POLICY := preload("res://scripts/map_scripts/UIWorldMapBridgeVisibi
 ## 小地图只保留房间缩略图、道路和当前位置旗帜，避免文字和资源图标挤占导航空间。
 @export var compact_mode := false
 
+## 地图节点实例化时读取一次，供每个地名重复绘制使用；主题改动不写回共享资源。
+var _map_theme: Theme = load(MAP_THEME)
 var _rooms: Dictionary = {}
 var _current_room: Vector2i
 var _step := Vector2(96, 72)
@@ -368,7 +371,11 @@ func _draw_name(center: Vector2, title: String, current: bool, hovered: bool) ->
 	draw_set_transform(center + plate.position, 0.0, Vector2.ONE / _zoom)
 	var plate_px := Rect2(Vector2.ZERO, plate.size * _zoom)
 	var selected := current or hovered
-	var style := MAP_THEME.get_stylebox(&"normal", &"PauseQuiet") if selected else MAP_THEME.get_stylebox(&"panel", &"TooltipPanel")
+	var style := (
+		_map_theme.get_stylebox(&"normal", &"PauseQuiet")
+		if selected
+		else _map_theme.get_stylebox(&"panel", &"TooltipPanel")
+	)
 	draw_style_box(style, plate_px)
 	var font_size := _name_font_size()
 	var baseline := (plate_px.size.y + MAP_FONT.get_ascent(font_size) - MAP_FONT.get_descent(font_size)) * 0.5

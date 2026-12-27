@@ -4,17 +4,19 @@ extends "res://tests/godot/biome_skill_flow_tests.gd"
 ## 只强制测试实例的采集概率和怪物槽位，世界时间、战斗入场、卡组及胜利结算走正式路径。
 
 ## 此房间的实际可重复采集行为负责决定遭遇标签。
-const PROFILE := preload("res://resources/content/terrain/wood/ancient_tree.tres")
+const PROFILE := "res://resources/content/terrain/wood/ancient_tree.tres"
 ## 地形实例保留倍率接口，检查缩放后的模型没有丢失档位和技能集。
 const TERRAIN := preload("res://resources/interaction/terrain_instance.gd")
 ## 以可重复的首领锁定目标，首领必须来自正式挂载的索引。
-const BOSS := preload("res://resources/monster/biomes/wood/wood/yao_wood_wood_06.tres")
+const BOSS := "res://resources/monster/biomes/wood/wood/yao_wood_wood_06.tres"
+## 按测试实例持有首领原件，验证战斗复制后的数值和引用身份，避免编辑器扫描时提前加载整组技能。
+var _boss: Resource = load(BOSS)
 ## 胜利后按世界仓库的新增记录统计，排除只调用抽取函数却没有世界投放。
 var _drops: Array[Resource] = []
 
 
 func _run() -> void:
-	_main = MAIN.instantiate()
+	_main = (load(MAIN) as PackedScene).instantiate()
 	get_tree().root.add_child(_main)
 	await get_tree().process_frame
 	# 实际完成开局选择，后续世界快照与战斗入口需要已解除暂停。
@@ -41,7 +43,7 @@ func _run() -> void:
 	manager.bestiary.night_weights = manager.bestiary.day_weights
 	# 与真实地形交互共用行为和操作列表，只执行遭遇项，避免混入地形原料掉落。
 	var terrain: RefCounted = TERRAIN.new()
-	terrain.TerrainData = PROFILE.TerrainPool[0].TerrainData
+	terrain.TerrainData = load(PROFILE).TerrainPool[0].TerrainData
 	# 玩家与怪物的实例在场景切换前必须归属于同一 GameplayPort。
 	var port: Node = _main.get_node("Gameplay/GameplayPort")
 	# 正式世界交互协调器负责存档冻结、过场创建和返回地图。
@@ -55,7 +57,7 @@ func _run() -> void:
 	store.LootAdded.connect(_on_drop)
 	await _check_boss(coordinator, port)
 	store.LootAdded.disconnect(_on_drop)
-	_expect(_battle_finished and _drops.size() == BOSS.drop_pool.draw_count, "未完成首领胜利或投放次数不符")
+	_expect(_battle_finished and _drops.size() == _boss.drop_pool.draw_count, "未完成首领胜利或投放次数不符")
 	manager.bestiary = catalog
 	manager.BaseGatheringSpawnChance = chance
 	if _battle_finished:
@@ -72,7 +74,7 @@ func _check_boss(coordinator: Node, port: Node) -> void:
 		return
 	# 检查经过正式倍率入口的实例，不直接读取 BOSS 来判断战斗是否初始化。
 	var foe: Node = battle.monster_manager.active_monsters[0]
-	_expect(foe.BaseData.MonsterName == BOSS.MonsterName and foe.BaseData != BOSS, "进入了错误的怪物组")
+	_expect(foe.BaseData.MonsterName == _boss.MonsterName and foe.BaseData != _boss, "进入了错误的怪物组")
 	_expect(foe.get_node("Sprite2D/ElementCaption").text.contains("首领"), "首领卡面缺少档位")
 	_expect(battle.starting_deck_data == port.GetPlayerSkillCards(), "出战卡组未传入")
 	# 玩家速度 100，首领速度低于玩家。首次预告应为角芽。
@@ -88,8 +90,8 @@ func _check_boss(coordinator: Node, port: Node) -> void:
 		if child is Label and child.visible:
 			titles.append(child.text)
 	_expect(panel.IsPanelOpen() and panel.BuildSnapshot(foe).skills.size() == 4, "首领详情缺招")
-	for i in BOSS.SkillSet.Skills.size():
-		_expect("%d  %s" % [i + 1, BOSS.SkillSet.Skills[i].Skill.CardName] in titles, "未显示首领招式")
+	for i in _boss.SkillSet.Skills.size():
+		_expect("%d  %s" % [i + 1, _boss.SkillSet.Skills[i].Skill.CardName] in titles, "未显示首领招式")
 	_expect(panel._element_label.text.contains("首领"), "详情未显示首领身份")
 	await _capture("bestiary_detail")
 	panel.ClosePanel()
@@ -124,7 +126,7 @@ func _check_boss(coordinator: Node, port: Node) -> void:
 	)
 	_expect(not port.Player.Status.HasStatus(&"wx_spore"), "战后孢毒残留")
 	for item: Resource in _drops:
-		_expect(BOSS.drop_pool.entries.any(func(entry): return entry.drop_item == item), "掉落未命中该首领的物品池")
+		_expect(_boss.drop_pool.entries.any(func(entry): return entry.drop_item == item), "掉落未命中该首领的物品池")
 	_battle_finished = true
 
 
