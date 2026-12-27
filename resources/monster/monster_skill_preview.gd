@@ -11,6 +11,10 @@ var SkillId: StringName = &""
 var DisplayName: String = ""
 ## 技能预览说明，优先使用条目覆盖文本。
 var Description: String = ""
+## 常规行动顺序，仅在全招可见的首条预览填入，留空表示不显示循环栏。
+var NormalOrderText: String = ""
+## 半血后的行动顺序，空串表示没有第二阶段，不根据当前生命推断下一招。
+var DesperateOrderText: String = ""
 ## 技能显示图标，保持来源 CombatSkillData.CardIcon。
 var Icon: Texture2D = null
 ## 技能元素枚举整数，保持 C# ElementType 数值。

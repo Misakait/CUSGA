@@ -1,0 +1,44 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" uid="uid://bsn23eohydwu7" path="res://res/font/Uranus_Pixel_11Px.ttf" id="font"]
+
+[sub_resource type="StyleBoxFlat" id="target"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.15, 0.235, 0.29, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="notes"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+bg_color = Color(0.098, 0.118, 0.184, 1)
+border_width_left = 2
+border_color = Color(0.36, 0.72, 0.67, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxLine" id="rule"]
+color = Color(0.31, 0.32, 0.405, 1)
+thickness = 1
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 18
+HSeparator/constants/separation = 1
+HSeparator/styles/separator = SubResource("rule")
+Label/colors/font_color = Color(1, 0.85, 0.53, 1)
+RichTextLabel/colors/default_color = Color(1, 0.96, 0.85, 1)
+RichTextLabel/constants/line_separation = 3
+RichTextLabel/fonts/normal_font = ExtResource("font")
+SkillTarget/base_type = &"Label"
+SkillTarget/colors/font_color = Color(0.59, 0.89, 0.9, 1)
+SkillTarget/font_sizes/font_size = 16
+SkillTarget/styles/normal = SubResource("target")
+SkillNotes/base_type = &"RichTextLabel"
+SkillNotes/colors/default_color = Color(0.8, 0.84, 0.9, 1)
+SkillNotes/constants/line_separation = 3
+SkillNotes/font_sizes/normal_font_size = 16
+SkillNotes/styles/normal = SubResource("notes")

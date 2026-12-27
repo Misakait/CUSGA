@@ -79,7 +79,7 @@ func _check_boss(coordinator: Node, port: Node) -> void:
 	_expect(battle.starting_deck_data == port.GetPlayerSkillCards(), "出战卡组未传入")
 	# 玩家速度 100，首领速度低于玩家。首次预告应为角芽。
 	var label: Label = foe.get_node("IntentLabel")
-	_expect(label.visible and label.text == "攻击 1", "首招预告 " + label.text)
+	_expect(label.visible and label.text == "攻击 · " + _boss.SkillSet.Skills[0].Skill.CardName, "首招预告 " + label.text)
 	await _capture("bestiary_battle")
 	battle._on_monster_detail_requested(foe)
 	# 整个详情读取期间不允许刷新到另一招。
@@ -87,17 +87,17 @@ func _check_boss(coordinator: Node, port: Node) -> void:
 	# 一招有名称和正文两个标签，招式间另有分隔线。逐个核对可见标题，不能直接数子节点。
 	var titles: Array[String] = []
 	for child: Node in panel._skill_list.get_children():
-		if child is Label and child.visible:
-			titles.append(child.text)
+		if child is PanelContainer and child.visible:
+			titles.append(child.get_node("%NameLabel").text)
 	_expect(panel.IsPanelOpen() and panel.BuildSnapshot(foe).skills.size() == 4, "首领详情缺招")
 	for i in _boss.SkillSet.Skills.size():
-		_expect("%d  %s" % [i + 1, _boss.SkillSet.Skills[i].Skill.CardName] in titles, "未显示首领招式")
+		_expect(_boss.SkillSet.Skills[i].Skill.CardName in titles, "未显示首领招式")
 	_expect(panel._element_label.text.contains("首领"), "详情未显示首领身份")
 	await _capture("bestiary_detail")
 	panel.ClosePanel()
 	foe.Health.CurrentValue = floori(foe.Health.MaxValue / 2.0)
 	battle._refresh_battle_intents()
-	_expect(label.text == "攻击 1", "半血打断了原预告")
+	_expect(label.text == "攻击 · " + _boss.SkillSet.Skills[0].Skill.CardName, "半血打断了原预告")
 	# 结束玩家回合，让怪物按正式行动队列向真实主角出招。
 	var health: Node = port.Player.get_node("Components/HealthComponent")
 	# 角色会同时受到角芽和孢毒的伤害。
@@ -108,7 +108,7 @@ func _check_boss(coordinator: Node, port: Node) -> void:
 		_expect(false, "首领行动后未返回玩家回合")
 		return
 	_expect(health.CurrentValue < before and port.Player.Status.HasStatus(&"wx_spore"), "预告没有兑现为伤害和孢毒")
-	_expect(label.text == "攻击 4", "下一次预告没有进入半血循环")
+	_expect(label.text == "攻击 · " + _boss.SkillSet.Skills[3].Skill.CardName, "下一次预告没有进入半血循环")
 	await _capture("bestiary_phase")
 	# 用正式玩家伤害动作收尾，保留怪物死亡通知和胜利后世界投放。
 	foe.Health.CurrentValue = 1

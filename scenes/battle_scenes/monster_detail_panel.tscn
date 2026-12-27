@@ -3,29 +3,31 @@
 [ext_resource type="Script" uid="uid://djoslswtyrhqt" path="res://scripts/battle_scripts/monster_detail_panel.gd" id="1_script"]
 [ext_resource type="Theme" path="res://res/theme/battle_ui.tres" id="2_theme"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_detail"]
-bg_color = Color(0.0705882, 0.0784314, 0.109804, 0.96)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.552941, 0.462745, 0.286275, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[ext_resource type="StyleBox" path="res://res/battle_ui/description_frame.tres" id="frame"]
+[ext_resource type="StyleBox" path="res://res/battle_ui/vital_track.tres" id="track"]
+[ext_resource type="StyleBox" path="res://res/battle_ui/health_fill.tres" id="health"]
+[ext_resource type="Texture2D" uid="uid://b2p8m4q6kd3et" path="res://res/monstercard/portraits.png" id="portrait_sheet"]
+[ext_resource type="FontFile" uid="uid://bsn23eohydwu7" path="res://res/font/Uranus_Pixel_11Px.ttf" id="font"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_info"]
-bg_color = Color(0.117647, 0.129412, 0.172549, 0.92)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.352941, 0.313726, 0.211765, 0.9)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+bg_color = Color(0.145, 0.153, 0.232, 1)
+border_width_top = 2
+border_color = Color(0.9, 0.71, 0.4, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxLine" id="rule"]
+color = Color(0.31, 0.32, 0.405, 1)
+thickness = 1
+
+[sub_resource type="StyleBoxFlat" id="order"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.088, 0.091, 0.15, 1)
+border_width_left = 3
+border_color = Color(0.86, 0.68, 0.36, 1)
+anti_aliasing = false
 
 [node name="MonsterDetailPanel" type="Control" unique_id=1604705190]
 visible = false
@@ -61,21 +63,22 @@ mouse_filter = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(920, 560)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_detail")
+texture_filter = 1
+theme_override_styles/panel = ExtResource("frame")
 
 [node name="Margin" type="MarginContainer" parent="Center/DetailPanel" unique_id=1890548714]
 layout_mode = 2
-theme_override_constants/margin_left = 26
-theme_override_constants/margin_top = 22
-theme_override_constants/margin_right = 26
-theme_override_constants/margin_bottom = 22
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 15
 
 [node name="Columns" type="HBoxContainer" parent="Center/DetailPanel/Margin" unique_id=1428898926]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 16
 
 [node name="InfoPanel" type="PanelContainer" parent="Center/DetailPanel/Margin/Columns" unique_id=677101959]
-custom_minimum_size = Vector2(280, 0)
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_info")
@@ -83,13 +86,29 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_info")
 [node name="InfoMargin" type="MarginContainer" parent="Center/DetailPanel/Margin/Columns/InfoPanel" unique_id=745449940]
 layout_mode = 2
 theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 18
+theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 18
+theme_override_constants/margin_bottom = 14
 
 [node name="InfoBox" type="VBoxContainer" parent="Center/DetailPanel/Margin/Columns/InfoPanel/InfoMargin" unique_id=525346624]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 7
+
+[node name="PortraitSlot" type="Control" parent="Center/DetailPanel/Margin/Columns/InfoPanel/InfoMargin/InfoBox"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Portrait" type="Sprite2D" parent="Center/DetailPanel/Margin/Columns/InfoPanel/InfoMargin/InfoBox/PortraitSlot"]
+unique_name_in_owner = true
+texture_filter = 1
+position = Vector2(48, 48)
+scale = Vector2(3, 3)
+texture = ExtResource("portrait_sheet")
+hframes = 15
+vframes = 14
+frame = 203
 
 [node name="NameLabel" type="Label" parent="Center/DetailPanel/Margin/Columns/InfoPanel/InfoMargin/InfoBox" unique_id=712886465]
 unique_name_in_owner = true
@@ -98,7 +117,8 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.972549, 0.94902, 0.882353, 1)
 theme_override_font_sizes/font_size = 26
 text = "未知怪物"
-autowrap_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="ElementLabel" type="Label" parent="Center/DetailPanel/Margin/Columns/InfoPanel/InfoMargin/InfoBox" unique_id=1346682383]
 unique_name_in_owner = true
@@ -107,9 +127,12 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.858824, 0.729412, 0.427451, 1)
 theme_override_font_sizes/font_size = 19
 text = "五行: 无"
+horizontal_alignment = 1
 
 [node name="InfoSeparator" type="HSeparator" parent="Center/DetailPanel/Margin/Columns/InfoPanel/InfoMargin/InfoBox" unique_id=626471052]
 layout_mode = 2
+theme_override_constants/separation = 5
+theme_override_styles/separator = SubResource("rule")
 
 [node name="HpTitle" type="Label" parent="Center/DetailPanel/Margin/Columns/InfoPanel/InfoMargin/InfoBox" unique_id=141707480]
 layout_mode = 2
@@ -122,6 +145,8 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_styles/background = ExtResource("track")
+theme_override_styles/fill = ExtResource("health")
 show_percentage = false
 
 [node name="HpValueLabel" type="Label" parent="Center/DetailPanel/Margin/Columns/InfoPanel/InfoMargin/InfoBox" unique_id=1198126125]
@@ -143,7 +168,7 @@ text = "战斗属性"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 6
+theme_override_constants/separation = 7
 
 [node name="SkillColumn" type="VBoxContainer" parent="Center/DetailPanel/Margin/Columns" unique_id=1185206148]
 layout_mode = 2
@@ -166,12 +191,29 @@ vertical_alignment = 1
 
 [node name="CloseButton" type="Button" parent="Center/DetailPanel/Margin/Columns/SkillColumn/Header" unique_id=1445241462]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 44)
+custom_minimum_size = Vector2(82, 36)
 layout_mode = 2
 text = "关闭"
 
 [node name="HeaderSeparator" type="HSeparator" parent="Center/DetailPanel/Margin/Columns/SkillColumn" unique_id=623142975]
 layout_mode = 2
+theme_override_constants/separation = 1
+theme_override_styles/separator = SubResource("rule")
+
+[node name="OrderLabel" type="RichTextLabel" parent="Center/DetailPanel/Margin/Columns/SkillColumn"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+theme_override_colors/default_color = Color(1, 0.956, 0.835, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 18
+theme_override_styles/normal = SubResource("order")
 
 [node name="SkillScroll" type="ScrollContainer" parent="Center/DetailPanel/Margin/Columns/SkillColumn" unique_id=548365683]
 unique_name_in_owner = true
@@ -184,4 +226,4 @@ horizontal_scroll_mode = 0
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 12
+theme_override_constants/separation = 5

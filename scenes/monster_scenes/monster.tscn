@@ -438,9 +438,9 @@ alignment = 1
 script = ExtResource("status_bar_script")
 
 [node name="IntentLabel" type="Label" parent="." unique_id=415239972]
-offset_left = -38.0
+offset_left = -58.0
 offset_top = -139.0
-offset_right = 38.0
+offset_right = 58.0
 offset_bottom = -117.0
 scale = Vector2(1, 1)
 theme_override_colors/font_color = Color(1, 0.93, 0.72, 1)
@@ -454,7 +454,7 @@ mouse_filter = 2
 theme = ExtResource("9_gxwrs")
 theme_override_styles/normal = SubResource("IntentBadge")
 z_index = 2
-tooltip_text = "下一次行动的技能分类"
+tooltip_text = "下一次行动"
 
 [node name="Components" type="Node" parent="." unique_id=1744515292]
 

@@ -175,12 +175,20 @@ func _check_unit(data: Resource, biome: StringName, index: int, manager: Node) -
 	)
 	for i in moves.size():
 		_expect(
-			previews[i].DisplayName == "%d  %s" % [i + 1, moves[i].CardName],
+			previews[i].DisplayName == moves[i].CardName,
 			data.MonsterName + " 招式名"
 		)
-		_expect(previews[i].Description.contains(moves[i].Description), data.MonsterName + " 预览说明")
+		_expect(previews[i].Description == moves[i].Description, data.MonsterName + " 预览说明")
 		_expect(moves[i].Element == data.ElementalProperty, data.MonsterName + " 技能五行")
-	_expect(previews[0].Description.contains("半血后") == (index == 5), data.MonsterName + " 阶段提示")
+	# 每步均应显示对应的技能名，重复出招也要完整保留。
+	var names := PackedStringArray()
+	for slot: int in data.SkillSet.action_order:
+		names.append(moves[slot - 1].CardName)
+	_expect(previews[0].NormalOrderText == " → ".join(names), data.MonsterName + " 循环提示")
+	names.clear()
+	for slot: int in data.SkillSet.desperate_order:
+		names.append(moves[slot - 1].CardName)
+	_expect(previews[0].DesperateOrderText == " → ".join(names), data.MonsterName + " 阶段提示")
 	_hero.Status.ClearAllStatuses()
 	_hero.get_node("Components/HealthComponent").CurrentValue = TEST_HEALTH
 	# 只有预告控制器能消费计划，查看详情不能推进。
@@ -216,12 +224,13 @@ func _execute(
 	foe.SkillComponent.GetSkillPreviews()
 	intents.Refresh([foe], true)
 	# 预告编号与分类必须可见且没有被连续刷新重抽。
+	# 槽位编号保留在失败日志中，画面直接对照锁定技能的名称。
 	var label: Label = foe.get_node("IntentLabel")
 	# 预期类别由技能静态字段指定，不能因为缺少物品牌显示未分类。
 	var category: String = ["未分类", "攻击", "防御", "状态"][move.intent_category]
 	_expect(
-		move.intent_category > 0 and label.text == "%s %d" % [category, number] and _fits(label),
-		move.CardName + " 预告"
+		move.intent_category > 0 and label.text == "%s · %s" % [category, move.CardName] and _fits(label),
+		move.CardName + " 预告槽位 " + str(number)
 	)
 	_expect(intents.Consume(foe) == move, move.CardName + " 实际行动")
 	# 交替结算双方完整回合，孢毒、燃烧、护盾和蓄势都经过真实计时。
