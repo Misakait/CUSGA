@@ -7,11 +7,37 @@ extends McpTestSuite
 const MONSTER_MANAGER: GDScript = preload("res://scripts/battle_scripts/monster_manager.gd")
 ## 生产行动条脚本，位置计算不需要启动战斗状态机。
 const TIMELINE: GDScript = preload("res://scripts/ui_scripts/action_timeline.gd")
+## 使用正式映射检测图集容量和兜底帧，新增怪物时需同步扩充图集。
+const PORTRAITS = preload("res://scripts/card_scripts/monster_portrait_index.gd")
+## 直接读取生产场景的纹理和切片设置，避免仅校验脚本中的数字。
+const MONSTER_CARD_PATH: String = "res://scenes/monster_scenes/monster.tscn"
 
 
 ## 返回编辑器测试入口；返回值：稳定套件名。
 func suite_name() -> String:
 	return "battle_layout_contract"
+
+
+## 验证怪物立绘的像素网格、独立帧及未知资源回退。无参数，无返回值。
+func test_monster_portrait_grid() -> void:
+	# 执行用例才加载场景，避免测试脚本扫描牵连卡面和资源导入。
+	var scene: PackedScene = load(MONSTER_CARD_PATH) as PackedScene
+	# 保持离树，仅检查序列化配置，不启动怪物战斗组件。
+	var card: Node = track(scene.instantiate()) as Node
+	# 帧尺寸取自实际导入的贴图，不能把整张图的尺寸误当作头像尺寸。
+	var portrait: Sprite2D = card.get_node("Sprite2D/Portrait") as Sprite2D
+	assert_eq(portrait.get_rect().size, Vector2(32, 32), "单帧必须为 32×32。")
+	assert_eq(portrait.texture_filter, CanvasItem.TEXTURE_FILTER_NEAREST, "立绘须保持像素边缘。")
+	assert_false((card.get_node("MonsterAttribute") as Control).visible, "属性列表不能遮挡立绘。")
+	assert_eq(portrait.frame, PORTRAITS.frame_for(null), "未绑定资源的样板必须使用通用帧。")
+	# 保留兜底槽，所有正式资源和测试资源均不得重复占格。
+	var used: Dictionary = {PORTRAITS.UNKNOWN_FRAME: true}
+	for key: String in PORTRAITS.BY_ID:
+		# 帧号从零开始，容量由生产精灵的横纵切片共同决定。
+		var frame: int = PORTRAITS.BY_ID[key]
+		assert_true(frame >= 0 and frame < portrait.hframes * portrait.vframes, key + " 立绘超出图集。")
+		assert_false(used.has(frame), key + " 立绘帧冲突。")
+		used[frame] = true
 
 
 ## 立即排布后，即使等待旧入场动画时长也不能把怪物拉回初始原点。

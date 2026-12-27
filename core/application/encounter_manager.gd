@@ -464,6 +464,8 @@ func _scale_monster(
 	day_multiplier: Dictionary
 ) -> Resource:
 	var scaled: Resource = _new_monster_like(source)
+	# 新建的临时资源没有文件路径。保留原始标识，也让已经缩放过的怪物再次复制时仍可识别。
+	scaled.set_meta(MONSTER_DATA_SCRIPT.SOURCE_ID_META, MONSTER_DATA_SCRIPT.source_id(source))
 	# 使用 get/set 读取字段，保证旧 C# MonsterData 与后续 GDScript 实现都能被同一协议写入。
 	scaled.set("MonsterName", source.get("MonsterName"))
 	# 展示档位不参与倍率，旧来源没有此字段时保持默认值。

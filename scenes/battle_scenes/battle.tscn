@@ -106,17 +106,16 @@ metadata/__load_path__ = "res://scenes/skill_card_scenes/Card.tscn"
 script = ExtResource("combat_feedback_profile_script")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eboiy"]
-bg_color = Color(0.6, 0.6, 0.6, 0.8235294)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.3764706, 0.3764706, 0.3764706, 0.8235294)
-border_blend = true
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+bg_color = Color(0.10588, 0.1098, 0.18039, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.81569, 0.66275, 0.37255, 1)
+shadow_color = Color(0.10588, 0.08235, 0.16471, 0.85)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+anti_aliasing = false
 
 [node name="Battle" type="Node2D" unique_id=1622409558]
 script = ExtResource("1_ckntb")
@@ -180,6 +179,7 @@ offset_right = 1192.0
 offset_bottom = 508.0
 tooltip_text = "结束本回合并弃置剩余手牌"
 theme = ExtResource("24_317fs")
+theme_type_variation = &"PrimaryButton"
 theme_override_font_sizes/font_size = 18
 text = "结束回合"
 
@@ -194,6 +194,23 @@ text = "摸牌"
 
 [node name="UI" type="Marker2D" parent="." unique_id=1635819477]
 z_index = 2000
+
+[node name="PlayerAttributePanel" type="Panel" parent="UI" unique_id=1078631529]
+offset_left = 272.0
+offset_top = 410.0
+offset_right = 914.0
+offset_bottom = 526.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eboiy")
+
+[node name="Divider" type="ColorRect" parent="UI/PlayerAttributePanel"]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 16.0
+offset_right = 362.0
+offset_bottom = 98.0
+mouse_filter = 2
+color = Color(0.75, 0.61, 0.4, 0.5)
 
 [node name="HpBar" type="ProgressBar" parent="UI" unique_id=1277872820]
 texture_filter = 1
@@ -278,20 +295,11 @@ theme_override_font_sizes/font_size = 14
 text = "能量"
 vertical_alignment = 1
 
-[node name="PlayerAttributePanel" type="Panel" parent="UI" unique_id=1078631529]
-visible = false
-offset_left = 689.0
-offset_top = 427.0
-offset_right = 1003.0
-offset_bottom = 451.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_eboiy")
-
 [node name="PlayerAttribute" type="VBoxContainer" parent="UI" unique_id=369425618]
-offset_left = 668.0
-offset_top = 434.0
-offset_right = 912.0
-offset_bottom = 520.0
+offset_left = 656.0
+offset_top = 426.0
+offset_right = 900.0
+offset_bottom = 516.0
 mouse_filter = 2
 theme = ExtResource("27_7g460")
 theme_override_constants/separation = 6
@@ -439,7 +447,7 @@ scale_current = Vector2(1.04, 1.04)
 color_player = Color(0.7, 0.86, 0.94, 1)
 color_enemy = Color(0.94, 0.85, 0.72, 1)
 color_active_font = Color(1, 0.9, 0.65, 1)
-color_bg = Color(0.12, 0.16, 0.2, 0.75)
+color_bg = Color(0.10588, 0.1098, 0.18039, 0.92)
 
 [node name="BattleSettingsPanel" type="Control" parent="UI" unique_id=2135076076]
 layout_mode = 3
@@ -510,6 +518,7 @@ script = ExtResource("click_mode_action_bar_script")
 custom_minimum_size = Vector2(110, 36)
 layout_mode = 2
 theme = ExtResource("24_317fs")
+theme_type_variation = &"PrimaryButton"
 theme_override_font_sizes/font_size = 16
 text = "确定"
 

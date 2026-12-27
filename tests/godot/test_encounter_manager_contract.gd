@@ -13,6 +13,8 @@ const STARTING_STATS_SCRIPT: GDScript = preload("res://resources/stats/starting_
 const TERRAIN_STORE_SCRIPT: GDScript = preload("res://core/map/room_terrain_store.gd")
 ## 迁移后的怪物数据 GDScript 载体（C# 全局类 MonsterData 已随物理退役删除）。
 const MONSTER_DATA_SCRIPT: GDScript = preload("res://resources/monster/monster_data.gd")
+## 用真实卡面入口核对遭遇属性副本，避免只有独立战斗能读到原图。
+const PORTRAITS = preload("res://scripts/card_scripts/monster_portrait_index.gd")
 
 ## 固定随机种子，让概率分支在聚焦测试中保持可复现。
 const RANDOM_SEED: int = 1234
@@ -304,6 +306,10 @@ func test_monster_scaling_matches_legacy_scaler() -> void:
 		if gdscript_scaled.size() == 1:
 			var gdscript_copy: Resource = gdscript_scaled[0]
 			assert_true(gdscript_copy != gdscript_monster, "GDScript 怪物数据缩放必须返回新副本。")
+			# 复制后的资源没有原文件路径，显示名变化也不能影响立绘归属。
+			assert_true(PORTRAITS.frame_for(gdscript_monster) != PORTRAITS.UNKNOWN_FRAME, "测试怪物必须有独立立绘。")
+			assert_eq(PORTRAITS.frame_for(gdscript_copy), PORTRAITS.frame_for(gdscript_monster), "遭遇副本必须保留源立绘。")
+			assert_false(gdscript_monster.has_meta(MONSTER_DATA_SCRIPT.SOURCE_ID_META), "原始资源不能被写入副本元数据。")
 			assert_eq(
 				gdscript_copy.get_script().resource_path,
 				"res://resources/monster/monster_data.gd",

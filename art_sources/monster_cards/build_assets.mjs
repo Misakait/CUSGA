@@ -11,21 +11,28 @@ const step = (x,y,w,h,c) => path(`M${x+3} ${y}H${x+w-3}V${y+2}H${x+w-1}V${y+4}H$
 const svg = (w,h,s) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">\n${s}\n</svg>\n`;
 
 function front(key) {
+  // 五行键只选颜色，立绘由 Godot 独立绑定，换怪时无需复制卡框。
   const p=palettes[key];
+  // 100×140 的切角外轮廓和阴影匹配场景的点击矩形。
   let s=step(1,3,98,137,'#38333b')+step(0,0,100,137,p.ink)
     +step(2,2,96,133,p.shade)+step(3,3,94,129,p.main);
   s+=rect(7,3,86,2,p.light)+rect(3,7,2,119,p.light)+rect(7,130,86,2,p.ink);
   // 顶部名称、五行条和五行属性列表只承载动态信息，不预留插画区域。
-  s+=step(7,7,86,19,p.paper)+rect(12,24,76,1,p.light);
-  s+=step(7,29,86,13,p.light)+step(73,30,18,11,p.main);
-  s+=step(7,45,86,83,p.paper);
+  // 名称使用深色底，动态信息只保留首尾两条，立绘由中央透明精灵覆盖。
+  s+=step(6,6,88,20,'#242538')+rect(10,25,80,1,p.shade);
+  s+=rect(8,14,2,4,p.main)+rect(90,14,2,4,p.main);
   // 五条等高信息行用浅底色区分，数值列留足空间以容纳三位以上数字。
-  for(let i=0;i<5;i++) {
-    const y=47+i*16;
-    s+=rect(10,y,80,14,i%2===0 ? p.paper : p.light);
-    if(i<4) s+=rect(13,y+14,74,1,p.light);
-  }
-  s+=rect(9,132,4,2,p.light)+rect(87,132,4,2,p.light);
+  // 五维表在详情里查看。原表位置铺浅色天光、远山与台座，给深色像素剪影留对比。
+  s+=step(6,26,88,88,p.ink)+rect(8,28,84,84,p.light);
+  s+=rect(8,48,84,49,p.paper);
+  s+=path('M8 44H16V41H24V38H32V41H37V44H43V48H8ZM62 48V44H68V41H81V38H92V48Z',p.paper);
+  s+=path('M8 75H13V70H17V66H21V73H25V79H32V83H55V79H64V73H69V66H74V60H80V67H84V71H92V112H8Z',p.light);
+  s+=path('M8 90H16V87H24V94H32V97H76V92H84V88H92V112H8Z',p.main);
+  s+=rect(10,96,9,2,p.light)+rect(81,99,7,2,p.light)+rect(14,105,8,2,p.light);
+  s+=path('M21 104H28V102H72V104H79V107H72V109H28V107H21Z',p.shade);
+  s+=step(7,115,86,16,p.paper)+rect(70,116,20,14,p.main);
+  s+=path('M11 122H13V120H15V122H17V124H15V126H13V124H11Z',p.shade);
+  s+=rect(53,122,11,2,p.light)+rect(65,121,2,4,p.shade);
   return svg(100,140,s);
 }
 const icons={
