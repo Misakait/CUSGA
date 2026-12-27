@@ -283,8 +283,8 @@ func test_order_and_skill_explanations_are_independent() -> void:
 	panel.call("ShowMonster", monster)
 	# 循环固定在列表外，第一条技能不得重复出招说明。
 	var order: RichTextLabel = panel.get_node("%OrderLabel")
-	assert_true(order.get_parsed_text().contains("泡影步 → 沸刃 → 泡影步"), "常规循环应保留重复步骤。")
-	assert_true(order.get_parsed_text().contains("半血循环   沸刃 → 泡影步"), "半血变招条件和顺序不可缺失。")
+	assert_false(order.visible, "即使两阶段都有出招顺序，默认详情也不应显示循环栏。")
+	assert_eq(order.text, "", "隐藏时不能保留常规或半血循环文案。")
 	# 列表第一项只显示技能名、正文和注解。
 	var first: Node = panel.get_node("%SkillList").get_child(0)
 	assert_false(first.has_node("Content/Header/NumberLabel"), "技能名前不应再显示序号。")
@@ -293,6 +293,16 @@ func test_order_and_skill_explanations_are_independent() -> void:
 	assert_eq(first.get_node("%DescriptionLabel").get_parsed_text(), "获得 57护盾  → 获得 武势", "只显示实际步骤。")
 	assert_eq(first.get_node("%NotesLabel").get_parsed_text(), "护盾  下回合开始时消失\n武势  物攻+60，持续 2 回合", "状态按条分行。")
 	assert_eq(panel.get_node("%SkillList").get_child(2).get_node("%DescriptionLabel").get_parsed_text(), "物理威力 51 × 2 段", "多段不能显示为总伤害。")
+	# 在同一实例上先查看调试信息再恢复默认显示，验证切换目标时不会遗留上一组顺序。
+	panel.set("show_action_order", true)
+	panel.call("ShowMonster", monster)
+	assert_true(order.get_parsed_text().contains("泡影步 → 沸刃 → 泡影步"), "常规循环应保留重复步骤。")
+	assert_true(order.get_parsed_text().contains("半血循环   沸刃 → 泡影步"), "半血变招条件和顺序不可缺失。")
+	panel.set("show_action_order", false)
+	panel.call("ShowMonster", monster)
+	assert_false(order.visible, "复用面板时不保留循环栏。")
+	assert_eq(order.text, "", "复用面板时应清空两阶段顺序。")
+	panel.set("show_action_order", true)
 	second.set("VisibleInPreview", false)
 	panel.call("ShowMonster", monster)
 	assert_false(order.visible, "隐藏技能后必须清空原循环。")

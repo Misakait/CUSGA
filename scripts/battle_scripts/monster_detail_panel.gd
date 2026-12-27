@@ -45,6 +45,9 @@ const ATTRIBUTE_TYPES: Array = [0, 2, 1, 3, 4]
 ## 与 `ATTRIBUTE_TYPES` 一一对应的中文标签。
 const ATTRIBUTE_LABELS: Array = ["物攻", "法强", "物抗", "法抗", "速度"]
 
+## 是否展示整套出招顺序。默认关闭，玩家只看到技能说明和头顶的下一招。运行时修改在下次打开详情时生效。
+@export var show_action_order: bool = false
+
 ## 遮罩层；点击空白处关闭面板，同时拦截穿透到战斗卡牌。
 @onready var _dimmer: ColorRect = %Dimmer
 ## 怪物卡片的原始像素帧，只修改当前面板实例的帧号。
@@ -404,8 +407,9 @@ func _rebuild_skill_entries(skills: Variant) -> void:
 
 ## 参数 normal、half 为预览给出的两个阶段顺序。只显示已配置的阶段，不推进战斗计划，无返回值。
 func _show_order(normal: String, half: String) -> void:
-	_order_label.visible = not normal.is_empty()
-	if normal.is_empty():
+	# 隐藏整个控件，让纵向容器把两阶段的空间和间距都还给技能列表。
+	_order_label.visible = show_action_order and not normal.is_empty()
+	if not _order_label.visible:
 		_order_label.text = ""
 		return
 	# 招式名来自配置，当作纯文本处理，防止方括号触发富文本标签。
