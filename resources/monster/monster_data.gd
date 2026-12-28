@@ -6,6 +6,9 @@ extends Resource
 ## 掉落池与技能集合分离；每个数据资源默认创建自己的空池，方便在检查器中独立配置。
 ## 启用工具模式使默认池在编辑器中也能创建和保存，而不只是运行游戏时出现。
 
+## 仅在遭遇副本上保存源文件标识，避免临时资源的空路径丢失身份或污染原始配置。
+const SOURCE_ID_META: StringName = &"monster_source_id"
+
 ## 怪物在 UI 中显示的名称。
 @export var MonsterName: String = "未知怪物"
 
@@ -43,3 +46,10 @@ var rank_label: String:
 				return "首领"
 			_:
 				return ""
+
+
+## 获取怪物来源。参数 data 可为原始资源或遭遇副本，返回无扩展名的文件标识，缺失时返回空串。
+static func source_id(data: Resource) -> String:
+	if data == null:
+		return ""
+	return String(data.get_meta(SOURCE_ID_META, data.resource_path.get_file().get_basename()))

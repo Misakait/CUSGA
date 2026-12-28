@@ -225,10 +225,7 @@ func _refresh_ui() -> void:
 
 			var style = StyleBoxFlat.new()
 			style.bg_color = color_bg
-			style.corner_radius_top_left = 5
-			style.corner_radius_top_right = 5
-			style.corner_radius_bottom_right = 5
-			style.corner_radius_bottom_left = 5
+			style.anti_aliasing = false
 			matched_label.add_theme_stylebox_override("normal", style)
 
 			# 新节点从下方滑入
@@ -249,6 +246,8 @@ func _refresh_ui() -> void:
 		var slot_style: StyleBoxFlat = matched_label.get_theme_stylebox("normal").duplicate() as StyleBoxFlat
 		slot_style.bg_color = color_bg
 		slot_style.set_border_width_all(1)
+		# 当前行动者在队列重排时会改变，复用的槽位必须同时复位强调色条。
+		slot_style.border_width_left = 5 if is_current_slot else 1
 		slot_style.border_color = Color("c6a76e") if is_current_slot else Color("40505b")
 		matched_label.add_theme_stylebox_override("normal", slot_style)
 

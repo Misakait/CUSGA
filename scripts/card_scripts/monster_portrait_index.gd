@@ -1,0 +1,228 @@
+## 怪物立绘图集的帧索引。用资源文件标识定位，改中文显示名不会打乱图集。
+## 每行从左到右排列，已发布的编号保持稳定，新增立绘只占用空位。
+extends RefCounted
+
+## 通过数据层读取来源标识，保证独立战斗场景和经过遭遇倍率计算的副本使用同一帧。
+const MONSTER_DATA = preload("res://resources/monster/monster_data.gd")
+
+## 第 204 格为兜帽幻影，专供空资源、场景内嵌样板及未收录怪物使用。
+const UNKNOWN_FRAME: int = 203
+
+## 键为不含扩展名的资源文件名，值是从零开始的帧号。图集每帧 32×32 像素。
+const BY_ID: Dictionary = {
+	# 木境
+	"yao_wood_earth_01": 0, # 苔背蜗
+	"yao_wood_earth_02": 1, # 夜穴鼹
+	"yao_wood_earth_03": 2, # 花泥偶
+	"yao_wood_earth_04": 3, # 背篓山猪
+	"yao_wood_earth_05": 4, # 护林石狻
+	"yao_wood_earth_06": 5, # 树海驮山龟
+	"yao_wood_fire_01": 6, # 火尾松鼠
+	"yao_wood_fire_02": 7, # 沼灯虫
+	"yao_wood_fire_03": 8, # 燎毛野鸡
+	"yao_wood_fire_04": 9, # 温巢赤蚁
+	"yao_wood_fire_05": 10, # 焚香花妖
+	"yao_wood_fire_06": 11, # 赤羽山魈
+	"yao_wood_metal_01": 12, # 铜喙啄木鸟
+	"yao_wood_metal_02": 13, # 银翅刀蛾
+	"yao_wood_metal_03": 14, # 剪叶甲
+	"yao_wood_metal_04": 15, # 拾钉猿
+	"yao_wood_metal_05": 16, # 竹刃巡山客
+	"yao_wood_metal_06": 17, # 百铃白虎
+	"yao_wood_water_01": 18, # 露珠雀
+	"yao_wood_water_02": 19, # 潭镜狸
+	"yao_wood_water_03": 20, # 竹筒鳅
+	"yao_wood_water_04": 21, # 苔泉蟾
+	"yao_wood_water_05": 22, # 雾纱水母
+	"yao_wood_water_06": 23, # 眠湖白螭
+	"yao_wood_wood_01": 24, # 衔枝兔
+	"yao_wood_wood_02": 25, # 灯笼菌
+	"yao_wood_wood_03": 26, # 青箬螳
+	"yao_wood_wood_04": 27, # 树窟獾
+	"yao_wood_wood_05": 28, # 采蜜藤姬
+	"yao_wood_wood_06": 29, # 千枝鹿母
+	# 土境
+	"yao_earth_earth_01": 30, # 响沙蜥
+	"yao_earth_earth_02": 31, # 空心陶童
+	"yao_earth_earth_03": 32, # 化石盾螯
+	"yao_earth_earth_04": 33, # 陨坑拳怪
+	"yao_earth_earth_05": 34, # 岩盐巫祝
+	"yao_earth_earth_06": 35, # 地髓夔牛
+	"yao_earth_fire_01": 36, # 打火鼬
+	"yao_earth_fire_02": 37, # 鬼磷蜈蚣
+	"yao_earth_fire_03": 38, # 陶炉守卒
+	"yao_earth_fire_04": 39, # 炭脉幽灵
+	"yao_earth_fire_05": 40, # 陨铁爆岩羊
+	"yao_earth_fire_06": 41, # 地炉三足乌
+	"yao_earth_metal_01": 42, # 削岩鼩
+	"yao_earth_metal_02": 43, # 寻矿罗盘
+	"yao_earth_metal_03": 44, # 裂弓兵俑
+	"yao_earth_metal_04": 45, # 铁碗穿山甲
+	"yao_earth_metal_05": 46, # 白骨铜判
+	"yao_earth_metal_06": 47, # 陨锋狮王
+	"yao_earth_water_01": 48, # 盐泪螺
+	"yao_earth_water_02": 49, # 井底水猴
+	"yao_earth_water_03": 50, # 溶洞滴灵
+	"yao_earth_water_04": 51, # 石缝刀鳗
+	"yao_earth_water_05": 52, # 黑泉引路人
+	"yao_earth_water_06": 53, # 枯河蛟骨
+	"yao_earth_wood_01": 54, # 砂瓶草
+	"yao_earth_wood_02": 55, # 食煤藤
+	"yao_earth_wood_03": 56, # 断脊荆
+	"yao_earth_wood_04": 57, # 石榴魅
+	"yao_earth_wood_05": 58, # 穴居桑蚕
+	"yao_earth_wood_06": 59, # 地脉盘根
+	# 水境
+	"yao_water_earth_01": 60, # 珍珠沙蚤
+	"yao_water_earth_02": 61, # 淤泥傩面
+	"yao_water_earth_03": 62, # 冰砾海豹
+	"yao_water_earth_04": 63, # 沉锚寄居蟹
+	"yao_water_earth_05": 64, # 砾滩镇潮犬
+	"yao_water_earth_06": 65, # 海眼镇碑
+	"yao_water_fire_01": 66, # 烫鳍鲤
+	"yao_water_fire_02": 67, # 红灯水鬼
+	"yao_water_fire_03": 68, # 珊瑚火蟹
+	"yao_water_fire_04": 69, # 赤潮浮灵
+	"yao_water_fire_05": 70, # 沸甲统领
+	"yao_water_fire_06": 71, # 琉焰海凰
+	"yao_water_metal_01": 72, # 银钩小鲨
+	"yao_water_metal_02": 73, # 沉船铜钟
+	"yao_water_metal_03": 74, # 螺旋角鲸
+	"yao_water_metal_04": 75, # 浮银剑灵
+	"yao_water_metal_05": 76, # 锁江链使
+	"yao_water_metal_06": 77, # 斩潮鲸骑
+	"yao_water_water_01": 78, # 碎浪飞鱼
+	"yao_water_water_02": 79, # 沉灯鮟鱇
+	"yao_water_water_03": 80, # 环礁歌姬
+	"yao_water_water_04": 81, # 浮冰剑鲸
+	"yao_water_water_05": 82, # 峡渊缚船鬼
+	"yao_water_water_06": 83, # 沧渊潮后
+	"yao_water_wood_01": 84, # 漂叶狸
+	"yao_water_wood_02": 85, # 灯藻魇
+	"yao_water_wood_03": 86, # 织潮水葵
+	"yao_water_wood_04": 87, # 礁心树蛙
+	"yao_water_wood_05": 88, # 寄蚌海莲
+	"yao_water_wood_06": 89, # 沉舟木龙
+	# 火境
+	"yao_fire_earth_01": 90, # 熔灰貂
+	"yao_fire_earth_02": 91, # 焦土纸人
+	"yao_fire_earth_03": 92, # 玄武岩犀
+	"yao_fire_earth_04": 93, # 硫穴石鬼
+	"yao_fire_earth_05": 94, # 赤岭战俑
+	"yao_fire_earth_06": 95, # 火山负岳猿
+	"yao_fire_fire_01": 96, # 爆竹蜥
+	"yao_fire_fire_02": 97, # 灰烬引魂灯
+	"yao_fire_fire_03": 98, # 刀背熔螳
+	"yao_fire_fire_04": 99, # 赤晶卵
+	"yao_fire_fire_05": 100, # 五炬傩师
+	"yao_fire_fire_06": 101, # 赤霄炉君
+	"yao_fire_metal_01": 102, # 飞溅铁屑
+	"yao_fire_metal_02": 103, # 黑曜裁衣鬼
+	"yao_fire_metal_03": 104, # 焊甲熔卫
+	"yao_fire_metal_04": 105, # 锯背炎狼
+	"yao_fire_metal_05": 106, # 锻日刀姬
+	"yao_fire_metal_06": 107, # 万刃熔狱
+	"yao_fire_water_01": 108, # 沸泉狸
+	"yao_fire_water_02": 109, # 冷焰魈
+	"yao_fire_water_03": 110, # 熔窟冰蚕
+	"yao_fire_water_04": 111, # 硫海刀客
+	"yao_fire_water_05": 112, # 蒸山雾鲸
+	"yao_fire_water_06": 113, # 冰心烛龙
+	"yao_fire_wood_01": 114, # 爆荚鼠
+	"yao_fire_wood_02": 115, # 灰伞鬼
+	"yao_fire_wood_03": 116, # 焦竹将
+	"yao_fire_wood_04": 117, # 焰衣木傀
+	"yao_fire_wood_05": 118, # 熔谷蔷薇
+	"yao_fire_wood_06": 119, # 烬中梧皇
+	# 金境
+	"yao_gold_earth_01": 120, # 吞砂貘
+	"yao_gold_earth_02": 121, # 磁洞蠕虫
+	"yao_gold_earth_03": 122, # 铸模泥将
+	"yao_gold_earth_04": 123, # 银砂漏
+	"yao_gold_earth_05": 124, # 矿道闸灵
+	"yao_gold_earth_06": 125, # 九垒金城
+	"yao_gold_fire_01": 126, # 走火铜雀
+	"yao_gold_fire_02": 127, # 电弧灯蛾
+	"yao_gold_fire_03": 128, # 炉渣猎犬
+	"yao_gold_fire_04": 129, # 红铜熔像
+	"yao_gold_fire_05": 130, # 龙膛炮匠
+	"yao_gold_fire_06": 131, # 吞日天炉
+	"yao_gold_metal_01": 132, # 发条猎隼
+	"yao_gold_metal_02": 133, # 银镜游侠
+	"yao_gold_metal_03": 134, # 磁轨盾兵
+	"yao_gold_metal_04": 135, # 金砂傀儡师
+	"yao_gold_metal_05": 136, # 铁岭刑官
+	"yao_gold_metal_06": 137, # 天工剑冢
+	"yao_gold_water_01": 138, # 银滴隼
+	"yao_gold_water_02": 139, # 洗矿鲵
+	"yao_gold_water_03": 140, # 液镜水偶
+	"yao_gold_water_04": 141, # 齿港剑鲛
+	"yao_gold_water_05": 142, # 汞河夜叉
+	"yao_gold_water_06": 143, # 天河漏刻
+	"yao_gold_wood_01": 144, # 铜皮榛鼬
+	"yao_gold_wood_02": 145, # 铁锈孢子
+	"yao_gold_wood_03": 146, # 磁藤捕手
+	"yao_gold_wood_04": 147, # 齿轮枯树
+	"yao_gold_wood_05": 148, # 金丝菟萝
+	"yao_gold_wood_06": 149, # 万机神木
+	# 原有生态怪物
+	"anvil_cuihuotiewei": 150, # 淬火铁卫
+	"anvil_duantiezhano": 151, # 锻铁战偶
+	"anvil_rongduanmobing": 152, # 熔锻魔兵
+	"berrybush_ducongyao": 153, # 毒丛妖
+	"berrybush_mantengdushou": 154, # 蔓藤毒兽
+	"berrybush_yeguoshou": 155, # 野果兽
+	"fertileland_dimaiyao": 156, # 地脉芽妖
+	"fertileland_nizhaogenxuguai": 157, # 泥沼根须怪
+	"fertileland_wotuyinmo": 158, # 沃土蚓魔
+	"fishingspot_shenshuijuao": 159, # 深水巨螯
+	"fishingspot_shenyuanyumo": 160, # 深渊鱼魔
+	"fishingspot_shiyuyao": 161, # 噬鱼妖
+	"golddeposit_jingjinyanguai": 162, # 晶金岩怪
+	"golddeposit_liujinhuanshou": 163, # 鎏金幻兽
+	"golddeposit_suijingshoucaishou": 164, # 碎金守财兽
+	"iceberg_binglenghanshou": 165, # 冰棱寒兽
+	"iceberg_dongjingmoxiang": 166, # 冻晶魔像
+	"iceberg_hanshuangbingpo": 167, # 寒霜冰魄
+	"irondeposit_heitiezhanshou": 168, # 黑铁战兽
+	"irondeposit_kuangtiekuilai": 169, # 矿铁傀儡
+	"irondeposit_tielinmo": 170, # 铁鳞魔
+	"lake_bibolinggui": 171, # 碧波灵龟
+	"lake_hudiyouying": 172, # 湖底幽影
+	"lake_huxinshuiyan": 173, # 湖心水魇
+	"lavalake_chiyanrongshou": 174, # 赤焰熔兽
+	"lavalake_ronghuoyanxi": 175, # 熔火岩蜥
+	"lavalake_yanliumohun": 176, # 炎流魔魂
+	"merchant_heishihuwei": 177, # 黑市护卫
+	"merchant_heixinyongbing": 178, # 黑心佣兵
+	"merchant_youdangdaofei": 179, # 游荡盗匪
+	# 原有生态怪物与独立测试样本
+	"river_hezhaoshuiguai": 180, # 河沼水怪
+	"river_jiliuyoujiao": 181, # 激流游蛟
+	"river_zhulangshuiling": 182, # 逐浪水灵
+	"rockwall_lieyanjuling": 183, # 裂岩巨灵
+	"rockwall_shijiashouwei": 184, # 石甲守卫
+	"rockwall_yankeshou": 185, # 岩壳兽
+	"sandpile_huangmoshaxingshou": 186, # 荒漠沙行兽
+	"sandpile_huangshayanyinshou": 187, # 黄沙岩隐兽
+	"sandpile_liushashaxie": 188, # 流沙沙蝎
+	"snowpile_hanshuangxueguai": 189, # 寒霜雪怪
+	"snowpile_linfengxueyao": 190, # 凛风雪妖
+	"snowpile_xueyuanxuerongshou": 191, # 雪原雪绒兽
+	"test_monster_1": 192, # 测试怪物1
+	"test_monster_2": 193, # 怪物2
+	"treasurechest_cangbaoxieling": 194, # 藏宝邪灵
+	"treasurechest_mibaoshiying": 195, # 秘宝噬影
+	"treasurechest_shouxianghuanling": 196, # 守箱幻灵
+	"tree_gulinshuren": 197, # 古林树人
+	"tree_kumujing": 198, # 枯木精
+	"tree_shutengmo": 199, # 树藤魔
+	"undergroundlake_anyuan_shuiling": 200, # 暗渊水灵
+	"undergroundlake_didi_youlinshou": 201, # 地底幽鳞兽
+	"undergroundlake_xueju_shuixi": 202, # 穴居水蜥
+}
+
+
+## 按怪物资源查找帧号。参数 data 允许为空，返回图集帧号或通用幻影帧号。
+static func frame_for(data: Resource) -> int:
+	return int(BY_ID.get(MONSTER_DATA.source_id(data), UNKNOWN_FRAME))

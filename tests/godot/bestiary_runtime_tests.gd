@@ -3,9 +3,9 @@ extends Node
 ## 独立场景检查五境采集、技能预告、半血换招、状态结算与掉落。禁写存档，不启动正式探索。
 
 ## 测试读取真正挂在主场景上的遭遇资源，避免生成配置未绑定仍然过关。
-const MAIN := preload("res://scenes/Main.tscn")
+const MAIN := "res://scenes/Main.tscn"
 ## 使用玩家实例受击，覆盖人物属性、防御、状态与生命组件。
-const PLAYER := preload("res://scenes/player_scenes/player.tscn")
+const PLAYER := "res://scenes/player_scenes/player.tscn"
 ## 每种怪物都要通过实际场景完成初始化和预览。
 const MONSTER := preload("res://scenes/monster_scenes/monster.tscn")
 ## 使用实际施法入口，避免重新实现选目标和伤害公式。
@@ -54,13 +54,13 @@ func _ready() -> void:
 func _run() -> void:
 	get_node("/root/SaveManager").begin_run_write_hold()
 	# 主场景不入树，不订阅新一局的自动保存。
-	var main: Node = MAIN.instantiate()
+	var main: Node = (load(MAIN) as PackedScene).instantiate()
 	# 只从场景的真实节点取池和概率。
 	var manager: Node = main.get_node("Gameplay/EncounterManager")
 	_expect(manager.GatheringRules.size() == 15 and manager.bestiary != null, "原始规则或扩展池未绑定")
 	_expect(is_equal_approx(manager.BaseGatheringSpawnChance, 0.04), "白天基础率")
 	_expect(is_equal_approx(manager.NightChanceMultiplier, 3.0), "夜晚倍率")
-	_hero = PLAYER.instantiate()
+	_hero = (load(PLAYER) as PackedScene).instantiate()
 	add_child(_hero)
 	# 减益会令属性组件同步生命上限，只改生命组件会在中途被还原为 1000。
 	var target_stats: Resource = _hero.Attributes.InitialData.duplicate()
@@ -175,12 +175,20 @@ func _check_unit(data: Resource, biome: StringName, index: int, manager: Node) -
 	)
 	for i in moves.size():
 		_expect(
-			previews[i].DisplayName == "%d  %s" % [i + 1, moves[i].CardName],
+			previews[i].DisplayName == moves[i].CardName,
 			data.MonsterName + " 招式名"
 		)
-		_expect(previews[i].Description.contains(moves[i].Description), data.MonsterName + " 预览说明")
+		_expect(previews[i].Description == moves[i].Description, data.MonsterName + " 预览说明")
 		_expect(moves[i].Element == data.ElementalProperty, data.MonsterName + " 技能五行")
-	_expect(previews[0].Description.contains("半血后") == (index == 5), data.MonsterName + " 阶段提示")
+	# 每步均应显示对应的技能名，重复出招也要完整保留。
+	var names := PackedStringArray()
+	for slot: int in data.SkillSet.action_order:
+		names.append(moves[slot - 1].CardName)
+	_expect(previews[0].NormalOrderText == " → ".join(names), data.MonsterName + " 循环提示")
+	names.clear()
+	for slot: int in data.SkillSet.desperate_order:
+		names.append(moves[slot - 1].CardName)
+	_expect(previews[0].DesperateOrderText == " → ".join(names), data.MonsterName + " 阶段提示")
 	_hero.Status.ClearAllStatuses()
 	_hero.get_node("Components/HealthComponent").CurrentValue = TEST_HEALTH
 	# 只有预告控制器能消费计划，查看详情不能推进。
@@ -216,12 +224,13 @@ func _execute(
 	foe.SkillComponent.GetSkillPreviews()
 	intents.Refresh([foe], true)
 	# 预告编号与分类必须可见且没有被连续刷新重抽。
+	# 槽位编号保留在失败日志中，画面直接对照锁定技能的名称。
 	var label: Label = foe.get_node("IntentLabel")
 	# 预期类别由技能静态字段指定，不能因为缺少物品牌显示未分类。
 	var category: String = ["未分类", "攻击", "防御", "状态"][move.intent_category]
 	_expect(
-		move.intent_category > 0 and label.text == "%s %d" % [category, number] and _fits(label),
-		move.CardName + " 预告"
+		move.intent_category > 0 and label.text == "%s · %s" % [category, move.CardName] and _fits(label),
+		move.CardName + " 预告槽位 " + str(number)
 	)
 	_expect(intents.Consume(foe) == move, move.CardName + " 实际行动")
 	# 交替结算双方完整回合，孢毒、燃烧、护盾和蓄势都经过真实计时。

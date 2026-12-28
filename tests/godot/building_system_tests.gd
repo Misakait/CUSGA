@@ -16,9 +16,9 @@ const HEALTH: GDScript = preload("res://entities/components/health_component.gd"
 ## 生产合成服务。
 const CRAFTING: GDScript = preload("res://core/crafting/crafting_service.gd")
 ## 实际篝火资产。
-const CAMPFIRE: Resource = preload("res://items/environment/campfire.tres")
+const CAMPFIRE := "res://items/environment/campfire.tres"
 ## 实际篝火配方。
-const RECIPE: Resource = preload("res://resources/recipe/res/campfire_recipe.tres")
+const RECIPE := "res://resources/recipe/res/campfire_recipe.tres"
 ## 真实背包及槽位场景，用于验证菜单入口与拖拽互斥。
 const INVENTORY_UI: PackedScene = preload("res://scenes/inventory/inventory_ui.tscn")
 ## 真实长按控制器，确保拆除复用已有圆环与 Tween 生命周期。
@@ -27,6 +27,10 @@ const HOLD: GDScript = preload("res://core/gameflow/world_hold_interaction_contr
 const INDICATOR: GDScript = preload("res://core/ui/hud/world_hold_progress_indicator.gd")
 ## 测试场景的可建地面。
 const BOUNDS: Rect2 = Rect2(0, 0, 1280, 720)
+## 仅在测试场景实例化时获取建筑牌，配方和物品计数需要按同一资源身份比对。
+var _campfire: Resource = load(CAMPFIRE)
+## 该测试实例共享一份只读配方，检查器扫描脚本时不提前加载或重存配方文件。
+var _recipe: Resource = load(RECIPE)
 ## 汇总失败原因，最后统一输出。
 var _failures: Array[String] = []
 ## 已执行断言数，用于结果报告。
@@ -175,26 +179,26 @@ func _test_recipe_and_crafting() -> void:
 	var crafting: RefCounted = CRAFTING.new()
 	# 实际配方材料列表，顺序对应树枝与火。
 	# 生产配方只消耗一根树枝，火仅作无关物品的对照，不能读取不存在的第二项。
-	var inputs: Array = RECIPE.get("Inputs")
+	var inputs: Array = _recipe.get("Inputs")
 	_check(inputs.size() == 1 and inputs[0].Amount == 1, "篝火应只需一根树枝")
 	# 配方引用的生产树枝资源，保留库存要求的资源身份。
 	var branch: Resource = inputs[0].get("RequiredItem")
 	# 配方引用的火资源，验证失败时不得消耗。
 	var fire: Resource = load("res://items/element/fire.tres")
 	inventory.call("AddItem", fire, 1)
-	_check(not crafting.call("TryCraft", inventory, RECIPE, 1), "没有树枝必须拒绝合成")
+	_check(not crafting.call("TryCraft", inventory, _recipe, 1), "没有树枝必须拒绝合成")
 	_check(inventory.call("ItemCnt", fire) == 1, "失败合成不得消耗火")
 	inventory.call("AddItem", branch, 1)
-	_check(crafting.call("TryCraft", inventory, RECIPE, 1), "一根树枝必须合成成功")
-	_check(inventory.call("ItemCnt", CAMPFIRE) == 1, "配方必须产出一张可放置的篝火")
+	_check(crafting.call("TryCraft", inventory, _recipe, 1), "一根树枝必须合成成功")
+	_check(inventory.call("ItemCnt", _campfire) == 1, "配方必须产出一张可放置的篝火")
 	_check(inventory.call("ItemCnt", branch) == 0 and inventory.call("ItemCnt", fire) == 1,
 		"成功合成只扣树枝，火保持不变")
-	_check(CAMPFIRE.call("IsBuildingCard"), "篝火资产必须符合建筑数据协议")
+	_check(_campfire.call("IsBuildingCard"), "篝火资产必须符合建筑数据协议")
 	# 不挂树的角色场景也必须携带生产配方，避免仅测试孤立资产。
 	var player: Node = (load("res://scenes/player_scenes/player.tscn") as PackedScene).instantiate()
 	# 角色场景实际配置的配方书，用于确认功能入口已接线。
 	var book: Resource = player.get_node("Components/CraftingComponent").get("RecipeBook")
-	_check((book.get("Recipes") as Array).has(RECIPE), "角色配方书必须注册篝火配方")
+	_check((book.get("Recipes") as Array).has(_recipe), "角色配方书必须注册篝火配方")
 	player.free()
 	inventory.free()
 
@@ -207,24 +211,24 @@ func _test_placement_and_room_state() -> void:
 	var service: RefCounted = SERVICE.new()
 	# 当前测试独立的房间建筑仓库。
 	var store: Node = STORE.new()
-	inventory.call("AddItem", CAMPFIRE, 3)
+	inventory.call("AddItem", _campfire, 3)
 	# 第一栋建筑的放置结果，用于检查扣牌和状态隔离。
-	var first: Dictionary = service.call("TryPlace", CAMPFIRE, Vector2i.ZERO,
+	var first: Dictionary = service.call("TryPlace", _campfire, Vector2i.ZERO,
 		Vector2(200, 200), BOUNDS, inventory, store)
 	_check(first["success"], "合法位置必须可以放置")
-	_check(inventory.call("ItemCnt", CAMPFIRE) == 2, "成功放置只消耗一张牌")
+	_check(inventory.call("ItemCnt", _campfire) == 2, "成功放置只消耗一张牌")
 	for point: Vector2 in [Vector2(200, 200), Vector2(10, 10), Vector2(-100, 100)]:
 		# 无效落点的实际执行结果，必须保持库存不变。
-		var rejected: Dictionary = service.call("TryPlace", CAMPFIRE, Vector2i.ZERO,
+		var rejected: Dictionary = service.call("TryPlace", _campfire, Vector2i.ZERO,
 			point, BOUNDS, inventory, store)
 		_check(not rejected["success"], "重叠或越界落点必须拒绝")
-	_check(inventory.call("ItemCnt", CAMPFIRE) == 2, "无效放置不得扣牌")
+	_check(inventory.call("ItemCnt", _campfire) == 2, "无效放置不得扣牌")
 	# 与地形矩形重叠时的执行结果。
-	var blocked: Dictionary = service.call("TryPlace", CAMPFIRE, Vector2i.ZERO,
+	var blocked: Dictionary = service.call("TryPlace", _campfire, Vector2i.ZERO,
 		Vector2(400, 200), BOUNDS, inventory, store, [Rect2(350, 150, 100, 100)])
 	_check(not blocked["success"], "地形占地必须阻挡放置")
 	# 另一房间中的同类建筑，用于验证房间隔离。
-	var second: Dictionary = service.call("TryPlace", CAMPFIRE, Vector2i(1, 0),
+	var second: Dictionary = service.call("TryPlace", _campfire, Vector2i(1, 0),
 		Vector2(200, 200), BOUNDS, inventory, store)
 	_check(second["success"], "不同房间可以使用相同局部坐标")
 	first["record"]["state"]["fuel"] = 7
@@ -233,9 +237,9 @@ func _test_placement_and_room_state() -> void:
 		"离开后重新读取房间必须保留建筑状态")
 	_check(store.call("RemoveBuilding", Vector2i.ZERO, first["record"]["id"]), "拆除接口按实例移除")
 	_check((store.call("GetBuildings", Vector2i(1, 0)) as Array).size() == 1, "拆除不影响其他房间")
-	inventory.call("TryRemoveItem", CAMPFIRE, 1)
+	inventory.call("TryRemoveItem", _campfire, 1)
 	# 库存已移除建筑牌后的执行结果，必须拒绝凭空建造。
-	var missing: Dictionary = service.call("TryPlace", CAMPFIRE, Vector2i.ZERO,
+	var missing: Dictionary = service.call("TryPlace", _campfire, Vector2i.ZERO,
 		Vector2(200, 200), BOUNDS, inventory, store)
 	_check(not missing["success"], "预览后库存已失效时不得凭空建造")
 	store.free()
@@ -251,7 +255,7 @@ func _test_rest_and_extension() -> void:
 	# 隔离的行动值探针，记录结算量和调用次数。
 	var time: TimeProbe = TimeProbe.new()
 	# 建筑实例记录，保存配置身份和独立运行时状态。
-	var record: Dictionary = {"data": CAMPFIRE, "state": {}}
+	var record: Dictionary = {"data": _campfire, "state": {}}
 	# 生命变化会同步通知外部监听者，必须证明通知中的重入不会再次回血或扣费。
 	var reentry: Dictionary = {"attempts": 0, "accepted": false}
 	# 同步生命信号回调，主动尝试重入以验证事务锁。
@@ -279,7 +283,7 @@ func _test_rest_and_extension() -> void:
 	result = service.call("TryInteract", record, {"health": health}, time)
 	_check(not result["success"] and time.total == 150, "死亡角色不得复活或扣费")
 	# 替换为未知 CardId 与状态型策略，验证服务完全不依赖篝火身份。
-	var custom: Resource = CAMPFIRE.duplicate()
+	var custom: Resource = _campfire.duplicate()
 	# 另一种建筑策略，用于验证无需修改核心分支即可扩展。
 	var effect: CountingInteraction = CountingInteraction.new()
 	effect.ActionPointCost = 7
@@ -379,8 +383,8 @@ func _test_controller_inputs() -> void:
 	await get_tree().process_frame
 	# 关闭自动刷新以便逐项改变夹具，输入入口仍直接执行生产代码。
 	controller.set_process(false)
-	store.call("AddBuilding", Vector2i.ZERO, CAMPFIRE, Vector2(300, 200))
-	store.call("AddBuilding", Vector2i.ZERO, CAMPFIRE, Vector2(100, 240))
+	store.call("AddBuilding", Vector2i.ZERO, _campfire, Vector2(300, 200))
+	store.call("AddBuilding", Vector2i.ZERO, _campfire, Vector2(100, 240))
 	await get_tree().physics_frame
 	# 单次建筑交互动作事件，模拟有效 F 按下。
 	var key: InputEventAction = InputEventAction.new()
@@ -410,19 +414,19 @@ func _test_controller_inputs() -> void:
 	controller.call("_unhandled_input", key)
 	_check(time.total == 50, "超出建筑范围禁止远程回血")
 	body.position = Vector2(200, 200)
-	inventory.call("AddItem", CAMPFIRE, 1)
-	controller.call("BeginPlacement", CAMPFIRE)
-	_check(controller.get("_placing_data") == CAMPFIRE, "建筑请求必须进入预览")
+	inventory.call("AddItem", _campfire, 1)
+	controller.call("BeginPlacement", _campfire)
+	_check(controller.get("_placing_data") == _campfire, "建筑请求必须进入预览")
 	_check(not String(controller.call("_placement_failure", Vector2(230, 260))).is_empty(),
 		"放置必须避开完整玩家碰撞体")
 	controller.call("CancelPlacement")
-	_check(inventory.call("ItemCnt", CAMPFIRE) == 1, "取消预览不得消耗牌")
+	_check(inventory.call("ItemCnt", _campfire) == 1, "取消预览不得消耗牌")
 	controller.call("_on_room_entered", Vector2i(1, 0), room)
 	_check((controller.get("_views") as Dictionary).is_empty(), "切房间后旧建筑不可交互")
 	controller.call("_on_room_entered", Vector2i.ZERO, room)
 	_check((controller.get("_views") as Dictionary).size() == 2, "返回房间必须重建原有建筑")
 	# 缩短真实等待，保留生产时长配置独立性与真实 Tween 完成逻辑。
-	var quick: Resource = CAMPFIRE.duplicate()
+	var quick: Resource = _campfire.duplicate()
 	quick.set("DemolitionHoldSeconds", 0.05)
 	# 读取权威记录，使用真实实例标识参与取消与重复提交测试。
 	var records: Array = store.call("GetBuildings", Vector2i.ZERO)
@@ -490,7 +494,7 @@ func _test_controller_inputs() -> void:
 	_check(board.spawned_drops.size() == 1 and board.drop_origin == Vector2(300, 200),
 		"拆除掉落经棋盘端口在原建筑世界位置生成")
 	_check(time.total == 100, "拆除的真实秒数不能作为行动值扣费")
-	_check(inventory.call("ItemCnt", RECIPE.get("Inputs")[0].get("RequiredItem")) == 0,
+	_check(inventory.call("ItemCnt", _recipe.get("Inputs")[0].get("RequiredItem")) == 0,
 		"拆除掉落留在地面，不直接加入背包")
 	controller.call("_complete_demolition")
 	_check(board.spawned_drops.size() == 1, "重复完成回调不能重复掉落")
@@ -510,7 +514,7 @@ func _test_demolition_service() -> void:
 	# 独立仓库避免影响主场景建筑和其它用例。
 	var store: Node = STORE.new()
 	# 使用实际篝火配置，验证材料来自生产资源而非测试假值。
-	var record: Dictionary = store.call("AddBuilding", Vector2i.ZERO, CAMPFIRE, Vector2(200, 200))
+	var record: Dictionary = store.call("AddBuilding", Vector2i.ZERO, _campfire, Vector2(200, 200))
 	# 仓库移除信号同步重入，必须拒绝第二次掉落结算。
 	var reentry: Dictionary = {"accepted": false, "calls": 0}
 	# 在移除信号中主动再次拆除，模拟外部订阅者同步重入。
@@ -529,14 +533,14 @@ func _test_demolition_service() -> void:
 	if result["success"] and (result["drops"] as Array).size() == 1:
 		# 掉落堆叠保持原始资源身份，确保可以回到现有合成材料链。
 		var stack: RefCounted = result["drops"][0]
-		_check(stack.get("Item") == RECIPE.get("Inputs")[0].get("RequiredItem")
+		_check(stack.get("Item") == _recipe.get("Inputs")[0].get("RequiredItem")
 			and stack.get("Amount") == 1, "篝火掉落恰好一个配方同源树枝")
 	_check(reentry["calls"] == 1 and not reentry["accepted"], "移除信号不得重入拆除事务")
 	store.disconnect("BuildingsChanged", callback)
 	result = service.call("TryDemolish", Vector2i.ZERO, record["id"], store)
 	_check(not result["success"] and not result.has("drops"), "过期拆除请求不得再次掉落")
 	# 不可拆和无掉落建筑都经配置控制，不添加具体建筑 ID 分支。
-	var custom: Resource = CAMPFIRE.duplicate()
+	var custom: Resource = _campfire.duplicate()
 	custom.set("Destructible", false)
 	record = store.call("AddBuilding", Vector2i.ZERO, custom, Vector2(200, 200))
 	result = service.call("TryDemolish", Vector2i.ZERO, record["id"], store)
@@ -556,7 +560,7 @@ func _test_item_menu() -> void:
 	add_child(fixture)
 	# 菜单操作只转发请求，物品始终保留到真正落地确认。
 	var inventory: Node = _make_inventory()
-	inventory.call("AddItem", CAMPFIRE, 1)
+	inventory.call("AddItem", _campfire, 1)
 	# 只记录 UI 发出的建筑请求，不执行地图放置。
 	var port: PortProbe = PortProbe.new()
 	fixture.add_child(port)
@@ -590,7 +594,7 @@ func _test_item_menu() -> void:
 	menu.id_pressed.emit(1)
 	_check(port.placement_requests.size() == 1 and not ui.visible,
 		"选择放置后关闭背包并只发出一次放置请求")
-	_check(inventory.call("ItemCnt", CAMPFIRE) == 1, "选择放置不提前消耗建筑牌")
+	_check(inventory.call("ItemCnt", _campfire) == 1, "选择放置不提前消耗建筑牌")
 	ui.show()
 	click.pressed = true
 	slot.call("_gui_input", click)
@@ -615,7 +619,7 @@ func _test_item_menu() -> void:
 	slot.call("_gui_input", click)
 	click.pressed = false
 	slot.call("_gui_input", click)
-	inventory.call("TryRemoveItem", CAMPFIRE, 1)
+	inventory.call("TryRemoveItem", _campfire, 1)
 	menu.id_pressed.emit(1)
 	_check(not menu.visible and port.placement_requests.size() == 1,
 		"库存已改变时旧菜单不能放置消失的建筑牌")

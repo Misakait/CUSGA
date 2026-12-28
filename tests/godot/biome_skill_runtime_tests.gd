@@ -9,13 +9,13 @@ const SERVICE := preload("res://core/imprint/imprint_service.gd")
 ## 测试直接构造与战斗动作相同的目标组，不依赖动画时长。
 const CONTEXT := preload("res://core/combat/skills/skill_execution_context.gd")
 ## 复用数值玩家，避免模拟节点漏掉状态修正和伤害接收器。
-const PLAYER := preload("res://scenes/player_scenes/player.tscn")
+const PLAYER := "res://scenes/player_scenes/player.tscn"
 ## 真实怪物可以验证受击、状态叠加与目标选择。
 const MONSTER := preload("res://scenes/monster_scenes/monster.tscn")
 ## 三个展示入口共用的卡面，通过真实字体测量缩放后的最长一行。
 const VIEW := preload("res://scenes/skill_card_scenes/SkillCard.tscn")
 ## 选用单一对手固定防御与元素，消除地图换怪的干扰。
-const OPPONENT := preload("res://resources/monster/tree_kumujing.tres")
+const OPPONENT := "res://resources/monster/tree_kumujing.tres"
 ## 让高威力与多段牌打完所有段数，击败奖励另测。
 const LIFE: int = 10000
 
@@ -41,14 +41,16 @@ func _ready() -> void:
 
 func _run() -> void:
 	get_node("/root/SaveManager").begin_run_write_hold()
-	_hero = PLAYER.instantiate()
+	_hero = (load(PLAYER) as PackedScene).instantiate()
 	add_child(_hero)
 	_face = VIEW.instantiate()
 	add_child(_face)
+	# 只加载一次对手配置，三位怪物共享此资源以检验独立状态。
+	var opponent: Resource = load(OPPONENT)
 	for index in 3:
 		# 每位怪物使用独立运行时状态，但故意共享同一份配置。
 		var enemy: Node = MONSTER.instantiate()
-		enemy.set("BaseData", OPPONENT)
+		enemy.set("BaseData", opponent)
 		add_child(enemy)
 		_enemies.append(enemy)
 	await get_tree().process_frame

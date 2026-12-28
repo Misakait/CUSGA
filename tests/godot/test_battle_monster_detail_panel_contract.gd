@@ -6,8 +6,10 @@ extends McpTestSuite
 ## 覆盖技能预览顺序/隐藏/描述回退、缺失数据降级、单实例切换、关闭与信号清理、
 ## 怪物释放后的自动关闭、Esc 消费，以及 battle.tscn 的宿主层级装配。
 
+## 编辑器占位节点不能驱动悬浮动画，直接调用生产排版器检查控件间的内容分配。
+const FORMATTER = preload("res://scripts/ui_scripts/skill_description.gd")
 ## 待验证的面板场景。
-const PANEL_SCENE: PackedScene = preload("res://scenes/battle_scenes/monster_detail_panel.tscn")
+const PANEL_SCENE := "res://scenes/battle_scenes/monster_detail_panel.tscn"
 ## 待验证的战斗场景，只读取打包状态，不实例化。
 const BATTLE_SCENE_PATH: String = "res://scenes/battle_scenes/battle.tscn"
 ## 怪物数据脚本。
@@ -129,6 +131,14 @@ class FakeSkill extends Resource:
 class FakeSkillSet extends Resource:
 	## 技能条目数组。
 	@export var Skills: Array = []
+
+
+## 有序预览与旧式随机集合分开造数据，保留对未提供循环字段的兼容性覆盖。
+class OrderedSkillSet extends FakeSkillSet:
+	## 常规顺序包含一次重复，验证展示按配置而非按技能列表重新排序。
+	var action_order := PackedInt32Array([1, 2, 1])
+	## 半血后从第二招开始，验证两条循环不会互换。
+	var desperate_order := PackedInt32Array([2, 1])
 
 
 ## 验证快照严格跟随 GetSkillPreviews：顺序、隐藏排除、覆盖描述优先、原描述回退。
@@ -256,6 +266,79 @@ func test_panel_switches_target_without_duplicate_binding() -> void:
 	_free_monster(second)
 
 
+## 验证两阶段顺序、技能覆盖文本与多条注解互不混排，隐藏招式后不泄露循环。无参数，无返回值。
+func test_order_and_skill_explanations_are_independent() -> void:
+	# 采用可复现的两招夹具，不读取或推进真实怪物的行动指针。
+	var monster := _new_monster("刀客", 3, 40, 60)
+	# 覆盖说明优先于技能说明，拆行时应保留两个状态的触发时点及精确数值。
+	var override_text := "自身 · 获得57护盾 → 获得武势。\n护盾 下回合开始时消失。武势 物攻+60，2回合。"
+	# 第二招用于校验逐段威力，同时模拟运行时隐藏其中一招。
+	var second := _new_entry("沸刃", "单体 · 物伤51×2。", "", true)
+	# 常规与半血循环分别来自夹具字段，技能资源由正式组件读取。
+	var skill_set := OrderedSkillSet.new()
+	skill_set.Skills = [_new_entry("泡影步", "旧说明", override_text, true), second]
+	monster.SkillComponent.call("Initialize", skill_set)
+	# 使用正式面板装配，覆盖关闭后再打开时的复用路径。
+	var panel := _new_panel()
+	panel.call("ShowMonster", monster)
+	# 循环固定在列表外，第一条技能不得重复出招说明。
+	var order: RichTextLabel = panel.get_node("%OrderLabel")
+	assert_false(order.visible, "即使两阶段都有出招顺序，默认详情也不应显示循环栏。")
+	assert_eq(order.text, "", "隐藏时不能保留常规或半血循环文案。")
+	# 列表第一项只显示技能名、正文和注解。
+	var first: Node = panel.get_node("%SkillList").get_child(0)
+	assert_false(first.has_node("Content/Header/NumberLabel"), "技能名前不应再显示序号。")
+	assert_eq(first.get_node("%NameLabel").text, "泡影步", "技能名不能再含编号。")
+	assert_eq(first.get_node("%TargetLabel").text, "自身", "技能目标必须单独显示。")
+	assert_eq(first.get_node("%DescriptionLabel").get_parsed_text(), "获得 57护盾  → 获得 武势", "只显示实际步骤。")
+	assert_eq(first.get_node("%NotesLabel").get_parsed_text(), "护盾  下回合开始时消失\n武势  物攻+60，持续 2 回合", "状态按条分行。")
+	assert_eq(panel.get_node("%SkillList").get_child(2).get_node("%DescriptionLabel").get_parsed_text(), "物理威力 51 × 2 段", "多段不能显示为总伤害。")
+	# 在同一实例上先查看调试信息再恢复默认显示，验证切换目标时不会遗留上一组顺序。
+	panel.set("show_action_order", true)
+	panel.call("ShowMonster", monster)
+	assert_true(order.get_parsed_text().contains("泡影步 → 沸刃 → 泡影步"), "常规循环应保留重复步骤。")
+	assert_true(order.get_parsed_text().contains("半血循环   沸刃 → 泡影步"), "半血变招条件和顺序不可缺失。")
+	panel.set("show_action_order", false)
+	panel.call("ShowMonster", monster)
+	assert_false(order.visible, "复用面板时不保留循环栏。")
+	assert_eq(order.text, "", "复用面板时应清空两阶段顺序。")
+	panel.set("show_action_order", true)
+	second.set("VisibleInPreview", false)
+	panel.call("ShowMonster", monster)
+	assert_false(order.visible, "隐藏技能后必须清空原循环。")
+	assert_eq(panel.get_node("%SkillList").get_child_count(), 1, "不显示隐藏条目。")
+	_free_panel(panel)
+	_free_monster(monster)
+
+
+## 验证窄窗逐步换行、短句靠左及复用后普通说明不被改写。无参数，无返回值。
+func test_tooltip_uses_compact_steps_and_resets_notes() -> void:
+	# 编辑器中非工具脚本是占位对象，直接对真实场景的标签运行同一个排版器。
+	var panel := (load("res://scenes/ui_scenes/TooltipPanel.tscn") as PackedScene).instantiate() as Control
+	# 与正式面板相同，标签入树后再解析富文本。
+	var tree := Engine.get_main_loop() as SceneTree
+	tree.root.add_child(panel)
+	# 复用同一正文节点，防止格式标记被写回共享资源。
+	var body: RichTextLabel = panel.get_node("MarginContainer/VBoxContainer/DescriptionLabel")
+	# 附注是独立块，切回普通说明后应完全收起。
+	var notes: RichTextLabel = panel.get_node("MarginContainer/VBoxContainer/NotesLabel")
+	# 目标标签与标题共用横排容器，普通标题可以占据全部宽度。
+	var target: Label = panel.get_node("MarginContainer/VBoxContainer/Header/TargetLabel")
+	# 无需等待渐显动画，排版器的文字更新在当前帧内完成。
+	FORMATTER.present("自身 · 失去12生命（至少留1） → 获得武势。\n武势 物攻+60，2回合。", body, target, notes, true)
+	assert_eq(target.text, "自身", "目标不能占用正文。")
+	assert_eq(body.get_parsed_text(), "失去12生命（至少留1）\n→ 获得 武势", "生命下限不可丢失。")
+	assert_false(body.text.contains("[fill]"), "禁止拉伸末行字距。")
+	assert_eq(notes.get_parsed_text(), "武势  物攻+60，持续 2 回合", "附注展示持续时间。")
+	# 已有富文本保持原样，避免按行处理时拆开标签。
+	var original := "[color=#efbd65]剩余采集：3/3[/color]\n本次采集消耗 2 点"
+	FORMATTER.present(original, body, target, notes, true)
+	assert_eq(body.text, original, "普通文本与已有富文本不二次排版。")
+	assert_false(notes.visible, "复用时不得残留上一个状态说明。")
+	assert_false(target.visible, "复用时不得残留目标。")
+	_free_panel(panel)
+
+
 ## 验证技能条目的结构与分割线：名称、描述、仅在条目之间插入分割线。
 ## 返回值：无。
 func test_skill_rows_render_name_description_and_separator() -> void:
@@ -271,15 +354,18 @@ func test_skill_rows_render_name_description_and_separator() -> void:
 	panel.call("ShowMonster", monster)
 
 	var skill_list: Node = panel.get_node("%SkillList")
-	assert_eq(skill_list.get_child_count(), 8, "三个技能必须生成 名称+描述+两个分割线 共八个子节点。")
-	assert_eq(skill_list.get_child(0).text, "技能一", "首行必须是技能名称。")
-	assert_eq(skill_list.get_child(1).text, "描述一", "次行必须是技能描述。")
-	assert_true(skill_list.get_child(1) is Label, "描述必须是 Label 以支持自动换行。")
-	assert_eq((skill_list.get_child(1) as Label).autowrap_mode, TextServer.AUTOWRAP_WORD_SMART, "描述必须自动换行。")
-	assert_true(skill_list.get_child(2) is HSeparator, "条目之间必须是分割线。")
-	assert_true(skill_list.get_child(5) is HSeparator, "第二条分割线必须位于第二与第三个技能之间。")
-	assert_true(skill_list.get_child(7) is Label, "最后一项必须是 Label。")
-	assert_eq((skill_list.get_child(7) as Label).text, "描述三", "最后一项必须是第三个技能描述。")
+	assert_eq(skill_list.get_child_count(), 5, "三个独立招式之间只应出现两条分隔线。")
+	assert_eq(skill_list.get_child(0).get_node("%NameLabel").text, "技能一", "第一招必须保持原名。")
+	# 正文必须适应滚动区域的宽度，高度随描述长度改变。
+	var body: RichTextLabel = skill_list.get_child(0).get_node("%DescriptionLabel")
+	assert_eq(body.text, "描述一", "普通描述必须保留原文。")
+	assert_eq(body.autowrap_mode, TextServer.AUTOWRAP_WORD_SMART, "描述必须自动换行。")
+	assert_true(body.fit_content and not body.scroll_active, "只允许外层技能列表滚动。")
+	assert_false(panel.get_node("%OrderLabel").visible, "旧随机技能集不显示循环。")
+	assert_false(skill_list.get_child(0).get_node("%TargetLabel").visible, "普通描述不猜测攻击目标。")
+	assert_true(skill_list.get_child(1) is HSeparator, "条目之间必须是分割线。")
+	assert_true(skill_list.get_child(3) is HSeparator, "第二条分割线必须位于第二与第三个技能之间。")
+	assert_eq(skill_list.get_child(4).get_node("%DescriptionLabel").text, "描述三", "末招必须保留完整描述。")
 	var skill_scroll: ScrollContainer = panel.get_node("%SkillScroll")
 	assert_ne(int(skill_scroll.vertical_scroll_mode), 0, "技能较多时右列必须允许纵向滚动。")
 	assert_eq(int(skill_scroll.horizontal_scroll_mode), 0, "右列必须关闭横向滚动。")
@@ -466,7 +552,7 @@ func _new_entry(skill_name: String, skill_description: String, override_descript
 ## 实例化面板并加入场景树。
 ## 返回值：已完成 _ready 的面板实例。
 func _new_panel() -> Control:
-	var panel: Control = PANEL_SCENE.instantiate() as Control
+	var panel: Control = (load(PANEL_SCENE) as PackedScene).instantiate() as Control
 	var scene_tree := Engine.get_main_loop() as SceneTree
 	scene_tree.root.add_child(panel)
 	return panel

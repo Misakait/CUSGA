@@ -16,8 +16,7 @@ extends McpTestSuite
 const PAUSE_MENU_SCRIPT: GDScript = preload("res://core/ui/hud/pause_menu.gd")
 
 ## 待验证的暂停菜单场景。
-const PAUSE_MENU_SCENE: PackedScene = preload("res://scenes/ui_scenes/pause_menu.tscn")
-
+## 由 _new_pause_menu 在用例运行时加载，避免扫描测试脚本时把菜单主题带入编辑器保存列表。
 ## 暂停菜单场景的 res:// 路径。
 const PAUSE_MENU_SCENE_PATH: String = "res://scenes/ui_scenes/pause_menu.tscn"
 

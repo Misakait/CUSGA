@@ -9,6 +9,11 @@ class_name TooltipPanel
 # 修复了 RichTextLabel 首次加载长文本时布局被拉伸的 Bug（使用 request_id 追踪与帧延迟）。
 # ==========================================
 
+## 按同一套格式展示卡牌和战斗招式，普通物品保留原文。
+const SKILL_DESCRIPTION = preload("res://scripts/ui_scripts/skill_description.gd")
+## 视口边距按逻辑像素计算，避免贴边时外框与游戏窗口重叠。
+const EDGE_INSET := Vector2(5, 5)
+
 @export_category("UI节点绑定")
 ## 提示框标题节点（如卡牌名称或怪物名称）
 @export var title_label: Label
@@ -38,6 +43,11 @@ var _fixed_anchor: Vector2 = Vector2.ZERO
 
 var _current_tween: Tween
 var _request_id: int = 0
+
+## 目标只在标准技能说明中出现，切换物品时自动收起，给长标题让出宽度。
+@onready var _target_label: Label = $MarginContainer/VBoxContainer/Header/TargetLabel
+## 下方状态说明按内容自适应高度，无附注时不占用间距。
+@onready var _notes_label: RichTextLabel = $MarginContainer/VBoxContainer/NotesLabel
 
 func _ready() -> void:
 	# 【修订说明】本节点的 process_mode 在 TooltipPanel.tscn 里设为 ALWAYS。
@@ -123,15 +133,18 @@ func clear_fixed_anchor() -> void:
 
 ## 内部逻辑：时间到达后真正执行显示
 func _actually_show_tooltip() -> void:
+	# 请求号快照仅对本次排版有效，切换目标时旧请求不能重新显示。
 	var current_request: int = _request_id
+	# 旧淡出的回调会隐藏正在等待排版的新面板，需要在等待之前取消。
+	# 如果有正在播放的动画，先终止它
+	if _current_tween and _current_tween.is_valid():
+		_current_tween.kill()
 
 	if title_label:
 		title_label.text = _target_title
 	if description_label:
-		if _target_desc.length() > 18:
-			description_label.text = "[fill]" + _target_desc + "[/fill]"
-		else:
-			description_label.text = _target_desc
+		# 逐行左对齐，避免两端对齐把较短的末行拉成分散的单字。
+		SKILL_DESCRIPTION.present(_target_desc, description_label, _target_label, _notes_label, true)
 
 	# 必须先调用 show() 并且保持透明，让 Godot 的 UI 排版引擎开始工作
 	modulate.a = 0.0
@@ -140,10 +153,12 @@ func _actually_show_tooltip() -> void:
 	# 为了解决 RichTextLabel 首次填入长文本时高度计算不准确导致布局异常拉伸的 Bug
 	# 我们必须让引擎先在后台走两帧的排版计算 (layout process)
 	await get_tree().process_frame
+	if not is_inside_tree() or _request_id != current_request:
+		return
 	await get_tree().process_frame
 
 	# 在等待的这几帧中，如果玩家移开了鼠标，或者悬停到了另一张牌上，request_id 就会改变
-	if _request_id != current_request:
+	if not is_inside_tree() or _request_id != current_request:
 		return
 
 	_is_visible = true
@@ -151,10 +166,6 @@ func _actually_show_tooltip() -> void:
 	# 强制更新一次布局，以便即时获取正确的尺寸用于接下来的边界限制
 	reset_size()
 	_update_position()
-
-	# 如果有正在播放的动画，先终止它
-	if _current_tween and _current_tween.is_valid():
-		_current_tween.kill()
 
 	# 渐现动画
 	_current_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
@@ -191,22 +202,23 @@ func _update_position() -> void:
 	var target_pos: Vector2 = mouse_pos + mouse_offset
 
 	# 获取当前提示框的实际渲染宽高
-	var panel_size = size
+	var panel_size: Vector2 = size
 
 	# 屏幕右侧边界检测：如果超出了右侧，则将提示框翻转到鼠标左侧
-	if target_pos.x + panel_size.x > _screen_size.x:
+	if target_pos.x + panel_size.x > _screen_size.x - EDGE_INSET.x:
 		target_pos.x = mouse_pos.x - panel_size.x - mouse_offset.x
 
 	# 屏幕下侧边界检测：如果超出了下侧，则将提示框翻转到鼠标上方
-	if target_pos.y + panel_size.y > _screen_size.y:
+	if target_pos.y + panel_size.y > _screen_size.y - EDGE_INSET.y:
 		target_pos.y = mouse_pos.y - panel_size.y - mouse_offset.y
 
 	# 屏幕左侧与上侧的极限保护（兜底）
-	target_pos.x = max(0, target_pos.x)
-	target_pos.y = max(0, target_pos.y)
+	# 极小视口优先保住左上角，固定锚点移出视口时同时限制另一端。
+	var limit: Vector2 = (_screen_size - panel_size - EDGE_INSET).max(Vector2.ZERO)
+	target_pos = target_pos.clamp(EDGE_INSET.min(limit), limit)
 
 	# 赋值坐标
-	global_position = target_pos
+	global_position = target_pos.round()
 
 ## 当窗口大小改变时刷新缓存的屏幕尺寸
 func _on_viewport_size_changed() -> void:

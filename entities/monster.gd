@@ -172,7 +172,7 @@ func _on_mouse_entered() -> void:
 	var monster_name: String = "未知怪物"
 	if BaseData != null:
 		monster_name = _read_monster_name(BaseData)
-	_tooltip_panel.call("show_tooltip", monster_name, "敌人")
+	_tooltip_panel.call("show_tooltip", monster_name, "敌人 · 右键查看属性与招式")
 
 
 ## 鼠标离开卡面区域时隐藏提示面板。
@@ -351,12 +351,15 @@ func _update_card_ui(data: Resource) -> void:
 	var card_visual: Node = get_node_or_null(SPRITE_PATH)
 	if card_visual != null and card_visual.has_method("ApplyElement"):
 		card_visual.call("ApplyElement", _read_elemental_property(data) if data != null else ELEMENT_NONE)
+		# 外框仍只取五行；另传资源用于定位立绘，空数据也必须复位，避免复用时残留上只怪物。
+		if card_visual.has_method("apply_portrait"):
+			card_visual.call("apply_portrait", data)
 		# 利用原卡面五行行的留白标记危险度，不挤压名称或战斗预告。
 		var caption: Label = card_visual.get_node_or_null("ElementCaption") as Label
 		if caption != null:
 			# 替换为普通怪时也要清空上一个实例的高阶标记。
 			var rank: Variant = data.get("rank_label") if data != null else null
-			caption.text = rank + "·五行" if rank is String and rank != "" else "五行"
+			caption.text = rank if rank is String and rank != "" else "普通"
 	if _card_name_label != null:
 		_card_name_label.text = (
 			_read_monster_name(data) if data != null else ""

@@ -4,11 +4,11 @@ extends Node
 ## 跳过动画、房间倍率、世界时间与连续探索消耗，只适合比较牌组，不能推算通关胜率。
 
 ## 主场景提供真实采集遭遇配置，实例不入树，不启动新一局。
-const MAIN := preload("res://scenes/Main.tscn")
+const MAIN := "res://scenes/Main.tscn"
 ## 读取战斗场景配置的借牌和回合抽牌数，不读取调试牌组。
-const BATTLE := preload("res://scenes/battle_scenes/battle.tscn")
+const BATTLE := "res://scenes/battle_scenes/battle.tscn"
 ## 玩家和敌人独立实例化，每局测试结束都释放。
-const PLAYER := preload("res://scenes/player_scenes/player.tscn")
+const PLAYER := "res://scenes/player_scenes/player.tscn"
 ## 怪物使用其自身的技能集和属性，禁用战利品投放。
 const MONSTER := preload("res://scenes/monster_scenes/monster.tscn")
 ## 通过现有技能上下文结算，不在测试复刻伤害公式。
@@ -35,6 +35,8 @@ const PRIORITY := {1: 200, 2: 0, 3: 250}
 @export_range(1, 100, 1) var trials: int = 10
 ## 同一对照组的基础随机种子，启动前可调。部分战斗组件使用独立随机源。
 @export var initial_seed: int = 8820
+## 仅在模拟器实例中保留角色场景，跨场复用模板，避免每次释放角色后重新读取整棵依赖树。
+var _player_scene: PackedScene = load(PLAYER)
 ## 默认使用原守御四件与战刃。派生试验可以在每组开始前替换列表，不能修改共享常量。
 var _equipment_items: Array = KIT
 ## 牌库、手牌和弃牌堆每场重建，效果回调只访问本次测试。
@@ -62,11 +64,11 @@ func _ready() -> void:
 func _run() -> void:
 	get_node("/root/SaveManager").begin_run_write_hold()
 	# 只读取导出配置，避免地图初始化和战斗暂停改变本次评估。
-	var main: Node = MAIN.instantiate()
+	var main: Node = (load(MAIN) as PackedScene).instantiate()
 	# 按标签筛选，不依赖 Inspector 中规则的相对顺序。
 	var rules: Array = main.get_node("Gameplay/EncounterManager").GatheringRules
 	# 借牌数量和普通抽牌数均跟随正式场景。
-	var battle: Node = BATTLE.instantiate()
+	var battle: Node = (load(BATTLE) as PackedScene).instantiate()
 	_reserve.assign(battle.get_node("DeckManager").starter_reserve)
 	_draw_count = battle.turn_draw_count
 	main.free()
@@ -143,7 +145,7 @@ func _draw(count: int) -> void:
 func _fight(data: Resource, biome: String, mode: String) -> Vector4:
 	_prepare_deck(mode)
 	# 每场从独立满血角色开始，不把上一场状态或药剂带进对照。
-	var hero: Node = PLAYER.instantiate()
+	var hero: Node = _player_scene.instantiate()
 	add_child(hero)
 	if mode.ends_with("装备"):
 		for item in _equipment_items:

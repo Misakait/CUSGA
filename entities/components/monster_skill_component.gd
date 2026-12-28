@@ -102,25 +102,30 @@ func GetSkillPreviews() -> Array[RefCounted]:
 	# 只在全部招式都可见时解释编号，隐藏技能的旧集合仍遵守原来的可见性约定。
 	var order: PackedInt32Array = _read_order(&"action_order")
 	if not result.is_empty() and not order.is_empty() and result.size() == GetCombatSkills().size():
-		for index in result.size():
-			result[index].DisplayName = "%d  %s" % [index + 1, result[index].DisplayName]
 		# 第一项旁只列一遍循环，玩家可以对照头顶预告与面板技能编号。
-		var caption: String = "循环 " + _order_text(order)
+		# 编号只用于关联配置，两个界面均直接显示对应的招式名，原名和说明不拼接展示前缀。
+		var caption: String = _order_text(order, result)
+		result[0].NormalOrderText = caption
 		# 第二阶段按实际配置展示，同一行保留首领变招条件。
+		# 详情区用独立阶段栏承载条件和技能顺序，避免与常规动作串在一起。
 		var second: PackedInt32Array = _read_order(&"desperate_order")
-		if not second.is_empty():
-			caption += "　半血后 " + _order_text(second)
-		result[0].Description = caption + "\n" + result[0].Description
+		if not caption.is_empty() and not second.is_empty():
+			result[0].DesperateOrderText = _order_text(second, result)
 	return result
 
 
 ## 招式顺序仅用于显示，打开详情不会推进计划。
-func _order_text(order: PackedInt32Array) -> String:
+## 参数 order 是从 1 开始的槽位，previews 为完整可见预览。返回按实际顺序连接的名称，越界时不猜测随机招式。
+func _order_text(order: PackedInt32Array, previews: Array[RefCounted]) -> String:
 	# 逐项转成文本，兼容检查器配置的多位招式编号。
 	var numbers: PackedStringArray = []
 	for number in order:
-		numbers.append(str(number))
-	return "→".join(numbers)
+		if number < 1 or number > previews.size():
+			return ""
+		# 空白技能名与详情面板采用相同的占位文案，保留重复出手及其原有位置。
+		var move_name := String(previews[number - 1].DisplayName).strip_edges()
+		numbers.append(move_name if not move_name.is_empty() else "未命名技能")
+	return " → ".join(numbers)
 
 
 ## 校验集合及条目，保留旧 C# 组件的 warning 语义而不阻断战斗启动。

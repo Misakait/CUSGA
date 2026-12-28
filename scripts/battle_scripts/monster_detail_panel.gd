@@ -19,6 +19,15 @@ signal PanelOpened
 ## 面板由显示切换为隐藏时发出；隐藏状态下重复关闭不会重复发出。
 signal PanelClosed
 
+## 正式预览提供独立的出招循环，旧预览仍可走文本字段回退。
+const SKILL_PREVIEW = preload("res://resources/monster/monster_skill_preview.gd")
+## 单招布局独立成场景，每次打开详情只为可见技能创建条目。
+const SKILL_ROW := preload("res://scenes/battle_scenes/monster_skill_row.tscn")
+## 目标、威力和状态注解与背包和战斗的鼠标提示共用同一份排版规则。
+const SKILL_DESCRIPTION = preload("res://scripts/ui_scripts/skill_description.gd")
+## 详情复用怪物卡的图集索引，遭遇倍率副本与原怪物共用同一帧。
+const PORTRAIT_INDEX = preload("res://scripts/card_scripts/monster_portrait_index.gd")
+
 ## 暂停动作名；与 `core/ui/hud/pause_menu.gd` 使用同一动作。
 const PAUSE_ACTION: StringName = &"pause_game"
 ## 没有可展示技能时的占位文本。
@@ -36,8 +45,15 @@ const ATTRIBUTE_TYPES: Array = [0, 2, 1, 3, 4]
 ## 与 `ATTRIBUTE_TYPES` 一一对应的中文标签。
 const ATTRIBUTE_LABELS: Array = ["物攻", "法强", "物抗", "法抗", "速度"]
 
+## 是否展示整套出招顺序。默认关闭，玩家只看到技能说明和头顶的下一招。运行时修改在下次打开详情时生效。
+@export var show_action_order: bool = false
+
 ## 遮罩层；点击空白处关闭面板，同时拦截穿透到战斗卡牌。
 @onready var _dimmer: ColorRect = %Dimmer
+## 怪物卡片的原始像素帧，只修改当前面板实例的帧号。
+@onready var _portrait: Sprite2D = %Portrait
+## 出招循环固定在滚动区上方，无循环或有隐藏招式时整行收起。
+@onready var _order_label: RichTextLabel = %OrderLabel
 ## 怪物名称。
 @onready var _name_label: Label = %NameLabel
 ## 五行属性文本。
@@ -136,9 +152,11 @@ func IsPanelOpen() -> bool:
 ##
 ## @param monster 目标怪物实例。
 ## @return 含 name/element_id/element_text/has_health/current_hp/max_hp/attributes/skills 的字典。
+## portrait 是从零开始的图集帧，缺少对应资源时显示通用幻影。
 func BuildSnapshot(monster: Node) -> Dictionary:
 	var snapshot: Dictionary = {
 		"name": UNKNOWN_MONSTER_TEXT,
+		"portrait": PORTRAIT_INDEX.UNKNOWN_FRAME,
 		"element_id": 0,
 		"element_text": "无",
 		"has_health": false,
@@ -155,6 +173,7 @@ func BuildSnapshot(monster: Node) -> Dictionary:
 	snapshot["element_text"] = _resolve_element_text(monster, int(snapshot["element_id"]))
 	# 标记独立于五行和名称，原有快照字段仍供旧面板与预览测试使用。
 	var data: Resource = monster.get("BaseData") as Resource
+	snapshot["portrait"] = PORTRAIT_INDEX.frame_for(data)
 	if data != null and data.get("rank_label") is String:
 		snapshot["rank"] = data.get("rank_label")
 
@@ -267,6 +286,8 @@ func _shutdown_binding() -> void:
 	_monster = null
 	_clear_children(_attribute_list)
 	_clear_children(_skill_list)
+	_order_label.text = ""
+	_order_label.hide()
 
 
 ## 把快照写入界面。
@@ -274,6 +295,7 @@ func _shutdown_binding() -> void:
 ## @param snapshot `BuildSnapshot` 的返回值。
 ## @return 无返回值。
 func _apply_snapshot(snapshot: Dictionary) -> void:
+	_portrait.frame = int(snapshot.get("portrait", PORTRAIT_INDEX.UNKNOWN_FRAME))
 	_name_label.text = String(snapshot.get("name", UNKNOWN_MONSTER_TEXT))
 	_element_label.text = "五行: %s" % String(snapshot.get("element_text", "无"))
 	if not String(snapshot.get("rank", "")).is_empty():
@@ -354,28 +376,46 @@ func _rebuild_skill_entries(skills: Variant) -> void:
 		_skill_list.add_child(empty_label)
 		return
 
+	# 循环属于整组技能，置于滚动区外，查看末招时仍能对照招式名。
+	var first: Dictionary = entries[0]
+	_show_order(String(first.get("order", "")), String(first.get("half_order", "")))
 	for index: int in range(entries.size()):
 		var entry: Dictionary = entries[index]
-		var name_label: Label = Label.new()
+		# 每个条目是独立场景，子节点按该场景的唯一名称查询，避免混用左列的同名标签。
+		var row := SKILL_ROW.instantiate() as PanelContainer
+		_skill_list.add_child(row)
+		# 直接用出招顺序中的名称作为标题，重复出招也只需解释一次。
+		var name_label: Label = row.get_node("%NameLabel")
 		name_label.text = String(entry.get("name", UNNAMED_SKILL_TEXT))
-		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		name_label.add_theme_font_size_override("font_size", 22)
-		name_label.add_theme_color_override("font_color", Color(0.98, 0.86, 0.55, 1.0))
-		_skill_list.add_child(name_label)
 
-		var description_label: Label = Label.new()
-		description_label.text = String(entry.get("description", EMPTY_DESCRIPTION_TEXT))
+		# 正文只接收当前技能的效果，附注单独显示在同一条目中。
+		var description_label: RichTextLabel = row.get_node("%DescriptionLabel")
 		# 描述必须自动换行：右列宽度由容器决定，长描述不能撑出面板。
-		description_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		description_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_skill_list.add_child(description_label)
+		SKILL_DESCRIPTION.present(
+			String(entry.get("description", EMPTY_DESCRIPTION_TEXT)), description_label,
+			row.get_node("%TargetLabel"), row.get_node("%NotesLabel"), false
+		)
 
 		# 只在技能之间插入分割线，最后一项之后不再追加。
 		if index < entries.size() - 1:
 			var separator: HSeparator = HSeparator.new()
 			separator.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			separator.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			separator.theme = row.theme
 			_skill_list.add_child(separator)
+
+
+## 参数 normal、half 为预览给出的两个阶段顺序。只显示已配置的阶段，不推进战斗计划，无返回值。
+func _show_order(normal: String, half: String) -> void:
+	# 隐藏整个控件，让纵向容器把两阶段的空间和间距都还给技能列表。
+	_order_label.visible = show_action_order and not normal.is_empty()
+	if not _order_label.visible:
+		_order_label.text = ""
+		return
+	# 招式名来自配置，当作纯文本处理，防止方括号触发富文本标签。
+	_order_label.text = "[color=#efbd65]出招循环[/color]   " + normal.replace("[", "[lb]")
+	if not half.is_empty():
+		_order_label.text += "\n[color=#ffab86]半血循环[/color]   " + half.replace("[", "[lb]")
 
 
 ## 读取怪物名称，字段缺失或为空时回退占位文本。
@@ -453,6 +493,7 @@ func _build_attribute_snapshot(monster: Node) -> Array:
 ##
 ## @param monster 目标怪物实例。
 ## @return 每项含 name/description 的数组；没有可展示技能时为空数组。
+## 正式预览另带 order 和 half_order，首项以外留空，避免把出招顺序混进某一招的效果。
 func _build_skill_snapshot(monster: Node) -> Array:
 	var rows: Array = []
 	var skill_component: Node = _resolve_component(monster, "SkillComponent")
@@ -480,6 +521,8 @@ func _build_skill_snapshot(monster: Node) -> Array:
 		rows.append({
 			"name": display_name if not display_name.is_empty() else UNNAMED_SKILL_TEXT,
 			"description": description if not description.is_empty() else EMPTY_DESCRIPTION_TEXT,
+			"order": value.NormalOrderText if value is SKILL_PREVIEW else "",
+			"half_order": value.DesperateOrderText if value is SKILL_PREVIEW else "",
 		})
 
 	return rows

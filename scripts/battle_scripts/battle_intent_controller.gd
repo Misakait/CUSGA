@@ -46,8 +46,12 @@ func Refresh(actors: Array, show_intents: bool) -> void:
 			if planned != null and planned.get("intent_category") and actor.has_method("GetCombatSkills"):
 				# 读技能列表不会请求新的行动计划。
 				var slot: int = actor.call("GetCombatSkills").find(planned)
-				if slot >= 0:
-					label.text += " %d" % (slot + 1)
+				# 编号仅用于确认锁定技能仍在本怪的技能表内，玩家直接按名称对照详情。
+				if slot >= 0 and planned.get("CardName") is String:
+					# 空白名称沿用单独的分类标签，避免残留分隔符。
+					var move_name := String(planned.get("CardName")).strip_edges()
+					if not move_name.is_empty():
+						label.text += " · " + move_name
 			label.add_theme_color_override("font_color", CATEGORY_COLORS.get(category, CATEGORY_COLORS["未分类"]))
 
 
