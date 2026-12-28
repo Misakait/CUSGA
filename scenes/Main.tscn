@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cv7337rn5yxoc"]
 
+[ext_resource type="PackedScene" path="res://scenes/map_scenes/hd2d/world.tscn" id="hd2d_world"]
 [ext_resource type="Theme" path="res://res/UI/journey/navigation.tres" id="journey_nav"]
 [ext_resource type="StyleBox" path="res://res/UI/journey/walnut.tres" id="journey_walnut"]
 [ext_resource type="StyleBox" path="res://res/UI/journey/slate.tres" id="journey_slate"]
@@ -643,3 +644,5 @@ layer = 0
 [node name="DayNightFilter" parent="DayNightFilterLayer" unique_id=1523666417 instance=ExtResource("37_kxyth")]
 dusk_color = Color(1, 0.78, 0.58, 1)
 night_color = Color(0.43, 0.51, 0.74, 1)
+
+[node name="Exploration3D" parent="." instance=ExtResource("hd2d_world")]

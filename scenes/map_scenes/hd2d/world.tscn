@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/map_scenes/hd2d/world.gd" id="world"]
+
+[node name="Exploration3D" type="Node3D"]
+script = ExtResource("world")
+
+[node name="Camera" type="Camera3D" parent="."]
+projection = 1
+current = true
+size = 17.0
+far = 165.0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 0.6
+directional_shadow_mode = 0
+directional_shadow_max_distance = 85.0
+
+[node name="Sky" type="WorldEnvironment" parent="."]
