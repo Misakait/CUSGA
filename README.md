@@ -51,7 +51,7 @@ addons/                Godot 编辑器插件
 ## 启动项目
 
 1. 使用 Godot 4.7.1 打开 `project.godot`。
-2. 运行项目。主场景由 `project.godot` 的 `run/main_scene` 指定，当前对应 `scenes/main_menu_scenes/main_menu.tscn`。
+2. 运行项目。主场景由 `project.godot` 的 `run/main_scene` 指定，当前对应 `scenes/main_menu_scenes/login_menu.tscn`。正式界面的像素图和按钮主题位于 `res/UI/journey/`，维护方法见[界面与转场](docs/UI动态过渡.md)。
 
 项目启用了 `addons/godot_ai` 编辑器插件。自动化验证需要保持 Godot 编辑器打开，通过编辑器 MCP 运行；不要使用旧版命令行 Godot，也不要在测试结束时关闭编辑器。
 

@@ -1,5 +1,14 @@
 [gd_scene format=3 uid="uid://bj57s3cu8kobp"]
 
+[ext_resource type="StyleBox" path="res://res/UI/journey/slate.tres" id="journey_slate"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/walnut.tres" id="journey_walnut"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/tile.tres" id="journey_tile"]
+
+[ext_resource type="Theme" path="res://res/UI/journey/navigation.tres" id="journey_nav"]
+
+[ext_resource type="FontFile" path="res://res/font/Uranus_Pixel_11Px.ttf" id="journey_font"]
+
+[ext_resource type="Texture2D" path="res://res/content/scenery/world_map/map_sea.png" id="journey_sea"]
 [ext_resource type="Script" path="res://scripts/map_scripts/UILargeMap.gd" id="1_map"]
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/map_view/WorldMapCanvas.tscn" id="2_canvas"]
 [ext_resource type="Script" path="res://scripts/map_scripts/UIMapPanZoomController.gd" id="3_pan"]
@@ -9,45 +18,6 @@
 [ext_resource type="Script" path="res://scripts/map_scripts/large_map_room_overlay.gd" id="7_rooms"]
 [ext_resource type="PackedScene" path="res://scenes/map_scenes/map_view/AtlasTooltip.tscn" id="8_tip"]
 [ext_resource type="Theme" path="res://res/theme/pause_menu.tres" id="9_ui"]
-[ext_resource type="Texture2D" path="res://res/Nine-grid-template/面板2.png" id="10_panel"]
-[ext_resource type="Texture2D" path="res://res/UI/标题栏2.png" id="11_title"]
-[ext_resource type="Texture2D" path="res://res/Nine-grid-template/背包九宫格.png" id="12_leather"]
-
-[sub_resource type="StyleBoxTexture" id="Leather"]
-texture = ExtResource("12_leather")
-region_rect = Rect2(2, 8, 187, 178)
-texture_margin_left = 10.0
-texture_margin_top = 10.0
-texture_margin_right = 10.0
-texture_margin_bottom = 10.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-modulate_color = Color(0.72, 0.73, 0.76, 1)
-
-[sub_resource type="StyleBoxTexture" id="Inset"]
-texture = ExtResource("10_panel")
-region_rect = Rect2(3, 2, 58, 44)
-texture_margin_left = 8.0
-texture_margin_top = 8.0
-texture_margin_right = 8.0
-texture_margin_bottom = 8.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-
-[sub_resource type="StyleBoxTexture" id="TitleBoard"]
-texture = ExtResource("11_title")
-region_rect = Rect2(0, 0, 237, 28)
-texture_margin_left = 54.0
-texture_margin_top = 4.0
-texture_margin_right = 52.0
-texture_margin_bottom = 5.0
-content_margin_left = 54.0
-content_margin_top = 4.0
-content_margin_right = 52.0
-content_margin_bottom = 5.0
-
 [node name="LargeMap" type="CanvasLayer" unique_id=1998329483]
 layer = 3
 script = ExtResource("1_map")
@@ -58,79 +28,103 @@ anchor_bottom = 1.0
 mouse_filter = 0
 texture_filter = 1
 theme = ExtResource("9_ui")
-color = Color(0, 0, 0, 0.65)
+color = Color(0.10,0.056,0.024,0.75)
 
 [node name="Cover" type="Panel" parent="FrameBackground"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
+offset_left = 14.0
 offset_top = 12.0
-offset_right = -12.0
+offset_right = -14.0
 offset_bottom = -12.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("Leather")
+theme_override_styles/panel = ExtResource("journey_slate")
 
 [node name="MapWell" type="Panel" parent="FrameBackground"]
 anchor_right = 0.72
 anchor_bottom = 1.0
-offset_left = 26.0
-offset_top = 83.0
-offset_right = -6.0
-offset_bottom = -76.0
+offset_left = 35.0
+offset_top = 89.0
+offset_right = -12.0
+offset_bottom = -80.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("Inset")
+theme_override_styles/panel = ExtResource("journey_walnut")
+self_modulate = Color(0.66, 0.80, 0.92, 1)
+
+[node name="Chart" type="TextureRect" parent="FrameBackground/MapWell"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = -7.0
+offset_bottom = -7.0
+mouse_filter = 2
+texture_filter = 1
+texture = ExtResource("journey_sea")
+expand_mode = 1
+stretch_mode = 0
+self_modulate = Color(0.96, 0.92, 0.77, 1)
 
 [node name="Header" type="HBoxContainer" parent="FrameBackground"]
 anchor_right = 1.0
-offset_left = 26.0
-offset_top = 25.0
-offset_right = -26.0
-offset_bottom = 74.0
+offset_left = 36.0
+offset_top = 26.0
+offset_right = -36.0
+offset_bottom = 80.0
 theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="FrameBackground/Header"]
-custom_minimum_size = Vector2(238, 46)
-theme_override_styles/normal = SubResource("TitleBoard")
-theme_override_colors/font_shadow_color = Color(0.28, 0.14, 0.13, 1)
-theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 30
+custom_minimum_size = Vector2(202, 48)
+theme_override_styles/normal = ExtResource("journey_walnut")
+theme_override_font_sizes/font_size = 28
 text = "五境舆图"
 horizontal_alignment = 1
 vertical_alignment = 1
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(1.0, 0.9373, 0.7804, 1)
 
 [node name="ExplorationCount" type="Label" parent="FrameBackground/Header"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 0.89, 0.71, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.5804, 0.2196, 0.1333, 1)
 
 [node name="BiomeIndex" type="HBoxContainer" parent="FrameBackground/Header"]
 unique_name_in_owner = true
 size_flags_vertical = 4
 theme_override_constants/separation = 6
+theme = ExtResource("journey_nav")
 
 [node name="CloseMap" type="Button" parent="FrameBackground/Header"]
 unique_name_in_owner = true
 size_flags_vertical = 4
-custom_minimum_size = Vector2(114, 40)
+custom_minimum_size = Vector2(124, 44)
 text = "收起地图"
 mouse_default_cursor_shape = 2
+texture_filter = 1
+theme = ExtResource("journey_nav")
+theme_override_font_sizes/font_size = 18
 
 [node name="Footer" type="HBoxContainer" parent="FrameBackground"]
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 32.0
-offset_right = -30.0
-offset_top = -65.0
-offset_bottom = -23.0
+offset_left = 40.0
+offset_right = -40.0
+offset_top = -71.0
+offset_bottom = -26.0
 theme_override_constants/separation = 8
 
 [node name="Guide" type="Label" parent="FrameBackground/Footer"]
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 18
-text = "拖动平移　·　滚轮缩放　·　悬停查看详情"
+theme_override_font_sizes/font_size = 17
+text = "拖动平移   ·   滚轮缩放   ·   悬停查看详情"
 text_overrun_behavior = 3
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.4392, 0.2824, 0.1882, 1)
 
 [node name="ZoomOut" type="Button" parent="FrameBackground/Footer"]
 unique_name_in_owner = true
@@ -139,13 +133,17 @@ size_flags_vertical = 4
 tooltip_text = "缩小地图"
 text = "−"
 mouse_default_cursor_shape = 2
+theme = ExtResource("journey_nav")
+texture_filter = 1
+theme_override_font_sizes/font_size = 18
 
 [node name="ScaleReadout" type="Label" parent="FrameBackground/Footer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(68, 0)
-theme_override_colors/font_color = Color(1, 0.89, 0.71, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 21
 horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
 
 [node name="ZoomIn" type="Button" parent="FrameBackground/Footer"]
 unique_name_in_owner = true
@@ -154,6 +152,9 @@ size_flags_vertical = 4
 tooltip_text = "放大地图"
 text = "+"
 mouse_default_cursor_shape = 2
+theme = ExtResource("journey_nav")
+texture_filter = 1
+theme_override_font_sizes/font_size = 18
 
 [node name="Recenter" type="Button" parent="FrameBackground/Footer"]
 unique_name_in_owner = true
@@ -161,15 +162,19 @@ custom_minimum_size = Vector2(142, 38)
 size_flags_vertical = 4
 text = "回到当前位置"
 mouse_default_cursor_shape = 2
+texture_filter = 1
+theme = ExtResource("journey_nav")
+theme_type_variation = &"JourneyPrimary"
+theme_override_font_sizes/font_size = 18
 
 [node name="ViewportControl" type="Control" parent="." unique_id=1324088621]
 clip_contents = true
 anchor_right = 0.72
 anchor_bottom = 1.0
-offset_left = 33.0
-offset_top = 90.0
-offset_right = -13.0
-offset_bottom = -83.0
+offset_left = 42.0
+offset_top = 96.0
+offset_right = -19.0
+offset_bottom = -87.0
 texture_filter = 1
 theme = ExtResource("9_ui")
 script = ExtResource("3_pan")
@@ -196,21 +201,21 @@ process_mode = 3
 anchor_left = 0.72
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 4.0
-offset_top = 83.0
-offset_right = -26.0
-offset_bottom = -76.0
+offset_left = 0.0
+offset_top = 89.0
+offset_right = -35.0
+offset_bottom = -80.0
 texture_filter = 1
 theme = ExtResource("9_ui")
-theme_override_styles/panel = SubResource("Inset")
+theme_override_styles/panel = ExtResource("journey_tile")
 script = ExtResource("4_legend")
 marker_configs = Array[Resource]([ExtResource("5_green"), ExtResource("6_blue")])
 
 [node name="Margin" type="MarginContainer" parent="LegendUI" unique_id=2111010388]
-theme_override_constants/margin_left = 19
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 19
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 9
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
 
 [node name="Content" type="VBoxContainer" parent="LegendUI/Margin" unique_id=1765319229]
 theme_override_constants/separation = 7
@@ -224,13 +229,16 @@ theme_override_constants/separation = 2
 
 [node name="Region" type="Label" parent="LegendUI/Margin/Content/RoomHeader/Names"]
 unique_name_in_owner = true
-theme_override_colors/font_color = Color(0.99, 0.81, 0.59, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.4392, 0.2824, 0.1882, 1)
 
 [node name="PlaceName" type="Label" parent="LegendUI/Margin/Content/RoomHeader/Names"]
 unique_name_in_owner = true
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 29
 text_overrun_behavior = 3
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.5804, 0.2196, 0.1333, 1)
 
 [node name="BiomeStamp" type="TextureRect" parent="LegendUI/Margin/Content/RoomHeader"]
 unique_name_in_owner = true
@@ -244,7 +252,7 @@ stretch_mode = 5
 
 [node name="Vignette" type="TextureRect" parent="LegendUI/Margin/Content"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 76)
+custom_minimum_size = Vector2(0, 66)
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
@@ -254,17 +262,21 @@ stretch_mode = 5
 [node name="ResourceCount" type="Label" parent="LegendUI/Margin/Content/ResourceHeading"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
 
 [node name="Available" type="Label" parent="LegendUI/Margin/Content/ResourceHeading"]
 unique_name_in_owner = true
-theme_override_colors/font_color = Color(0.76, 0.91, 0.56, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 16
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.5804, 0.2196, 0.1333, 1)
 
 [node name="ResourceScroll" type="ScrollContainer" parent="LegendUI/Margin/Content"]
 unique_name_in_owner = true
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
+theme = ExtResource("journey_nav")
 
 [node name="ResourceList" type="VBoxContainer" parent="LegendUI/Margin/Content/ResourceScroll"]
 unique_name_in_owner = true
@@ -275,8 +287,10 @@ theme_override_constants/separation = 3
 [node name="MarkerRule" type="HSeparator" parent="LegendUI/Margin/Content"]
 
 [node name="Title" type="Label" parent="LegendUI/Margin/Content" unique_id=1296916078]
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 19
 text = "地图标记"
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
 
 [node name="OptionsScroll" type="ScrollContainer" parent="LegendUI/Margin/Content" unique_id=706749169]
 custom_minimum_size = Vector2(0, 42)
@@ -287,16 +301,20 @@ unique_name_in_owner = true
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 5
+theme = ExtResource("journey_nav")
 
 [node name="Guide" type="Label" parent="LegendUI/Margin/Content"]
-theme_override_colors/font_color = Color(0.9, 0.81, 0.68, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 16
 text = "左键放置　·　右键移除"
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.4392, 0.2824, 0.1882, 1)
 
 [node name="StatusLabel" type="Label" parent="LegendUI/Margin/Content" unique_id=146683506]
 unique_name_in_owner = true
-theme_override_colors/font_color = Color(0.99, 0.81, 0.59, 1)
 autowrap_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.5804, 0.2196, 0.1333, 1)
 
 [node name="MapTooltip" parent="." instance=ExtResource("8_tip")]
 hover_delay = 0.25

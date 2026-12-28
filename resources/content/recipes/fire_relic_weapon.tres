@@ -1,11 +1,11 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://c3nrbq0vk0xy6"]
 
-[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
-[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
-[ext_resource type="Resource" path="res://resources/content/items/fire_relic_weapon.tres" id="output"]
 [ext_resource type="Resource" path="res://resources/content/items/fire_essence.tres" id="in0"]
 [ext_resource type="Resource" path="res://resources/content/items/fire_steel.tres" id="in1"]
 [ext_resource type="Resource" path="res://resources/content/items/fire_lining.tres" id="in2"]
+[ext_resource type="Script" uid="uid://dvv333pndfbmm" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" uid="uid://dq2obbpi6i3mx" path="res://resources/content/items/fire_relic_weapon.tres" id="output"]
+[ext_resource type="Script" uid="uid://cunxbq7v4rf68" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
 
 [sub_resource type="Resource" id="in0"]
 script = ExtResource("ingredient")
@@ -27,7 +27,6 @@ script = ExtResource("recipe")
 RecipeName = "赤曜遗珍之刃"
 Inputs = Array[Resource]([SubResource("in0"), SubResource("in1"), SubResource("in2")])
 OutputItem = ExtResource("output")
-OutputAmount = 1
 RequiredStation = &"forge"
 Category = "武器"
 ActionCost = 10

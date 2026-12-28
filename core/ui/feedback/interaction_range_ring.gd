@@ -88,7 +88,7 @@ func play(center: Vector2, radius: float, line_color: Color, line_width: float,
 func _draw() -> void:
 	if _radius <= 0.0:
 		return
-	draw_arc(Vector2.ZERO, _radius, 0.0, TAU, SEGMENTS, _line_color, _line_width, true)
+	draw_arc(Vector2.ZERO, _radius, 0.0, TAU, SEGMENTS, _line_color, _line_width, false)
 
 
 ## 中止当前动画；重复播放或节点退出场景树时调用。

@@ -1,15 +1,14 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://cc6vkk0rtxka"]
 
-[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
-[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
-[ext_resource type="Resource" path="res://resources/content/items/honey_tea.tres" id="output"]
 [ext_resource type="Resource" path="res://resources/content/items/wood_honey.tres" id="in0"]
 [ext_resource type="Resource" path="res://resources/content/items/wood_herb.tres" id="in1"]
+[ext_resource type="Script" uid="uid://dvv333pndfbmm" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" path="res://resources/content/items/honey_tea.tres" id="output"]
+[ext_resource type="Script" uid="uid://cunxbq7v4rf68" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
 
 [sub_resource type="Resource" id="in0"]
 script = ExtResource("ingredient")
 RequiredItem = ExtResource("in0")
-Amount = 1
 
 [sub_resource type="Resource" id="in1"]
 script = ExtResource("ingredient")
@@ -21,7 +20,5 @@ script = ExtResource("recipe")
 RecipeName = "蜂蜜草茶"
 Inputs = Array[Resource]([SubResource("in0"), SubResource("in1")])
 OutputItem = ExtResource("output")
-OutputAmount = 1
-RequiredStation = &""
 Category = "补给"
 ActionCost = 4

@@ -13,6 +13,8 @@ sys.dont_write_bytecode = True
 import draw_pixel_scenery as sprites
 import draw_wood_expansion as expansion
 import road_shapes
+import surface_detail
+import shore
 from scenery_layout import settle_props
 from prop_footprints import scene_nodes
 from ground_art import ground_atlas, ground_variant
@@ -28,13 +30,14 @@ def make_tiles():
     """只画可复用的16像素小块，不生成整张地图贴图。"""
     colors = ("#669852", "#c3a26d", "#54875a", "#839554", "#459783")
     make_face_tiles(ROOT)
+    surface_detail.paint_water(ROOT)
     ground_atlas("wood", colors).save(ART / "wood_ground_tiles.png")
     grass_rgb, path_rgb = map(ImageColor.getrgb, colors[:2])
     lines=['[gd_resource type="TileSet" format=3 uid="uid://c4qqn5orxqcms"]', '',
            '[ext_resource type="Texture2D" uid="uid://ds0lgjkxhcdje" path="res://res/content/scenery/wood/wood_ground_tiles.png" id="texture"]', '',
            '[sub_resource type="TileSetAtlasSource" id="atlas"]', 'texture = ExtResource("texture")']
     for y in range(50):
-        for x in range(8 if y >= 48 else 16):
+        for x in range(32 if y < 21 else 16):
             lines.append(f'{x}:{y}/0 = 0')
     lines += ['', '[resource]', 'sources/0 = SubResource("atlas")', '']
     (ART/"wood_ground_tiles.tres").write_text('\n'.join(lines), encoding='utf8', newline='\n')
@@ -152,7 +155,7 @@ def make_prop_scenes():
                   'texture = ExtResource("texture")', 'centered = false']
         if name in moving:
             cut,_,_=moving[name]
-            lines += ['texture_filter = 2',f'position = Vector2(0, {-(height-cut)})',
+            lines += ['texture_filter = 1',f'position = Vector2(0, {-(height-cut)})',
                       f'offset = Vector2({-width/2}, {-cut})', 'region_enabled = true',
                       f'region_rect = Rect2(0, 0, {width}, {cut})', 'region_filter_clip_enabled = true', '',
                       '[node name="Base" type="Sprite2D" parent="."]',
@@ -171,7 +174,7 @@ def make_prop_scenes():
                   f'position = Vector2(0, {-height/2})', 'shape = SubResource("nearby_shape")', '',
                   '[connection signal="body_entered" from="Proximity" to="." method="_on_body_entered"]',
                   '[connection signal="body_exited" from="Proximity" to="." method="_on_body_exited"]', '']
-        (destination/(name+'.tscn')).write_text('\n'.join(lines),encoding='utf8')
+        (destination/(name+'.tscn')).write_text('\n'.join(lines),encoding='utf8',newline='\n')
 
 
 def place_scenery(kind):
@@ -264,15 +267,16 @@ def enclosed_holes(ground):
 
 def build_room(kind, surface_cells=None):
     target=next(SCENES.parent.rglob(kind+'.tscn'))
-    text=target.read_text(encoding='utf8')
+    text = shore.clear_old_blocks(target.read_text(encoding='utf8'))
     layers=read_layers(text)
     ground={(c[0],c[1]) for c in layers['MapContainer/Ground/TileMapLayer']}
     base=[(x,y,0,ground_variant(x, y),48,0) for x,y in sorted(ground)]
     surfaces=terrain_cells(ground,kind) if surface_cells is None else surface_cells
     scenery_path = ROOT / f'scenes/map_scenes/decorations/{kind}_pixel.tscn'
     scenery = settle_props(scenery_path.read_text(encoding='utf8'), layers, kind)
-    scenery_path.write_text(scenery, encoding='utf8', newline='\n')
     road,style=road_shapes.build(kind,ground,layers,scenery)
+    scenery = surface_detail.decorate(scenery, 'wood', kind, layers, road, encode)
+    scenery_path.write_text(scenery, encoding='utf8', newline='\n')
     # 资源地与落叶地继续沿用既有范围，只替换道路覆盖到的瓦片。
     road_tiles={c[:2]:c for c in road_shapes.tiles(road)}
     surfaces=[c for c in surfaces if c[4]>=16 and c[:2] not in road]
@@ -310,6 +314,7 @@ def build_room(kind, surface_cells=None):
         text+='\n[node name="PixelScenery" parent="MapContainer" instance=ExtResource("pixel_scenery")]\n'
     # 所有原有碰撞瓦片、地面格子和四向桥口均保留；只替换专用地面美术。
     text = add_island_face(text, 'wood', kind, layers, ground, holes, encode)
+    text = shore.banks(text, layers, 'wood', encode)
     target.write_text(text,encoding='utf8',newline='\n')
     print(kind,'ground',len(base),'surface',len(surfaces))
 

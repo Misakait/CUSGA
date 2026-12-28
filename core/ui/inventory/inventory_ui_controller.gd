@@ -101,6 +101,14 @@ func _ready() -> void:
 		_connect_signal(_settings_manager, &"setting_changed", Callable(self, "_on_setting_changed"))
 	_item_action_menu = PopupMenu.new()
 	_item_action_menu.name = "ItemActionMenu"
+	# 右键菜单是独立窗口，需单独指定字体和底板，避免影响背包中的其它面板。
+	_item_action_menu.add_theme_font_override("font", preload("res://res/font/Uranus_Pixel_11Px.ttf"))
+	_item_action_menu.add_theme_font_size_override("font_size", 20)
+	_item_action_menu.add_theme_stylebox_override("panel", preload("res://res/UI/journey/slate.tres"))
+	_item_action_menu.add_theme_stylebox_override("hover", preload("res://res/UI/journey/inset.tres"))
+	_item_action_menu.add_theme_color_override("font_hover_color", Color("#943822"))
+	_item_action_menu.add_theme_color_override("font_color", Color("#43281d"))
+	_item_action_menu.add_theme_constant_override("v_separation", 10)
 	add_child(_item_action_menu)
 	_item_action_menu.id_pressed.connect(_on_item_action_selected)
 	_item_action_menu.popup_hide.connect(_refresh_tooltip)
@@ -116,12 +124,14 @@ func _ready() -> void:
 		var imprint_button := Button.new()
 		imprint_button.name = "ImprintButton"
 		imprint_button.text = "刻印"
-		imprint_button.position = _crafting_button.position - Vector2(155, 0)
+		# 两个动态入口沿用场景里合成按钮的字体、采样和间距，避免回退到引擎默认灰色。
+		var spacing := Vector2(_crafting_button.size.x + 12, 0)
+		imprint_button.position = _crafting_button.position - spacing
 		imprint_button.size = _crafting_button.size
 		imprint_button.theme = _crafting_button.theme
-		# 合成按钮使用单独的字体覆盖，仅复制 Theme 不会继承该字体。
-		imprint_button.add_theme_font_override("font", _crafting_button.get_theme_font("font"))
-		imprint_button.add_theme_font_size_override("font_size", 28)
+		imprint_button.texture_filter = _crafting_button.texture_filter
+		imprint_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		imprint_button.add_theme_font_size_override("font_size", _crafting_button.get_theme_font_size("font_size"))
 		add_child(imprint_button)
 		imprint_button.pressed.connect(_on_imprint_button_pressed)
 		_drop_button = Button.new()
@@ -129,10 +139,10 @@ func _ready() -> void:
 		_drop_button.text = "放下整组"
 		_drop_button.tooltip_text = "选择背包中的物品放在脚边，离开后靠近可捡回"
 		_drop_button.size = imprint_button.size
-		_drop_button.position = imprint_button.position * 2.0 - _crafting_button.position
-		_drop_button.theme = imprint_button.theme
-		_drop_button.add_theme_font_override("font", imprint_button.get_theme_font("font"))
-		_drop_button.add_theme_font_size_override("font_size", 24)
+		_drop_button.position = imprint_button.position - spacing
+		_drop_button.theme = _crafting_button.theme
+		_drop_button.texture_filter = _crafting_button.texture_filter
+		_drop_button.add_theme_font_size_override("font_size", _crafting_button.get_theme_font_size("font_size"))
 		_drop_button.disabled = true
 		add_child(_drop_button)
 		_drop_button.pressed.connect(_on_drop_pressed)

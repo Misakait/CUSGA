@@ -1,17 +1,11 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://byna6af67ycub"]
 
-[ext_resource type="Script" path="res://resources/buildings/building_data.gd" id="script"]
-[ext_resource type="Texture2D" path="res://res/content/icons/ore_drill.svg" id="icon"]
-[ext_resource type="Script" path="res://resources/buildings/production_interaction.gd" id="interaction"]
-[ext_resource type="Script" path="res://resources/loot/loot_drop.gd" id="drop"]
-[ext_resource type="Script" path="res://resources/loot/loot_table.gd" id="loot"]
-[ext_resource type="Resource" path="res://items/items/branch.tres" id="salvage"]
-
-[sub_resource type="Resource" id="interaction"]
-script = ExtResource("interaction")
-source_tag = &"stone"
-batch_size = 2
-rooms_per_batch = 3
+[ext_resource type="Script" uid="uid://dso04gkfdac6i" path="res://resources/loot/loot_drop.gd" id="drop"]
+[ext_resource type="Texture2D" uid="uid://dsalmkc436x5d" path="res://res/content/icons/ore_drill.svg" id="icon"]
+[ext_resource type="Script" uid="uid://ilodpukpillp" path="res://resources/buildings/production_interaction.gd" id="interaction"]
+[ext_resource type="Script" uid="uid://14ol6fqeh53g" path="res://resources/loot/loot_table.gd" id="loot"]
+[ext_resource type="Resource" uid="uid://cfqx17wcdsea3" path="res://items/items/branch.tres" id="salvage"]
+[ext_resource type="Script" uid="uid://cb1yix1tlrwu" path="res://resources/buildings/building_data.gd" id="script"]
 
 [sub_resource type="Resource" id="salvage_drop"]
 script = ExtResource("drop")
@@ -21,10 +15,13 @@ Item = ExtResource("salvage")
 script = ExtResource("loot")
 Drops = Array[ExtResource("drop")]([SubResource("salvage_drop")])
 
+[sub_resource type="Resource" id="interaction"]
+script = ExtResource("interaction")
+source_tag = &"stone"
+
 [resource]
 script = ExtResource("script")
 Interaction = SubResource("interaction")
-Footprint = Vector2(64, 64)
 InteractionRadius = 180.0
 DestructionLoot = SubResource("salvage_table")
 MaxStackSize = 64

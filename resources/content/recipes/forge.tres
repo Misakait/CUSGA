@@ -1,11 +1,11 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://bc4y6d0jdbthp"]
 
-[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
-[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
-[ext_resource type="Resource" path="res://resources/content/items/forge.tres" id="output"]
 [ext_resource type="Resource" path="res://resources/content/items/fire_obsidian.tres" id="in0"]
 [ext_resource type="Resource" path="res://resources/content/items/fire_ember.tres" id="in1"]
 [ext_resource type="Resource" path="res://resources/content/items/earth_brick.tres" id="in2"]
+[ext_resource type="Script" uid="uid://dvv333pndfbmm" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" uid="uid://cdrluxdor0xhl" path="res://resources/content/items/forge.tres" id="output"]
+[ext_resource type="Script" uid="uid://cunxbq7v4rf68" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
 
 [sub_resource type="Resource" id="in0"]
 script = ExtResource("ingredient")
@@ -27,7 +27,6 @@ script = ExtResource("recipe")
 RecipeName = "锻造炉"
 Inputs = Array[Resource]([SubResource("in0"), SubResource("in1"), SubResource("in2")])
 OutputItem = ExtResource("output")
-OutputAmount = 1
 RequiredStation = &"kiln"
 Category = "建筑"
 ActionCost = 8

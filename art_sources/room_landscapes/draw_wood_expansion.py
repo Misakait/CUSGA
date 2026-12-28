@@ -370,11 +370,12 @@ ASSETS={
 
 
 def main():
+    from scenery_finish import finish
     DEST.mkdir(exist_ok=True,parents=True)
     sheet=Image.new('RGB',(1400,1280),'#233f38');d=ImageDraw.Draw(sheet)
     font=ImageFont.truetype(str(ROOT/'res/font/Uranus_Pixel_11Px.ttf'),20)
     for i,(name,(draw,label,*_)) in enumerate(ASSETS.items()):
-        im=draw();im.save(DEST/(name+'.png'),optimize=True)
+        im=finish(draw(),name);im.save(DEST/(name+'.png'),optimize=True)
         x,y=(i%5)*280,(i//5)*320
         d.rectangle((x+6,y+6,x+273,y+313),fill='#35594a')
         factor=2

@@ -25,7 +25,7 @@ const KEY_BINDING_ROW_SCENE: PackedScene = preload("res://scenes/ui_scenes/key_b
 ## 分组标题字号，比动作名略小以体现层级。
 const BINDING_GROUP_FONT_SIZE: int = 16
 ## 分组标题颜色，弱化处理以免和可交互的键位按钮抢注意力。
-const BINDING_GROUP_COLOR: Color = Color(0.7, 0.78, 0.84)
+const BINDING_GROUP_COLOR: Color = Color(0.4392, 0.2824, 0.1882, 1)
 ## 保存失败提示。
 ##
 ## 键位在内存里已经生效，但没写进 user://settings.cfg；不告诉玩家就等于悄悄丢设置。

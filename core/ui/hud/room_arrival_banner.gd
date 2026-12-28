@@ -150,7 +150,7 @@ func _update_layout() -> void:
 func _layout_banner(target: Control, viewport_size: Vector2, max_width: float, y_ratio: float, height: float, rise: float) -> void:
 	var width := minf(maxf(max_width, 240.0), maxf(viewport_size.x - 32.0, 1.0))
 	target.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	target.position = Vector2((viewport_size.x - width) * 0.5, viewport_size.y * y_ratio - height * 0.5 + rise)
+	target.position = Vector2((viewport_size.x - width) * 0.5, viewport_size.y * y_ratio - height * 0.5 + rise).round()
 	target.size = Vector2(width, height)
 
 

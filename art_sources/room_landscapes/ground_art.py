@@ -2,6 +2,9 @@
 from functools import lru_cache
 import math
 
+import surface_detail
+from terrain_paint import grain_atlas
+
 from PIL import Image, ImageColor, ImageDraw
 
 
@@ -96,28 +99,40 @@ def _material(color, motif, variant, strength):
 
 
 def ground_atlas(biome, colors):
-    """按基底、路、两层地被和水洼五个主色绘制256×800像素的完整图集。"""
+    """按基底、路、两层地被和水洼五个主色绘制512×800像素的完整图集。"""
     ground, path, patch, mineral, basin = map(ImageColor.getrgb, colors)
     ground_brush, path_brush, patch_brush, mineral_brush, basin_brush = MOTIFS[biome]
-    sheet = Image.new("RGBA", (256, 800))
+    sheet = Image.new("RGBA", (512, 800))
     for row, (color, motif) in enumerate(((path, path_brush), (patch, patch_brush),
                                          (mineral, mineral_brush))):
         for mask in range(256):
             # 内部只有同一块满格瓦片反复平铺。把笔触留在边沿，路心的大块平面供人物、资源卡阅读。
-            strength = .095 if mask != 255 and mask % 4 != 1 else 0
+            strength = .15 if mask != 255 and mask % 4 != 1 else 0
             ink = _material(color, motif, mask, strength)
             coverage = _coverage(mask)
             if row == 0:
                 # 桥面在房间外没有下层瓦片；路缘须带不透明基底，才能与两侧桥肩接合。
+                # 受光的上沿和背光的下沿构成两级土坎，保留原有邻接掩码和桥面底色。
                 ink = Image.composite(ink, Image.new("RGBA", (16, 16), ground), coverage)
+                if mask != 255:
+                    for y in range(16):
+                        for x in range(16):
+                            value = coverage.getpixel((x,y))
+                            if value not in (88,173):
+                                continue
+                            raised = coverage.getpixel((x,min(y+1,15))) > coverage.getpixel((x,max(y-1,0)))
+                            tint = (255,227,156) if raised and value == 173 else (50,43,51)
+                            ink.putpixel((x,y), _tint(ink.getpixel((x,y))[:3],tint,.23 if value == 88 else .17))
             else:
                 ink.putalpha(coverage)
             sheet.paste(ink, (mask % 16 * 16, (row*16 + mask//16) * 16))
     for variant in range(8):
         for row, color, motif in ((48, ground, ground_brush), (49, basin, basin_brush)):
             # 空白和轻重笔触交错，裸露的地面也能留出安静的间隔。
-            strength = (0, .07, .10, .04, 0, .085, .06, .12)[variant]
+            strength = (0, .10, .15, .05, 0, .12, .075, .18)[variant]
             sheet.paste(_material(color, motif, variant, strength), (variant*16, row*16))
+    grain_atlas(sheet, biome, ground)
+    surface_detail.paint(sheet, biome)
     return sheet
 
 

@@ -294,11 +294,14 @@ def flower():
 
 
 def main():
+    from scenery_finish import finish
     DEST.mkdir(parents=True,exist_ok=True)
     assets={"ancient_tree":oak(),"grass_tuft":grass(),"berry_bush":berry(),"bamboo":bamboo(),
             "moss_rock":stone(),"fiber_grass":fiber(),"tree_roots":roots(),
             "fallen_branch":branch(),"fallen_leaves":litter(),"small_flower":flower(),"young_tree":young_oak()}
     for name,im in assets.items():
+        im=finish(im,name)
+        assets[name]=im
         im.save(DEST/(name+".png"),optimize=True)
     sheet=Image.new("RGB",(1320,620),"#253d35")
     d=ImageDraw.Draw(sheet)

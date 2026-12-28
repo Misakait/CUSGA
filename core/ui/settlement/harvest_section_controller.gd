@@ -90,6 +90,10 @@ func _refresh_slots() -> void:
 	while _slots.size() < _capacity:
 		var slot: Button = ITEM_SLOT_SCENE.instantiate() as Button
 		slot.set_script(SETTLEMENT_SLOT_SCRIPT)
+		# 格子入树时会缓存普通与选中贴图，只在本栏创建前设置，避免影响共用场景的卡组。
+		slot.add_theme_stylebox_override("normal", preload("res://res/UI/journey/tile.tres"))
+		slot.add_theme_stylebox_override("pressed", preload("res://res/UI/journey/marked.tres"))
+		(slot.get_node("NameLabel") as Label).add_theme_color_override("font_color", Color("#43281d"))
 		add_child(slot)
 		var item_slot: ItemSlot = slot as ItemSlot
 		item_slot.configure_compact_layout(0.95)

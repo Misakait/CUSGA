@@ -21,7 +21,7 @@ collision_layer = 32
 collision_mask = 16
 
 [node name="Base1" type="CollisionPolygon2D" parent="Footprint"]
-polygon = PackedVector2Array(-26, -25, 26, -25, 43, -20, 43, -13, 26, -8, -26, -8, -43, -13, -43, -20)
+polygon = PackedVector2Array(-25, -24, 25, -24, 42, -20, 42, -12, 25, -8, -25, -8, -42, -12, -42, -20)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 

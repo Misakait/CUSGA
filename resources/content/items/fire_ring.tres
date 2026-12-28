@@ -1,12 +1,11 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://dj37rqmci2c7j"]
 
-[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
-[ext_resource type="Texture2D" path="res://res/equip/IronRing.png" id="icon"]
-[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+[ext_resource type="Script" uid="uid://bgh0a708ek8qj" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+[ext_resource type="Texture2D" uid="uid://bk82osp1i3mrx" path="res://res/equip/IronRing.png" id="icon"]
+[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="script"]
 
 [sub_resource type="Resource" id="bonus0"]
 script = ExtResource("bonus")
-Attribute = 0
 MinValue = 40
 MaxValue = 40
 
@@ -19,6 +18,7 @@ MaxValue = 24
 [resource]
 script = ExtResource("script")
 ValidSlots = Array[int]([12, 13])
+SetType = null
 AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1")])
 MaxStackSize = 1
 ItemTags = Array[StringName]([&"fire", &"content_item"])

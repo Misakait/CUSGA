@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d0343s5shq3bm"]
+
+[ext_resource type="PackedScene" uid="uid://cv7337rn5yxoc" path="res://scenes/Main.tscn" id="main"]
+
+[sub_resource type="GDScript" id="probe"]
+script/source = "extends Node
+func _ready():
+	process_mode = PROCESS_MODE_ALWAYS
+	await get_tree().create_timer(0.5).timeout
+	var bag = $Main/UI/HUDLayer/HUDRoot/CenterOverlay/InventoryUI
+	var inv = $Main/Player/Components/InventoryComponent
+	var grid = bag.get_node(\"Item/ScrollContainer/SlotGrid\")
+	var usage = bag.get_node(\"InventoryUsage\")
+	var scroll = grid.get_parent()
+	while not bag.visible:
+		await get_tree().process_frame
+	await get_tree().create_timer(0.55).timeout
+	print(\"BAG_TEST empty \",usage.text)
+	var branch = load(\"res://resources/item/card/res_cards/branch.tres\")
+	inv.AddItem(branch, 3)
+	inv.AddItem(branch, 2)
+	await get_tree().process_frame
+	print(\"BAG_TEST stack \",usage.text, \" quantity \", grid.get_child(0).get_node(\"CountLabel\").text)
+	inv.AddItem(load(\"res://resources/item/card/res_cards/axe.tres\"),1)
+	await get_tree().process_frame
+	print(\"BAG_TEST items \",usage.text, \" visible \",scroll.get_global_rect().encloses(grid.get_child(26).get_global_rect()))
+	await get_tree().create_timer(6.0).timeout
+	inv.EnsureCapacityAtLeast(48)
+	await get_tree().create_timer(0.45).timeout
+	scroll.scroll_vertical = 9999
+	await get_tree().create_timer(0.25).timeout
+	print(\"BAG_TEST expanded \",usage.text, \" visible \",scroll.get_global_rect().encloses(grid.get_child(47).get_global_rect()),\" cell \",grid.get_child(47).get_global_rect(),\" bar \",scroll.get_v_scroll_bar().get_global_rect())
+"
+
+[node name="BagProbe" type="Node" unique_id=890012554]
+script = SubResource("probe")
+
+[node name="Main" type="Node" parent="." unique_id=1738205498 instance=ExtResource("main")]

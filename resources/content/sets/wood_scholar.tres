@@ -1,8 +1,8 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" script_class="EquipmentSetData" format=3 uid="uid://drjnw4yf3di8b"]
 
-[ext_resource type="Script" path="res://resources/item/equipment/equipment_set_data.gd" id="set"]
-[ext_resource type="Script" path="res://resources/item/equipment/set_bonus_tier.gd" id="tier"]
-[ext_resource type="Script" path="res://resources/item/equipment/equipment_set_attribute_bonus.gd" id="bonus"]
+[ext_resource type="Script" uid="uid://bpm7mkons4e1" path="res://resources/item/equipment/equipment_set_attribute_bonus.gd" id="bonus"]
+[ext_resource type="Script" uid="uid://bpvrl2o1vc2aw" path="res://resources/item/equipment/equipment_set_data.gd" id="set"]
+[ext_resource type="Script" uid="uid://o6ykytuqx4le" path="res://resources/item/equipment/set_bonus_tier.gd" id="tier"]
 
 [sub_resource type="Resource" id="b0_2"]
 script = ExtResource("bonus")

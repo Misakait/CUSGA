@@ -1,20 +1,16 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://bkff31p8gwkgi"]
 
-[ext_resource type="Script" uid="uid://bu272src84v8y" path="res://core/combat/effects/card_effect.gd" id="2_cardeffect"]
 [ext_resource type="Script" uid="uid://0nubbe6tiwxp" path="res://core/combat/effects/damage_effect.gd" id="3_damageeffect"]
 [ext_resource type="Script" uid="uid://sxc1b8jrnrys" path="res://core/combat/skills/combat_skill_data.gd" id="4_combat"]
-[ext_resource type="Texture2D" uid="uid://cjg0lew5helqj" path="res://res/skillcard/fire_skill_card.png" id="icon_skillcard"]
 
 [sub_resource type="Resource" id="Resource_damage"]
 script = ExtResource("3_damageeffect")
-BaseDamage = 10
 Type = 1
 Element = 5
 
 [resource]
 script = ExtResource("4_combat")
 Element = 5
-TargetingType = 1
 Effects = Array[Resource]([SubResource("Resource_damage")])
 CardId = null
 CardName = "焚灼"

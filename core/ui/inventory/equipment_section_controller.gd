@@ -41,6 +41,12 @@ func Refresh() -> void:
 		_slots[index].configure_display(false, false)
 		_slots[index].set_empty_label(_get_slot_label(slot_value))
 		_slots[index].bind_equipment(_equipment, slot_value, _tooltip_presenter)
+		# 复用格子时区分空位与穿戴状态，避免名称和装备图标重叠。
+		var label := _slots[index].get_node("NameLabel") as Label
+		var empty := _slots[index].item_data == null
+		label.position = Vector2(3, 0 if empty else 2)
+		label.size = Vector2(60, 54 if empty else 18)
+		label.add_theme_color_override("font_color", Color("#795438") if empty else Color("#43281d"))
 		_slots[index].set_selected(_slots[index] == _selected_slot)
 
 ## 返回当前装备格子。
@@ -67,8 +73,18 @@ func _create_slot() -> void:
 	if slot == null:
 		push_error("EquipmentSectionController: 无法将 item_slot1 适配为 ItemSlot。")
 		return
+	# 格子入树时会缓存普通与选中贴图，只在本栏创建前设置，避免影响共用场景的卡组。
+	slot.add_theme_stylebox_override("normal", preload("res://res/UI/journey/tile.tres"))
+	slot.add_theme_stylebox_override("pressed", preload("res://res/UI/journey/marked.tres"))
 	add_child(slot)
-	slot.configure_compact_layout(0.8)
+	# 四行装备和三道间距要放进装备栏，避免最后一行被下方属性区裁掉。
+	slot.configure_compact_layout(0.52)
+	slot.custom_minimum_size = Vector2(66, 54)
+	var label := slot.get_node("NameLabel") as Label
+	label.add_theme_font_size_override("font_size", 14)
+	var icon := slot.get_node("Icon") as TextureRect
+	icon.position = Vector2(18, 20)
+	icon.size = Vector2(30, 30)
 	slot.slot_clicked.connect(_on_slot_clicked)
 	_slots.append(slot)
 

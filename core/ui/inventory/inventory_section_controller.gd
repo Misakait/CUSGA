@@ -45,10 +45,17 @@ func Refresh() -> void:
 		removed.queue_free()
 	while _slots.size() < capacity:
 		_create_slot()
+	var occupied := 0
 	for index in _slots.size():
 		var stack: Variant = _inventory.call("GetStackAt", index) if _inventory != null else null
 		_slots[index].bind_inventory(index, stack, _inventory, _shortcut_handler, _use_handler, _tooltip_presenter)
 		_slots[index].set_selected(_slots[index] == _selected_slot)
+		if _slots[index].item_data != null:
+			occupied += 1
+	# 格数按堆叠占用统计，容量升级或整理后随本次刷新同步显示。
+	var usage := get_node_or_null("%InventoryUsage") as Label
+	if usage != null:
+		usage.text = "已用格数   %d / %d" % [occupied, capacity]
 
 ## 返回当前格子数组，供根 Controller 暴露兼容字段。
 ## @return Array[ItemSlot] 当前已创建的格子。
@@ -74,8 +81,25 @@ func _create_slot() -> void:
 	if slot == null:
 		push_error("InventorySectionController: 无法将 item_slot1 适配为 ItemSlot。")
 		return
+	# 格子入树时会缓存普通与选中贴图，只在本栏创建前设置，避免影响共用场景的卡组。
+	slot.add_theme_stylebox_override("normal", preload("res://res/UI/journey/tile.tres"))
+	slot.add_theme_stylebox_override("pressed", preload("res://res/UI/journey/marked.tres"))
+	(slot.get_node("NameLabel") as Label).add_theme_color_override("font_color", Color("#43281d"))
 	add_child(slot)
-	slot.configure_compact_layout(0.6)
+	# 为纵向滚动条预留宽度，扩容后最右侧格子的选中边框仍完整可见。
+	slot.configure_compact_layout(0.67)
+	slot.custom_minimum_size = Vector2(63, 76)
+	var label := slot.get_node("NameLabel") as Label
+	label.position = Vector2(3, 3)
+	label.size = Vector2(57, 19)
+	label.add_theme_font_size_override("font_size", 14)
+	var icon := slot.get_node("Icon") as TextureRect
+	icon.position = Vector2(12, 22)
+	icon.size = Vector2(40, 40)
+	var count := slot.get_node("CountLabel") as Label
+	count.position = Vector2(4, 53)
+	count.size = Vector2(53, 18)
+	count.add_theme_font_size_override("font_size", 14)
 	slot.slot_clicked.connect(_on_slot_clicked)
 	_slots.append(slot)
 

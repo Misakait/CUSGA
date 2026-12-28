@@ -33,7 +33,7 @@ script = ExtResource("behavior")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("texture")
 centered = false
-texture_filter = 2
+texture_filter = 1
 position = Vector2(0, -8)
 offset = Vector2(-24.0, -40)
 region_enabled = true

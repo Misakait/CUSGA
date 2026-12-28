@@ -96,10 +96,10 @@ func _setup_motion() -> void:
 	_menu_motion = MOTION.new()
 	add_child(_menu_motion)
 	# Center 的父节点不参与容器排版；只变形整列菜单，不争抢按钮的布局位置。
-	_menu_motion.setup([get_node("Center") as CanvasItem], 0.0, 0.24, 0.0, MOTION.MotionStyle.RISE)
+	_menu_motion.setup([get_node("Center") as CanvasItem], 0.0, 0.22, 0.0, MOTION.MotionStyle.RISE)
 	_options_motion = MOTION.new()
 	add_child(_options_motion)
-	_options_motion.setup([_option_panel], 0.015, 0.20, 0.0, MOTION.MotionStyle.SOFT_SCALE)
+	_options_motion.setup([_option_panel], 0.0, 0.20, 0.0, MOTION.MotionStyle.FADE)
 
 
 func _play_initial_ui_enter() -> void:

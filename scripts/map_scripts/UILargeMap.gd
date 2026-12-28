@@ -74,7 +74,8 @@ func _ready() -> void:
 		bookmark.icon = _biome_stamp(index)
 		bookmark.expand_icon = true
 		bookmark.toggle_mode = true
-		bookmark.custom_minimum_size = Vector2(88, 38)
+		bookmark.theme_type_variation = &"JourneyTab"
+		bookmark.custom_minimum_size = Vector2(104, 40)
 		bookmark.add_theme_font_size_override(&"font_size", 18)
 		bookmark.add_theme_constant_override(&"icon_max_width", 20)
 		bookmark.add_theme_constant_override(&"h_separation", 4)

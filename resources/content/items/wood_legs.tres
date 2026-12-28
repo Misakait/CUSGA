@@ -1,8 +1,8 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://btjqh1hjs4joa"]
 
-[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
-[ext_resource type="Texture2D" path="res://res/equip/LeatherLegguard_left.png" id="icon"]
-[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+[ext_resource type="Script" uid="uid://bgh0a708ek8qj" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+[ext_resource type="Texture2D" uid="uid://cqcrlowrcr68k" path="res://res/equip/LeatherLegguard_left.png" id="icon"]
+[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="script"]
 
 [sub_resource type="Resource" id="bonus0"]
 script = ExtResource("bonus")
@@ -28,4 +28,5 @@ SellPrice = 40
 CardId = &"wood_legs"
 CardName = "青藤护腿"
 CardIcon = ExtResource("icon")
-Description = "物防 +8；法抗 +5\n青藤守御套装：2/4 件激活效果，可混搭。"
+Description = "物防 +8；法抗 +5
+青藤守御套装：2/4 件激活效果，可混搭。"

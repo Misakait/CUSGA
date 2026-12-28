@@ -101,6 +101,7 @@ func create_preview(item: Resource) -> Control:
 	preview.size = Vector2(56, 56)
 	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var icon := TextureRect.new()
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.texture = ITEM_COMPAT.call("get_display_icon", item, null) as Texture2D
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -109,6 +110,12 @@ func create_preview(item: Resource) -> Control:
 	preview.add_child(icon)
 	var label := Label.new()
 	# 数字固定贴在右下角，避免和格子图标主体重叠。
+	# 数量压在明暗不定的图标上，深色描边保证拖动时仍然能读数。
+	label.add_theme_font_override("font", preload("res://res/font/Uranus_Pixel_11Px.ttf"))
+	label.add_theme_font_size_override("font_size", 20)
+	label.add_theme_constant_override("outline_size", 4)
+	label.add_theme_color_override("font_outline_color", Color("#211526"))
+	label.add_theme_color_override("font_color", Color("#ffe29b"))
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	label.set_anchors_preset(Control.PRESET_FULL_RECT)

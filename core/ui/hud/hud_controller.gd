@@ -35,6 +35,15 @@ func _ready() -> void:
 	if _backpack_button == null:
 		push_error("HUDController.BackpackButtonPath 未指向 BaseButton")
 
+	# 暂停按钮比背包后绘制，会叠到背包的顶栏操作区。仅隐藏入口，保留暂停菜单和快捷键。
+	var inventory := get_node_or_null("CenterOverlay/InventoryUI") as Control
+	var pause_button := get_node_or_null("PauseMenu/PauseButton") as Button
+	if inventory != null and pause_button != null:
+		var update_button := func() -> void:
+			pause_button.visible = not inventory.visible
+		inventory.visibility_changed.connect(update_button)
+		update_button.call()
+
 
 ## 在普通输入阶段处理合成快捷键。
 ## 参数 event：Godot 当前分发的输入事件。

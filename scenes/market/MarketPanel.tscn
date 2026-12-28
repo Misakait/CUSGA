@@ -1,33 +1,15 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://res/UI/journey/navigation.tres" id="journey_nav"]
+
+[ext_resource type="StyleBox" path="res://res/UI/journey/slate.tres" id="journey_slate"]
 [ext_resource type="Script" path="res://core/ui/market/market_panel.gd" id="panel"]
 [ext_resource type="Texture2D" path="res://res/content/scenery/wood/market_stall.png" id="stall"]
-[ext_resource type="Theme" path="res://res/theme/pause_menu.tres" id="hud"]
 [ext_resource type="FontFile" path="res://res/font/Uranus_Pixel_11Px.ttf" id="pixel"]
 
-[sub_resource type="StyleBoxFlat" id="frame"]
-bg_color = Color(0.2667, 0.1412, 0.1686, 1)
-border_color = Color(0.1216, 0.0627, 0.1020, 1)
-anti_aliasing = false
-border_width_left = 5
-content_margin_left = 20.0
-border_width_top = 5
-content_margin_top = 14.0
-border_width_right = 5
-content_margin_right = 20.0
-border_width_bottom = 5
-content_margin_bottom = 14.0
-corner_radius_top_left = 9
-corner_radius_top_right = 9
-corner_radius_bottom_left = 9
-corner_radius_bottom_right = 9
-shadow_size = 8
-shadow_color = Color(0.08, 0.03, 0.07, 0.4)
-shadow_offset = Vector2(0, 6)
-
 [sub_resource type="StyleBoxFlat" id="well"]
-bg_color = Color(0.1882, 0.1059, 0.1412, 1)
-border_color = Color(0.5137, 0.2627, 0.2000, 1)
+bg_color = Color(0.886, 0.757, 0.565, 1)
+border_color = Color(0.694, 0.477, 0.29, 1)
 anti_aliasing = false
 border_width_left = 2
 content_margin_left = 12.0
@@ -43,7 +25,7 @@ corner_radius_bottom_left = 5
 corner_radius_bottom_right = 5
 
 [sub_resource type="StyleBoxFlat" id="row"]
-bg_color = Color(0.3765, 0.2000, 0.1608, 1)
+bg_color = Color(0.392, 0.221, 0.127, 1)
 border_color = Color(0.6431, 0.3333, 0.2118, 1)
 anti_aliasing = false
 border_width_left = 2
@@ -86,13 +68,15 @@ offset_right = -18.0
 offset_bottom = -74.0
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("hud")
+theme = ExtResource("journey_nav")
 theme_override_constants/icon_max_width = 36
 theme_override_constants/h_separation = 6
 theme_override_font_sizes/font_size = 20
 mouse_default_cursor_shape = 2
 icon = ExtResource("stall")
 text = "集市  3/3"
+texture_filter = 1
+theme_type_variation = &"JourneyPrimary"
 
 [node name="Curtain" type="ColorRect" parent="."]
 unique_name_in_owner = true
@@ -103,7 +87,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.07, 0.03, 0.08, 0.65)
+color = Color(0.12, 0.067, 0.037, 0.65)
 
 [node name="Center" type="CenterContainer" parent="Curtain"]
 layout_mode = 1
@@ -116,12 +100,12 @@ mouse_filter = 2
 
 [node name="Frame" type="PanelContainer" parent="Curtain/Center"]
 layout_mode = 2
-custom_minimum_size = Vector2(996, 0)
-theme_override_styles/panel = SubResource("frame")
+custom_minimum_size = Vector2(1074, 0)
+theme_override_styles/panel = ExtResource("journey_slate")
 
 [node name="Body" type="VBoxContainer" parent="Curtain/Center/Frame"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
 
 [node name="Header" type="HBoxContainer" parent="Curtain/Center/Frame/Body"]
 layout_mode = 2
@@ -138,26 +122,28 @@ stretch_mode = 5
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1.0000, 0.8863, 0.6392, 1)
 theme_override_fonts/font = ExtResource("pixel")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 text = "集市"
+theme_override_colors/font_color = Color(0.5804, 0.2196, 0.1333, 1)
 
 [node name="Quota" type="Label" parent="Curtain/Center/Frame/Body/Header"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1.0000, 0.8118, 0.4392, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 21
 text = ""
+theme_override_fonts/font = ExtResource("pixel")
+theme_override_colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
 
 [node name="Leave" type="Button" parent="Curtain/Center/Frame/Body/Header"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(94, 46)
 mouse_default_cursor_shape = 2
-theme = ExtResource("hud")
+theme = ExtResource("journey_nav")
 theme_override_font_sizes/font_size = 20
 text = "离开"
+texture_filter = 1
 
 [node name="Columns" type="HBoxContainer" parent="Curtain/Center/Frame/Body"]
 layout_mode = 2
@@ -165,7 +151,7 @@ theme_override_constants/separation = 12
 
 [node name="Give" type="PanelContainer" parent="Curtain/Center/Frame/Body/Columns"]
 layout_mode = 2
-custom_minimum_size = Vector2(470, 354)
+custom_minimum_size = Vector2(506, 376)
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("well")
 
@@ -182,17 +168,18 @@ theme_override_constants/separation = 6
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1.0000, 0.8353, 0.4941, 1)
 theme_override_fonts/font = ExtResource("pixel")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 22
 text = "交出 3 份"
+theme_override_colors/font_color = Color(0.5804, 0.2196, 0.1333, 1)
 
 [node name="Source" type="Label" parent="Curtain/Center/Frame/Body/Columns/Give/GiveBox/GiveRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9333, 0.7373, 0.5647, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 17
 text = ""
+theme_override_fonts/font = ExtResource("pixel")
+theme_override_colors/font_color = Color(0.4392, 0.2824, 0.1882, 1)
 
 [node name="Payments" type="GridContainer" parent="Curtain/Center/Frame/Body/Columns/Give/GiveBox"]
 unique_name_in_owner = true
@@ -200,10 +187,11 @@ layout_mode = 2
 theme_override_constants/h_separation = 7
 theme_override_constants/v_separation = 7
 columns = 3
+alignment = 1
 
 [node name="Take" type="PanelContainer" parent="Curtain/Center/Frame/Body/Columns"]
 layout_mode = 2
-custom_minimum_size = Vector2(470, 354)
+custom_minimum_size = Vector2(506, 376)
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("well")
 
@@ -219,10 +207,10 @@ theme_override_constants/separation = 6
 [node name="TakeTitle" type="Label" parent="Curtain/Center/Frame/Body/Columns/Take/TakeBox/TakeRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1.0000, 0.8353, 0.4941, 1)
 theme_override_fonts/font = ExtResource("pixel")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 22
 text = "换取 1 份"
+theme_override_colors/font_color = Color(0.5804, 0.2196, 0.1333, 1)
 
 [node name="Regions" type="HBoxContainer" parent="Curtain/Center/Frame/Body/Columns/Take/TakeBox/TakeRow"]
 unique_name_in_owner = true
@@ -235,6 +223,7 @@ layout_mode = 2
 theme_override_constants/h_separation = 7
 theme_override_constants/v_separation = 7
 columns = 3
+alignment = 1
 
 [node name="Footer" type="PanelContainer" parent="Curtain/Center/Frame/Body"]
 layout_mode = 2
@@ -254,24 +243,28 @@ theme_override_constants/separation = 3
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1.0000, 0.9412, 0.8039, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 21
 text = ""
+theme_override_fonts/font = ExtResource("pixel")
+theme_override_colors/font_color = Color(1.0, 0.9373, 0.7804, 1)
 
 [node name="Hint" type="Label" parent="Curtain/Center/Frame/Body/Footer/FooterRow/Review"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1.0000, 0.8863, 0.6824, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 17
 text = ""
+theme_override_fonts/font = ExtResource("pixel")
+theme_override_colors/font_color = Color(1.0, 0.8392, 0.5529, 1)
 
 [node name="Confirm" type="Button" parent="Curtain/Center/Frame/Body/Footer/FooterRow"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(164, 54)
 mouse_default_cursor_shape = 2
-theme = ExtResource("hud")
-theme_override_font_sizes/font_size = 22
+theme = ExtResource("journey_nav")
+theme_override_font_sizes/font_size = 20
 text = "确认兑换"
 disabled = true
+texture_filter = 1
+theme_type_variation = &"JourneyPrimary"

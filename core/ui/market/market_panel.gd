@@ -5,10 +5,10 @@ extends Control
 const EXCHANGE = preload("res://core/market/market_exchange.gd")
 ## 与正式暂停菜单和地图共用暂停所有权协议。
 const PAUSE_GROUP: StringName = &"ui_pause_owners"
-## 选项的普通、悬停、选中和不可用状态使用同一组木色与金色边框。
-const COLORS: Array[Color] = [Color("673a32"), Color("874329"), Color("995027"), Color("3b2830")]
+## 米纸上的常规选项使用深褐字，选中项以朱砂边框和暖色底突出。
+const COLORS: Array[Color] = [Color("f4dfb7"), Color("ffedbe"), Color("ffcd8c"), Color("c8ad86")]
 ## 边框顺序与底色一致，领取材料和区域页签都保留选中反馈。
-const BORDERS: Array[Color] = [Color("975334"), Color("e2964b"), Color("ffe18d"), Color("593743")]
+const BORDERS: Array[Color] = [Color("ae835d"), Color("98562e"), Color("a33f24"), Color("ae8867")]
 
 ## 绑定本局交易节点，未绑定则不展示入口，需在进入场景前设置。
 @export var exchange: EXCHANGE
@@ -186,9 +186,12 @@ func _choice(container: Control, minimum: Vector2) -> Button:
 	button.toggle_mode = true
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.add_theme_font_size_override("font_size", 16)
-	button.add_theme_color_override("font_color", Color("ffeace"))
-	button.add_theme_color_override("font_pressed_color", Color("ffeda6"))
-	button.add_theme_color_override("font_disabled_color", Color("b59383"))
+	button.add_theme_color_override("font_color", Color("422619"))
+	button.add_theme_color_override("font_hover_color", Color("82240f"))
+	button.add_theme_color_override("font_hover_pressed_color", Color("82240f"))
+	button.add_theme_color_override("font_focus_color", Color("422619"))
+	button.add_theme_color_override("font_pressed_color", Color("82240f"))
+	button.add_theme_color_override("font_disabled_color", Color("705944"))
 	button.add_theme_stylebox_override("normal", _styles[0])
 	button.add_theme_stylebox_override("hover", _styles[1])
 	button.add_theme_stylebox_override("pressed", _styles[2])
@@ -202,7 +205,7 @@ func _fill_items(grid: GridContainer, stock: EXCHANGE.STOCK, paying: bool) -> vo
 	_clear(grid)
 	for item: Resource in stock.materials:
 		# 背包数量单独右对齐，减少切换与数量变化造成的文字跳动。
-		var button: Button = _choice(grid, Vector2(143, 50))
+		var button: Button = _choice(grid, Vector2(151, 50))
 		button.text = item.CardName
 		button.icon = item.CardIcon
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -214,7 +217,7 @@ func _fill_items(grid: GridContainer, stock: EXCHANGE.STOCK, paying: bool) -> vo
 		amount.name = "Amount"
 		amount.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		amount.add_theme_font_size_override("font_size", 14)
-		amount.add_theme_color_override("font_color", Color("ffdb86"))
+		amount.add_theme_color_override("font_color", Color("702a11"))
 		amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		amount.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		button.add_child(amount)

@@ -1,11 +1,11 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://dmk7sw8pupwb2"]
 
-[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
-[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
-[ext_resource type="Resource" path="res://resources/content/items/gold_alloy.tres" id="output"]
 [ext_resource type="Resource" path="res://resources/content/items/gold_iron.tres" id="in0"]
 [ext_resource type="Resource" path="res://resources/content/items/gold_copper.tres" id="in1"]
 [ext_resource type="Resource" path="res://resources/content/items/fire_steel.tres" id="in2"]
+[ext_resource type="Script" uid="uid://dvv333pndfbmm" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" path="res://resources/content/items/gold_alloy.tres" id="output"]
+[ext_resource type="Script" uid="uid://cunxbq7v4rf68" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
 
 [sub_resource type="Resource" id="in0"]
 script = ExtResource("ingredient")
@@ -20,7 +20,6 @@ Amount = 2
 [sub_resource type="Resource" id="in2"]
 script = ExtResource("ingredient")
 RequiredItem = ExtResource("in2")
-Amount = 1
 
 [resource]
 script = ExtResource("recipe")

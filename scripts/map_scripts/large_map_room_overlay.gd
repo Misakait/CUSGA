@@ -5,7 +5,7 @@ extends Node2D
 const DETAIL_ZOOM := 2.0
 const NAME_ZOOM := 1.25
 ## 侦察点沿用建筑牌图标，区别于探索后的真实采集图钉。
-const WATCHTOWER := preload("res://res/content/icons/watchtower.svg")
+const WATCHTOWER := preload("res://res/UI/journey/lookout.png")
 ## 侦察图案在画布局部的边长，保证缩小查看时仍可辨识。
 const LOOKOUT_SIZE := 19.0
 const ATLAS := preload("res://res/content/scenery/world_map/rooms.png")
@@ -20,7 +20,7 @@ const PICTURE := Vector2(80, 45)
 const INK := Color("#281d30")
 const BRASS := Color("#b97c4f")
 const PAPER := Color("#ffedc4")
-const CURRENT_COLOR := Color("#ffcf78")
+const CURRENT_COLOR := Color("#ffdf80")
 const BRIDGE_POLICY := preload("res://scripts/map_scripts/UIWorldMapBridgeVisibilityPolicy.gd")
 
 ## 小地图只保留房间缩略图、道路和当前位置旗帜，避免文字和资源图标挤占导航空间。
@@ -229,10 +229,10 @@ func _draw_room(pos: Vector2i, room: Dictionary) -> void:
 	var hovered: bool = _hover.get("room") == pos
 	if source.has_area():
 		# 斜下方同轮廓的暗墨构成岸线投影，海水可以从不规则岛形之间透出。
-		var shade := Rect2(picture.position + Vector2(0.5, 1), picture.size)
+		var shade := Rect2(picture.position + Vector2(1, 1), picture.size)
 		draw_texture_rect_region(ATLAS, shade, source, Color("#26192eb8"))
 		# 淡蓝罩色和塔标在真正到达该地点时一并消失。
-		var tint := Color("#a4cce2") if room.get("scouted", false) else Color.WHITE
+		var tint := Color("#83bddc") if room.get("scouted", false) else Color.WHITE
 		draw_texture_rect_region(ATLAS, picture, source, tint)
 	else:
 		# 旧地点仍以手绘地形符号显示，有资料时照常绘制据点和地名。

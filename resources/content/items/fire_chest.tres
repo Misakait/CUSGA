@@ -1,8 +1,8 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://tm53jlkhd8bj"]
 
-[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
-[ext_resource type="Texture2D" path="res://res/equip/LeatherBreastplate.png" id="icon"]
-[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+[ext_resource type="Script" uid="uid://bgh0a708ek8qj" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+[ext_resource type="Texture2D" uid="uid://lfo8kdu5xct1" path="res://res/equip/LeatherBreastplate.png" id="icon"]
+[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="script"]
 
 [sub_resource type="Resource" id="bonus0"]
 script = ExtResource("bonus")
@@ -34,4 +34,5 @@ SellPrice = 160
 CardId = &"fire_chest"
 CardName = "赤曜胸甲"
 CardIcon = ExtResource("icon")
-Description = "物防 +32；法抗 +20；生命上限 +400\n赤曜守御套装：2/4 件激活效果，可混搭。"
+Description = "物防 +32；法抗 +20；生命上限 +400
+赤曜守御套装：2/4 件激活效果，可混搭。"

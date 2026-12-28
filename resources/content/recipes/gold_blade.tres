@@ -1,11 +1,11 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://cvtjttktqvssy"]
 
-[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
-[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
-[ext_resource type="Resource" path="res://resources/content/items/gold_blade.tres" id="output"]
 [ext_resource type="Resource" path="res://resources/content/items/gold_alloy.tres" id="in0"]
 [ext_resource type="Resource" path="res://resources/content/items/gold_filament.tres" id="in1"]
-[ext_resource type="Resource" path="res://items/items/branch.tres" id="in2"]
+[ext_resource type="Resource" uid="uid://cfqx17wcdsea3" path="res://items/items/branch.tres" id="in2"]
+[ext_resource type="Script" uid="uid://dvv333pndfbmm" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" uid="uid://u5hf6tyq6hwm" path="res://resources/content/items/gold_blade.tres" id="output"]
+[ext_resource type="Script" uid="uid://cunxbq7v4rf68" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
 
 [sub_resource type="Resource" id="in0"]
 script = ExtResource("ingredient")
@@ -27,7 +27,6 @@ script = ExtResource("recipe")
 RecipeName = "天工战刃"
 Inputs = Array[Resource]([SubResource("in0"), SubResource("in1"), SubResource("in2")])
 OutputItem = ExtResource("output")
-OutputAmount = 1
 RequiredStation = &"master_forge"
 Category = "武器"
 ActionCost = 12

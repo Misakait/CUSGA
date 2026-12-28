@@ -53,7 +53,7 @@ def _covers_neighbor(x, y, shape, area, neighbors):
         ox, oy = other_x-other.width//2, other_y-other.height
         x0,y0 = max(left, ox),max(top, oy)
         x1,y1 = min(left+shape.width,ox+other.width), min(y,other_y)
-        limit = .76 * min(area, other_area)
+        limit = .58 * min(area, other_area)
         if x0 >= x1 or y0 >= y1 or (x1-x0)*(y1-y0) <= limit:
             continue
         cut = shape.crop((x0-left,y0-top,x1-left,y1-top))
@@ -88,6 +88,10 @@ def settle_props(scenery, layers, kind):
     ImageDraw.Draw(occupied).rectangle((624,368,656,386), fill=1)
     falls = Image.new('1', usable.size)
     hard_silhouettes = []
+    # 在出生点留出转身空间。额外兼顾横向胶囊宽度，避免两块实体之间只剩下视觉上的小缝。
+    clearance = Image.new('1', usable.size)
+    ImageDraw.Draw(clearance).ellipse((580,328,700,426), fill=1)
+    soft_roots = []
     where = {}
     for node in PROP_NODE.finditer(scenery):
         name = refs[node['ref']]
@@ -103,7 +107,12 @@ def settle_props(scenery, layers, kind):
         # 瀑布和岩脚旁的接水潭共同组成一个地标，本来就需要部分交叠。
         waterfall_pool = kind in ('waterfall_cave', 'waterfall_pool') and name == 'tidal_pool'
         fit = None
+        best_cost = float('inf')
         for dx,dy in OFFSETS:
+            # 偏移代价单调递增，一旦大于当前最优代价就不用再扫描远处的候选点。
+            distance = dx*dx + dy*dy
+            if distance >= best_cost:
+                break
             px, py = x+dx, y+dy
             bx, by = px+left, py+top
             box = (bx, by, bx+foot.width, by+foot.height)
@@ -119,11 +128,20 @@ def settle_props(scenery, layers, kind):
                 if _covers_neighbor(px, py, shape, area, hard_silhouettes):
                     continue
             # 可用空间完全被旧地洞切断时，再选最近的合法岸面，不把景物留在虚空。
-            if fit is None:
-                fit = (px,py)
-            if not same_habitat or any(h.getpixel((px,py)) for h in same_habitat):
-                fit = (px,py)
-                break
+            cost = distance
+            if same_habitat and not any(h.getpixel((px,py)) for h in same_habitat):
+                cost += 176**2
+            if hard:
+                if not waterfall_pool and ImageChops.logical_and(foot, clearance.crop(box)).getbbox():
+                    cost += 56**2
+            else:
+                # 低矮植物在林缘成簇，但不能全部堆到同一个树脚。
+                if occupied.getpixel((px, py)) or falls.getpixel((px, py)):
+                    cost += 40**2
+                if any((px-a)**2 + 2*(py-b)**2 < 32**2 for a,b in soft_roots):
+                    cost += 32**2
+            if cost < best_cost:
+                fit, best_cost = (px,py), cost
         if fit is None:
             raise ValueError(f'{kind} 的 {name} 在 ({x},{y}) 附近没有可落脚的位置')
         px, py = fit
@@ -132,8 +150,16 @@ def settle_props(scenery, layers, kind):
             is_waterfall = kind in ('waterfall_cave', 'waterfall_pool') and name == 'waterfall_stone'
             occupied_mask = falls if is_waterfall else occupied
             occupied_mask.paste(1, (px+left,py+top,px+left+foot.width,py+top+foot.height), mask=foot)
+            # 用各块真实多边形向四周扫出一名玩家的宽度，拱门中央不能被包围盒填满。
+            for margin_x in range(-36, 37, 3):
+                for margin_y in (-20,-16,-12,-8,-4,0,4,8,12,16,20):
+                    if (max(abs(margin_x)-16, 0)**2 + margin_y**2) <= 400:
+                        clearance.paste(1, (px+left+margin_x, py+top+margin_y,
+                                            px+left+margin_x+foot.width, py+top+margin_y+foot.height), mask=foot)
             if not is_waterfall:
                 hard_silhouettes.append((px, py, shape, area))
+        else:
+            soft_roots.append((px,py))
         if fit != (x,y):
             where[node.start()] = (px,py)
 

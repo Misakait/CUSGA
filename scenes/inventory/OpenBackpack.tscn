@@ -1,35 +1,20 @@
 [gd_scene format=3 uid="uid://dsd1o2wuaxalx"]
 
-[ext_resource type="Texture2D" uid="uid://bsmrgcbg8sw6i" path="res://res/Nine-grid-template/背包UI.png" id="1_ju2hd"]
-[ext_resource type="Texture2D" uid="uid://cnw6cdtvpsusk" path="res://res/Nine-grid-template/背包界面.png" id="2_2tk5y"]
-[ext_resource type="Texture2D" uid="uid://bowyfx5llseqg" path="res://res/UI/标题空位UI.png" id="3_pk834"]
+[ext_resource type="Texture2D" path="res://res/UI/journey/slate.png" id="journey_img_slate"]
+[ext_resource type="Texture2D" path="res://res/UI/journey/inset.png" id="journey_img_inset"]
+[ext_resource type="Texture2D" path="res://res/UI/journey/walnut.png" id="journey_img_walnut"]
+[ext_resource type="Theme" path="res://res/UI/journey/navigation.tres" id="journey_nav"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/tile.tres" id="journey_tile"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/inset.tres" id="journey_inset"]
+
 [ext_resource type="FontFile" uid="uid://bsn23eohydwu7" path="res://res/font/Uranus_Pixel_11Px.ttf" id="4_ts343"]
 [ext_resource type="Texture2D" uid="uid://busbhe3wcv2lm" path="res://res/UI/图标ui/背包/背包扣子1.png" id="5_64mmh"]
 [ext_resource type="Texture2D" uid="uid://fcb3cfl1u2n8" path="res://res/UI/图标ui/背包/背包扣子3.png" id="6_5qlu5"]
 [ext_resource type="PackedScene" uid="uid://b4aq56ipsxkpy" path="res://scenes/inventory/AttributeSummaryUI.tscn" id="7_ts343"]
-[ext_resource type="Texture2D" uid="uid://bamjq0hp27n10" path="res://res/UI/UI.png" id="8_64mmh"]
 [ext_resource type="Script" uid="uid://dd44uk0col266" path="res://core/ui/inventory/inventory_ui_controller.gd" id="9_inventory_controller"]
 [ext_resource type="Script" uid="uid://ce7fbqxplyb7y" path="res://core/ui/inventory/inventory_section_controller.gd" id="10_inventory_section"]
 [ext_resource type="Script" uid="uid://ds0wk6c4v0h5x" path="res://core/ui/inventory/equipment_section_controller.gd" id="11_equipment_section"]
 [ext_resource type="Script" uid="uid://cttccads8ome1" path="res://core/ui/inventory/deck_section_controller.gd" id="12_deck_section"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kvmcx"]
-texture = ExtResource("8_64mmh")
-region_rect = Rect2(0, 0, 16, 16)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5qlu5"]
-load_path = "res://.godot/imported/UI.png-ce9126abf94f0cb8f7d7dec9c51c9822.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2x1l7"]
-texture = SubResource("CompressedTexture2D_5qlu5")
-region_rect = Rect2(0, 0, 16, 16)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7ksqs"]
-load_path = "res://.godot/imported/UI.png-ce9126abf94f0cb8f7d7dec9c51c9822.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p4ky1"]
-texture = SubResource("CompressedTexture2D_7ksqs")
-region_rect = Rect2(0, 0, 16, 16)
 
 [node name="OpenBackPack" type="Control" unique_id=1073646835]
 custom_minimum_size = Vector2(1300, 720)
@@ -40,246 +25,337 @@ offset_bottom = 720.0
 mouse_filter = 0
 script = ExtResource("9_inventory_controller")
 
+[node name="InventoryShade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 1332.0
+offset_bottom = 752.0
+mouse_filter = 2
+color = Color(0.125,0.07,0.04,0.72)
+
 [node name="Background" type="NinePatchRect" parent="." unique_id=867437543]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -661.0
-offset_top = -390.0
-offset_right = -234.33325
-offset_bottom = -126.33331
+layout_mode = 0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(3, 3)
-texture = ExtResource("1_ju2hd")
-patch_margin_left = 112
-patch_margin_top = 80
-patch_margin_right = 112
-patch_margin_bottom = 160
+texture = ExtResource("journey_img_slate")
+texture_filter = 1
+mouse_filter = 2
+patch_margin_left = 24
+patch_margin_top = 22
+patch_margin_right = 24
+patch_margin_bottom = 24
+offset_left = 62.0
+offset_top = 23.0
+offset_right = 1238.0
+offset_bottom = 697.0
+
+[node name="InventoryTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 40.0
+offset_right = 350.0
+offset_bottom = 90.0
+texture_filter = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("4_ts343")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.5804, 0.2196, 0.1333, 1)
+text = "随身行囊"
+horizontal_alignment = 0
+vertical_alignment = 1
 
 [node name="Item" type="Node2D" parent="." unique_id=301475234]
-position = Vector2(232.835, 0)
+position = Vector2(0, 0)
 
 [node name="ItemBackground" type="NinePatchRect" parent="Item" unique_id=1947467184]
-offset_left = 180.0
-offset_top = 130.0
-offset_right = 400.00043
-offset_bottom = 400.0
-scale = Vector2(2, 2)
-texture = ExtResource("2_2tk5y")
-region_rect = Rect2(26, 34, 204, 199)
-patch_margin_left = 15
-patch_margin_top = 19
-patch_margin_right = 15
-patch_margin_bottom = 14
+texture = ExtResource("journey_img_inset")
+texture_filter = 1
+mouse_filter = 2
+patch_margin_left = 12
+patch_margin_top = 10
+patch_margin_right = 12
+patch_margin_bottom = 12
+offset_left = 414.0
+offset_top = 102.0
+offset_right = 852.0
+offset_bottom = 664.0
 
 [node name="ItemTitle" type="Node2D" parent="Item" unique_id=1483692728]
-position = Vector2(48.164986, 2)
+position = Vector2(0, 0)
 
 [node name="ItemPlace" type="NinePatchRect" parent="Item/ItemTitle" unique_id=1359173922]
-offset_left = 236.0
-offset_top = 107.0
-offset_right = 314.40002
-offset_bottom = 132.6
-scale = Vector2(3, 3)
-texture = ExtResource("3_pk834")
-region_rect = Rect2(5, 2, 70, 29)
-patch_margin_left = 6
-patch_margin_top = 6
-patch_margin_right = 6
-patch_margin_bottom = 8
+texture = ExtResource("journey_img_walnut")
+texture_filter = 1
+mouse_filter = 2
+patch_margin_left = 24
+patch_margin_top = 22
+patch_margin_right = 24
+patch_margin_bottom = 24
+offset_left = 426.0
+offset_top = 113.0
+offset_right = 840.0
+offset_bottom = 161.0
 
 [node name="ItemTitle" type="Label" parent="Item/ItemTitle" unique_id=243683629]
-offset_left = 236.0
-offset_top = 107.0
-offset_right = 466.0
-offset_bottom = 177.0
+offset_left = 426.0
+offset_top = 113.0
+offset_right = 840.0
+offset_bottom = 161.0
 theme_override_fonts/font = ExtResource("4_ts343")
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 23
 text = "物品"
 horizontal_alignment = 1
 vertical_alignment = 1
+theme_override_colors/font_color = Color(1.0, 0.9373, 0.7804, 1)
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Item" unique_id=318070040]
-offset_left = 218.16498
-offset_top = 188.0
-offset_right = 582.0
-offset_bottom = 627.0
+offset_left = 424.0
+offset_top = 172.0
+offset_right = 842.0
+offset_bottom = 584.0
+texture_filter = 1
+horizontal_scroll_mode = 0
+theme = ExtResource("journey_nav")
 
 [node name="SlotGrid" type="GridContainer" parent="Item/ScrollContainer" unique_id=431991774]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 4
 columns = 6
 script = ExtResource("10_inventory_section")
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 8
+alignment = 1
+
+[node name="InventoryUsage" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 428.0
+offset_top = 598.0
+offset_right = 838.0
+offset_bottom = 650.0
+texture_filter = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("4_ts343")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.31, 0.18, 0.11, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_styles/normal = ExtResource("journey_tile")
 
 [node name="PlayerShow" type="Node2D" parent="." unique_id=1694614749]
-position = Vector2(-529, -2)
+position = Vector2(0, 0)
 
 [node name="PlayerShowBackground" type="NinePatchRect" parent="PlayerShow" unique_id=23084558]
-offset_left = 625.45
-offset_top = 130.0
-offset_right = 780.45
-offset_bottom = 279.5
-scale = Vector2(2, 2)
-texture = ExtResource("2_2tk5y")
-region_rect = Rect2(26, 34, 204, 199)
-patch_margin_left = 15
-patch_margin_top = 19
-patch_margin_right = 15
-patch_margin_bottom = 14
+texture = ExtResource("journey_img_inset")
+texture_filter = 1
+mouse_filter = 2
+patch_margin_left = 12
+patch_margin_top = 10
+patch_margin_right = 12
+patch_margin_bottom = 12
+offset_left = 90.0
+offset_top = 102.0
+offset_right = 402.0
+offset_bottom = 414.0
 
 [node name="PlayerShowTitle" type="Node2D" parent="PlayerShow" unique_id=716401750]
-position = Vector2(-137, 3)
+position = Vector2(0, 0)
 
 [node name="PlayerShowPlace" type="NinePatchRect" parent="PlayerShow/PlayerShowTitle" unique_id=895387738]
-offset_left = 800.0
-offset_top = 107.0
-offset_right = 878.4
-offset_bottom = 132.6
-scale = Vector2(3, 3)
-texture = ExtResource("3_pk834")
-region_rect = Rect2(5, 2, 70, 29)
-patch_margin_left = 6
-patch_margin_top = 6
-patch_margin_right = 6
-patch_margin_bottom = 8
+texture = ExtResource("journey_img_walnut")
+texture_filter = 1
+mouse_filter = 2
+patch_margin_left = 24
+patch_margin_top = 22
+patch_margin_right = 24
+patch_margin_bottom = 24
+offset_left = 102.0
+offset_top = 113.0
+offset_right = 390.0
+offset_bottom = 161.0
 
 [node name="PlayerShowTitle" type="Label" parent="PlayerShow/PlayerShowTitle" unique_id=721318238]
-offset_left = 811.0
-offset_top = 108.0
-offset_right = 1036.0
-offset_bottom = 178.0
+offset_left = 102.0
+offset_top = 113.0
+offset_right = 390.0
+offset_bottom = 161.0
 theme_override_fonts/font = ExtResource("4_ts343")
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 23
 text = "角色装备"
 horizontal_alignment = 1
 vertical_alignment = 1
+theme_override_colors/font_color = Color(1.0, 0.9373, 0.7804, 1)
 
 [node name="ScrollContainer" type="ScrollContainer" parent="PlayerShow" unique_id=367564885]
-offset_left = 656.0
-offset_top = 188.0
-offset_right = 905.0
-offset_bottom = 399.0
+offset_left = 102.0
+offset_top = 172.0
+offset_right = 390.0
+offset_bottom = 403.0
+texture_filter = 1
+horizontal_scroll_mode = 0
 
 [node name="EquipmentSlotGrid" type="GridContainer" parent="PlayerShow/ScrollContainer" unique_id=46282410]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-columns = 3
+size_flags_horizontal = 4
+columns = 4
 script = ExtResource("11_equipment_section")
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 5
+alignment = 1
 
 [node name="Deck" type="Node2D" parent="." unique_id=1924305165]
-position = Vector2(233, 0)
+position = Vector2(0, 0)
 
 [node name="DeckBackground" type="NinePatchRect" parent="Deck" unique_id=318514989]
-offset_left = 629.34
-offset_top = 130.0
-offset_right = 789.34
-offset_bottom = 400.0
-scale = Vector2(2, 2)
-texture = ExtResource("2_2tk5y")
-region_rect = Rect2(26, 34, 204, 199)
-patch_margin_left = 15
-patch_margin_top = 19
-patch_margin_right = 15
-patch_margin_bottom = 14
+offset_left = 864.0
+offset_top = 102.0
+offset_right = 1210.0
+offset_bottom = 664.0
+texture = ExtResource("journey_img_inset")
+patch_margin_left = 12
+patch_margin_top = 10
+patch_margin_right = 12
+patch_margin_bottom = 12
+texture_filter = 1
+mouse_filter = 2
 
 [node name="DeckTitle" type="Node2D" parent="Deck" unique_id=800413971]
-position = Vector2(-137, 3)
+position = Vector2(0, 0)
 
 [node name="DeckPlace" type="NinePatchRect" parent="Deck/DeckTitle" unique_id=1795642204]
-offset_left = 800.0
-offset_top = 107.0
-offset_right = 878.4
-offset_bottom = 132.6
-scale = Vector2(3, 3)
-texture = ExtResource("3_pk834")
-region_rect = Rect2(5, 2, 70, 29)
-patch_margin_left = 6
-patch_margin_top = 6
-patch_margin_right = 6
-patch_margin_bottom = 8
+offset_left = 876.0
+offset_top = 113.0
+offset_right = 1198.0
+offset_bottom = 161.0
+texture = ExtResource("journey_img_walnut")
+patch_margin_left = 24
+patch_margin_top = 22
+patch_margin_right = 24
+patch_margin_bottom = 24
+texture_filter = 1
+mouse_filter = 2
 
 [node name="DeckTitle" type="Label" parent="Deck/DeckTitle" unique_id=1363810766]
-offset_left = 811.0
-offset_top = 108.0
-offset_right = 1036.0
-offset_bottom = 178.0
+offset_left = 876.0
+offset_top = 113.0
+offset_right = 1198.0
+offset_bottom = 161.0
 theme_override_fonts/font = ExtResource("4_ts343")
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 23
 text = "出战卡组"
 horizontal_alignment = 1
 vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 0.9373, 0.7804, 1)
+texture_filter = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Deck" unique_id=1399876168]
-offset_left = 661.0
-offset_top = 192.0
-offset_right = 913.0
-offset_bottom = 634.0
+offset_left = 874.0
+offset_top = 172.0
+offset_right = 1200.0
+offset_bottom = 648.0
+theme = ExtResource("journey_nav")
+texture_filter = 1
+horizontal_scroll_mode = 0
 
 [node name="DeckSlotGrid" type="GridContainer" parent="Deck/ScrollContainer" unique_id=725067243]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 4
 columns = 4
 script = ExtResource("12_deck_section")
+theme_override_constants/h_separation = 7
+theme_override_constants/v_separation = 7
 
 [node name="Other" type="Node2D" parent="." unique_id=268328036]
 
 [node name="K1" type="Sprite2D" parent="Other" unique_id=674044083]
-position = Vector2(85.00001, 560)
+position = Vector2(45, 552)
 scale = Vector2(3, 3)
 texture = ExtResource("5_64mmh")
+visible = false
 
 [node name="K2" type="Sprite2D" parent="Other" unique_id=1037830738]
-position = Vector2(474, 679)
+position = Vector2(474,679)
 scale = Vector2(3, 3)
 texture = ExtResource("6_5qlu5")
+visible = false
 
 [node name="K4" type="Sprite2D" parent="Other" unique_id=925048772]
-position = Vector2(399.00003, 87)
+position = Vector2(357, 81)
 scale = Vector2(3, 3)
 texture = ExtResource("6_5qlu5")
 flip_v = true
+visible = false
 
 [node name="K5" type="Sprite2D" parent="Other" unique_id=922173951]
-position = Vector2(803, 81)
+position = Vector2(580, 81)
 scale = Vector2(3, 3)
 texture = ExtResource("6_5qlu5")
 flip_v = true
+visible = false
 
 [node name="K3" type="Sprite2D" parent="Other" unique_id=694714802]
 position = Vector2(1186, 570)
 scale = Vector2(3, 3)
 texture = ExtResource("5_64mmh")
 flip_h = true
+visible = false
+
+[node name="ReadoutBacking" type="Panel" parent="Other"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 420.0
+offset_right = 402.0
+offset_bottom = 664.0
+texture_filter = 1
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("journey_inset")
 
 [node name="AttributeSummaryUI" parent="Other" unique_id=697971532 instance=ExtResource("7_ts343")]
 offset_left = 106.0
-offset_top = 426.0
-offset_right = 394.0
-offset_bottom = 658.0
+offset_top = 429.0
+offset_right = 386.0
+offset_bottom = 654.0
+texture_filter = 1
 
 [node name="CloseButton" type="Button" parent="." unique_id=457342641]
 layout_mode = 0
-offset_left = 1118.0
-offset_top = 37.0
-offset_right = 1172.0
-offset_bottom = 96.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_kvmcx")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_2x1l7")
-theme_override_styles/hover = SubResource("StyleBoxTexture_p4ky1")
+offset_left = 1088.0
+offset_top = 42.0
+offset_right = 1210.0
+offset_bottom = 90.0
+theme = ExtResource("journey_nav")
+texture_filter = 1
+mouse_default_cursor_shape = 2
+theme_type_variation = &"JourneyPrimary"
+theme_override_font_sizes/font_size = 20
+text = "关闭"
 
 [node name="CraftingButton" type="Button" parent="." unique_id=691105130]
 layout_mode = 0
-offset_left = 942.0
+offset_left = 932.0
 offset_top = 42.0
-offset_right = 1086.0
+offset_right = 1076.0
 offset_bottom = 90.0
 theme_override_fonts/font = ExtResource("4_ts343")
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 20
 text = "合成"
+theme = ExtResource("journey_nav")
+texture_filter = 1
+mouse_default_cursor_shape = 2
+
+[node name="DetailsShade" type="ColorRect" parent="."]
+visible = false
+z_index = 4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.12, 0.065, 0.035, 0.55)
+
+[connection signal="about_to_popup" from="Other/AttributeSummaryUI/AttributeDetailsPopup" to="DetailsShade" method="show"]
+[connection signal="popup_hide" from="Other/AttributeSummaryUI/AttributeDetailsPopup" to="DetailsShade" method="hide"]

@@ -70,8 +70,20 @@ func _create_slot() -> void:
 	if slot == null:
 		push_error("DeckSectionController: 无法将 item_slot1 适配为 ItemSlot。")
 		return
+	# 适配器在入树时缓存普通和选中样式，需提前设置，避免点击后回到旧橙色贴图。
+	slot.add_theme_stylebox_override("normal", preload("res://res/UI/journey/tile.tres"))
+	slot.add_theme_stylebox_override("pressed", preload("res://res/UI/journey/marked.tres"))
 	add_child(slot)
-	slot.configure_compact_layout(0.6)
+	# 默认四列七行，预留纵向滚动条的位置，扩容后仍按原顺序排列。
+	slot.custom_minimum_size = Vector2(73, 62)
+	var label := slot.get_node("NameLabel") as Label
+	label.add_theme_color_override("font_color", Color("#43281d"))
+	label.add_theme_font_size_override("font_size", 14)
+	label.position = Vector2(3, 3)
+	label.size = Vector2(67, 18)
+	var icon := slot.get_node("Icon") as TextureRect
+	icon.position = Vector2(18, 20)
+	icon.size = Vector2(37, 37)
 	slot.slot_clicked.connect(_on_slot_clicked)
 	_slots.append(slot)
 

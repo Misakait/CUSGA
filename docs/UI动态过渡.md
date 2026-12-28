@@ -8,6 +8,12 @@
 
 共享实现是独立组件 `core/ui/transitions/ui_transition.gd`（`class_name UITransition`），同目录的 `ui_transition.tscn` 可直接拖入新界面。它是普通 `Node`，不需要 Autoload，也不依赖 CUSGA 的库存、导航或暂停系统。宿主负责显示、隐藏、导航、业务输入与暂停状态；组件只负责位置、比例、透明度、临时鼠标遮罩和动画完成回调。现有七个界面控制器已引用新路径；`core/ui/ui_jelly_transition.gd` 保留原 UID，作为只继承新组件的旧路径兼容入口。
 
+## 正式流程的像素界面
+
+基准画面为 1280 × 720。主菜单、仓库、商店和结算使用 `res/UI/journey/` 下的山水 PNG。背景原图为 640 × 360，基准画面放大两倍，按最近邻采样。主菜单左侧竖排标题、按钮和键盘提示，进出设置时共同隐藏或恢复。
+
+普通导航按钮使用 `navigation.tres`。主要操作用 `JourneyPrimary`，互斥选项用 `JourneyTab`。普通按钮用浅纸色配深褐字，主要操作和选中页签用朱砂红底配浅字，禁用时降低亮度，键盘焦点另外描边。独立文字标签叠在按钮上的场景使用同目录的样式资源，以免悬停时浅字落在浅色背景上。主题只挂在对应控件，不覆盖卡面、提示框和战斗界面。
+
 ## 在新界面中复用
 
 完整示例见 [组件 README](../core/ui/transitions/README.md)。将 `ui_transition.tscn` 拖到界面场景树，在检查器设置 `target_paths`（相对于组件的路径，例如同级面板为 `../Panel`）及 `motion_style`，即可通过 `play_open()`、`play_close(completed)` 播放。目标支持 `Control` 与 `Node2D`，不能重复选择，也不能同时包含父节点和它的子节点。
@@ -24,8 +30,8 @@
 
 | 界面及场景 | 控制器 | 动画目标 | 打开参数 |
 | --- | --- | --- | --- |
-| 登录主菜单 `scenes/main_menu_scenes/login_menu.tscn` | `core/ui/login_menu_controller.gd` | `Center`；背景 `Bg` 保持不动 | `RISE`，`0.24 秒` |
-| 登录设置 | 同上 | `OptionPanel`；菜单列退出后显示设置 | `SOFT_SCALE`，`strength = 0.015`，`0.20 秒` |
+| 登录主菜单 `scenes/main_menu_scenes/login_menu.tscn` | `core/ui/login_menu_controller.gd` | `Center`；背景 `Bg` 保持不动 | `RISE`，`0.22 秒` |
+| 登录设置 | 同上 | `OptionPanel`；菜单列退出后显示设置 | `FADE`，`0.20 秒` |
 | 局外仓库 `scenes/Warehouse/WarehouseNew.tscn` | `core/ui/warehouse/warehouse_new_controller.gd` | 按顺序为 `ItemSection`、`PackbackSection`、`GoToShop`、`TurnBackButton`；排除 `Bg2`、`TooltipLayer` | `RISE`，每组 `0.24 秒`，组间错峰 `0.015 秒`，总长 `0.285 秒` |
 | 局外商店 `scenes/Shop/ShopNew.tscn` | `core/ui/shop/shop_new_controller.gd` | `NinePatchRect`、`ItemSection`、`Shop`；排除 `Bg1`、`TooltipLayer`、交易桥接节点 | `SLIDE`，`0.24 秒`，无错峰 |
 | 背包 `scenes/inventory/OpenBackpack.tscn` | `core/ui/inventory/inventory_ui_controller.gd` | 背包根 `Control` | `SOFT_SCALE`，`strength = 0.02`，`0.22 秒` |
@@ -53,7 +59,7 @@
 
 打开使用 `1 - (1 - t)^3` 三次缓出，关闭使用 `smoothstep(0, 1, t)`，其中 `t` 为 `0～1` 的归一化进度。每次请求只朝目标属性平稳推进，不插入反方向的中间关键帧。
 
-暂停菜单与开局选卡界面使用相同的半透明黑色遮罩。暂停遮罩由 `pause_menu.tscn` 的 `PauseOverlay/Dimmer` 定义，颜色为 `Color(0, 0, 0, 0.65)`。它单独淡入 `0.16 秒`，淡出与 `CLOSE_DURATION` 同步为 `0.14 秒`。临时 `CanvasLayer(1000)` 上的透明控件只在动画或等待布局期间接收鼠标，结束、重置或离树时隐藏。
+开局选择使用暖褐遮罩 `Color(0.115, 0.070, 0.036, 0.65)`。暂停遮罩由 `pause_menu.tscn` 的 `PauseOverlay/Dimmer` 定义，颜色为 `Color(0.102, 0.057, 0.036, 0.60)`。它单独淡入 `0.16 秒`，淡出与 `CLOSE_DURATION` 同步为 `0.14 秒`。临时 `CanvasLayer(1000)` 上的透明控件只在动画或等待布局期间接收鼠标，结束、重置或离树时隐藏。
 
 ## 使用入口与生命周期
 

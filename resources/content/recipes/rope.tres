@@ -1,9 +1,9 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://do6xunxfkcvpo"]
 
-[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
-[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
-[ext_resource type="Resource" path="res://resources/content/items/rope.tres" id="output"]
 [ext_resource type="Resource" path="res://resources/content/items/wood_fiber.tres" id="in0"]
+[ext_resource type="Script" uid="uid://dvv333pndfbmm" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" path="res://resources/content/items/rope.tres" id="output"]
+[ext_resource type="Script" uid="uid://cunxbq7v4rf68" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
 
 [sub_resource type="Resource" id="in0"]
 script = ExtResource("ingredient")
@@ -16,6 +16,5 @@ RecipeName = "麻绳"
 Inputs = Array[Resource]([SubResource("in0")])
 OutputItem = ExtResource("output")
 OutputAmount = 2
-RequiredStation = &""
 Category = "材料加工"
 ActionCost = 4

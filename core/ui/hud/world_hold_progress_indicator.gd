@@ -82,9 +82,9 @@ func _draw() -> void:
 		return
 
 	# 圆心落在目标右下角，使四分之一圆环覆盖目标，其余部分显示在目标外。
-	var center := get_current_hold_target_screen_position() + cursor_offset
+	var center := (get_current_hold_target_screen_position() + cursor_offset).round()
 	var start_angle := -PI / 2.0
-	draw_arc(center, ring_radius, start_angle, start_angle + TAU, 48, track_color, ring_width, true)
+	draw_arc(center, ring_radius, start_angle, start_angle + TAU, 48, track_color, ring_width, false)
 	if current_progress > 0.0:
 		draw_arc(
 			center,
@@ -94,7 +94,7 @@ func _draw() -> void:
 			48,
 			progress_color,
 			ring_width,
-			true
+			false
 		)
 
 

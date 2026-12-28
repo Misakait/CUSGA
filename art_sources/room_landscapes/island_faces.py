@@ -94,16 +94,13 @@ def make_face_tiles(root):
 
 def add_island_face(text, biome, room_id, layers, ground, holes, encode):
     """依据南面真实外缘加入静态侧壁；返回更新后的房间场景文本。"""
-    # 封口、开桥与两侧栏杆在不同连接状态下显示，一律为这一整组结构留白。
-    bridge = {cell[:2] for path, cells in layers.items()
-              if any(folder in path for folder in ("/BridgeContainer/", "/BridgeWithBoundary/", "/BridgeBoundary/"))
-              for cell in cells}
-    excluded = ground | holes | bridge
+    # 岸壁连续铺在地表和开桥层下方。开桥时被桥板遮住，关闭时自动显露。
+    excluded = ground | holes
     row = list(PALETTES).index(biome) * 2
     phase = crc32(room_id.encode("utf8")) % 16
     faces = []
     for x, y in sorted(ground):
-        if (x, y+1) in excluded or (x, y) in bridge:
+        if (x, y+1) in excluded:
             continue
         for depth in range(2):
             fy = y + 1 + depth
@@ -115,7 +112,7 @@ def add_island_face(text, biome, room_id, layers, ground, holes, encode):
     if 'id="island_face_tiles"' not in text:
         text = text.replace('[sub_resource', ref+'\n\n[sub_resource', 1)
     node = ('[node name="IslandFace" type="TileMapLayer" parent="MapContainer"]\n'
-            'z_index = -2\ntexture_filter = 1\ncollision_enabled = false\nnavigation_enabled = false\n'
+            'z_index = -8\ntexture_filter = 1\ncollision_enabled = false\nnavigation_enabled = false\n'
             f'tile_map_data = PackedByteArray("{encode(faces)}")\n'
             'tile_set = ExtResource("island_face_tiles")\n')
     # 重建相同房间只替换本层，不累积额外节点。

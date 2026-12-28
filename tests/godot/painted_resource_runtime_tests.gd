@@ -56,6 +56,18 @@ func _check_room(packed: PackedScene) -> void:
 	_check(room.configure_room_context(context), "原有房间模块配置失败")
 	add_child(room)
 	# 地面重铺后仍由原有四向模块决定开口，逐个组合检查隐藏桥口也关闭碰撞。
+	# 只看寻路图无法发现海面露底、旧障碍残留或桥板遮挡角色，单独核对绘制层。
+	var old_blocks := room.get_node("MapContainer/Obstack/TileMapLayer") as TileMapLayer
+	_check(old_blocks.get_used_cells().is_empty() and not old_blocks.collision_enabled, "%s 不得保留旧障碍瓦片" % room_id)
+	var sea := room.get_node("MapContainer/PixelScenery/IslandWater") as Sprite2D
+	var extent: Rect2 = sea.transform * sea.get_rect()
+	_check(extent.encloses(Rect2(-640, -360, 2560, 1440)), "%s 岛外海面没有覆盖镜头边缘" % room_id)
+	var cliff := room.get_node("MapContainer/IslandFace") as TileMapLayer
+	var south := room.get_node("MapContainer/BridgeWithBoundary/DownBridgeWithBoundary") as TileMapLayer
+	for cell in south.get_used_cells():
+		var below: Vector2i = cell + Vector2i.DOWN
+		var base := room.get_node("MapContainer/Ground/TileMapLayer") as TileMapLayer
+		_check(base.get_cell_source_id(below) >= 0 or cliff.get_cell_source_id(below) >= 0, "%s 南桥封口下方缺少断面" % room_id)
 	var names: Array[String] = ["Up", "Right", "Down", "Left"]
 	for mask_value in range(16):
 		context.connection_mask = mask_value
@@ -65,6 +77,12 @@ func _check_room(packed: PackedScene) -> void:
 			var bridge: TileMapLayer = room.get_node("MapContainer/BridgeContainer/%sBridge" % names[direction])
 			var closed: TileMapLayer = room.get_node("MapContainer/BridgeWithBoundary/%sBridgeWithBoundary" % names[direction])
 			_check(bridge.visible == connected, "桥口地面与连接状态不符")
+			var floorboards := bridge.get_node("Planks") as TileMapLayer
+			var cap := closed.get_node("EndCap") as TileMapLayer
+			_check(floorboards.is_visible_in_tree() == connected and cap.is_visible_in_tree() != connected,
+				"%s 的木桥与封口未随房间连接切换" % room_id)
+			_check(floorboards.z_as_relative and floorboards.z_index == 0 and not floorboards.collision_enabled and not cap.collision_enabled,
+				"%s 的木桥必须继承地面层且没有额外碰撞" % room_id)
 			_check(closed.visible != connected and closed.collision_enabled != connected, "封口显示和碰撞必须一起开关")
 	context.connection_mask = 15
 	room.configure_room_context(context)

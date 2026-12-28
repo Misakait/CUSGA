@@ -1,11 +1,11 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://cgpco5j7x1no2"]
 
-[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
-[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
-[ext_resource type="Resource" path="res://resources/content/items/fire_scholar_legs.tres" id="output"]
 [ext_resource type="Resource" path="res://resources/content/items/fire_lining.tres" id="in0"]
 [ext_resource type="Resource" path="res://resources/content/items/fire_steel.tres" id="in1"]
 [ext_resource type="Resource" path="res://resources/content/items/wood_herb.tres" id="in2"]
+[ext_resource type="Script" uid="uid://dvv333pndfbmm" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" uid="uid://b2ay5mqi0smgo" path="res://resources/content/items/fire_scholar_legs.tres" id="output"]
+[ext_resource type="Script" uid="uid://cunxbq7v4rf68" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
 
 [sub_resource type="Resource" id="in0"]
 script = ExtResource("ingredient")
@@ -15,7 +15,6 @@ Amount = 2
 [sub_resource type="Resource" id="in1"]
 script = ExtResource("ingredient")
 RequiredItem = ExtResource("in1")
-Amount = 1
 
 [sub_resource type="Resource" id="in2"]
 script = ExtResource("ingredient")
@@ -27,7 +26,6 @@ script = ExtResource("recipe")
 RecipeName = "赤曜灵术护腿"
 Inputs = Array[Resource]([SubResource("in0"), SubResource("in1"), SubResource("in2")])
 OutputItem = ExtResource("output")
-OutputAmount = 1
 RequiredStation = &"forge"
 Category = "防具"
 ActionCost = 10

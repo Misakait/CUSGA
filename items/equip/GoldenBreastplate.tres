@@ -1,8 +1,8 @@
-[gd_resource type="Resource" format=3 uid="uid://daqehcsmhq78y"]
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://daqehcsmhq78y"]
 
-[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
-[ext_resource type="Texture2D" path="res://res/equip/GoldenBreastplate.png" id="icon"]
-[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+[ext_resource type="Script" uid="uid://bgh0a708ek8qj" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+[ext_resource type="Texture2D" uid="uid://dpw7wkgacy5uf" path="res://res/equip/GoldenBreastplate.png" id="icon"]
+[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="script"]
 
 [sub_resource type="Resource" id="bonus0"]
 script = ExtResource("bonus")
@@ -25,6 +25,7 @@ MaxValue = 450
 [resource]
 script = ExtResource("script")
 ValidSlots = Array[int]([1])
+SetType = null
 AttributeBonuses = Array[ExtResource("bonus")]([SubResource("bonus0"), SubResource("bonus1"), SubResource("bonus2")])
 MaxStackSize = 1
 ItemTags = Array[StringName]([&"GoldenBreastplate", &"gold", &"content_item"])

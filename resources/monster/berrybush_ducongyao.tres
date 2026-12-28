@@ -1,8 +1,7 @@
 [gd_resource type="Resource" format=3 uid="uid://ina1t5oexech"]
 
 [ext_resource type="Script" uid="uid://buhigatdeqss6" path="res://resources/monster/monster_data.gd" id="2_monster"]
-[ext_resource type="Script" uid="uid://dt6hmo3h7ofhd" path="res://resources/loot/monster_drop_entry.gd" id="8_rslut"]
-[ext_resource type="Script" uid="uid://bw14ai6i3tpgq" path="res://resources/loot/monster_drop_pool.gd" id="9_6j04i"]
+[ext_resource type="Resource" uid="uid://d0d4seja1u854" path="res://resources/content/drops/berrybush_ducongyao.tres" id="content_drop_pool"]
 [ext_resource type="Script" uid="uid://ds65hu03xxpb3" path="res://resources/monster/monster_skill_entry_data.gd" id="csv_entry_script"]
 [ext_resource type="Script" uid="uid://dxkkxes00k6jj" path="res://resources/monster/monster_skill_set_data.gd" id="csv_set_script"]
 [ext_resource type="Resource" uid="uid://dywne4daeg1qm" path="res://resources/combat_skills/wood_magic_mushu.tres" id="csv_skill_1"]
@@ -11,7 +10,14 @@
 [ext_resource type="Resource" uid="uid://ced4nad445q7l" path="res://resources/combat_skills/wood_phys_wanzhiluanpuxi.tres" id="csv_skill_4"]
 [ext_resource type="Script" uid="uid://xdlxtfwyjhfn" path="res://resources/stats/starting_stats.gd" id="csv_stats_script"]
 
-[ext_resource type="Resource" path="res://resources/content/drops/berrybush_ducongyao.tres" id="content_drop_pool"]
+[sub_resource type="Resource" id="CSV_StartingStats"]
+script = ExtResource("csv_stats_script")
+BasePhysAtk = 54.0
+BasePhysDef = 42.0
+BaseMagPower = 80.0
+BaseMagResist = 58.0
+BaseSpeed = 91.0
+BaseMaxHealth = 406.0
 
 [sub_resource type="Resource" id="CSV_MonsterSkillEntry_1"]
 script = ExtResource("csv_entry_script")
@@ -32,41 +38,9 @@ Skill = ExtResource("csv_skill_4")
 [sub_resource type="Resource" id="CSV_MonsterSkillSet"]
 script = ExtResource("csv_set_script")
 Skills = Array[Resource]([SubResource("CSV_MonsterSkillEntry_1"), SubResource("CSV_MonsterSkillEntry_2"), SubResource("CSV_MonsterSkillEntry_3"), SubResource("CSV_MonsterSkillEntry_4")])
+action_order = null
+desperate_order = null
 base_damage_bonus = 7
-
-[sub_resource type="Resource" id="Resource_rwulc"]
-script = ExtResource("9_6j04i")
-
-[sub_resource type="Resource" id="CSV_StartingStats"]
-script = ExtResource("csv_stats_script")
-BasePhysAtk = 54.0
-PhysAtkGrowth = 25.0
-BasePhysDef = 42.0
-PhysDefGrowth = 20.0
-BaseMagPower = 80.0
-MagPowerGrowth = 30.0
-BaseMagResist = 58.0
-MagResistGrowth = 20.0
-BaseSpeed = 91.0
-SpeedGrowth = 5.0
-BaseMaxHealth = 406.0
-MaxHealthGrowth = 0.0
-BaseFixedPhysPenetration = 0.0
-FixedPhysPenetrationGrowth = 0.0
-BasePhysPenetrationRate = 0.0
-PhysPenetrationRateGrowth = 0.0
-BaseFixedMagicPenetration = 0.0
-FixedMagicPenetrationGrowth = 0.0
-BaseMagicPenetrationRate = 0.0
-MagicPenetrationRateGrowth = 0.0
-BaseCritRate = 0.0
-CritRateGrowth = 0.0
-BaseCritDamage = 1.5
-CritDamageGrowth = 0.0
-BaseEvasionRate = 0.0
-EvasionRateGrowth = 0.0
-BaseLifestealRate = 0.0
-LifestealRateGrowth = 0.0
 
 [resource]
 script = ExtResource("2_monster")
@@ -76,4 +50,3 @@ ElementalProperty = 1
 drop_pool = ExtResource("content_drop_pool")
 SkillSet = SubResource("CSV_MonsterSkillSet")
 metadata/_custom_type_script = "uid://buhigatdeqss6"
-Faction = 0

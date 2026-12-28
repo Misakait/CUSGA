@@ -1,20 +1,16 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://2u8y5ijbxx3h"]
 
-[ext_resource type="Script" path="res://resources/buildings/building_data.gd" id="script"]
-[ext_resource type="Texture2D" path="res://res/content/icons/challenge_drum.svg" id="icon"]
-[ext_resource type="Script" path="res://resources/buildings/challenge_interaction.gd" id="interaction"]
-[ext_resource type="Resource" path="res://items/imprint/wood_embryo.tres" id="wood"]
-[ext_resource type="Resource" path="res://items/imprint/metal_embryo.tres" id="metal"]
-[ext_resource type="Resource" path="res://items/imprint/water_embryo.tres" id="water"]
+[ext_resource type="Script" uid="uid://dso04gkfdac6i" path="res://resources/loot/loot_drop.gd" id="drop"]
 [ext_resource type="Resource" path="res://items/imprint/earth_embryo.tres" id="earth"]
 [ext_resource type="Resource" path="res://items/imprint/fire_embryo.tres" id="fire"]
-[ext_resource type="Script" path="res://resources/loot/loot_drop.gd" id="drop"]
-[ext_resource type="Script" path="res://resources/loot/loot_table.gd" id="loot"]
-[ext_resource type="Resource" path="res://items/items/branch.tres" id="salvage"]
-
-[sub_resource type="Resource" id="interaction"]
-script = ExtResource("interaction")
-rewards = Array[Resource]([ExtResource("wood"), ExtResource("metal"), ExtResource("water"), ExtResource("earth"), ExtResource("fire")])
+[ext_resource type="Texture2D" uid="uid://c80fbugfp5qpx" path="res://res/content/icons/challenge_drum.svg" id="icon"]
+[ext_resource type="Script" uid="uid://dmxe15rb23m0u" path="res://resources/buildings/challenge_interaction.gd" id="interaction"]
+[ext_resource type="Script" uid="uid://14ol6fqeh53g" path="res://resources/loot/loot_table.gd" id="loot"]
+[ext_resource type="Resource" path="res://items/imprint/metal_embryo.tres" id="metal"]
+[ext_resource type="Resource" uid="uid://cfqx17wcdsea3" path="res://items/items/branch.tres" id="salvage"]
+[ext_resource type="Script" uid="uid://cb1yix1tlrwu" path="res://resources/buildings/building_data.gd" id="script"]
+[ext_resource type="Resource" path="res://items/imprint/water_embryo.tres" id="water"]
+[ext_resource type="Resource" path="res://items/imprint/wood_embryo.tres" id="wood"]
 
 [sub_resource type="Resource" id="salvage_drop"]
 script = ExtResource("drop")
@@ -24,10 +20,13 @@ Item = ExtResource("salvage")
 script = ExtResource("loot")
 Drops = Array[ExtResource("drop")]([SubResource("salvage_drop")])
 
+[sub_resource type="Resource" id="interaction"]
+script = ExtResource("interaction")
+rewards = Array[Resource]([ExtResource("wood"), ExtResource("metal"), ExtResource("water"), ExtResource("earth"), ExtResource("fire")])
+
 [resource]
 script = ExtResource("script")
 Interaction = SubResource("interaction")
-Footprint = Vector2(64, 64)
 InteractionRadius = 180.0
 DestructionLoot = SubResource("salvage_table")
 MaxStackSize = 64

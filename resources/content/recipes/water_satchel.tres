@@ -1,11 +1,11 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://b4x0jtdcb6fv3"]
 
-[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
-[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
-[ext_resource type="Resource" path="res://resources/content/items/water_satchel.tres" id="output"]
 [ext_resource type="Resource" path="res://resources/content/items/water_cloth.tres" id="in0"]
 [ext_resource type="Resource" path="res://resources/content/items/water_jade.tres" id="in1"]
 [ext_resource type="Resource" path="res://resources/content/items/rope.tres" id="in2"]
+[ext_resource type="Script" uid="uid://dvv333pndfbmm" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" path="res://resources/content/items/water_satchel.tres" id="output"]
+[ext_resource type="Script" uid="uid://cunxbq7v4rf68" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
 
 [sub_resource type="Resource" id="in0"]
 script = ExtResource("ingredient")
@@ -27,7 +27,6 @@ script = ExtResource("recipe")
 RecipeName = "沧澜行囊"
 Inputs = Array[Resource]([SubResource("in0"), SubResource("in1"), SubResource("in2")])
 OutputItem = ExtResource("output")
-OutputAmount = 1
 RequiredStation = &"loom"
 Category = "补给"
 ActionCost = 8

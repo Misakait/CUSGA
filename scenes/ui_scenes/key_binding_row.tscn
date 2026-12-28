@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://gw41breki0ns"]
 
+[ext_resource type="Theme" path="res://res/UI/journey/navigation.tres" id="journey_nav"]
+
+[ext_resource type="FontFile" path="res://res/font/Uranus_Pixel_11Px.ttf" id="journey_font"]
 [ext_resource type="Script" uid="uid://4n4oof4b07jp" path="res://scripts/ui_scripts/key_binding_row.gd" id="1_li3xq"]
 
 [node name="KeyBindingRow" type="HBoxContainer" unique_id=964385058]
-theme_override_constants/separation = 12
+theme_override_constants/separation = 8
 script = ExtResource("1_li3xq")
 
 [node name="ActionName" type="Label" parent="." unique_id=1293787215]
@@ -11,14 +14,19 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
 
 [node name="Note" type="Label" parent="." unique_id=154650882]
 unique_name_in_owner = true
-modulate = Color(0.54509807, 0.6039216, 0.6392157, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 vertical_alignment = 1
 autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.4392, 0.2824, 0.1882, 1)
 
 [node name="Spacer" type="Control" parent="." unique_id=1960363374]
 layout_mode = 2
@@ -28,9 +36,20 @@ size_flags_horizontal = 3
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("journey_font")
+mouse_default_cursor_shape = 2
+texture_filter = 1
+theme = ExtResource("journey_nav")
+theme_type_variation = &"JourneyQuiet"
 
 [node name="ResetButton" type="Button" parent="." unique_id=397834087]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 40)
+custom_minimum_size = Vector2(122, 40)
 layout_mode = 2
 text = "恢复默认"
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("journey_font")
+mouse_default_cursor_shape = 2
+texture_filter = 1
+theme = ExtResource("journey_nav")

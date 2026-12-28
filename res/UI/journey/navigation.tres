@@ -1,0 +1,71 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="StyleBox" path="res://res/UI/journey/jade.tres" id="jade"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/bark.tres" id="bark"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/light.tres" id="light"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/muted.tres" id="muted"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/focus.tres" id="focus"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/walnut.tres" id="walnut"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/slate.tres" id="slate"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/inset.tres" id="inset"]
+[ext_resource type="FontFile" path="res://res/font/Uranus_Pixel_11Px.ttf" id="font"]
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 20
+Label/colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
+Button/colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
+Button/colors/font_hover_color = Color(0.2627, 0.1569, 0.1137, 1)
+Button/colors/font_pressed_color = Color(1.0, 0.9373, 0.7804, 1)
+Button/colors/font_hover_pressed_color = Color(1.0, 0.9373, 0.7804, 1)
+Button/colors/font_focus_color = Color(0.2627, 0.1569, 0.1137, 1)
+Button/colors/font_disabled_color = Color(0.4392, 0.2824, 0.1882, 1)
+Button/styles/normal = ExtResource("bark")
+Button/styles/hover = ExtResource("light")
+Button/styles/pressed = ExtResource("jade")
+Button/styles/hover_pressed = ExtResource("jade")
+Button/styles/disabled = ExtResource("muted")
+Button/styles/focus = ExtResource("focus")
+JourneyPrimary/base_type = &"Button"
+JourneyPrimary/colors/font_color = Color(1.0, 0.9373, 0.7804, 1)
+JourneyPrimary/colors/font_hover_color = Color(1.0, 0.9373, 0.7804, 1)
+JourneyPrimary/colors/font_pressed_color = Color(1.0, 0.9373, 0.7804, 1)
+JourneyPrimary/colors/font_hover_pressed_color = Color(1.0, 0.9373, 0.7804, 1)
+JourneyPrimary/colors/font_focus_color = Color(1.0, 0.9373, 0.7804, 1)
+JourneyPrimary/colors/font_disabled_color = Color(0.4392, 0.2824, 0.1882, 1)
+JourneyPrimary/styles/normal = ExtResource("jade")
+JourneyPrimary/styles/hover = ExtResource("walnut")
+JourneyPrimary/styles/pressed = ExtResource("walnut")
+JourneyPrimary/styles/hover_pressed = ExtResource("walnut")
+JourneyPrimary/styles/disabled = ExtResource("muted")
+JourneyPrimary/styles/focus = ExtResource("focus")
+JourneyTab/base_type = &"Button"
+JourneyTab/colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
+JourneyTab/colors/font_hover_color = Color(0.2627, 0.1569, 0.1137, 1)
+JourneyTab/colors/font_pressed_color = Color(1.0, 0.9373, 0.7804, 1)
+JourneyTab/colors/font_hover_pressed_color = Color(1.0, 0.9373, 0.7804, 1)
+JourneyTab/colors/font_focus_color = Color(0.2627, 0.1569, 0.1137, 1)
+JourneyTab/colors/font_disabled_color = Color(0.4392, 0.2824, 0.1882, 1)
+JourneyTab/styles/normal = ExtResource("bark")
+JourneyTab/styles/hover = ExtResource("light")
+JourneyTab/styles/pressed = ExtResource("jade")
+JourneyTab/styles/hover_pressed = ExtResource("jade")
+JourneyTab/styles/disabled = ExtResource("muted")
+JourneyTab/styles/focus = ExtResource("focus")
+JourneyQuiet/base_type = &"Button"
+JourneyQuiet/colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
+JourneyQuiet/colors/font_hover_color = Color(0.2627, 0.1569, 0.1137, 1)
+JourneyQuiet/colors/font_pressed_color = Color(0.2627, 0.1569, 0.1137, 1)
+JourneyQuiet/colors/font_hover_pressed_color = Color(0.2627, 0.1569, 0.1137, 1)
+JourneyQuiet/colors/font_focus_color = Color(0.2627, 0.1569, 0.1137, 1)
+JourneyQuiet/colors/font_disabled_color = Color(0.4392, 0.2824, 0.1882, 1)
+JourneyQuiet/styles/normal = ExtResource("inset")
+JourneyQuiet/styles/hover = ExtResource("light")
+JourneyQuiet/styles/pressed = ExtResource("bark")
+JourneyQuiet/styles/hover_pressed = ExtResource("bark")
+JourneyQuiet/styles/disabled = ExtResource("muted")
+JourneyQuiet/styles/focus = ExtResource("focus")
+VScrollBar/styles/scroll = ExtResource("inset")
+VScrollBar/styles/grabber = ExtResource("muted")
+VScrollBar/styles/grabber_highlight = ExtResource("bark")
+VScrollBar/styles/grabber_pressed = ExtResource("jade")

@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://ci6rxhew02s7e"]
 
-[ext_resource type="Script" uid="uid://ctnn331kiuhii" path="res://scripts/ui_scripts/UIOptionPanel.gd" id="1_option"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/walnut.tres" id="journey_walnut"]
+[ext_resource type="Texture2D" path="res://res/UI/journey/switch_on.png" id="journey_switch_on"]
+[ext_resource type="Texture2D" path="res://res/UI/journey/switch_off.png" id="journey_switch_off"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/inset.tres" id="journey_inset"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/light.tres" id="journey_light"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.04, 0.055, 0.07, 0.97)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.35, 0.48, 0.52, 0.9)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[ext_resource type="Theme" path="res://res/UI/journey/navigation.tres" id="journey_nav"]
+
+[ext_resource type="Theme" path="res://res/theme/pause_menu.tres" id="journey_theme"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/slate.tres" id="journey_slate"]
+[ext_resource type="FontFile" path="res://res/font/Uranus_Pixel_11Px.ttf" id="journey_font"]
+
+[ext_resource type="Script" uid="uid://ctnn331kiuhii" path="res://scripts/ui_scripts/UIOptionPanel.gd" id="1_option"]
 
 [node name="OptionPanel" type="Control" unique_id=106656467]
 process_mode = 3
@@ -23,6 +23,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_option")
+theme = ExtResource("journey_theme")
+texture_filter = 1
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.11,0.06,0.04,0.43)
+mouse_filter = 2
 
 [node name="Center" type="CenterContainer" parent="." unique_id=273397660]
 layout_mode = 1
@@ -33,9 +42,9 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Center" unique_id=793060192]
-custom_minimum_size = Vector2(760, 560)
+custom_minimum_size = Vector2(916, 540)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+theme_override_styles/panel = ExtResource("journey_slate")
 
 [node name="Margin" type="MarginContainer" parent="Center/Panel" unique_id=498847042]
 layout_mode = 2
@@ -46,7 +55,7 @@ theme_override_constants/margin_bottom = 24
 
 [node name="RootVBox" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=153470452]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 14
 
 [node name="Header" type="HBoxContainer" parent="Center/Panel/Margin/RootVBox" unique_id=1119247674]
 layout_mode = 2
@@ -54,14 +63,21 @@ layout_mode = 2
 [node name="Title" type="Label" parent="Center/Panel/Margin/RootVBox/Header" unique_id=1806661947]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 34
 text = "参数设置"
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.5804, 0.2196, 0.1333, 1)
 
 [node name="BackButton" type="Button" parent="Center/Panel/Margin/RootVBox/Header" unique_id=1590694176]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 42)
 layout_mode = 2
 text = "返回"
+mouse_default_cursor_shape = 2
+texture_filter = 1
+theme = ExtResource("journey_nav")
+theme_type_variation = &"JourneyQuiet"
+theme_override_font_sizes/font_size = 20
 
 [node name="Separator" type="HSeparator" parent="Center/Panel/Margin/RootVBox" unique_id=1972440713]
 layout_mode = 2
@@ -74,27 +90,43 @@ theme_override_constants/separation = 22
 [node name="Categories" type="VBoxContainer" parent="Center/Panel/Margin/RootVBox/Body" unique_id=127885448]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
+theme_override_constants/separation = 12
 
 [node name="MapCategoryButton" type="Button" parent="Center/Panel/Margin/RootVBox/Body/Categories" unique_id=847498037]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(152, 52)
 layout_mode = 2
 toggle_mode = true
 text = "地图"
+mouse_default_cursor_shape = 2
+texture_filter = 1
+theme = ExtResource("journey_nav")
+theme_type_variation = &"JourneyTab"
+theme_override_font_sizes/font_size = 20
 
 [node name="InventoryCategoryButton" type="Button" parent="Center/Panel/Margin/RootVBox/Body/Categories" unique_id=1985755979]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(152, 52)
 layout_mode = 2
 toggle_mode = true
 text = "背包"
+mouse_default_cursor_shape = 2
+texture_filter = 1
+theme = ExtResource("journey_nav")
+theme_type_variation = &"JourneyTab"
+theme_override_font_sizes/font_size = 20
 
 [node name="KeyBindingCategoryButton" type="Button" parent="Center/Panel/Margin/RootVBox/Body/Categories" unique_id=1642771960]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(152, 52)
 layout_mode = 2
 toggle_mode = true
 text = "按键"
+mouse_default_cursor_shape = 2
+texture_filter = 1
+theme = ExtResource("journey_nav")
+theme_type_variation = &"JourneyTab"
+theme_override_font_sizes/font_size = 20
 
 [node name="Divider" type="VSeparator" parent="Center/Panel/Margin/RootVBox/Body" unique_id=699102968]
 layout_mode = 2
@@ -103,17 +135,28 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 16
+theme_override_constants/separation = 20
+alignment = 1
 
 [node name="SectionTitle" type="Label" parent="Center/Panel/Margin/RootVBox/Body/MapSettings" unique_id=245047049]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 24
 text = "小地图"
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_styles/normal = ExtResource("journey_walnut")
+vertical_alignment = 1
+custom_minimum_size = Vector2(0, 48)
+theme_override_colors/font_color = Color(1.0, 0.9373, 0.7804, 1)
+horizontal_alignment = 1
 
 [node name="Description" type="Label" parent="Center/Panel/Margin/RootVBox/Body/MapSettings" unique_id=1729151868]
 layout_mode = 2
 text = "调整右上角小地图的缩放倍率，修改后自动保存。"
 autowrap_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
+horizontal_alignment = 1
 
 [node name="ZoomRow" type="HBoxContainer" parent="Center/Panel/Margin/RootVBox/Body/MapSettings" unique_id=56507380]
 layout_mode = 2
@@ -123,6 +166,9 @@ theme_override_constants/separation = 14
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "缩放倍率"
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
 
 [node name="MiniMapZoomSlider" type="HSlider" parent="Center/Panel/Margin/RootVBox/Body/MapSettings/ZoomRow" unique_id=1337196363]
 unique_name_in_owner = true
@@ -132,6 +178,9 @@ min_value = 0.75
 max_value = 3.5
 step = 0.05
 value = 2.0
+custom_minimum_size = Vector2(0, 34)
+mouse_default_cursor_shape = 2
+theme_override_constants/center_grabber = 0
 
 [node name="MiniMapZoomValue" type="Label" parent="Center/Panel/Margin/RootVBox/Body/MapSettings/ZoomRow" unique_id=1185891806]
 unique_name_in_owner = true
@@ -139,48 +188,96 @@ custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 text = "2.00×"
 horizontal_alignment = 2
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.5804, 0.2196, 0.1333, 1)
 
 [node name="ResetMapButton" type="Button" parent="Center/Panel/Margin/RootVBox/Body/MapSettings" unique_id=184299577]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 42)
+custom_minimum_size = Vector2(144, 44)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "恢复默认"
+mouse_default_cursor_shape = 2
+texture_filter = 1
+theme = ExtResource("journey_nav")
+theme_type_variation = &"JourneyQuiet"
+theme_override_font_sizes/font_size = 20
 
 [node name="InventorySettings" type="VBoxContainer" parent="Center/Panel/Margin/RootVBox/Body" unique_id=208127525]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 16
+theme_override_constants/separation = 20
+alignment = 1
 
 [node name="SectionTitle" type="Label" parent="Center/Panel/Margin/RootVBox/Body/InventorySettings" unique_id=88353106]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 24
 text = "背包"
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_styles/normal = ExtResource("journey_walnut")
+vertical_alignment = 1
+custom_minimum_size = Vector2(0, 48)
+theme_override_colors/font_color = Color(1.0, 0.9373, 0.7804, 1)
+horizontal_alignment = 1
 
 [node name="SelectedItemInfoToggle" type="CheckButton" parent="Center/Panel/Margin/RootVBox/Body/InventorySettings" unique_id=1868476954]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "显示选中物品信息"
+theme_override_icons/checked = ExtResource("journey_switch_on")
+theme_override_icons/unchecked = ExtResource("journey_switch_off")
+theme_override_styles/normal = ExtResource("journey_inset")
+theme_override_styles/hover = ExtResource("journey_light")
+theme_override_styles/pressed = ExtResource("journey_inset")
+theme_override_styles/hover_pressed = ExtResource("journey_light")
+custom_minimum_size = Vector2(0, 58)
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
+theme_override_constants/h_separation = 12
+
+[node name="InventoryNote" type="Label" parent="Center/Panel/Margin/RootVBox/Body/InventorySettings"]
+layout_mode = 2
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 42.0
+texture_filter = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.4392, 0.2824, 0.1882, 1)
+text = "选中格子后固定显示详情，悬停查看不受影响。"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="KeyBindingSettings" type="VBoxContainer" parent="Center/Panel/Margin/RootVBox/Body" unique_id=1447473679]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 16
+theme_override_constants/separation = 20
 
 [node name="SectionTitle" type="Label" parent="Center/Panel/Margin/RootVBox/Body/KeyBindingSettings" unique_id=269279763]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 24
 text = "按键绑定"
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_styles/normal = ExtResource("journey_walnut")
+vertical_alignment = 1
+custom_minimum_size = Vector2(0, 48)
+theme_override_colors/font_color = Color(1.0, 0.9373, 0.7804, 1)
+horizontal_alignment = 1
 
 [node name="BindingScroll" type="ScrollContainer" parent="Center/Panel/Margin/RootVBox/Body/KeyBindingSettings" unique_id=216237213]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
+custom_minimum_size = Vector2(0, 184)
 
 [node name="BindingList" type="VBoxContainer" parent="Center/Panel/Margin/RootVBox/Body/KeyBindingSettings/BindingScroll" unique_id=1216736087]
 unique_name_in_owner = true
@@ -192,13 +289,21 @@ theme_override_constants/separation = 8
 unique_name_in_owner = true
 layout_mode = 2
 autowrap_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = ExtResource("journey_font")
+theme_override_colors/font_color = Color(0.2627, 0.1569, 0.1137, 1)
 
 [node name="ResetAllBindingsButton" type="Button" parent="Center/Panel/Margin/RootVBox/Body/KeyBindingSettings" unique_id=1139434288]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 42)
+custom_minimum_size = Vector2(168, 44)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "全部恢复默认"
+mouse_default_cursor_shape = 2
+texture_filter = 1
+theme = ExtResource("journey_nav")
+theme_type_variation = &"JourneyQuiet"
+theme_override_font_sizes/font_size = 20
 
 [node name="DeathButton" type="Button" parent="Center/Panel/Margin/RootVBox" unique_id=1139434289]
 unique_name_in_owner = true
@@ -207,3 +312,6 @@ layout_mode = 2
 size_flags_horizontal = 0
 visible = false
 text = "立即死亡"
+mouse_default_cursor_shape = 2
+texture_filter = 1
+theme = ExtResource("journey_nav")

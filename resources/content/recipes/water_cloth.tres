@@ -1,10 +1,10 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://buthxtd4asibw"]
 
-[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
-[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
-[ext_resource type="Resource" path="res://resources/content/items/water_cloth.tres" id="output"]
 [ext_resource type="Resource" path="res://resources/content/items/water_silk.tres" id="in0"]
 [ext_resource type="Resource" path="res://resources/content/items/water_glue.tres" id="in1"]
+[ext_resource type="Script" uid="uid://dvv333pndfbmm" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" path="res://resources/content/items/water_cloth.tres" id="output"]
+[ext_resource type="Script" uid="uid://cunxbq7v4rf68" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
 
 [sub_resource type="Resource" id="in0"]
 script = ExtResource("ingredient")
@@ -14,7 +14,6 @@ Amount = 2
 [sub_resource type="Resource" id="in1"]
 script = ExtResource("ingredient")
 RequiredItem = ExtResource("in1")
-Amount = 1
 
 [resource]
 script = ExtResource("recipe")

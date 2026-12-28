@@ -1,8 +1,8 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://en3w5qlfyxu7"]
 
-[ext_resource type="Script" path="res://resources/item/equipment/equipment_data.gd" id="script"]
-[ext_resource type="Texture2D" path="res://res/equip/LeatherHelmet.png" id="icon"]
-[ext_resource type="Script" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+[ext_resource type="Script" uid="uid://bgh0a708ek8qj" path="res://resources/item/equipment/equipment_attribute_bonus.gd" id="bonus"]
+[ext_resource type="Texture2D" uid="uid://cy7p3602vvrdo" path="res://res/equip/LeatherHelmet.png" id="icon"]
+[ext_resource type="Script" uid="uid://brrku88jpbiw5" path="res://resources/item/equipment/equipment_data.gd" id="script"]
 
 [sub_resource type="Resource" id="bonus0"]
 script = ExtResource("bonus")
@@ -34,4 +34,5 @@ SellPrice = 120
 CardId = &"water_scholar_helmet"
 CardName = "沧澜灵术头盔"
 CardIcon = ExtResource("icon")
-Description = "法强 +27；法抗 +24；物防 +9\n沧澜灵术套装：2/4 件激活效果，可混搭。"
+Description = "法强 +27；法抗 +24；物防 +9
+沧澜灵术套装：2/4 件激活效果，可混搭。"

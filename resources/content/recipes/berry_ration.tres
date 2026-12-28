@@ -1,10 +1,10 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://blu0lbakm8y7u"]
 
-[ext_resource type="Script" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
-[ext_resource type="Script" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
-[ext_resource type="Resource" path="res://resources/content/items/berry_ration.tres" id="output"]
-[ext_resource type="Resource" path="res://items/items/berry.tres" id="in0"]
+[ext_resource type="Resource" uid="uid://clm71w485dbvb" path="res://items/items/berry.tres" id="in0"]
 [ext_resource type="Resource" path="res://resources/content/items/wood_seed.tres" id="in1"]
+[ext_resource type="Script" uid="uid://dvv333pndfbmm" path="res://resources/recipe/crafting_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" path="res://resources/content/items/berry_ration.tres" id="output"]
+[ext_resource type="Script" uid="uid://cunxbq7v4rf68" path="res://resources/recipe/crafting_recipe.gd" id="recipe"]
 
 [sub_resource type="Resource" id="in0"]
 script = ExtResource("ingredient")
@@ -14,14 +14,11 @@ Amount = 3
 [sub_resource type="Resource" id="in1"]
 script = ExtResource("ingredient")
 RequiredItem = ExtResource("in1")
-Amount = 1
 
 [resource]
 script = ExtResource("recipe")
 RecipeName = "浆果干粮"
 Inputs = Array[Resource]([SubResource("in0"), SubResource("in1")])
 OutputItem = ExtResource("output")
-OutputAmount = 1
-RequiredStation = &""
 Category = "补给"
 ActionCost = 4

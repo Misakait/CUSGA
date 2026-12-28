@@ -64,6 +64,14 @@ def thumbnail(scene, biome):
             room.alpha_composite(tile(atlas, column, row), (x * 16, y * 16))
     props = (DECOR / (scene.stem + "_pixel.tscn")).read_text(encoding="utf8")
     names = {ref: name for name, ref in re.findall(r'/props/(\w+)\.tscn" id="([^"]+)"', props)}
+    # 同步烘焙原生地表点缀，缩略图与正式房间共用图集坐标。
+    accents = read_layers(props)
+    for name in ("./TerrainTone", "./PathMarks"):
+        for x, y, _, column, row, _ in accents.get(name, []):
+            room.alpha_composite(tile(ground, column, row), (x*16, y*16))
+    for x, y, _, column, row, _ in accents.get("./SurfaceDetail", []):
+        detail = tile(ground, column, row).resize((32, 32), Image.Resampling.NEAREST)
+        room.alpha_composite(detail, (x * 32, y * 32))
     scenery = []
     for node in PROP_NODE.finditer(props):
         x, y, sx, sy = (int(node[key]) for key in ("x", "y", "sx", "sy"))

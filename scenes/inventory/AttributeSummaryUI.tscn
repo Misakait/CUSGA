@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://bhqmqn58pvlhq" path="res://core/ui/attribute_summary_ui.gd" id="1_vxqlk"]
 [ext_resource type="PackedScene" uid="uid://bo58neynilt46" path="res://scenes/inventory/AttributeAllocationPopup.tscn" id="2_q1i0y"]
 
+[ext_resource type="Theme" path="res://res/UI/journey/navigation.tres" id="journey_nav"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/slate.tres" id="journey_paper"]
+[ext_resource type="StyleBox" path="res://res/UI/journey/walnut.tres" id="journey_walnut"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_64mmh"]
 
 [node name="AttributeSummaryUI" type="PanelContainer" unique_id=697971532]
@@ -12,20 +16,32 @@ script = ExtResource("1_vxqlk")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=255395770]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 5
+theme = ExtResource("journey_nav")
+texture_filter = 1
 
 [node name="Title" type="Label" parent="VBoxContainer" unique_id=404043765]
 layout_mode = 2
 text = "属性"
 horizontal_alignment = 1
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 0.9373, 0.7804, 1)
+custom_minimum_size = Vector2(0, 36)
+vertical_alignment = 1
+theme_override_styles/normal = ExtResource("journey_walnut")
 
 [node name="AttributeGrid" type="GridContainer" parent="VBoxContainer" unique_id=1055663057]
 layout_mode = 2
 columns = 2
+theme_override_constants/v_separation = 4
+theme_override_constants/h_separation = 10
+size_flags_vertical = 3
 
 [node name="LevelLabel" type="Label" parent="VBoxContainer/AttributeGrid" unique_id=181922465]
 layout_mode = 2
 text = "等级"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
 
 [node name="LevelValueCell" type="HBoxContainer" parent="VBoxContainer/AttributeGrid" unique_id=631332963]
 layout_mode = 2
@@ -34,24 +50,33 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 text = "-"
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
 
 [node name="ExperienceValue" type="Label" parent="VBoxContainer/AttributeGrid/LevelValueCell"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 16
 horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="AllocateButton" type="Button" parent="VBoxContainer/AttributeGrid/LevelValueCell" unique_id=637090687]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 text = "分配"
+theme_override_font_sizes/font_size = 15
+custom_minimum_size = Vector2(56, 26)
+mouse_default_cursor_shape = 2
 
 [node name="PhysAtkLabel" type="Label" parent="VBoxContainer/AttributeGrid" unique_id=863176838]
 layout_mode = 2
 text = "物攻"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
 
 [node name="PhysAtkValue" type="Label" parent="VBoxContainer/AttributeGrid" unique_id=304661150]
 unique_name_in_owner = true
@@ -59,10 +84,15 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
 
 [node name="PhysDefLabel" type="Label" parent="VBoxContainer/AttributeGrid" unique_id=1249714095]
 layout_mode = 2
 text = "物防"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
 
 [node name="PhysDefValue" type="Label" parent="VBoxContainer/AttributeGrid" unique_id=231678232]
 unique_name_in_owner = true
@@ -70,10 +100,15 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
 
 [node name="MagPowerLabel" type="Label" parent="VBoxContainer/AttributeGrid" unique_id=1670166585]
 layout_mode = 2
 text = "法强"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
 
 [node name="MagPowerValue" type="Label" parent="VBoxContainer/AttributeGrid" unique_id=452836346]
 unique_name_in_owner = true
@@ -81,10 +116,15 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
 
 [node name="MagResistLabel" type="Label" parent="VBoxContainer/AttributeGrid" unique_id=1269126635]
 layout_mode = 2
 text = "法抗"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
 
 [node name="MagResistValue" type="Label" parent="VBoxContainer/AttributeGrid" unique_id=1504520074]
 unique_name_in_owner = true
@@ -92,10 +132,15 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
 
 [node name="SpeedLabel" type="Label" parent="VBoxContainer/AttributeGrid" unique_id=999647493]
 layout_mode = 2
 text = "速度"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
 
 [node name="SpeedValue" type="Label" parent="VBoxContainer/AttributeGrid" unique_id=1330987741]
 unique_name_in_owner = true
@@ -103,37 +148,51 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
 
 [node name="DetailsButton" type="Button" parent="VBoxContainer" unique_id=1486417153]
 unique_name_in_owner = true
 layout_mode = 2
 text = "详情"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(0, 36)
+mouse_default_cursor_shape = 2
 
 [node name="AttributeDetailsPopup" type="PopupPanel" parent="." unique_id=1946580703]
 unique_name_in_owner = true
+theme = ExtResource("journey_nav")
+theme_override_styles/panel = ExtResource("journey_paper")
+canvas_item_default_texture_filter = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="AttributeDetailsPopup" unique_id=1479424817]
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 98.0
-offset_bottom = 265.0
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+custom_minimum_size = Vector2(358, 0)
+texture_filter = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="AttributeDetailsPopup/MarginContainer" unique_id=687603723]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 14
 
 [node name="Title" type="Label" parent="AttributeDetailsPopup/MarginContainer/VBoxContainer" unique_id=240780170]
 layout_mode = 2
 text = "详细属性"
 horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.9373, 0.7804, 1)
+custom_minimum_size = Vector2(0, 48)
+vertical_alignment = 1
+theme_override_styles/normal = ExtResource("journey_walnut")
 
 [node name="DetailsGrid" type="GridContainer" parent="AttributeDetailsPopup/MarginContainer/VBoxContainer" unique_id=252366618]
 layout_mode = 2
 columns = 2
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 9
 
 [node name="MaxHealthDetailLabel" type="Label" parent="AttributeDetailsPopup/MarginContainer/VBoxContainer/DetailsGrid" unique_id=1460724863]
 layout_mode = 2
@@ -145,6 +204,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
 
 [node name="MaxEnergyDetailLabel" type="Label" parent="AttributeDetailsPopup/MarginContainer/VBoxContainer/DetailsGrid" unique_id=1096149802]
 layout_mode = 2
@@ -156,6 +216,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
 
 [node name="PhysPenetrationDetailLabel" type="Label" parent="AttributeDetailsPopup/MarginContainer/VBoxContainer/DetailsGrid" unique_id=490370606]
 layout_mode = 2
@@ -167,6 +228,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
 
 [node name="MagicPenetrationDetailLabel" type="Label" parent="AttributeDetailsPopup/MarginContainer/VBoxContainer/DetailsGrid" unique_id=244051458]
 layout_mode = 2
@@ -178,6 +240,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
 
 [node name="CritRateDetailLabel" type="Label" parent="AttributeDetailsPopup/MarginContainer/VBoxContainer/DetailsGrid" unique_id=939502808]
 layout_mode = 2
@@ -189,6 +252,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
 
 [node name="CritDamageDetailLabel" type="Label" parent="AttributeDetailsPopup/MarginContainer/VBoxContainer/DetailsGrid" unique_id=1083554892]
 layout_mode = 2
@@ -200,6 +264,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
 
 [node name="EvasionRateDetailLabel" type="Label" parent="AttributeDetailsPopup/MarginContainer/VBoxContainer/DetailsGrid" unique_id=282121282]
 layout_mode = 2
@@ -211,6 +276,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
 
 [node name="LifestealRateDetailLabel" type="Label" parent="AttributeDetailsPopup/MarginContainer/VBoxContainer/DetailsGrid" unique_id=1624843123]
 layout_mode = 2
@@ -222,6 +288,16 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.58, 0.21, 0.12, 1)
+
+[node name="DoneButton" type="Button" parent="AttributeDetailsPopup/MarginContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+theme_type_variation = &"JourneyPrimary"
+mouse_default_cursor_shape = 2
+text = "关闭"
 
 [node name="AttributeAllocationPopup" parent="." unique_id=1797018357 instance=ExtResource("2_q1i0y")]
 unique_name_in_owner = true
+
+[connection signal="pressed" from="AttributeDetailsPopup/MarginContainer/VBoxContainer/DoneButton" to="AttributeDetailsPopup" method="hide"]

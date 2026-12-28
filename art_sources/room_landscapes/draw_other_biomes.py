@@ -687,12 +687,13 @@ catalog()
 
 
 def main():
+    from scenery_finish import finish
     for biome in ['earth','water','fire','gold']:
         dest=ROOT/f'res/content/scenery/{biome}';dest.mkdir(parents=True,exist_ok=True)
         sheet=Image.new('RGB',(1120,1120),'#293f40');d=ImageDraw.Draw(sheet)
         font=ImageFont.truetype(str(ROOT/'res/font/Uranus_Pixel_11Px.ttf'),19)
         for i,((_,name),spec) in enumerate((k,v) for k,v in ASSETS.items() if k[0]==biome):
-            im=spec['draw']();im.save(dest/(name+'.png'),optimize=True)
+            im=finish(spec['draw'](),name);im.save(dest/(name+'.png'),optimize=True)
             x,y=i%4*280,i//4*280;d.rectangle((x+6,y+6,x+273,y+273),fill='#3f5654')
             sprite=im.resize((im.width*2,im.height*2),Image.Resampling.NEAREST)
             sheet.paste(sprite,(x+140-sprite.width//2,y+243-sprite.height),sprite)

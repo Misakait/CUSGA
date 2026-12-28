@@ -45,7 +45,8 @@ func _build_options() -> void:
 		if not _is_player_option(config):
 			continue
 		var button := Button.new()
-		button.custom_minimum_size = Vector2(124, 36)
+		button.theme_type_variation = &"JourneyTab"
+		button.custom_minimum_size = Vector2(130, 36)
 		button.add_theme_font_size_override(&"font_size", 18)
 		button.add_theme_constant_override(&"h_separation", 5)
 		button.add_theme_constant_override(&"icon_max_width", 20)
